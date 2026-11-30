@@ -1,0 +1,57 @@
+{
+  "step": 0,
+  "model": "C:\\Users\\marco\\CODE\\Capstone\\HighwayEnv-Automaton-\\task_wrapper\\models\\ppo_pass_pilot_original_seed7_20k_best.zip",
+  "score": [
+    0.0,
+    -0.25,
+    78.14654954458614
+  ],
+  "summary": {
+    "overall": {
+      "episodes": 20,
+      "success_rate": 0.0,
+      "collision_rate": 0.25,
+      "timeout_rate": 0.2,
+      "anchor_lost_rate": 0.0,
+      "route_violation_rate": 0.55,
+      "back_completion_rate": 1.0,
+      "side_completion_rate": 1.0,
+      "pass_completion_rate": 0.0,
+      "front_completion_rate": 0.0,
+      "average_reward": 78.14654954458614,
+      "average_completed_tasks": 2.0,
+      "average_success_seconds": null
+    },
+    "left": {
+      "episodes": 10,
+      "success_rate": 0.0,
+      "collision_rate": 0.5,
+      "timeout_rate": 0.0,
+      "anchor_lost_rate": 0.0,
+      "route_violation_rate": 0.5,
+      "back_completion_rate": 1.0,
+      "side_completion_rate": 1.0,
+      "pass_completion_rate": 0.0,
+      "front_completion_rate": 0.0,
+      "average_reward": 72.89431121790128,
+      "average_completed_tasks": 2.0,
+      "average_success_seconds": null
+    },
+    "right": {
+      "episodes": 10,
+      "success_rate": 0.0,
+      "collision_rate": 0.0,
+      "timeout_rate": 0.4,
+      "anchor_lost_rate": 0.0,
+      "route_violation_rate": 0.6,
+      "back_completion_rate": 1.0,
+      "side_completion_rate": 1.0,
+      "pass_completion_rate": 0.0,
+      "front_completion_rate": 0.0,
+      "average_reward": 83.398787871271,
+      "average_completed_tasks": 2.0,
+      "average_success_seconds": null
+    }
+  },
+  "selection": "Fixed monitoring seeds; selected checkpoint is not an independent test."
+}

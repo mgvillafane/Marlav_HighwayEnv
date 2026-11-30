@@ -1,0 +1,6366 @@
+[
+  {
+    "seed": 10000,
+    "side": "left",
+    "events": [
+      {
+        "task_index": 0,
+        "car_id": 1,
+        "slot": "back",
+        "requested_slot": "back",
+        "elapsed_time": 3.1000000000000014,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          263.2398818032387,
+          3.995486279184264
+        ],
+        "anchor_position": [
+          282.4298574584522,
+          4.0
+        ],
+        "goal_position": [
+          267.4298574584522,
+          4.0
+        ],
+        "distance_to_goal": 4.189978086453142
+      },
+      {
+        "task_index": 1,
+        "car_id": 1,
+        "slot": "left",
+        "requested_slot": "left",
+        "elapsed_time": 54.80000000000051,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          1024.0994909026165,
+          1.1630069209732892e-18
+        ],
+        "anchor_position": [
+          1029.0504726435643,
+          4.0
+        ],
+        "goal_position": [
+          1029.0504726435643,
+          0.0
+        ],
+        "distance_to_goal": 4.950981740947782
+      }
+    ]
+  },
+  {
+    "seed": 10001,
+    "side": "right",
+    "events": [
+      {
+        "task_index": 0,
+        "car_id": 1,
+        "slot": "back",
+        "requested_slot": "back",
+        "elapsed_time": 2.9000000000000012,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          257.0278118237243,
+          4.0
+        ],
+        "anchor_position": [
+          275.04953849914926,
+          4.0
+        ],
+        "goal_position": [
+          260.04953849914926,
+          4.0
+        ],
+        "distance_to_goal": 3.0217266754249863
+      },
+      {
+        "task_index": 1,
+        "car_id": 1,
+        "slot": "right",
+        "requested_slot": "right",
+        "elapsed_time": 7.39999999999999,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          330.90298797618954,
+          7.999746971114224
+        ],
+        "anchor_position": [
+          329.8175738739775,
+          4.0
+        ],
+        "goal_position": [
+          329.8175738739775,
+          8.0
+        ],
+        "distance_to_goal": 1.085414131704756
+      },
+      {
+        "task_index": 2,
+        "car_id": 1,
+        "slot": "front",
+        "requested_slot": "front",
+        "elapsed_time": 11.799999999999974,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          403.48287481765254,
+          4.172268261436117
+        ],
+        "anchor_position": [
+          383.36854179603176,
+          4.0
+        ],
+        "goal_position": [
+          403.36854179603176,
+          4.0
+        ],
+        "distance_to_goal": 0.20675684687854992
+      }
+    ]
+  },
+  {
+    "seed": 10002,
+    "side": "left",
+    "events": [
+      {
+        "task_index": 0,
+        "car_id": 1,
+        "slot": "back",
+        "requested_slot": "back",
+        "elapsed_time": 3.0000000000000013,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          258.4014942458895,
+          4.006229578649305
+        ],
+        "anchor_position": [
+          277.95871071939416,
+          4.0
+        ],
+        "goal_position": [
+          262.95871071939416,
+          4.0
+        ],
+        "distance_to_goal": 4.5572207313265185
+      },
+      {
+        "task_index": 1,
+        "car_id": 1,
+        "slot": "left",
+        "requested_slot": "left",
+        "elapsed_time": 56.90000000000054,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          1028.7375835113496,
+          1.8707144304465413e-16
+        ],
+        "anchor_position": [
+          1033.706821529543,
+          4.0
+        ],
+        "goal_position": [
+          1033.706821529543,
+          0.0
+        ],
+        "distance_to_goal": 4.969238018193437
+      }
+    ]
+  },
+  {
+    "seed": 10003,
+    "side": "right",
+    "events": [
+      {
+        "task_index": 0,
+        "car_id": 1,
+        "slot": "back",
+        "requested_slot": "back",
+        "elapsed_time": 36.00000000000024,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          729.3733473188248,
+          0.0
+        ],
+        "anchor_position": [
+          749.3122466821482,
+          0.0
+        ],
+        "goal_position": [
+          734.3122466821482,
+          0.0
+        ],
+        "distance_to_goal": 4.938899363323344
+      },
+      {
+        "task_index": 1,
+        "car_id": 1,
+        "slot": "right",
+        "requested_slot": "right",
+        "elapsed_time": 40.70000000000031,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          816.2456086130401,
+          3.99982871777989
+        ],
+        "anchor_position": [
+          815.693538543382,
+          0.0
+        ],
+        "goal_position": [
+          815.693538543382,
+          4.0
+        ],
+        "distance_to_goal": 0.5520700962285819
+      },
+      {
+        "task_index": 2,
+        "car_id": 1,
+        "slot": "front",
+        "requested_slot": "front",
+        "elapsed_time": 45.300000000000374,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          901.6624014568453,
+          0.12126790479235736
+        ],
+        "anchor_position": [
+          880.6624624926748,
+          0.0
+        ],
+        "goal_position": [
+          900.6624624926748,
+          0.0
+        ],
+        "distance_to_goal": 1.007265524476587
+      }
+    ]
+  },
+  {
+    "seed": 10004,
+    "side": "left",
+    "events": [
+      {
+        "task_index": 0,
+        "car_id": 1,
+        "slot": "back",
+        "requested_slot": "back",
+        "elapsed_time": 3.2000000000000015,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          263.4324221742336,
+          7.99628284802044
+        ],
+        "anchor_position": [
+          281.7999663189338,
+          8.0
+        ],
+        "goal_position": [
+          266.7999663189338,
+          8.0
+        ],
+        "distance_to_goal": 3.3675461962270936
+      },
+      {
+        "task_index": 1,
+        "car_id": 1,
+        "slot": "left",
+        "requested_slot": "left",
+        "elapsed_time": 7.29999999999999,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          336.1651095012666,
+          4.00043841729435
+        ],
+        "anchor_position": [
+          339.93822759010664,
+          8.0
+        ],
+        "goal_position": [
+          339.93822759010664,
+          4.0
+        ],
+        "distance_to_goal": 3.773118114310961
+      }
+    ]
+  },
+  {
+    "seed": 10005,
+    "side": "right",
+    "events": [
+      {
+        "task_index": 0,
+        "car_id": 1,
+        "slot": "back",
+        "requested_slot": "back",
+        "elapsed_time": 3.2000000000000015,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          268.6901417456096,
+          4.0
+        ],
+        "anchor_position": [
+          287.27556045896125,
+          4.0
+        ],
+        "goal_position": [
+          272.27556045896125,
+          4.0
+        ],
+        "distance_to_goal": 3.5854187133516575
+      },
+      {
+        "task_index": 1,
+        "car_id": 1,
+        "slot": "right",
+        "requested_slot": "right",
+        "elapsed_time": 7.499999999999989,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          355.25794213105695,
+          7.999859370805827
+        ],
+        "anchor_position": [
+          355.24788668110693,
+          4.0
+        ],
+        "goal_position": [
+          355.24788668110693,
+          8.0
+        ],
+        "distance_to_goal": 0.010056433277635578
+      },
+      {
+        "task_index": 2,
+        "car_id": 1,
+        "slot": "front",
+        "requested_slot": "front",
+        "elapsed_time": 11.999999999999973,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          445.523699660253,
+          4.3608999528805965
+        ],
+        "anchor_position": [
+          426.3817164484687,
+          4.0
+        ],
+        "goal_position": [
+          446.3817164484687,
+          4.0
+        ],
+        "distance_to_goal": 0.9308284400732577
+      }
+    ]
+  },
+  {
+    "seed": 10006,
+    "side": "left",
+    "events": [
+      {
+        "task_index": 0,
+        "car_id": 1,
+        "slot": "back",
+        "requested_slot": "back",
+        "elapsed_time": 3.1000000000000014,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          268.6151057637487,
+          4.0
+        ],
+        "anchor_position": [
+          287.04988610486726,
+          4.0
+        ],
+        "goal_position": [
+          272.04988610486726,
+          4.0
+        ],
+        "distance_to_goal": 3.4347803411185396
+      },
+      {
+        "task_index": 1,
+        "car_id": 1,
+        "slot": "left",
+        "requested_slot": "left",
+        "elapsed_time": 52.10000000000047,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          1015.6772561696818,
+          9.790443038039806e-17
+        ],
+        "anchor_position": [
+          1020.6614696566878,
+          4.0
+        ],
+        "goal_position": [
+          1020.6614696566878,
+          0.0
+        ],
+        "distance_to_goal": 4.984213487006059
+      }
+    ]
+  },
+  {
+    "seed": 10007,
+    "side": "right",
+    "events": [
+      {
+        "task_index": 0,
+        "car_id": 1,
+        "slot": "back",
+        "requested_slot": "back",
+        "elapsed_time": 2.9000000000000012,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          253.00285143653406,
+          0.0
+        ],
+        "anchor_position": [
+          272.5511283100224,
+          0.0
+        ],
+        "goal_position": [
+          257.5511283100224,
+          0.0
+        ],
+        "distance_to_goal": 4.548276873488362
+      },
+      {
+        "task_index": 1,
+        "car_id": 1,
+        "slot": "right",
+        "requested_slot": "right",
+        "elapsed_time": 7.39999999999999,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          331.87279316901754,
+          3.9998151991540385
+        ],
+        "anchor_position": [
+          332.557121995352,
+          0.0
+        ],
+        "goal_position": [
+          332.557121995352,
+          4.0
+        ],
+        "distance_to_goal": 0.6843288512869219
+      },
+      {
+        "task_index": 2,
+        "car_id": 1,
+        "slot": "front",
+        "requested_slot": "front",
+        "elapsed_time": 11.599999999999975,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          405.9677696024709,
+          0.29025432166652143
+        ],
+        "anchor_position": [
+          388.56271610165965,
+          0.0
+        ],
+        "goal_position": [
+          408.56271610165965,
+          0.0
+        ],
+        "distance_to_goal": 2.6111290479212053
+      }
+    ]
+  },
+  {
+    "seed": 10008,
+    "side": "left",
+    "events": [
+      {
+        "task_index": 0,
+        "car_id": 1,
+        "slot": "back",
+        "requested_slot": "back",
+        "elapsed_time": 3.0000000000000013,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          259.6972648583795,
+          4.0
+        ],
+        "anchor_position": [
+          278.5393808327206,
+          4.0
+        ],
+        "goal_position": [
+          263.5393808327206,
+          4.0
+        ],
+        "distance_to_goal": 3.842115974341084
+      }
+    ]
+  },
+  {
+    "seed": 10009,
+    "side": "right",
+    "events": [
+      {
+        "task_index": 0,
+        "car_id": 1,
+        "slot": "back",
+        "requested_slot": "back",
+        "elapsed_time": 4.000000000000002,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          283.6922877427315,
+          0.0009561554036753852
+        ],
+        "anchor_position": [
+          303.68551295571507,
+          0.0
+        ],
+        "goal_position": [
+          288.68551295571507,
+          0.0
+        ],
+        "distance_to_goal": 4.993225304530946
+      },
+      {
+        "task_index": 1,
+        "car_id": 1,
+        "slot": "right",
+        "requested_slot": "right",
+        "elapsed_time": 8.599999999999985,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          376.3871808770349,
+          3.99978979112393
+        ],
+        "anchor_position": [
+          378.0048681506666,
+          0.0
+        ],
+        "goal_position": [
+          378.0048681506666,
+          4.0
+        ],
+        "distance_to_goal": 1.6176872872894013
+      },
+      {
+        "task_index": 2,
+        "car_id": 1,
+        "slot": "front",
+        "requested_slot": "front",
+        "elapsed_time": 12.79999999999997,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          463.06076639569596,
+          0.32558652235668334
+        ],
+        "anchor_position": [
+          445.86167071997016,
+          0.0
+        ],
+        "goal_position": [
+          465.86167071997016,
+          0.0
+        ],
+        "distance_to_goal": 2.819764461312013
+      }
+    ]
+  },
+  {
+    "seed": 10010,
+    "side": "left",
+    "events": [
+      {
+        "task_index": 0,
+        "car_id": 1,
+        "slot": "back",
+        "requested_slot": "back",
+        "elapsed_time": 3.1000000000000014,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          263.0606784112157,
+          4.0
+        ],
+        "anchor_position": [
+          282.5296108499786,
+          4.0
+        ],
+        "goal_position": [
+          267.5296108499786,
+          4.0
+        ],
+        "distance_to_goal": 4.46893243876292
+      },
+      {
+        "task_index": 1,
+        "car_id": 1,
+        "slot": "left",
+        "requested_slot": "left",
+        "elapsed_time": 51.40000000000046,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          1037.1908052174376,
+          -1.5398429203321093e-15
+        ],
+        "anchor_position": [
+          1042.1872984915021,
+          4.0
+        ],
+        "goal_position": [
+          1042.1872984915021,
+          0.0
+        ],
+        "distance_to_goal": 4.996493274064505
+      },
+      {
+        "task_index": 2,
+        "car_id": 1,
+        "slot": "front",
+        "requested_slot": "front",
+        "elapsed_time": 59.400000000000574,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          1188.8397357038637,
+          4.001038851502198
+        ],
+        "anchor_position": [
+          1168.0105179766392,
+          4.0
+        ],
+        "goal_position": [
+          1188.0105179766392,
+          4.0
+        ],
+        "distance_to_goal": 0.8292183779654764
+      }
+    ]
+  },
+  {
+    "seed": 10011,
+    "side": "right",
+    "events": [
+      {
+        "task_index": 0,
+        "car_id": 1,
+        "slot": "back",
+        "requested_slot": "back",
+        "elapsed_time": 3.800000000000002,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          289.7351520334259,
+          0.0008372747105011611
+        ],
+        "anchor_position": [
+          309.2467182899153,
+          0.0
+        ],
+        "goal_position": [
+          294.2467182899153,
+          0.0
+        ],
+        "distance_to_goal": 4.511566334181815
+      },
+      {
+        "task_index": 1,
+        "car_id": 1,
+        "slot": "right",
+        "requested_slot": "right",
+        "elapsed_time": 7.999999999999988,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          381.0483763604753,
+          3.999850395895735
+        ],
+        "anchor_position": [
+          383.3871473443612,
+          0.0
+        ],
+        "goal_position": [
+          383.3871473443612,
+          4.0
+        ],
+        "distance_to_goal": 2.3387709886707833
+      },
+      {
+        "task_index": 2,
+        "car_id": 1,
+        "slot": "front",
+        "requested_slot": "front",
+        "elapsed_time": 12.499999999999972,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          480.047762229755,
+          0.3123195537774398
+        ],
+        "anchor_position": [
+          462.82332133126755,
+          0.0
+        ],
+        "goal_position": [
+          482.82332133126755,
+          0.0
+        ],
+        "distance_to_goal": 2.793075693507236
+      }
+    ]
+  },
+  {
+    "seed": 10012,
+    "side": "left",
+    "events": [
+      {
+        "task_index": 0,
+        "car_id": 1,
+        "slot": "back",
+        "requested_slot": "back",
+        "elapsed_time": 3.2000000000000015,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          262.3904137154545,
+          7.99628284802044
+        ],
+        "anchor_position": [
+          279.7731378369829,
+          8.0
+        ],
+        "goal_position": [
+          264.7731378369829,
+          8.0
+        ],
+        "distance_to_goal": 2.3827270209850555
+      },
+      {
+        "task_index": 1,
+        "car_id": 1,
+        "slot": "left",
+        "requested_slot": "left",
+        "elapsed_time": 50.70000000000045,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          933.743940748172,
+          4.000000000000002
+        ],
+        "anchor_position": [
+          938.7077425401512,
+          8.0
+        ],
+        "goal_position": [
+          938.7077425401512,
+          4.0
+        ],
+        "distance_to_goal": 4.963801791979222
+      }
+    ]
+  },
+  {
+    "seed": 10013,
+    "side": "right",
+    "events": [
+      {
+        "task_index": 0,
+        "car_id": 1,
+        "slot": "back",
+        "requested_slot": "back",
+        "elapsed_time": 2.9000000000000012,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          256.7663567199133,
+          0.009782047190033491
+        ],
+        "anchor_position": [
+          276.20627381620125,
+          0.0
+        ],
+        "goal_position": [
+          261.20627381620125,
+          0.0
+        ],
+        "distance_to_goal": 4.439927872202127
+      },
+      {
+        "task_index": 1,
+        "car_id": 1,
+        "slot": "right",
+        "requested_slot": "right",
+        "elapsed_time": 7.29999999999999,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          331.07344475664706,
+          3.9997272477145516
+        ],
+        "anchor_position": [
+          332.46177836519837,
+          0.0
+        ],
+        "goal_position": [
+          332.46177836519837,
+          4.0
+        ],
+        "distance_to_goal": 1.3883336353437892
+      },
+      {
+        "task_index": 2,
+        "car_id": 1,
+        "slot": "front",
+        "requested_slot": "front",
+        "elapsed_time": 11.299999999999976,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          400.179003776975,
+          0.4407764273700841
+        ],
+        "anchor_position": [
+          383.60314613701394,
+          0.0
+        ],
+        "goal_position": [
+          403.60314613701394,
+          0.0
+        ],
+        "distance_to_goal": 3.4523955104736035
+      }
+    ]
+  },
+  {
+    "seed": 10014,
+    "side": "left",
+    "events": [
+      {
+        "task_index": 0,
+        "car_id": 1,
+        "slot": "back",
+        "requested_slot": "back",
+        "elapsed_time": 3.5000000000000018,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          278.6925143854839,
+          7.99727288694526
+        ],
+        "anchor_position": [
+          295.9407102730331,
+          8.0
+        ],
+        "goal_position": [
+          280.9407102730331,
+          8.0
+        ],
+        "distance_to_goal": 2.2481975415738895
+      },
+      {
+        "task_index": 1,
+        "car_id": 1,
+        "slot": "left",
+        "requested_slot": "left",
+        "elapsed_time": 46.800000000000395,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          955.9410238138754,
+          4.000000000000002
+        ],
+        "anchor_position": [
+          960.8802426750915,
+          8.0
+        ],
+        "goal_position": [
+          960.8802426750915,
+          4.0
+        ],
+        "distance_to_goal": 4.939218861216091
+      }
+    ]
+  },
+  {
+    "seed": 10015,
+    "side": "right",
+    "events": [
+      {
+        "task_index": 0,
+        "car_id": 1,
+        "slot": "back",
+        "requested_slot": "back",
+        "elapsed_time": 3.2000000000000015,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          265.1022994583576,
+          4.003273918011655
+        ],
+        "anchor_position": [
+          283.11098447842176,
+          4.0
+        ],
+        "goal_position": [
+          268.11098447842176,
+          4.0
+        ],
+        "distance_to_goal": 3.008686801330035
+      },
+      {
+        "task_index": 1,
+        "car_id": 1,
+        "slot": "right",
+        "requested_slot": "right",
+        "elapsed_time": 7.699999999999989,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          349.60863596290886,
+          7.999874335455442
+        ],
+        "anchor_position": [
+          348.67105725138293,
+          4.0
+        ],
+        "goal_position": [
+          348.67105725138293,
+          8.0
+        ],
+        "distance_to_goal": 0.9375787199473977
+      },
+      {
+        "task_index": 2,
+        "car_id": 1,
+        "slot": "front",
+        "requested_slot": "front",
+        "elapsed_time": 12.199999999999973,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          434.81461794431647,
+          4.150089146299958
+        ],
+        "anchor_position": [
+          414.2311300243441,
+          4.0
+        ],
+        "goal_position": [
+          434.2311300243441,
+          4.0
+        ],
+        "distance_to_goal": 0.602482285706988
+      }
+    ]
+  },
+  {
+    "seed": 10016,
+    "side": "left",
+    "events": [
+      {
+        "task_index": 0,
+        "car_id": 1,
+        "slot": "back",
+        "requested_slot": "back",
+        "elapsed_time": 3.2000000000000015,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          264.1126647223177,
+          8.0
+        ],
+        "anchor_position": [
+          279.8788185863318,
+          8.0
+        ],
+        "goal_position": [
+          264.8788185863318,
+          8.0
+        ],
+        "distance_to_goal": 0.766153864014143
+      },
+      {
+        "task_index": 1,
+        "car_id": 1,
+        "slot": "left",
+        "requested_slot": "left",
+        "elapsed_time": 6.799999999999992,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          322.85271649852496,
+          4.001980883475725
+        ],
+        "anchor_position": [
+          327.7081719210678,
+          8.0
+        ],
+        "goal_position": [
+          327.7081719210678,
+          4.0
+        ],
+        "distance_to_goal": 4.855455826614009
+      }
+    ]
+  },
+  {
+    "seed": 10017,
+    "side": "right",
+    "events": [
+      {
+        "task_index": 0,
+        "car_id": 1,
+        "slot": "back",
+        "requested_slot": "back",
+        "elapsed_time": 3.1000000000000014,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          259.6453438820147,
+          0.01081939067800577
+        ],
+        "anchor_position": [
+          278.872042485809,
+          0.0
+        ],
+        "goal_position": [
+          263.872042485809,
+          0.0
+        ],
+        "distance_to_goal": 4.226712451365894
+      },
+      {
+        "task_index": 1,
+        "car_id": 1,
+        "slot": "right",
+        "requested_slot": "right",
+        "elapsed_time": 7.39999999999999,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          336.88023501797574,
+          3.9997415710147957
+        ],
+        "anchor_position": [
+          338.1012978893927,
+          0.0
+        ],
+        "goal_position": [
+          338.1012978893927,
+          4.0
+        ],
+        "distance_to_goal": 1.2210628987642593
+      },
+      {
+        "task_index": 2,
+        "car_id": 1,
+        "slot": "front",
+        "requested_slot": "front",
+        "elapsed_time": 11.499999999999975,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          411.2541768423138,
+          0.43347713502036206
+        ],
+        "anchor_position": [
+          394.5757042044376,
+          0.0
+        ],
+        "goal_position": [
+          414.5757042044376,
+          0.0
+        ],
+        "distance_to_goal": 3.349693485070309
+      }
+    ]
+  },
+  {
+    "seed": 10018,
+    "side": "left",
+    "events": [
+      {
+        "task_index": 0,
+        "car_id": 1,
+        "slot": "back",
+        "requested_slot": "back",
+        "elapsed_time": 3.0000000000000013,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          256.777282852623,
+          8.0
+        ],
+        "anchor_position": [
+          273.69158235651776,
+          8.0
+        ],
+        "goal_position": [
+          258.69158235651776,
+          8.0
+        ],
+        "distance_to_goal": 1.9142995038947674
+      },
+      {
+        "task_index": 1,
+        "car_id": 1,
+        "slot": "left",
+        "requested_slot": "left",
+        "elapsed_time": 6.5999999999999925,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          313.93558347984634,
+          4.002076871080221
+        ],
+        "anchor_position": [
+          318.26338418347314,
+          8.0
+        ],
+        "goal_position": [
+          318.26338418347314,
+          4.0
+        ],
+        "distance_to_goal": 4.3278012019622665
+      }
+    ]
+  },
+  {
+    "seed": 10019,
+    "side": "right",
+    "events": [
+      {
+        "task_index": 0,
+        "car_id": 1,
+        "slot": "back",
+        "requested_slot": "back",
+        "elapsed_time": 3.5000000000000018,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          281.147200028189,
+          4.0
+        ],
+        "anchor_position": [
+          299.65558624714413,
+          4.0
+        ],
+        "goal_position": [
+          284.65558624714413,
+          4.0
+        ],
+        "distance_to_goal": 3.5083862189551382
+      },
+      {
+        "task_index": 1,
+        "car_id": 1,
+        "slot": "right",
+        "requested_slot": "right",
+        "elapsed_time": 7.899999999999988,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          375.251788863239,
+          7.999925481544389
+        ],
+        "anchor_position": [
+          376.2792271362248,
+          4.0
+        ],
+        "goal_position": [
+          376.2792271362248,
+          8.0
+        ],
+        "distance_to_goal": 1.0274382756881144
+      },
+      {
+        "task_index": 2,
+        "car_id": 1,
+        "slot": "front",
+        "requested_slot": "front",
+        "elapsed_time": 12.599999999999971,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          478.2656312749613,
+          4.242842981217352
+        ],
+        "anchor_position": [
+          458.1272071768337,
+          4.0
+        ],
+        "goal_position": [
+          478.1272071768337,
+          4.0
+        ],
+        "distance_to_goal": 0.2795244970820675
+      }
+    ]
+  },
+  {
+    "seed": 10020,
+    "side": "left",
+    "events": [
+      {
+        "task_index": 0,
+        "car_id": 1,
+        "slot": "back",
+        "requested_slot": "back",
+        "elapsed_time": 3.1000000000000014,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          271.31237189171975,
+          3.996302822412855
+        ],
+        "anchor_position": [
+          290.254481906814,
+          4.0
+        ],
+        "goal_position": [
+          275.254481906814,
+          4.0
+        ],
+        "distance_to_goal": 3.9421117488255804
+      },
+      {
+        "task_index": 1,
+        "car_id": 1,
+        "slot": "left",
+        "requested_slot": "left",
+        "elapsed_time": 52.60000000000048,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          1035.422718697343,
+          -8.946214280859665e-17
+        ],
+        "anchor_position": [
+          1040.3999965426938,
+          4.0
+        ],
+        "goal_position": [
+          1040.3999965426938,
+          0.0
+        ],
+        "distance_to_goal": 4.977277845350727
+      }
+    ]
+  },
+  {
+    "seed": 10021,
+    "side": "right",
+    "events": [
+      {
+        "task_index": 0,
+        "car_id": 1,
+        "slot": "back",
+        "requested_slot": "back",
+        "elapsed_time": 35.600000000000236,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          753.3521352147824,
+          0.0
+        ],
+        "anchor_position": [
+          773.304449994586,
+          0.0
+        ],
+        "goal_position": [
+          758.304449994586,
+          0.0
+        ],
+        "distance_to_goal": 4.952314779803601
+      },
+      {
+        "task_index": 1,
+        "car_id": 1,
+        "slot": "right",
+        "requested_slot": "right",
+        "elapsed_time": 40.0000000000003,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          839.4233262938105,
+          3.9997949698937934
+        ],
+        "anchor_position": [
+          839.6880563159763,
+          0.0
+        ],
+        "goal_position": [
+          839.6880563159763,
+          4.0
+        ],
+        "distance_to_goal": 0.26473010156235643
+      },
+      {
+        "task_index": 2,
+        "car_id": 1,
+        "slot": "front",
+        "requested_slot": "front",
+        "elapsed_time": 44.50000000000036,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          928.6722609103027,
+          0.13968654606296294
+        ],
+        "anchor_position": [
+          907.5803809628527,
+          0.0
+        ],
+        "goal_position": [
+          927.5803809628527,
+          0.0
+        ],
+        "distance_to_goal": 1.1007788836975703
+      }
+    ]
+  },
+  {
+    "seed": 10022,
+    "side": "left",
+    "events": [
+      {
+        "task_index": 0,
+        "car_id": 1,
+        "slot": "back",
+        "requested_slot": "back",
+        "elapsed_time": 3.5000000000000018,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          282.92556394819394,
+          4.000824942902809
+        ],
+        "anchor_position": [
+          302.292395137889,
+          4.0
+        ],
+        "goal_position": [
+          287.292395137889,
+          4.0
+        ],
+        "distance_to_goal": 4.3668312676155
+      },
+      {
+        "task_index": 1,
+        "car_id": 1,
+        "slot": "left",
+        "requested_slot": "left",
+        "elapsed_time": 44.50000000000036,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          1016.9780239084683,
+          3.65650461472328e-17
+        ],
+        "anchor_position": [
+          1021.9387283854404,
+          4.0
+        ],
+        "goal_position": [
+          1021.9387283854404,
+          0.0
+        ],
+        "distance_to_goal": 4.960704476972069
+      },
+      {
+        "task_index": 2,
+        "car_id": 1,
+        "slot": "front",
+        "requested_slot": "front",
+        "elapsed_time": 53.30000000000049,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          1197.1660252883376,
+          4.000495850614952
+        ],
+        "anchor_position": [
+          1176.3994047897916,
+          4.0
+        ],
+        "goal_position": [
+          1196.3994047897916,
+          4.0
+        ],
+        "distance_to_goal": 0.766620658904216
+      }
+    ]
+  },
+  {
+    "seed": 10023,
+    "side": "right",
+    "events": [
+      {
+        "task_index": 0,
+        "car_id": 1,
+        "slot": "back",
+        "requested_slot": "back",
+        "elapsed_time": 3.600000000000002,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          285.62028916724535,
+          3.999393453852519
+        ],
+        "anchor_position": [
+          304.5964381601228,
+          4.0
+        ],
+        "goal_position": [
+          289.5964381601228,
+          4.0
+        ],
+        "distance_to_goal": 3.9761490391405605
+      },
+      {
+        "task_index": 1,
+        "car_id": 1,
+        "slot": "right",
+        "requested_slot": "right",
+        "elapsed_time": 7.999999999999988,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          381.2321447109893,
+          7.999932460635752
+        ],
+        "anchor_position": [
+          382.53463336070655,
+          4.0
+        ],
+        "goal_position": [
+          382.53463336070655,
+          8.0
+        ],
+        "distance_to_goal": 1.3024886514683436
+      },
+      {
+        "task_index": 2,
+        "car_id": 1,
+        "slot": "front",
+        "requested_slot": "front",
+        "elapsed_time": 12.79999999999997,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          488.010214623106,
+          4.177061974646364
+        ],
+        "anchor_position": [
+          467.55811903407067,
+          4.0
+        ],
+        "goal_position": [
+          487.55811903407067,
+          4.0
+        ],
+        "distance_to_goal": 0.4855320427024903
+      }
+    ]
+  },
+  {
+    "seed": 10024,
+    "side": "left",
+    "events": [
+      {
+        "task_index": 0,
+        "car_id": 1,
+        "slot": "back",
+        "requested_slot": "back",
+        "elapsed_time": 3.1000000000000014,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          263.0974041129296,
+          7.994860721900244
+        ],
+        "anchor_position": [
+          280.49676023247963,
+          8.0
+        ],
+        "goal_position": [
+          265.49676023247963,
+          8.0
+        ],
+        "distance_to_goal": 2.399361623557716
+      },
+      {
+        "task_index": 1,
+        "car_id": 1,
+        "slot": "left",
+        "requested_slot": "left",
+        "elapsed_time": 55.70000000000052,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          976.5681058856426,
+          4.000000000000001
+        ],
+        "anchor_position": [
+          981.3764670614707,
+          8.0
+        ],
+        "goal_position": [
+          981.3764670614707,
+          4.0
+        ],
+        "distance_to_goal": 4.808361175828168
+      }
+    ]
+  },
+  {
+    "seed": 10025,
+    "side": "right",
+    "events": [
+      {
+        "task_index": 0,
+        "car_id": 1,
+        "slot": "back",
+        "requested_slot": "back",
+        "elapsed_time": 3.0000000000000013,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          262.31403750015096,
+          0.008127263286661534
+        ],
+        "anchor_position": [
+          280.14267458693695,
+          0.0
+        ],
+        "goal_position": [
+          265.14267458693695,
+          0.0
+        ],
+        "distance_to_goal": 2.828648762421672
+      },
+      {
+        "task_index": 1,
+        "car_id": 1,
+        "slot": "right",
+        "requested_slot": "right",
+        "elapsed_time": 7.19999999999999,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          329.94229615176255,
+          3.999467380266959
+        ],
+        "anchor_position": [
+          331.60886513485747,
+          0.0
+        ],
+        "goal_position": [
+          331.60886513485747,
+          4.0
+        ],
+        "distance_to_goal": 1.6665690682050394
+      },
+      {
+        "task_index": 2,
+        "car_id": 1,
+        "slot": "front",
+        "requested_slot": "front",
+        "elapsed_time": 11.699999999999974,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          404.9814277818633,
+          0.24283856860113565
+        ],
+        "anchor_position": [
+          386.7512121504866,
+          0.0
+        ],
+        "goal_position": [
+          406.7512121504866,
+          0.0
+        ],
+        "distance_to_goal": 1.7863670624548418
+      }
+    ]
+  },
+  {
+    "seed": 10026,
+    "side": "left",
+    "events": [
+      {
+        "task_index": 0,
+        "car_id": 1,
+        "slot": "back",
+        "requested_slot": "back",
+        "elapsed_time": 3.3000000000000016,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          266.5440901940616,
+          7.997815487928524
+        ],
+        "anchor_position": [
+          283.7804701837065,
+          8.0
+        ],
+        "goal_position": [
+          268.7804701837065,
+          8.0
+        ],
+        "distance_to_goal": 2.236381056568191
+      },
+      {
+        "task_index": 1,
+        "car_id": 1,
+        "slot": "left",
+        "requested_slot": "left",
+        "elapsed_time": 6.999999999999991,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          335.11692927934234,
+          4.000929533432201
+        ],
+        "anchor_position": [
+          339.6199436198767,
+          8.0
+        ],
+        "goal_position": [
+          339.6199436198767,
+          4.0
+        ],
+        "distance_to_goal": 4.503014436473712
+      }
+    ]
+  },
+  {
+    "seed": 10027,
+    "side": "right",
+    "events": [
+      {
+        "task_index": 0,
+        "car_id": 1,
+        "slot": "back",
+        "requested_slot": "back",
+        "elapsed_time": 3.0000000000000013,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          254.23511703828652,
+          3.9927440189610666
+        ],
+        "anchor_position": [
+          272.9172015699226,
+          4.0
+        ],
+        "goal_position": [
+          257.9172015699226,
+          4.0
+        ],
+        "distance_to_goal": 3.682091681011572
+      },
+      {
+        "task_index": 1,
+        "car_id": 1,
+        "slot": "right",
+        "requested_slot": "right",
+        "elapsed_time": 7.39999999999999,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          330.77893865625646,
+          7.999755581264259
+        ],
+        "anchor_position": [
+          330.3074113140165,
+          4.0
+        ],
+        "goal_position": [
+          330.3074113140165,
+          8.0
+        ],
+        "distance_to_goal": 0.47152740558781714
+      },
+      {
+        "task_index": 2,
+        "car_id": 1,
+        "slot": "front",
+        "requested_slot": "front",
+        "elapsed_time": 11.799999999999974,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          407.10825064793653,
+          4.2711666467139695
+        ],
+        "anchor_position": [
+          387.6976210581104,
+          4.0
+        ],
+        "goal_position": [
+          407.6976210581104,
+          4.0
+        ],
+        "distance_to_goal": 0.6487594551747579
+      }
+    ]
+  },
+  {
+    "seed": 10028,
+    "side": "left",
+    "events": [
+      {
+        "task_index": 0,
+        "car_id": 1,
+        "slot": "back",
+        "requested_slot": "back",
+        "elapsed_time": 3.1000000000000014,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          267.18182327157587,
+          3.995486279184264
+        ],
+        "anchor_position": [
+          286.77062103396895,
+          4.0
+        ],
+        "goal_position": [
+          271.77062103396895,
+          4.0
+        ],
+        "distance_to_goal": 4.588799982328647
+      },
+      {
+        "task_index": 1,
+        "car_id": 1,
+        "slot": "left",
+        "requested_slot": "left",
+        "elapsed_time": 52.500000000000476,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          1001.5429692466292,
+          1.1911679077017825e-16
+        ],
+        "anchor_position": [
+          1006.5314290126499,
+          4.0
+        ],
+        "goal_position": [
+          1006.5314290126499,
+          0.0
+        ],
+        "distance_to_goal": 4.988459766020696
+      }
+    ]
+  },
+  {
+    "seed": 10029,
+    "side": "right",
+    "events": [
+      {
+        "task_index": 0,
+        "car_id": 1,
+        "slot": "back",
+        "requested_slot": "back",
+        "elapsed_time": 3.1000000000000014,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          267.3643230150213,
+          3.9949220801046637
+        ],
+        "anchor_position": [
+          286.20344869758793,
+          4.0
+        ],
+        "goal_position": [
+          271.20344869758793,
+          4.0
+        ],
+        "distance_to_goal": 3.8391290407868914
+      },
+      {
+        "task_index": 1,
+        "car_id": 1,
+        "slot": "right",
+        "requested_slot": "right",
+        "elapsed_time": 7.599999999999989,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          348.53836543862934,
+          7.999841455686591
+        ],
+        "anchor_position": [
+          348.46945364302184,
+          4.0
+        ],
+        "goal_position": [
+          348.46945364302184,
+          8.0
+        ],
+        "distance_to_goal": 0.06891197798750143
+      },
+      {
+        "task_index": 2,
+        "car_id": 1,
+        "slot": "front",
+        "requested_slot": "front",
+        "elapsed_time": 12.099999999999973,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          431.4551888273042,
+          4.121392724019341
+        ],
+        "anchor_position": [
+          410.73545858845574,
+          4.0
+        ],
+        "goal_position": [
+          430.73545858845574,
+          4.0
+        ],
+        "distance_to_goal": 0.7298957529385215
+      }
+    ]
+  },
+  {
+    "seed": 10030,
+    "side": "left",
+    "events": [
+      {
+        "task_index": 0,
+        "car_id": 1,
+        "slot": "back",
+        "requested_slot": "back",
+        "elapsed_time": 3.2000000000000015,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          257.9581270194128,
+          3.9943994376058036
+        ],
+        "anchor_position": [
+          277.8482592772118,
+          4.0
+        ],
+        "goal_position": [
+          262.8482592772118,
+          4.0
+        ],
+        "distance_to_goal": 4.890135464899253
+      }
+    ]
+  },
+  {
+    "seed": 10031,
+    "side": "right",
+    "events": [
+      {
+        "task_index": 0,
+        "car_id": 1,
+        "slot": "back",
+        "requested_slot": "back",
+        "elapsed_time": 2.9000000000000012,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          257.23508267566103,
+          3.9914090238870816
+        ],
+        "anchor_position": [
+          276.6388213666551,
+          4.0
+        ],
+        "goal_position": [
+          261.6388213666551,
+          4.0
+        ],
+        "distance_to_goal": 4.4037470707828925
+      },
+      {
+        "task_index": 1,
+        "car_id": 1,
+        "slot": "right",
+        "requested_slot": "right",
+        "elapsed_time": 7.39999999999999,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          337.2018167400723,
+          7.999826304363806
+        ],
+        "anchor_position": [
+          336.86181640118554,
+          4.0
+        ],
+        "goal_position": [
+          336.86181640118554,
+          8.0
+        ],
+        "distance_to_goal": 0.34000038325459486
+      },
+      {
+        "task_index": 2,
+        "car_id": 1,
+        "slot": "front",
+        "requested_slot": "front",
+        "elapsed_time": 11.899999999999974,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          416.14840608727496,
+          4.264795298446466
+        ],
+        "anchor_position": [
+          397.08481143571595,
+          4.0
+        ],
+        "goal_position": [
+          417.08481143571595,
+          4.0
+        ],
+        "distance_to_goal": 0.9731246203175808
+      }
+    ]
+  },
+  {
+    "seed": 10032,
+    "side": "left",
+    "events": [
+      {
+        "task_index": 0,
+        "car_id": 1,
+        "slot": "back",
+        "requested_slot": "back",
+        "elapsed_time": 3.700000000000002,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          281.00390515181454,
+          4.000455449976031
+        ],
+        "anchor_position": [
+          299.72943764116553,
+          4.0
+        ],
+        "goal_position": [
+          284.72943764116553,
+          4.0
+        ],
+        "distance_to_goal": 3.725532517190598
+      },
+      {
+        "task_index": 1,
+        "car_id": 1,
+        "slot": "left",
+        "requested_slot": "left",
+        "elapsed_time": 42.40000000000033,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          985.2482199584767,
+          -1.309868399499465e-16
+        ],
+        "anchor_position": [
+          990.2179421238073,
+          4.0
+        ],
+        "goal_position": [
+          990.2179421238073,
+          0.0
+        ],
+        "distance_to_goal": 4.969722165330609
+      },
+      {
+        "task_index": 2,
+        "car_id": 1,
+        "slot": "front",
+        "requested_slot": "front",
+        "elapsed_time": 51.40000000000046,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          1171.8212339341414,
+          4.000706809456231
+        ],
+        "anchor_position": [
+          1150.7966640965067,
+          4.0
+        ],
+        "goal_position": [
+          1170.7966640965067,
+          4.0
+        ],
+        "distance_to_goal": 1.0245700814344278
+      }
+    ]
+  },
+  {
+    "seed": 10033,
+    "side": "right",
+    "events": [
+      {
+        "task_index": 0,
+        "car_id": 1,
+        "slot": "back",
+        "requested_slot": "back",
+        "elapsed_time": 3.600000000000002,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          285.3425878016281,
+          4.000606546147481
+        ],
+        "anchor_position": [
+          304.24529505677003,
+          4.0
+        ],
+        "goal_position": [
+          289.24529505677003,
+          4.0
+        ],
+        "distance_to_goal": 3.902707302275654
+      },
+      {
+        "task_index": 1,
+        "car_id": 1,
+        "slot": "right",
+        "requested_slot": "right",
+        "elapsed_time": 7.899999999999988,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          378.4557939593726,
+          7.999909925477671
+        ],
+        "anchor_position": [
+          380.3244455635302,
+          4.0
+        ],
+        "goal_position": [
+          380.3244455635302,
+          8.0
+        ],
+        "distance_to_goal": 1.8686516063285346
+      },
+      {
+        "task_index": 2,
+        "car_id": 1,
+        "slot": "front",
+        "requested_slot": "front",
+        "elapsed_time": 12.79999999999997,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          487.4880970040356,
+          4.176678902797162
+        ],
+        "anchor_position": [
+          467.01929148983834,
+          4.0
+        ],
+        "goal_position": [
+          487.01929148983834,
+          4.0
+        ],
+        "distance_to_goal": 0.5009930586698286
+      }
+    ]
+  },
+  {
+    "seed": 10034,
+    "side": "left",
+    "events": [
+      {
+        "task_index": 0,
+        "car_id": 1,
+        "slot": "back",
+        "requested_slot": "back",
+        "elapsed_time": 3.4000000000000017,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          277.12986560942784,
+          4.001201657372678
+        ],
+        "anchor_position": [
+          296.59224476369985,
+          4.0
+        ],
+        "goal_position": [
+          281.59224476369985,
+          4.0
+        ],
+        "distance_to_goal": 4.462379316066919
+      },
+      {
+        "task_index": 1,
+        "car_id": 1,
+        "slot": "left",
+        "requested_slot": "left",
+        "elapsed_time": 44.20000000000036,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          988.5079407955319,
+          -1.291049345905478e-16
+        ],
+        "anchor_position": [
+          993.4471478408509,
+          4.0
+        ],
+        "goal_position": [
+          993.4471478408509,
+          0.0
+        ],
+        "distance_to_goal": 4.9392070453189945
+      },
+      {
+        "task_index": 2,
+        "car_id": 1,
+        "slot": "front",
+        "requested_slot": "front",
+        "elapsed_time": 53.00000000000048,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          1164.4347202135232,
+          4.00049229423296
+        ],
+        "anchor_position": [
+          1143.7491857594457,
+          4.0
+        ],
+        "goal_position": [
+          1163.7491857594457,
+          4.0
+        ],
+        "distance_to_goal": 0.6855346308399787
+      }
+    ]
+  },
+  {
+    "seed": 10035,
+    "side": "right",
+    "events": [
+      {
+        "task_index": 0,
+        "car_id": 1,
+        "slot": "back",
+        "requested_slot": "back",
+        "elapsed_time": 3.0000000000000013,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          263.18185617794165,
+          4.0
+        ],
+        "anchor_position": [
+          282.1930925903429,
+          4.0
+        ],
+        "goal_position": [
+          267.1930925903429,
+          4.0
+        ],
+        "distance_to_goal": 4.011236412401274
+      },
+      {
+        "task_index": 1,
+        "car_id": 1,
+        "slot": "right",
+        "requested_slot": "right",
+        "elapsed_time": 7.499999999999989,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          348.45302235342587,
+          7.9998794338543915
+        ],
+        "anchor_position": [
+          348.24340260571336,
+          4.0
+        ],
+        "goal_position": [
+          348.24340260571336,
+          8.0
+        ],
+        "distance_to_goal": 0.209619782385278
+      },
+      {
+        "task_index": 2,
+        "car_id": 1,
+        "slot": "front",
+        "requested_slot": "front",
+        "elapsed_time": 11.999999999999973,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          434.3332500972656,
+          4.150121446931873
+        ],
+        "anchor_position": [
+          414.2937126210838,
+          4.0
+        ],
+        "goal_position": [
+          434.2937126210838,
+          4.0
+        ],
+        "distance_to_goal": 0.15524065463578193
+      }
+    ]
+  },
+  {
+    "seed": 10036,
+    "side": "left",
+    "events": [
+      {
+        "task_index": 0,
+        "car_id": 1,
+        "slot": "back",
+        "requested_slot": "back",
+        "elapsed_time": 3.5000000000000018,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          279.6088537655049,
+          4.0
+        ],
+        "anchor_position": [
+          299.2727909696812,
+          4.0
+        ],
+        "goal_position": [
+          284.2727909696812,
+          4.0
+        ],
+        "distance_to_goal": 4.663937204176307
+      },
+      {
+        "task_index": 1,
+        "car_id": 1,
+        "slot": "left",
+        "requested_slot": "left",
+        "elapsed_time": 43.40000000000035,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          988.9426479634907,
+          -1.1953842315761556e-16
+        ],
+        "anchor_position": [
+          993.9129300789231,
+          4.0
+        ],
+        "goal_position": [
+          993.9129300789231,
+          0.0
+        ],
+        "distance_to_goal": 4.970282115432383
+      },
+      {
+        "task_index": 2,
+        "car_id": 1,
+        "slot": "front",
+        "requested_slot": "front",
+        "elapsed_time": 52.30000000000047,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          1168.954969510915,
+          4.000343071095554
+        ],
+        "anchor_position": [
+          1148.857723013073,
+          4.0
+        ],
+        "goal_position": [
+          1168.857723013073,
+          4.0
+        ],
+        "distance_to_goal": 0.097247102991846
+      }
+    ]
+  },
+  {
+    "seed": 10037,
+    "side": "right",
+    "events": [
+      {
+        "task_index": 0,
+        "car_id": 1,
+        "slot": "back",
+        "requested_slot": "back",
+        "elapsed_time": 3.600000000000002,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          279.45665940318895,
+          0.0
+        ],
+        "anchor_position": [
+          299.04283744712086,
+          0.0
+        ],
+        "goal_position": [
+          284.04283744712086,
+          0.0
+        ],
+        "distance_to_goal": 4.586178043931909
+      },
+      {
+        "task_index": 1,
+        "car_id": 1,
+        "slot": "right",
+        "requested_slot": "right",
+        "elapsed_time": 7.899999999999988,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          373.2741935340006,
+          3.9998534465175384
+        ],
+        "anchor_position": [
+          376.11913393901386,
+          0.0
+        ],
+        "goal_position": [
+          376.11913393901386,
+          4.0
+        ],
+        "distance_to_goal": 2.844940408788048
+      },
+      {
+        "task_index": 2,
+        "car_id": 1,
+        "slot": "front",
+        "requested_slot": "front",
+        "elapsed_time": 12.69999999999997,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          480.22681147653765,
+          0.24498650925613819
+        ],
+        "anchor_position": [
+          462.1577904881037,
+          0.0
+        ],
+        "goal_position": [
+          482.1577904881037,
+          0.0
+        ],
+        "distance_to_goal": 1.9464578939258421
+      }
+    ]
+  },
+  {
+    "seed": 10038,
+    "side": "left",
+    "events": [
+      {
+        "task_index": 0,
+        "car_id": 1,
+        "slot": "back",
+        "requested_slot": "back",
+        "elapsed_time": 3.1000000000000014,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          265.8667418196619,
+          4.0
+        ],
+        "anchor_position": [
+          284.61580113741746,
+          4.0
+        ],
+        "goal_position": [
+          269.61580113741746,
+          4.0
+        ],
+        "distance_to_goal": 3.7490593177555525
+      },
+      {
+        "task_index": 1,
+        "car_id": 1,
+        "slot": "left",
+        "requested_slot": "left",
+        "elapsed_time": 57.60000000000055,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          1046.156274281061,
+          5.5779052765422e-17
+        ],
+        "anchor_position": [
+          1051.1110736209728,
+          4.0
+        ],
+        "goal_position": [
+          1051.1110736209728,
+          0.0
+        ],
+        "distance_to_goal": 4.954799339911688
+      }
+    ]
+  },
+  {
+    "seed": 10039,
+    "side": "right",
+    "events": [
+      {
+        "task_index": 0,
+        "car_id": 1,
+        "slot": "back",
+        "requested_slot": "back",
+        "elapsed_time": 3.0000000000000013,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          256.73977895101086,
+          3.9935323210122293
+        ],
+        "anchor_position": [
+          275.784573884912,
+          4.0
+        ],
+        "goal_position": [
+          260.784573884912,
+          4.0
+        ],
+        "distance_to_goal": 4.044800104848661
+      },
+      {
+        "task_index": 1,
+        "car_id": 1,
+        "slot": "right",
+        "requested_slot": "right",
+        "elapsed_time": 7.39999999999999,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          335.96857950007865,
+          7.999795276434454
+        ],
+        "anchor_position": [
+          335.9972029832305,
+          4.0
+        ],
+        "goal_position": [
+          335.9972029832305,
+          8.0
+        ],
+        "distance_to_goal": 0.028624215264072977
+      },
+      {
+        "task_index": 2,
+        "car_id": 1,
+        "slot": "front",
+        "requested_slot": "front",
+        "elapsed_time": 11.899999999999974,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          418.8839605694217,
+          4.1213927064915
+        ],
+        "anchor_position": [
+          397.57830092469266,
+          4.0
+        ],
+        "goal_position": [
+          417.57830092469266,
+          4.0
+        ],
+        "distance_to_goal": 1.311290698915858
+      }
+    ]
+  },
+  {
+    "seed": 10040,
+    "side": "left",
+    "events": [
+      {
+        "task_index": 0,
+        "car_id": 1,
+        "slot": "back",
+        "requested_slot": "back",
+        "elapsed_time": 3.3000000000000016,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          276.995451062964,
+          3.9980530463873905
+        ],
+        "anchor_position": [
+          296.12623840787734,
+          4.0
+        ],
+        "goal_position": [
+          281.12623840787734,
+          4.0
+        ],
+        "distance_to_goal": 4.130787803739708
+      },
+      {
+        "task_index": 1,
+        "car_id": 1,
+        "slot": "left",
+        "requested_slot": "left",
+        "elapsed_time": 48.300000000000416,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          1014.3886069041197,
+          -8.668072219033083e-16
+        ],
+        "anchor_position": [
+          1019.3759865076231,
+          4.0
+        ],
+        "goal_position": [
+          1019.3759865076231,
+          0.0
+        ],
+        "distance_to_goal": 4.9873796035034275
+      },
+      {
+        "task_index": 2,
+        "car_id": 1,
+        "slot": "front",
+        "requested_slot": "front",
+        "elapsed_time": 57.90000000000055,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          1193.759415960121,
+          4.548036105683325
+        ],
+        "anchor_position": [
+          1173.669266102234,
+          4.0
+        ],
+        "goal_position": [
+          1193.669266102234,
+          4.0
+        ],
+        "distance_to_goal": 0.5554012693626237
+      }
+    ]
+  },
+  {
+    "seed": 10041,
+    "side": "right",
+    "events": [
+      {
+        "task_index": 0,
+        "car_id": 1,
+        "slot": "back",
+        "requested_slot": "back",
+        "elapsed_time": 3.1000000000000014,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          256.4488203957908,
+          0.005871985896085863
+        ],
+        "anchor_position": [
+          276.2269464191145,
+          0.0
+        ],
+        "goal_position": [
+          261.2269464191145,
+          0.0
+        ],
+        "distance_to_goal": 4.778129631454284
+      },
+      {
+        "task_index": 1,
+        "car_id": 1,
+        "slot": "right",
+        "requested_slot": "right",
+        "elapsed_time": 7.699999999999989,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          337.4525563137436,
+          3.999735114180403
+        ],
+        "anchor_position": [
+          338.4233010887107,
+          0.0
+        ],
+        "goal_position": [
+          338.4233010887107,
+          4.0
+        ],
+        "distance_to_goal": 0.9707448111065627
+      },
+      {
+        "task_index": 2,
+        "car_id": 1,
+        "slot": "front",
+        "requested_slot": "front",
+        "elapsed_time": 11.899999999999974,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          412.0847798719887,
+          0.3570143603794455
+        ],
+        "anchor_position": [
+          395.21127709138545,
+          0.0
+        ],
+        "goal_position": [
+          415.21127709138545,
+          0.0
+        ],
+        "distance_to_goal": 3.146814916135485
+      }
+    ]
+  },
+  {
+    "seed": 10042,
+    "side": "left",
+    "events": [
+      {
+        "task_index": 0,
+        "car_id": 1,
+        "slot": "back",
+        "requested_slot": "back",
+        "elapsed_time": 3.1000000000000014,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          262.1445125470448,
+          7.994860721900244
+        ],
+        "anchor_position": [
+          280.36430195422963,
+          8.0
+        ],
+        "goal_position": [
+          265.36430195422963,
+          8.0
+        ],
+        "distance_to_goal": 3.2197935087205307
+      },
+      {
+        "task_index": 1,
+        "car_id": 1,
+        "slot": "left",
+        "requested_slot": "left",
+        "elapsed_time": 6.999999999999991,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          328.8743113560149,
+          4.000818740992411
+        ],
+        "anchor_position": [
+          333.3628260569397,
+          8.0
+        ],
+        "goal_position": [
+          333.3628260569397,
+          4.0
+        ],
+        "distance_to_goal": 4.488514775597235
+      }
+    ]
+  },
+  {
+    "seed": 10043,
+    "side": "right",
+    "events": [
+      {
+        "task_index": 0,
+        "car_id": 1,
+        "slot": "back",
+        "requested_slot": "back",
+        "elapsed_time": 3.700000000000002,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          283.68707626292536,
+          0.000584447889732837
+        ],
+        "anchor_position": [
+          303.48540104058566,
+          0.0
+        ],
+        "goal_position": [
+          288.48540104058566,
+          0.0
+        ],
+        "distance_to_goal": 4.798324813253901
+      },
+      {
+        "task_index": 1,
+        "car_id": 1,
+        "slot": "right",
+        "requested_slot": "right",
+        "elapsed_time": 8.099999999999987,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          377.7732653161854,
+          3.9998765725869707
+        ],
+        "anchor_position": [
+          380.108332808707,
+          0.0
+        ],
+        "goal_position": [
+          380.108332808707,
+          4.0
+        ],
+        "distance_to_goal": 2.335067495783677
+      },
+      {
+        "task_index": 2,
+        "car_id": 1,
+        "slot": "front",
+        "requested_slot": "front",
+        "elapsed_time": 12.79999999999997,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          480.471092103045,
+          0.19592334383823717
+        ],
+        "anchor_position": [
+          461.9555553792003,
+          0.0
+        ],
+        "goal_position": [
+          481.9555553792003,
+          0.0
+        ],
+        "distance_to_goal": 1.497336693905024
+      }
+    ]
+  },
+  {
+    "seed": 10044,
+    "side": "left",
+    "events": [
+      {
+        "task_index": 0,
+        "car_id": 1,
+        "slot": "back",
+        "requested_slot": "back",
+        "elapsed_time": 3.5000000000000018,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          276.7987484693496,
+          7.99727288694526
+        ],
+        "anchor_position": [
+          294.2903207753673,
+          8.0
+        ],
+        "goal_position": [
+          279.2903207753673,
+          8.0
+        ],
+        "distance_to_goal": 2.4915737984775768
+      },
+      {
+        "task_index": 1,
+        "car_id": 1,
+        "slot": "left",
+        "requested_slot": "left",
+        "elapsed_time": 7.099999999999991,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          345.366112115684,
+          4.001064364676164
+        ],
+        "anchor_position": [
+          349.8243070794031,
+          8.0
+        ],
+        "goal_position": [
+          349.8243070794031,
+          4.0
+        ],
+        "distance_to_goal": 4.458195090774134
+      }
+    ]
+  },
+  {
+    "seed": 10045,
+    "side": "right",
+    "events": [
+      {
+        "task_index": 0,
+        "car_id": 1,
+        "slot": "back",
+        "requested_slot": "back",
+        "elapsed_time": 3.800000000000002,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          291.30222063847003,
+          0.0
+        ],
+        "anchor_position": [
+          311.27092841023665,
+          0.0
+        ],
+        "goal_position": [
+          296.27092841023665,
+          0.0
+        ],
+        "distance_to_goal": 4.968707771766617
+      },
+      {
+        "task_index": 1,
+        "car_id": 1,
+        "slot": "right",
+        "requested_slot": "right",
+        "elapsed_time": 8.199999999999987,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          387.6435193330441,
+          3.999890003230984
+        ],
+        "anchor_position": [
+          390.45625656458816,
+          0.0
+        ],
+        "goal_position": [
+          390.45625656458816,
+          4.0
+        ],
+        "distance_to_goal": 2.81273723369488
+      },
+      {
+        "task_index": 2,
+        "car_id": 1,
+        "slot": "front",
+        "requested_slot": "front",
+        "elapsed_time": 12.99999999999997,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          494.6025556214774,
+          0.2446251309626932
+        ],
+        "anchor_position": [
+          476.8402509147898,
+          0.0
+        ],
+        "goal_position": [
+          496.8402509147898,
+          0.0
+        ],
+        "distance_to_goal": 2.251026805795755
+      }
+    ]
+  },
+  {
+    "seed": 10046,
+    "side": "left",
+    "events": [
+      {
+        "task_index": 0,
+        "car_id": 1,
+        "slot": "back",
+        "requested_slot": "back",
+        "elapsed_time": 3.1000000000000014,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          257.8542565523332,
+          7.994860721900244
+        ],
+        "anchor_position": [
+          275.1422070432496,
+          8.0
+        ],
+        "goal_position": [
+          260.1422070432496,
+          8.0
+        ],
+        "distance_to_goal": 2.287956262926353
+      },
+      {
+        "task_index": 1,
+        "car_id": 1,
+        "slot": "left",
+        "requested_slot": "left",
+        "elapsed_time": 54.70000000000051,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          955.9127022086063,
+          4.000000000000002
+        ],
+        "anchor_position": [
+          960.8428399596802,
+          8.0
+        ],
+        "goal_position": [
+          960.8428399596802,
+          4.0
+        ],
+        "distance_to_goal": 4.9301377510738575
+      }
+    ]
+  },
+  {
+    "seed": 10047,
+    "side": "right",
+    "events": [
+      {
+        "task_index": 0,
+        "car_id": 1,
+        "slot": "back",
+        "requested_slot": "back",
+        "elapsed_time": 3.2000000000000015,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          264.9480274257441,
+          3.99731177051636
+        ],
+        "anchor_position": [
+          284.4274317559156,
+          4.0
+        ],
+        "goal_position": [
+          269.4274317559156,
+          4.0
+        ],
+        "distance_to_goal": 4.479405136816396
+      },
+      {
+        "task_index": 1,
+        "car_id": 1,
+        "slot": "right",
+        "requested_slot": "right",
+        "elapsed_time": 7.799999999999988,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          358.22417835892577,
+          7.999937547439187
+        ],
+        "anchor_position": [
+          356.9163288902925,
+          4.0
+        ],
+        "goal_position": [
+          356.9163288902925,
+          8.0
+        ],
+        "distance_to_goal": 1.3078494701243852
+      },
+      {
+        "task_index": 2,
+        "car_id": 1,
+        "slot": "front",
+        "requested_slot": "front",
+        "elapsed_time": 12.099999999999973,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          443.9890148638566,
+          4.3608515921291735
+        ],
+        "anchor_position": [
+          424.6776892550361,
+          4.0
+        ],
+        "goal_position": [
+          444.6776892550361,
+          4.0
+        ],
+        "distance_to_goal": 0.7774871629863989
+      }
+    ]
+  },
+  {
+    "seed": 10048,
+    "side": "left",
+    "events": [
+      {
+        "task_index": 0,
+        "car_id": 1,
+        "slot": "back",
+        "requested_slot": "back",
+        "elapsed_time": 3.0000000000000013,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          256.0421720863846,
+          4.006229578649305
+        ],
+        "anchor_position": [
+          275.44272660326084,
+          4.0
+        ],
+        "goal_position": [
+          260.44272660326084,
+          4.0
+        ],
+        "distance_to_goal": 4.400558926278574
+      },
+      {
+        "task_index": 1,
+        "car_id": 1,
+        "slot": "left",
+        "requested_slot": "left",
+        "elapsed_time": 56.90000000000054,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          1023.3780452888956,
+          -5.377691651575676e-17
+        ],
+        "anchor_position": [
+          1028.3761442592986,
+          4.0
+        ],
+        "goal_position": [
+          1028.3761442592986,
+          0.0
+        ],
+        "distance_to_goal": 4.998098970403021
+      }
+    ]
+  },
+  {
+    "seed": 10049,
+    "side": "right",
+    "events": [
+      {
+        "task_index": 0,
+        "car_id": 1,
+        "slot": "back",
+        "requested_slot": "back",
+        "elapsed_time": 31.300000000000175,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          706.5262068249042,
+          0.0
+        ],
+        "anchor_position": [
+          726.5198181483235,
+          0.0
+        ],
+        "goal_position": [
+          711.5198181483235,
+          0.0
+        ],
+        "distance_to_goal": 4.993611323419259
+      },
+      {
+        "task_index": 1,
+        "car_id": 1,
+        "slot": "right",
+        "requested_slot": "right",
+        "elapsed_time": 35.90000000000024,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          798.1903707653936,
+          3.9998612291666205
+        ],
+        "anchor_position": [
+          798.0832306809672,
+          0.0
+        ],
+        "goal_position": [
+          798.0832306809672,
+          4.0
+        ],
+        "distance_to_goal": 0.10714017429631326
+      },
+      {
+        "task_index": 2,
+        "car_id": 1,
+        "slot": "front",
+        "requested_slot": "front",
+        "elapsed_time": 40.60000000000031,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          894.2275325174559,
+          0.06810113532115492
+        ],
+        "anchor_position": [
+          871.2023695730162,
+          0.0
+        ],
+        "goal_position": [
+          891.2023695730162,
+          0.0
+        ],
+        "distance_to_goal": 3.025929378726961
+      }
+    ]
+  },
+  {
+    "seed": 10050,
+    "side": "left",
+    "events": [
+      {
+        "task_index": 0,
+        "car_id": 1,
+        "slot": "back",
+        "requested_slot": "back",
+        "elapsed_time": 3.5000000000000018,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          279.75878797685084,
+          4.0
+        ],
+        "anchor_position": [
+          298.94986008227687,
+          4.0
+        ],
+        "goal_position": [
+          283.94986008227687,
+          4.0
+        ],
+        "distance_to_goal": 4.191072105426031
+      },
+      {
+        "task_index": 1,
+        "car_id": 1,
+        "slot": "left",
+        "requested_slot": "left",
+        "elapsed_time": 43.80000000000035,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          1001.0122158335067,
+          -1.2500595393535913e-15
+        ],
+        "anchor_position": [
+          1005.9806481607515,
+          4.0
+        ],
+        "goal_position": [
+          1005.9806481607515,
+          0.0
+        ],
+        "distance_to_goal": 4.968432327244727
+      },
+      {
+        "task_index": 2,
+        "car_id": 1,
+        "slot": "front",
+        "requested_slot": "front",
+        "elapsed_time": 52.60000000000048,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          1181.1797131098208,
+          4.00049585056655
+        ],
+        "anchor_position": [
+          1160.369505110897,
+          4.0
+        ],
+        "goal_position": [
+          1180.369505110897,
+          4.0
+        ],
+        "distance_to_goal": 0.8102081506549755
+      }
+    ]
+  },
+  {
+    "seed": 10051,
+    "side": "right",
+    "events": [
+      {
+        "task_index": 0,
+        "car_id": 1,
+        "slot": "back",
+        "requested_slot": "back",
+        "elapsed_time": 3.900000000000002,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          285.80211251721994,
+          0.0003465697579334487
+        ],
+        "anchor_position": [
+          305.78627875111096,
+          0.0
+        ],
+        "goal_position": [
+          290.78627875111096,
+          0.0
+        ],
+        "distance_to_goal": 4.984166245940234
+      },
+      {
+        "task_index": 1,
+        "car_id": 1,
+        "slot": "right",
+        "requested_slot": "right",
+        "elapsed_time": 8.299999999999986,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          381.3616104774697,
+          3.999887691415304
+        ],
+        "anchor_position": [
+          383.73223327704926,
+          0.0
+        ],
+        "goal_position": [
+          383.73223327704926,
+          4.0
+        ],
+        "distance_to_goal": 2.3706228022398816
+      },
+      {
+        "task_index": 2,
+        "car_id": 1,
+        "slot": "front",
+        "requested_slot": "front",
+        "elapsed_time": 13.199999999999969,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          489.58285376100605,
+          0.2633759463277653
+        ],
+        "anchor_position": [
+          470.53568263548055,
+          0.0
+        ],
+        "goal_position": [
+          490.53568263548055,
+          0.0
+        ],
+        "distance_to_goal": 0.9885594332848171
+      }
+    ]
+  },
+  {
+    "seed": 10052,
+    "side": "left",
+    "events": [
+      {
+        "task_index": 0,
+        "car_id": 1,
+        "slot": "back",
+        "requested_slot": "back",
+        "elapsed_time": 3.0000000000000013,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          259.5160389165816,
+          3.9935323210122293
+        ],
+        "anchor_position": [
+          278.4957015463762,
+          4.0
+        ],
+        "goal_position": [
+          263.4957015463762,
+          4.0
+        ],
+        "distance_to_goal": 3.979667885371267
+      },
+      {
+        "task_index": 1,
+        "car_id": 1,
+        "slot": "left",
+        "requested_slot": "left",
+        "elapsed_time": 58.100000000000556,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          1026.3837409163314,
+          6.469052140496294e-17
+        ],
+        "anchor_position": [
+          1031.325770799738,
+          4.0
+        ],
+        "goal_position": [
+          1031.325770799738,
+          0.0
+        ],
+        "distance_to_goal": 4.942029883406576
+      }
+    ]
+  },
+  {
+    "seed": 10053,
+    "side": "right",
+    "events": [
+      {
+        "task_index": 0,
+        "car_id": 1,
+        "slot": "back",
+        "requested_slot": "back",
+        "elapsed_time": 3.0000000000000013,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          264.3238706977239,
+          0.0
+        ],
+        "anchor_position": [
+          283.2317186590655,
+          0.0
+        ],
+        "goal_position": [
+          268.2317186590655,
+          0.0
+        ],
+        "distance_to_goal": 3.907847961341588
+      },
+      {
+        "task_index": 1,
+        "car_id": 1,
+        "slot": "right",
+        "requested_slot": "right",
+        "elapsed_time": 7.29999999999999,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          340.58578311020557,
+          3.9997226806907182
+        ],
+        "anchor_position": [
+          342.02513788754175,
+          0.0
+        ],
+        "goal_position": [
+          342.02513788754175,
+          4.0
+        ],
+        "distance_to_goal": 1.4393548040516195
+      },
+      {
+        "task_index": 2,
+        "car_id": 1,
+        "slot": "front",
+        "requested_slot": "front",
+        "elapsed_time": 11.599999999999975,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          418.43209229620305,
+          0.28506367808347866
+        ],
+        "anchor_position": [
+          400.818557116018,
+          0.0
+        ],
+        "goal_position": [
+          420.818557116018,
+          0.0
+        ],
+        "distance_to_goal": 2.40342997334576
+      }
+    ]
+  },
+  {
+    "seed": 10054,
+    "side": "left",
+    "events": [
+      {
+        "task_index": 0,
+        "car_id": 1,
+        "slot": "back",
+        "requested_slot": "back",
+        "elapsed_time": 3.700000000000002,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          281.48071472727435,
+          8.0
+        ],
+        "anchor_position": [
+          298.4917555933601,
+          8.0
+        ],
+        "goal_position": [
+          283.4917555933601,
+          8.0
+        ],
+        "distance_to_goal": 2.01104086608575
+      },
+      {
+        "task_index": 1,
+        "car_id": 1,
+        "slot": "left",
+        "requested_slot": "left",
+        "elapsed_time": 36.10000000000024,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          857.903834643116,
+          4.000000000000002
+        ],
+        "anchor_position": [
+          862.8889948621137,
+          8.0
+        ],
+        "goal_position": [
+          862.8889948621137,
+          4.0
+        ],
+        "distance_to_goal": 4.985160218997635
+      }
+    ]
+  },
+  {
+    "seed": 10055,
+    "side": "right",
+    "events": [
+      {
+        "task_index": 0,
+        "car_id": 1,
+        "slot": "back",
+        "requested_slot": "back",
+        "elapsed_time": 3.5000000000000018,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          271.90959329342274,
+          0.0027121155072550238
+        ],
+        "anchor_position": [
+          290.7454116437505,
+          0.0
+        ],
+        "goal_position": [
+          275.7454116437505,
+          0.0
+        ],
+        "distance_to_goal": 3.8358193091283352
+      },
+      {
+        "task_index": 1,
+        "car_id": 1,
+        "slot": "right",
+        "requested_slot": "right",
+        "elapsed_time": 7.699999999999989,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          355.97049740670855,
+          3.9998125123968196
+        ],
+        "anchor_position": [
+          357.3107375769037,
+          0.0
+        ],
+        "goal_position": [
+          357.3107375769037,
+          4.0
+        ],
+        "distance_to_goal": 1.3402401833090776
+      },
+      {
+        "task_index": 2,
+        "car_id": 1,
+        "slot": "front",
+        "requested_slot": "front",
+        "elapsed_time": 11.899999999999974,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          440.898830806394,
+          0.3293822046590662
+        ],
+        "anchor_position": [
+          423.8760635100569,
+          0.0
+        ],
+        "goal_position": [
+          443.8760635100569,
+          0.0
+        ],
+        "distance_to_goal": 2.9953976711792105
+      }
+    ]
+  },
+  {
+    "seed": 10056,
+    "side": "left",
+    "events": [
+      {
+        "task_index": 0,
+        "car_id": 1,
+        "slot": "back",
+        "requested_slot": "back",
+        "elapsed_time": 3.1000000000000014,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          261.39534572122045,
+          4.004513720815735
+        ],
+        "anchor_position": [
+          280.9217541462055,
+          4.0
+        ],
+        "goal_position": [
+          265.9217541462055,
+          4.0
+        ],
+        "distance_to_goal": 4.526410675518876
+      },
+      {
+        "task_index": 1,
+        "car_id": 1,
+        "slot": "left",
+        "requested_slot": "left",
+        "elapsed_time": 52.400000000000475,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          993.254230862676,
+          4.055313439931063e-16
+        ],
+        "anchor_position": [
+          998.2333647200187,
+          4.0
+        ],
+        "goal_position": [
+          998.2333647200187,
+          0.0
+        ],
+        "distance_to_goal": 4.979133857342731
+      }
+    ]
+  },
+  {
+    "seed": 10057,
+    "side": "right",
+    "events": [
+      {
+        "task_index": 0,
+        "car_id": 1,
+        "slot": "back",
+        "requested_slot": "back",
+        "elapsed_time": 33.80000000000021,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          723.5965932612178,
+          4.1542178364542034e-17
+        ],
+        "anchor_position": [
+          743.5861086040552,
+          0.0
+        ],
+        "goal_position": [
+          728.5861086040552,
+          0.0
+        ],
+        "distance_to_goal": 4.9895153428374215
+      },
+      {
+        "task_index": 1,
+        "car_id": 1,
+        "slot": "right",
+        "requested_slot": "right",
+        "elapsed_time": 38.20000000000027,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          809.1285306841316,
+          3.9997868122832005
+        ],
+        "anchor_position": [
+          809.5047855405285,
+          0.0
+        ],
+        "goal_position": [
+          809.5047855405285,
+          4.0
+        ],
+        "distance_to_goal": 0.37625491679338785
+      },
+      {
+        "task_index": 2,
+        "car_id": 1,
+        "slot": "front",
+        "requested_slot": "front",
+        "elapsed_time": 42.70000000000034,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          898.0566062748392,
+          0.13962956393130344
+        ],
+        "anchor_position": [
+          876.921614225558,
+          0.0
+        ],
+        "goal_position": [
+          896.921614225558,
+          0.0
+        ],
+        "distance_to_goal": 1.143548585349658
+      }
+    ]
+  },
+  {
+    "seed": 10058,
+    "side": "left",
+    "events": [
+      {
+        "task_index": 0,
+        "car_id": 1,
+        "slot": "back",
+        "requested_slot": "back",
+        "elapsed_time": 3.800000000000002,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          283.0776618836245,
+          7.9996343891986195
+        ],
+        "anchor_position": [
+          300.3619024684434,
+          8.0
+        ],
+        "goal_position": [
+          285.3619024684434,
+          8.0
+        ],
+        "distance_to_goal": 2.28424061407837
+      },
+      {
+        "task_index": 1,
+        "car_id": 1,
+        "slot": "left",
+        "requested_slot": "left",
+        "elapsed_time": 36.300000000000246,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          863.1438417504123,
+          4.000000000000002
+        ],
+        "anchor_position": [
+          868.137405767278,
+          8.0
+        ],
+        "goal_position": [
+          868.137405767278,
+          4.0
+        ],
+        "distance_to_goal": 4.993564016865662
+      }
+    ]
+  },
+  {
+    "seed": 10059,
+    "side": "right",
+    "events": [
+      {
+        "task_index": 0,
+        "car_id": 1,
+        "slot": "back",
+        "requested_slot": "back",
+        "elapsed_time": 3.3000000000000016,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          278.40872188911595,
+          0.0
+        ],
+        "anchor_position": [
+          297.51782950535176,
+          0.0
+        ],
+        "goal_position": [
+          282.51782950535176,
+          0.0
+        ],
+        "distance_to_goal": 4.109107616235804
+      },
+      {
+        "task_index": 1,
+        "car_id": 1,
+        "slot": "right",
+        "requested_slot": "right",
+        "elapsed_time": 7.699999999999989,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          368.7359457385323,
+          3.9999027290551536
+        ],
+        "anchor_position": [
+          369.79656116158594,
+          0.0
+        ],
+        "goal_position": [
+          369.79656116158594,
+          4.0
+        ],
+        "distance_to_goal": 1.0606154275141084
+      },
+      {
+        "task_index": 2,
+        "car_id": 1,
+        "slot": "front",
+        "requested_slot": "front",
+        "elapsed_time": 12.099999999999973,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          459.91565044490676,
+          0.26011868771425845
+        ],
+        "anchor_position": [
+          442.0752928178201,
+          0.0
+        ],
+        "goal_position": [
+          462.0752928178201,
+          0.0
+        ],
+        "distance_to_goal": 2.175250999443758
+      }
+    ]
+  },
+  {
+    "seed": 10060,
+    "side": "left",
+    "events": [
+      {
+        "task_index": 0,
+        "car_id": 1,
+        "slot": "back",
+        "requested_slot": "back",
+        "elapsed_time": 3.4000000000000017,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          277.9262095474879,
+          3.998574333268943
+        ],
+        "anchor_position": [
+          296.7370879148234,
+          4.0
+        ],
+        "goal_position": [
+          281.7370879148234,
+          4.0
+        ],
+        "distance_to_goal": 3.810878634009691
+      },
+      {
+        "task_index": 1,
+        "car_id": 1,
+        "slot": "left",
+        "requested_slot": "left",
+        "elapsed_time": 47.80000000000041,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          1017.6062268761947,
+          -1.5981041049591963e-16
+        ],
+        "anchor_position": [
+          1022.4866429580654,
+          4.0
+        ],
+        "goal_position": [
+          1022.4866429580654,
+          0.0
+        ],
+        "distance_to_goal": 4.880416081870749
+      },
+      {
+        "task_index": 2,
+        "car_id": 1,
+        "slot": "front",
+        "requested_slot": "front",
+        "elapsed_time": 56.80000000000054,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          1190.2672319314856,
+          4.0002137127984065
+        ],
+        "anchor_position": [
+          1169.598039250616,
+          4.0
+        ],
+        "goal_position": [
+          1189.598039250616,
+          4.0
+        ],
+        "distance_to_goal": 0.6691927149951948
+      }
+    ]
+  },
+  {
+    "seed": 10061,
+    "side": "right",
+    "events": [
+      {
+        "task_index": 0,
+        "car_id": 1,
+        "slot": "back",
+        "requested_slot": "back",
+        "elapsed_time": 42.00000000000033,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          762.759799930194,
+          0.0
+        ],
+        "anchor_position": [
+          782.7446857710395,
+          0.0
+        ],
+        "goal_position": [
+          767.7446857710395,
+          0.0
+        ],
+        "distance_to_goal": 4.984885840845436
+      },
+      {
+        "task_index": 1,
+        "car_id": 1,
+        "slot": "right",
+        "requested_slot": "right",
+        "elapsed_time": 46.800000000000395,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          846.400591524885,
+          3.9997809640817983
+        ],
+        "anchor_position": [
+          845.1389200840451,
+          0.0
+        ],
+        "goal_position": [
+          845.1389200840451,
+          4.0
+        ],
+        "distance_to_goal": 1.2616714598530692
+      },
+      {
+        "task_index": 2,
+        "car_id": 1,
+        "slot": "front",
+        "requested_slot": "front",
+        "elapsed_time": 51.100000000000456,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          922.2927449949497,
+          0.1576350398306879
+        ],
+        "anchor_position": [
+          901.033754989446,
+          0.0
+        ],
+        "goal_position": [
+          921.033754989446,
+          0.0
+        ],
+        "distance_to_goal": 1.2688201762820557
+      }
+    ]
+  },
+  {
+    "seed": 10062,
+    "side": "left",
+    "events": [
+      {
+        "task_index": 0,
+        "car_id": 1,
+        "slot": "back",
+        "requested_slot": "back",
+        "elapsed_time": 2.9000000000000012,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          258.5025065693867,
+          3.9914090238870816
+        ],
+        "anchor_position": [
+          278.0473279828081,
+          4.0
+        ],
+        "goal_position": [
+          263.0473279828081,
+          4.0
+        ],
+        "distance_to_goal": 4.544829533080893
+      }
+    ]
+  },
+  {
+    "seed": 10063,
+    "side": "right",
+    "events": [
+      {
+        "task_index": 0,
+        "car_id": 1,
+        "slot": "back",
+        "requested_slot": "back",
+        "elapsed_time": 3.2000000000000015,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          262.60814671930405,
+          3.99658688229751
+        ],
+        "anchor_position": [
+          282.3513781088015,
+          4.0
+        ],
+        "goal_position": [
+          267.3513781088015,
+          4.0
+        ],
+        "distance_to_goal": 4.743232617496889
+      },
+      {
+        "task_index": 1,
+        "car_id": 1,
+        "slot": "right",
+        "requested_slot": "right",
+        "elapsed_time": 7.999999999999988,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          356.21604415863595,
+          7.999925182352269
+        ],
+        "anchor_position": [
+          354.07895860874595,
+          4.0
+        ],
+        "goal_position": [
+          354.07895860874595,
+          8.0
+        ],
+        "distance_to_goal": 2.1370855511996556
+      },
+      {
+        "task_index": 2,
+        "car_id": 1,
+        "slot": "front",
+        "requested_slot": "front",
+        "elapsed_time": 12.199999999999973,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          436.9348792289091,
+          4.197985853978883
+        ],
+        "anchor_position": [
+          416.84059154619734,
+          4.0
+        ],
+        "goal_position": [
+          436.84059154619734,
+          4.0
+        ],
+        "distance_to_goal": 0.21929105199916302
+      }
+    ]
+  },
+  {
+    "seed": 10064,
+    "side": "left",
+    "events": [
+      {
+        "task_index": 0,
+        "car_id": 1,
+        "slot": "back",
+        "requested_slot": "back",
+        "elapsed_time": 3.1000000000000014,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          264.96994609058765,
+          3.995486279184264
+        ],
+        "anchor_position": [
+          284.5559925791699,
+          4.0
+        ],
+        "goal_position": [
+          269.5559925791699,
+          4.0
+        ],
+        "distance_to_goal": 4.586048709849621
+      },
+      {
+        "task_index": 1,
+        "car_id": 1,
+        "slot": "left",
+        "requested_slot": "left",
+        "elapsed_time": 54.4000000000005,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          1027.0301718340952,
+          1.4495034670535931e-16
+        ],
+        "anchor_position": [
+          1031.9543794129956,
+          4.0
+        ],
+        "goal_position": [
+          1031.9543794129956,
+          0.0
+        ],
+        "distance_to_goal": 4.92420757890045
+      }
+    ]
+  },
+  {
+    "seed": 10065,
+    "side": "right",
+    "events": [
+      {
+        "task_index": 0,
+        "car_id": 1,
+        "slot": "back",
+        "requested_slot": "back",
+        "elapsed_time": 2.9000000000000012,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          254.03176667473383,
+          3.9914090238870816
+        ],
+        "anchor_position": [
+          273.2260916842256,
+          4.0
+        ],
+        "goal_position": [
+          258.2260916842256,
+          4.0
+        ],
+        "distance_to_goal": 4.194333807664651
+      },
+      {
+        "task_index": 1,
+        "car_id": 1,
+        "slot": "right",
+        "requested_slot": "right",
+        "elapsed_time": 7.39999999999999,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          333.9985007391451,
+          7.999826304363806
+        ],
+        "anchor_position": [
+          333.12413445435567,
+          4.0
+        ],
+        "goal_position": [
+          333.12413445435567,
+          8.0
+        ],
+        "distance_to_goal": 0.8743663020419974
+      },
+      {
+        "task_index": 2,
+        "car_id": 1,
+        "slot": "front",
+        "requested_slot": "front",
+        "elapsed_time": 11.799999999999974,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          411.42212916590677,
+          4.204653123869821
+        ],
+        "anchor_position": [
+          391.69110960737174,
+          4.0
+        ],
+        "goal_position": [
+          411.69110960737174,
+          4.0
+        ],
+        "distance_to_goal": 0.33798428809690156
+      }
+    ]
+  },
+  {
+    "seed": 10066,
+    "side": "left",
+    "events": [
+      {
+        "task_index": 0,
+        "car_id": 1,
+        "slot": "back",
+        "requested_slot": "back",
+        "elapsed_time": 3.600000000000002,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          277.6252252670133,
+          7.998012773366064
+        ],
+        "anchor_position": [
+          295.6891367028367,
+          8.0
+        ],
+        "goal_position": [
+          280.6891367028367,
+          8.0
+        ],
+        "distance_to_goal": 3.063912080272393
+      },
+      {
+        "task_index": 1,
+        "car_id": 1,
+        "slot": "left",
+        "requested_slot": "left",
+        "elapsed_time": 42.500000000000334,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          911.4914905554025,
+          4.0
+        ],
+        "anchor_position": [
+          916.4691242230738,
+          8.0
+        ],
+        "goal_position": [
+          916.4691242230738,
+          4.0
+        ],
+        "distance_to_goal": 4.9776336676712845
+      }
+    ]
+  },
+  {
+    "seed": 10067,
+    "side": "right",
+    "events": [
+      {
+        "task_index": 0,
+        "car_id": 1,
+        "slot": "back",
+        "requested_slot": "back",
+        "elapsed_time": 3.4000000000000017,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          270.2878343812678,
+          0.004865967863327486
+        ],
+        "anchor_position": [
+          290.1263288594082,
+          0.0
+        ],
+        "goal_position": [
+          275.1263288594082,
+          0.0
+        ],
+        "distance_to_goal": 4.838496924938379
+      },
+      {
+        "task_index": 1,
+        "car_id": 1,
+        "slot": "right",
+        "requested_slot": "right",
+        "elapsed_time": 7.799999999999988,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          353.18054273677075,
+          3.999753470817774
+        ],
+        "anchor_position": [
+          355.2350922739813,
+          0.0
+        ],
+        "goal_position": [
+          355.2350922739813,
+          4.0
+        ],
+        "distance_to_goal": 2.054549552001307
+      },
+      {
+        "task_index": 2,
+        "car_id": 1,
+        "slot": "front",
+        "requested_slot": "front",
+        "elapsed_time": 12.199999999999973,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          437.3215594126567,
+          0.4163843422158148
+        ],
+        "anchor_position": [
+          420.3438556885544,
+          0.0
+        ],
+        "goal_position": [
+          440.3438556885544,
+          0.0
+        ],
+        "distance_to_goal": 3.0508442601594097
+      }
+    ]
+  },
+  {
+    "seed": 10068,
+    "side": "left",
+    "events": [
+      {
+        "task_index": 0,
+        "car_id": 1,
+        "slot": "back",
+        "requested_slot": "back",
+        "elapsed_time": 3.5000000000000018,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          278.1076552597768,
+          4.00097121257572
+        ],
+        "anchor_position": [
+          297.7917063887641,
+          4.0
+        ],
+        "goal_position": [
+          282.7917063887641,
+          4.0
+        ],
+        "distance_to_goal": 4.684051229675161
+      },
+      {
+        "task_index": 1,
+        "car_id": 1,
+        "slot": "left",
+        "requested_slot": "left",
+        "elapsed_time": 43.60000000000035,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          980.370049228425,
+          1.3770653717157885e-17
+        ],
+        "anchor_position": [
+          985.3323838398982,
+          4.0
+        ],
+        "goal_position": [
+          985.3323838398982,
+          0.0
+        ],
+        "distance_to_goal": 4.962334611473125
+      },
+      {
+        "task_index": 2,
+        "car_id": 1,
+        "slot": "front",
+        "requested_slot": "front",
+        "elapsed_time": 52.80000000000048,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          1163.4503358310856,
+          4.000296493504202
+        ],
+        "anchor_position": [
+          1143.0723896391607,
+          4.0
+        ],
+        "goal_position": [
+          1163.0723896391607,
+          4.0
+        ],
+        "distance_to_goal": 0.3779463082223074
+      }
+    ]
+  },
+  {
+    "seed": 10069,
+    "side": "right",
+    "events": [
+      {
+        "task_index": 0,
+        "car_id": 1,
+        "slot": "back",
+        "requested_slot": "back",
+        "elapsed_time": 2.9000000000000012,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          257.7074547129407,
+          3.9914090238870816
+        ],
+        "anchor_position": [
+          277.2102949617044,
+          4.0
+        ],
+        "goal_position": [
+          262.2102949617044,
+          4.0
+        ],
+        "distance_to_goal": 4.502848444124751
+      },
+      {
+        "task_index": 1,
+        "car_id": 1,
+        "slot": "right",
+        "requested_slot": "right",
+        "elapsed_time": 7.499999999999989,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          339.92269554453213,
+          7.9998663551572875
+        ],
+        "anchor_position": [
+          338.9287743491737,
+          4.0
+        ],
+        "goal_position": [
+          338.9287743491737,
+          8.0
+        ],
+        "distance_to_goal": 0.9939212043435296
+      },
+      {
+        "task_index": 2,
+        "car_id": 1,
+        "slot": "front",
+        "requested_slot": "front",
+        "elapsed_time": 11.899999999999974,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          416.8700230744468,
+          4.381625399772175
+        ],
+        "anchor_position": [
+          397.9638415893617,
+          4.0
+        ],
+        "goal_position": [
+          417.9638415893617,
+          4.0
+        ],
+        "distance_to_goal": 1.1584804225026604
+      }
+    ]
+  },
+  {
+    "seed": 10070,
+    "side": "left",
+    "events": [
+      {
+        "task_index": 0,
+        "car_id": 1,
+        "slot": "back",
+        "requested_slot": "back",
+        "elapsed_time": 3.700000000000002,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          290.7279368361702,
+          3.9995445500239697
+        ],
+        "anchor_position": [
+          309.95254039761403,
+          4.0
+        ],
+        "goal_position": [
+          294.95254039761403,
+          4.0
+        ],
+        "distance_to_goal": 4.2246035859946005
+      },
+      {
+        "task_index": 1,
+        "car_id": 1,
+        "slot": "left",
+        "requested_slot": "left",
+        "elapsed_time": 43.10000000000034,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          1013.3373746004119,
+          9.603979028439274e-17
+        ],
+        "anchor_position": [
+          1018.2449335311101,
+          4.0
+        ],
+        "goal_position": [
+          1018.2449335311101,
+          0.0
+        ],
+        "distance_to_goal": 4.907558930698201
+      },
+      {
+        "task_index": 2,
+        "car_id": 1,
+        "slot": "front",
+        "requested_slot": "front",
+        "elapsed_time": 52.00000000000047,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          1199.4188785108297,
+          4.0010532115029775
+        ],
+        "anchor_position": [
+          1178.2399157363825,
+          4.0
+        ],
+        "goal_position": [
+          1198.2399157363825,
+          4.0
+        ],
+        "distance_to_goal": 1.1789632448837026
+      }
+    ]
+  },
+  {
+    "seed": 10071,
+    "side": "right",
+    "events": [
+      {
+        "task_index": 0,
+        "car_id": 1,
+        "slot": "back",
+        "requested_slot": "back",
+        "elapsed_time": 3.3000000000000016,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          267.74756485628257,
+          0.006715300625492435
+        ],
+        "anchor_position": [
+          286.882557454806,
+          0.0
+        ],
+        "goal_position": [
+          271.882557454806,
+          0.0
+        ],
+        "distance_to_goal": 4.134998051402912
+      },
+      {
+        "task_index": 1,
+        "car_id": 1,
+        "slot": "right",
+        "requested_slot": "right",
+        "elapsed_time": 7.599999999999989,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          346.5182808892149,
+          3.9997014871668557
+        ],
+        "anchor_position": [
+          347.6188331037744,
+          0.0
+        ],
+        "goal_position": [
+          347.6188331037744,
+          4.0
+        ],
+        "distance_to_goal": 1.1005522550436946
+      },
+      {
+        "task_index": 2,
+        "car_id": 1,
+        "slot": "front",
+        "requested_slot": "front",
+        "elapsed_time": 11.899999999999974,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          425.4043576636448,
+          0.2856905845762515
+        ],
+        "anchor_position": [
+          408.35510875274286,
+          0.0
+        ],
+        "goal_position": [
+          428.35510875274286,
+          0.0
+        ],
+        "distance_to_goal": 2.964549055072093
+      }
+    ]
+  },
+  {
+    "seed": 10072,
+    "side": "left",
+    "events": [
+      {
+        "task_index": 0,
+        "car_id": 1,
+        "slot": "back",
+        "requested_slot": "back",
+        "elapsed_time": 3.2000000000000015,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          269.1221246347852,
+          8.0
+        ],
+        "anchor_position": [
+          285.62616646946253,
+          8.0
+        ],
+        "goal_position": [
+          270.62616646946253,
+          8.0
+        ],
+        "distance_to_goal": 1.5040418346773095
+      },
+      {
+        "task_index": 1,
+        "car_id": 1,
+        "slot": "left",
+        "requested_slot": "left",
+        "elapsed_time": 6.8999999999999915,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          332.8662732482649,
+          4.001258385260954
+        ],
+        "anchor_position": [
+          336.90578059737123,
+          8.0
+        ],
+        "goal_position": [
+          336.90578059737123,
+          4.0
+        ],
+        "distance_to_goal": 4.039507545112077
+      }
+    ]
+  },
+  {
+    "seed": 10073,
+    "side": "right",
+    "events": [
+      {
+        "task_index": 0,
+        "car_id": 1,
+        "slot": "back",
+        "requested_slot": "back",
+        "elapsed_time": 26.70000000000011,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          668.0301433663709,
+          9.146217009110271e-17
+        ],
+        "anchor_position": [
+          687.9869238840914,
+          0.0
+        ],
+        "goal_position": [
+          672.9869238840914,
+          0.0
+        ],
+        "distance_to_goal": 4.956780517720517
+      },
+      {
+        "task_index": 1,
+        "car_id": 1,
+        "slot": "right",
+        "requested_slot": "right",
+        "elapsed_time": 31.200000000000173,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          762.756627784813,
+          3.999890669305566
+        ],
+        "anchor_position": [
+          764.0665724644706,
+          0.0
+        ],
+        "goal_position": [
+          764.0665724644706,
+          4.0
+        ],
+        "distance_to_goal": 1.3099446842201161
+      },
+      {
+        "task_index": 2,
+        "car_id": 1,
+        "slot": "front",
+        "requested_slot": "front",
+        "elapsed_time": 36.10000000000024,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          867.9456882029694,
+          0.10145245330347095
+        ],
+        "anchor_position": [
+          846.9088564742168,
+          0.0
+        ],
+        "goal_position": [
+          866.9088564742168,
+          0.0
+        ],
+        "distance_to_goal": 1.0417833911276815
+      }
+    ]
+  },
+  {
+    "seed": 10074,
+    "side": "left",
+    "events": [
+      {
+        "task_index": 0,
+        "car_id": 1,
+        "slot": "back",
+        "requested_slot": "back",
+        "elapsed_time": 3.2000000000000015,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          272.94004366391084,
+          3.997352313787689
+        ],
+        "anchor_position": [
+          291.762181669563,
+          4.0
+        ],
+        "goal_position": [
+          276.762181669563,
+          4.0
+        ],
+        "distance_to_goal": 3.822138922709767
+      },
+      {
+        "task_index": 1,
+        "car_id": 1,
+        "slot": "left",
+        "requested_slot": "left",
+        "elapsed_time": 49.80000000000044,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          1014.679750652015,
+          4.723603661880638e-17
+        ],
+        "anchor_position": [
+          1019.6478278383129,
+          4.0
+        ],
+        "goal_position": [
+          1019.6478278383129,
+          0.0
+        ],
+        "distance_to_goal": 4.968077186297933
+      },
+      {
+        "task_index": 2,
+        "car_id": 1,
+        "slot": "front",
+        "requested_slot": "front",
+        "elapsed_time": 58.50000000000056,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          1175.9458644531016,
+          4.000727869756396
+        ],
+        "anchor_position": [
+          1155.5406416080054,
+          4.0
+        ],
+        "goal_position": [
+          1175.5406416080054,
+          4.0
+        ],
+        "distance_to_goal": 0.4052234988031235
+      }
+    ]
+  },
+  {
+    "seed": 10075,
+    "side": "right",
+    "events": [
+      {
+        "task_index": 0,
+        "car_id": 1,
+        "slot": "back",
+        "requested_slot": "back",
+        "elapsed_time": 3.0000000000000013,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          264.741646859201,
+          0.0062295786493043355
+        ],
+        "anchor_position": [
+          283.959493383478,
+          0.0
+        ],
+        "goal_position": [
+          268.959493383478,
+          0.0
+        ],
+        "distance_to_goal": 4.217851124684884
+      },
+      {
+        "task_index": 1,
+        "car_id": 1,
+        "slot": "right",
+        "requested_slot": "right",
+        "elapsed_time": 7.29999999999999,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          341.97526573934897,
+          3.99974130458199
+        ],
+        "anchor_position": [
+          343.76465637864345,
+          0.0
+        ],
+        "goal_position": [
+          343.76465637864345,
+          4.0
+        ],
+        "distance_to_goal": 1.7893906579945118
+      },
+      {
+        "task_index": 2,
+        "car_id": 1,
+        "slot": "front",
+        "requested_slot": "front",
+        "elapsed_time": 11.599999999999975,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          420.8619642059729,
+          0.28569059778760786
+        ],
+        "anchor_position": [
+          403.5698193738089,
+          0.0
+        ],
+        "goal_position": [
+          423.5698193738089,
+          0.0
+        ],
+        "distance_to_goal": 2.7228842662956323
+      }
+    ]
+  },
+  {
+    "seed": 10076,
+    "side": "left",
+    "events": [
+      {
+        "task_index": 0,
+        "car_id": 1,
+        "slot": "back",
+        "requested_slot": "back",
+        "elapsed_time": 3.0000000000000013,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          259.5397367136294,
+          8.0
+        ],
+        "anchor_position": [
+          276.4402129853239,
+          8.0
+        ],
+        "goal_position": [
+          261.4402129853239,
+          8.0
+        ],
+        "distance_to_goal": 1.9004762716945152
+      },
+      {
+        "task_index": 1,
+        "car_id": 1,
+        "slot": "left",
+        "requested_slot": "left",
+        "elapsed_time": 6.5999999999999925,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          316.69803734085275,
+          4.002076871080221
+        ],
+        "anchor_position": [
+          320.99542693363844,
+          8.0
+        ],
+        "goal_position": [
+          320.99542693363844,
+          4.0
+        ],
+        "distance_to_goal": 4.29739009464771
+      }
+    ]
+  },
+  {
+    "seed": 10077,
+    "side": "right",
+    "events": [
+      {
+        "task_index": 0,
+        "car_id": 1,
+        "slot": "back",
+        "requested_slot": "back",
+        "elapsed_time": 3.1000000000000014,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          259.5135306805907,
+          0.0
+        ],
+        "anchor_position": [
+          279.3395656209857,
+          0.0
+        ],
+        "goal_position": [
+          264.3395656209857,
+          0.0
+        ],
+        "distance_to_goal": 4.8260349403950045
+      },
+      {
+        "task_index": 1,
+        "car_id": 1,
+        "slot": "right",
+        "requested_slot": "right",
+        "elapsed_time": 7.499999999999989,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          342.4768210659733,
+          3.999754411105423
+        ],
+        "anchor_position": [
+          343.458391315643,
+          0.0
+        ],
+        "goal_position": [
+          343.458391315643,
+          4.0
+        ],
+        "distance_to_goal": 0.9815702803928597
+      },
+      {
+        "task_index": 2,
+        "car_id": 1,
+        "slot": "front",
+        "requested_slot": "front",
+        "elapsed_time": 11.699999999999974,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          421.80086430127557,
+          0.34143341103494634
+        ],
+        "anchor_position": [
+          404.6627249332704,
+          0.0
+        ],
+        "goal_position": [
+          424.6627249332704,
+          0.0
+        ],
+        "distance_to_goal": 2.8821559727281945
+      }
+    ]
+  },
+  {
+    "seed": 10078,
+    "side": "left",
+    "events": [
+      {
+        "task_index": 0,
+        "car_id": 1,
+        "slot": "back",
+        "requested_slot": "back",
+        "elapsed_time": 3.600000000000002,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          283.8137279694138,
+          7.999277232992621
+        ],
+        "anchor_position": [
+          301.6572890211968,
+          8.0
+        ],
+        "goal_position": [
+          286.6572890211968,
+          8.0
+        ],
+        "distance_to_goal": 2.8435611436382833
+      },
+      {
+        "task_index": 1,
+        "car_id": 1,
+        "slot": "left",
+        "requested_slot": "left",
+        "elapsed_time": 36.70000000000025,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          855.4715716314902,
+          4.000000000000002
+        ],
+        "anchor_position": [
+          860.4317905149303,
+          8.0
+        ],
+        "goal_position": [
+          860.4317905149303,
+          4.0
+        ],
+        "distance_to_goal": 4.96021888344012
+      }
+    ]
+  },
+  {
+    "seed": 10079,
+    "side": "right",
+    "events": [
+      {
+        "task_index": 0,
+        "car_id": 1,
+        "slot": "back",
+        "requested_slot": "back",
+        "elapsed_time": 3.0000000000000013,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          262.96868266396535,
+          4.006229578649305
+        ],
+        "anchor_position": [
+          281.86037139370524,
+          4.0
+        ],
+        "goal_position": [
+          266.86037139370524,
+          4.0
+        ],
+        "distance_to_goal": 3.891693715702017
+      },
+      {
+        "task_index": 1,
+        "car_id": 1,
+        "slot": "right",
+        "requested_slot": "right",
+        "elapsed_time": 7.699999999999989,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          349.2047132336697,
+          7.999909950050778
+        ],
+        "anchor_position": [
+          346.71782482038975,
+          4.0
+        ],
+        "goal_position": [
+          346.71782482038975,
+          8.0
+        ],
+        "distance_to_goal": 2.4868884149102772
+      },
+      {
+        "task_index": 2,
+        "car_id": 1,
+        "slot": "front",
+        "requested_slot": "front",
+        "elapsed_time": 11.799999999999974,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          423.1389900205066,
+          4.194724588863382
+        ],
+        "anchor_position": [
+          403.2956033415401,
+          4.0
+        ],
+        "goal_position": [
+          423.2956033415401,
+          4.0
+        ],
+        "distance_to_goal": 0.24989077180470678
+      }
+    ]
+  },
+  {
+    "seed": 10080,
+    "side": "left",
+    "events": [
+      {
+        "task_index": 0,
+        "car_id": 1,
+        "slot": "back",
+        "requested_slot": "back",
+        "elapsed_time": 3.5000000000000018,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          278.20952835162024,
+          3.999103703113765
+        ],
+        "anchor_position": [
+          297.4886616008714,
+          4.0
+        ],
+        "goal_position": [
+          282.4886616008714,
+          4.0
+        ],
+        "distance_to_goal": 4.279133343119261
+      },
+      {
+        "task_index": 1,
+        "car_id": 1,
+        "slot": "left",
+        "requested_slot": "left",
+        "elapsed_time": 43.200000000000344,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          978.3296994196037,
+          4.0232368277841157e-16
+        ],
+        "anchor_position": [
+          983.3062913258246,
+          4.0
+        ],
+        "goal_position": [
+          983.3062913258246,
+          0.0
+        ],
+        "distance_to_goal": 4.9765919062209605
+      },
+      {
+        "task_index": 2,
+        "car_id": 1,
+        "slot": "front",
+        "requested_slot": "front",
+        "elapsed_time": 52.10000000000047,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          1157.6695811007794,
+          4.528016014871656
+        ],
+        "anchor_position": [
+          1137.0538204077486,
+          4.0
+        ],
+        "goal_position": [
+          1157.0538204077486,
+          4.0
+        ],
+        "distance_to_goal": 0.8111486565622176
+      }
+    ]
+  },
+  {
+    "seed": 10081,
+    "side": "right",
+    "events": [
+      {
+        "task_index": 0,
+        "car_id": 1,
+        "slot": "back",
+        "requested_slot": "back",
+        "elapsed_time": 3.1000000000000014,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          267.0147830549873,
+          4.0
+        ],
+        "anchor_position": [
+          285.4437627879596,
+          4.0
+        ],
+        "goal_position": [
+          270.4437627879596,
+          4.0
+        ],
+        "distance_to_goal": 3.428979732972323
+      },
+      {
+        "task_index": 1,
+        "car_id": 1,
+        "slot": "right",
+        "requested_slot": "right",
+        "elapsed_time": 7.799999999999988,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          353.2486269177665,
+          7.999909825181331
+        ],
+        "anchor_position": [
+          351.81392205110853,
+          4.0
+        ],
+        "goal_position": [
+          351.81392205110853,
+          8.0
+        ],
+        "distance_to_goal": 1.4347048694918243
+      },
+      {
+        "task_index": 2,
+        "car_id": 1,
+        "slot": "front",
+        "requested_slot": "front",
+        "elapsed_time": 12.399999999999972,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          437.95000762073005,
+          4.101350747678895
+        ],
+        "anchor_position": [
+          416.77195026610536,
+          4.0
+        ],
+        "goal_position": [
+          436.77195026610536,
+          4.0
+        ],
+        "distance_to_goal": 1.1824090260313391
+      }
+    ]
+  },
+  {
+    "seed": 10082,
+    "side": "left",
+    "events": [
+      {
+        "task_index": 0,
+        "car_id": 1,
+        "slot": "back",
+        "requested_slot": "back",
+        "elapsed_time": 3.0000000000000013,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          258.1923506709039,
+          7.983925520150654
+        ],
+        "anchor_position": [
+          277.19762684124015,
+          8.0
+        ],
+        "goal_position": [
+          262.19762684124015,
+          8.0
+        ],
+        "distance_to_goal": 4.005308426272025
+      },
+      {
+        "task_index": 1,
+        "car_id": 1,
+        "slot": "left",
+        "requested_slot": "left",
+        "elapsed_time": 56.80000000000054,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          958.0860195640108,
+          4.000000000000001
+        ],
+        "anchor_position": [
+          963.0802359796018,
+          8.0
+        ],
+        "goal_position": [
+          963.0802359796018,
+          4.0
+        ],
+        "distance_to_goal": 4.994216415590927
+      }
+    ]
+  },
+  {
+    "seed": 10083,
+    "side": "right",
+    "events": [
+      {
+        "task_index": 0,
+        "car_id": 1,
+        "slot": "back",
+        "requested_slot": "back",
+        "elapsed_time": 3.0000000000000013,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          258.8740175842039,
+          4.008127263286662
+        ],
+        "anchor_position": [
+          276.67866630523173,
+          4.0
+        ],
+        "goal_position": [
+          261.67866630523173,
+          4.0
+        ],
+        "distance_to_goal": 2.8046604965256634
+      },
+      {
+        "task_index": 1,
+        "car_id": 1,
+        "slot": "right",
+        "requested_slot": "right",
+        "elapsed_time": 7.499999999999989,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          332.7518027986073,
+          7.999747492728062
+        ],
+        "anchor_position": [
+          331.78503077222354,
+          4.0
+        ],
+        "goal_position": [
+          331.78503077222354,
+          8.0
+        ],
+        "distance_to_goal": 0.9667720593594264
+      },
+      {
+        "task_index": 2,
+        "car_id": 1,
+        "slot": "front",
+        "requested_slot": "front",
+        "elapsed_time": 11.999999999999973,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          407.6039662289033,
+          4.181339475906979
+        ],
+        "anchor_position": [
+          386.89139523921534,
+          4.0
+        ],
+        "goal_position": [
+          406.89139523921534,
+          4.0
+        ],
+        "distance_to_goal": 0.7352832249324598
+      }
+    ]
+  },
+  {
+    "seed": 10084,
+    "side": "left",
+    "events": [
+      {
+        "task_index": 0,
+        "car_id": 1,
+        "slot": "back",
+        "requested_slot": "back",
+        "elapsed_time": 3.4000000000000017,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          275.9291995894423,
+          7.996228803818989
+        ],
+        "anchor_position": [
+          293.8587350734625,
+          8.0
+        ],
+        "goal_position": [
+          278.8587350734625,
+          8.0
+        ],
+        "distance_to_goal": 2.9295379113529534
+      },
+      {
+        "task_index": 1,
+        "car_id": 1,
+        "slot": "left",
+        "requested_slot": "left",
+        "elapsed_time": 44.700000000000365,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          914.0019881762378,
+          4.000000000000002
+        ],
+        "anchor_position": [
+          918.9801447108772,
+          8.0
+        ],
+        "goal_position": [
+          918.9801447108772,
+          4.0
+        ],
+        "distance_to_goal": 4.9781565346394245
+      }
+    ]
+  },
+  {
+    "seed": 10085,
+    "side": "right",
+    "events": [
+      {
+        "task_index": 0,
+        "car_id": 1,
+        "slot": "back",
+        "requested_slot": "back",
+        "elapsed_time": 3.0000000000000013,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          266.549330495464,
+          4.0
+        ],
+        "anchor_position": [
+          285.86156443369305,
+          4.0
+        ],
+        "goal_position": [
+          270.86156443369305,
+          4.0
+        ],
+        "distance_to_goal": 4.312233938229042
+      },
+      {
+        "task_index": 1,
+        "car_id": 1,
+        "slot": "right",
+        "requested_slot": "right",
+        "elapsed_time": 7.39999999999999,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          354.10994770754957,
+          7.999882873178649
+        ],
+        "anchor_position": [
+          353.2354799779471,
+          4.0
+        ],
+        "goal_position": [
+          353.2354799779471,
+          8.0
+        ],
+        "distance_to_goal": 0.8744677374465104
+      },
+      {
+        "task_index": 2,
+        "car_id": 1,
+        "slot": "front",
+        "requested_slot": "front",
+        "elapsed_time": 11.699999999999974,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          438.8579766491669,
+          4.196018405595394
+        ],
+        "anchor_position": [
+          419.0781701689226,
+          4.0
+        ],
+        "goal_position": [
+          439.0781701689226,
+          4.0
+        ],
+        "distance_to_goal": 0.29480230914048605
+      }
+    ]
+  },
+  {
+    "seed": 10086,
+    "side": "left",
+    "events": [
+      {
+        "task_index": 0,
+        "car_id": 1,
+        "slot": "back",
+        "requested_slot": "back",
+        "elapsed_time": 3.3000000000000016,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          272.2106387789154,
+          4.002151021340807
+        ],
+        "anchor_position": [
+          290.65569942974315,
+          4.0
+        ],
+        "goal_position": [
+          275.65569942974315,
+          4.0
+        ],
+        "distance_to_goal": 3.4450613223533
+      },
+      {
+        "task_index": 1,
+        "car_id": 1,
+        "slot": "left",
+        "requested_slot": "left",
+        "elapsed_time": 50.20000000000044,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          1013.8061316727379,
+          -7.389579275167342e-17
+        ],
+        "anchor_position": [
+          1018.7606284459964,
+          4.0
+        ],
+        "goal_position": [
+          1018.7606284459964,
+          0.0
+        ],
+        "distance_to_goal": 4.954496773258484
+      },
+      {
+        "task_index": 2,
+        "car_id": 1,
+        "slot": "front",
+        "requested_slot": "front",
+        "elapsed_time": 58.50000000000056,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          1168.5763788503045,
+          4.001293133535734
+        ],
+        "anchor_position": [
+          1147.6150188689169,
+          4.0
+        ],
+        "goal_position": [
+          1167.6150188689169,
+          4.0
+        ],
+        "distance_to_goal": 0.9613608510897567
+      }
+    ]
+  },
+  {
+    "seed": 10087,
+    "side": "right",
+    "events": [
+      {
+        "task_index": 0,
+        "car_id": 1,
+        "slot": "back",
+        "requested_slot": "back",
+        "elapsed_time": 3.5000000000000018,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          276.06188761385806,
+          3.9989273382857258
+        ],
+        "anchor_position": [
+          295.0636203536524,
+          4.0
+        ],
+        "goal_position": [
+          280.0636203536524,
+          4.0
+        ],
+        "distance_to_goal": 4.001732883557479
+      },
+      {
+        "task_index": 1,
+        "car_id": 1,
+        "slot": "right",
+        "requested_slot": "right",
+        "elapsed_time": 7.899999999999988,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          368.0382381357917,
+          7.9998857527195035
+        ],
+        "anchor_position": [
+          368.3102907520693,
+          4.0
+        ],
+        "goal_position": [
+          368.3102907520693,
+          8.0
+        ],
+        "distance_to_goal": 0.27205264026643594
+      },
+      {
+        "task_index": 2,
+        "car_id": 1,
+        "slot": "front",
+        "requested_slot": "front",
+        "elapsed_time": 12.69999999999997,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          469.6481277044007,
+          4.0863583316297385
+        ],
+        "anchor_position": [
+          448.2157493685241,
+          4.0
+        ],
+        "goal_position": [
+          468.2157493685241,
+          4.0
+        ],
+        "distance_to_goal": 1.4349792536934
+      }
+    ]
+  },
+  {
+    "seed": 10088,
+    "side": "left",
+    "events": [
+      {
+        "task_index": 0,
+        "car_id": 1,
+        "slot": "back",
+        "requested_slot": "back",
+        "elapsed_time": 3.3000000000000016,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          266.46758669660204,
+          7.994091112545147
+        ],
+        "anchor_position": [
+          284.96288068535046,
+          8.0
+        ],
+        "goal_position": [
+          269.96288068535046,
+          8.0
+        ],
+        "distance_to_goal": 3.495298983310549
+      },
+      {
+        "task_index": 1,
+        "car_id": 1,
+        "slot": "left",
+        "requested_slot": "left",
+        "elapsed_time": 46.40000000000039,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          900.8713337744033,
+          4.000000000000002
+        ],
+        "anchor_position": [
+          905.8287771414872,
+          8.0
+        ],
+        "goal_position": [
+          905.8287771414872,
+          4.0
+        ],
+        "distance_to_goal": 4.957443367083897
+      }
+    ]
+  },
+  {
+    "seed": 10089,
+    "side": "right",
+    "events": [
+      {
+        "task_index": 0,
+        "car_id": 1,
+        "slot": "back",
+        "requested_slot": "back",
+        "elapsed_time": 3.1000000000000014,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          269.1462953107958,
+          4.0
+        ],
+        "anchor_position": [
+          287.44046328585455,
+          4.0
+        ],
+        "goal_position": [
+          272.44046328585455,
+          4.0
+        ],
+        "distance_to_goal": 3.2941679750587696
+      },
+      {
+        "task_index": 1,
+        "car_id": 1,
+        "slot": "right",
+        "requested_slot": "right",
+        "elapsed_time": 7.599999999999989,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          353.65176136896514,
+          7.999874246206856
+        ],
+        "anchor_position": [
+          353.11999930757594,
+          4.0
+        ],
+        "goal_position": [
+          353.11999930757594,
+          8.0
+        ],
+        "distance_to_goal": 0.5317620762586495
+      },
+      {
+        "task_index": 2,
+        "car_id": 1,
+        "slot": "front",
+        "requested_slot": "front",
+        "elapsed_time": 12.099999999999973,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          438.8577433503932,
+          4.1500891462975655
+        ],
+        "anchor_position": [
+          418.7995353292973,
+          4.0
+        ],
+        "goal_position": [
+          438.7995353292973,
+          4.0
+        ],
+        "distance_to_goal": 0.16098113416245508
+      }
+    ]
+  },
+  {
+    "seed": 10090,
+    "side": "left",
+    "events": [
+      {
+        "task_index": 0,
+        "car_id": 1,
+        "slot": "back",
+        "requested_slot": "back",
+        "elapsed_time": 3.4000000000000017,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          270.2681281611604,
+          8.0
+        ],
+        "anchor_position": [
+          286.91541201716655,
+          8.0
+        ],
+        "goal_position": [
+          271.91541201716655,
+          8.0
+        ],
+        "distance_to_goal": 1.6472838560061405
+      },
+      {
+        "task_index": 1,
+        "car_id": 1,
+        "slot": "left",
+        "requested_slot": "left",
+        "elapsed_time": 45.00000000000037,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          935.421559372344,
+          4.0
+        ],
+        "anchor_position": [
+          940.3597944111066,
+          8.0
+        ],
+        "goal_position": [
+          940.3597944111066,
+          4.0
+        ],
+        "distance_to_goal": 4.9382350387626275
+      }
+    ]
+  },
+  {
+    "seed": 10091,
+    "side": "right",
+    "events": [
+      {
+        "task_index": 0,
+        "car_id": 1,
+        "slot": "back",
+        "requested_slot": "back",
+        "elapsed_time": 3.3000000000000016,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          267.08861011979275,
+          3.997847651678464
+        ],
+        "anchor_position": [
+          285.58078858137725,
+          4.0
+        ],
+        "goal_position": [
+          270.58078858137725,
+          4.0
+        ],
+        "distance_to_goal": 3.492179124867164
+      },
+      {
+        "task_index": 1,
+        "car_id": 1,
+        "slot": "right",
+        "requested_slot": "right",
+        "elapsed_time": 7.699999999999989,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          354.65097382634593,
+          7.999882815981329
+        ],
+        "anchor_position": [
+          353.94695539034507,
+          4.0
+        ],
+        "goal_position": [
+          353.94695539034507,
+          8.0
+        ],
+        "distance_to_goal": 0.7040184457535176
+      },
+      {
+        "task_index": 2,
+        "car_id": 1,
+        "slot": "front",
+        "requested_slot": "front",
+        "elapsed_time": 11.999999999999973,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          440.04126962726366,
+          4.360842773782018
+        ],
+        "anchor_position": [
+          420.75934568092725,
+          4.0
+        ],
+        "goal_position": [
+          440.75934568092725,
+          4.0
+        ],
+        "distance_to_goal": 0.8036421630525503
+      }
+    ]
+  },
+  {
+    "seed": 10092,
+    "side": "left",
+    "events": [
+      {
+        "task_index": 0,
+        "car_id": 1,
+        "slot": "back",
+        "requested_slot": "back",
+        "elapsed_time": 3.3000000000000016,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          277.7644217857476,
+          4.0
+        ],
+        "anchor_position": [
+          296.8755339177132,
+          4.0
+        ],
+        "goal_position": [
+          281.8755339177132,
+          4.0
+        ],
+        "distance_to_goal": 4.111112131965626
+      },
+      {
+        "task_index": 1,
+        "car_id": 1,
+        "slot": "left",
+        "requested_slot": "left",
+        "elapsed_time": 47.0000000000004,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          1009.9446567455651,
+          -8.780316854633807e-17
+        ],
+        "anchor_position": [
+          1014.9087233789513,
+          4.0
+        ],
+        "goal_position": [
+          1014.9087233789513,
+          0.0
+        ],
+        "distance_to_goal": 4.96406663338621
+      },
+      {
+        "task_index": 2,
+        "car_id": 1,
+        "slot": "front",
+        "requested_slot": "front",
+        "elapsed_time": 55.80000000000052,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          1179.6712754360462,
+          4.000213710512222
+        ],
+        "anchor_position": [
+          1159.501219197242,
+          4.0
+        ],
+        "goal_position": [
+          1179.501219197242,
+          4.0
+        ],
+        "distance_to_goal": 0.17005637308960944
+      }
+    ]
+  },
+  {
+    "seed": 10093,
+    "side": "right",
+    "events": [
+      {
+        "task_index": 0,
+        "car_id": 1,
+        "slot": "back",
+        "requested_slot": "back",
+        "elapsed_time": 39.700000000000294,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          761.2398764631045,
+          2.517960430864942e-17
+        ],
+        "anchor_position": [
+          781.0674300754954,
+          0.0
+        ],
+        "goal_position": [
+          766.0674300754954,
+          0.0
+        ],
+        "distance_to_goal": 4.827553612390943
+      },
+      {
+        "task_index": 1,
+        "car_id": 1,
+        "slot": "right",
+        "requested_slot": "right",
+        "elapsed_time": 44.50000000000036,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          847.7353716621661,
+          3.9998127850050724
+        ],
+        "anchor_position": [
+          846.5271054672767,
+          0.0
+        ],
+        "goal_position": [
+          846.5271054672767,
+          4.0
+        ],
+        "distance_to_goal": 1.2082662093934893
+      },
+      {
+        "task_index": 2,
+        "car_id": 1,
+        "slot": "front",
+        "requested_slot": "front",
+        "elapsed_time": 48.80000000000042,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          925.8848042773798,
+          0.15264098394548983
+        ],
+        "anchor_position": [
+          905.1680646724141,
+          0.0
+        ],
+        "goal_position": [
+          925.1680646724141,
+          0.0
+        ],
+        "distance_to_goal": 0.7328130261575931
+      }
+    ]
+  },
+  {
+    "seed": 10094,
+    "side": "left",
+    "events": [
+      {
+        "task_index": 0,
+        "car_id": 1,
+        "slot": "back",
+        "requested_slot": "back",
+        "elapsed_time": 3.700000000000002,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          283.7800315805787,
+          8.0
+        ],
+        "anchor_position": [
+          301.2250313043875,
+          8.0
+        ],
+        "goal_position": [
+          286.2250313043875,
+          8.0
+        ],
+        "distance_to_goal": 2.4449997238088486
+      },
+      {
+        "task_index": 1,
+        "car_id": 1,
+        "slot": "left",
+        "requested_slot": "left",
+        "elapsed_time": 7.599999999999989,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          365.7165489163422,
+          4.000319841757311
+        ],
+        "anchor_position": [
+          370.34356339443656,
+          8.0
+        ],
+        "goal_position": [
+          370.34356339443656,
+          4.0
+        ],
+        "distance_to_goal": 4.627014489148848
+      }
+    ]
+  },
+  {
+    "seed": 10095,
+    "side": "right",
+    "events": [
+      {
+        "task_index": 0,
+        "car_id": 1,
+        "slot": "back",
+        "requested_slot": "back",
+        "elapsed_time": 3.1000000000000014,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          263.106379919241,
+          4.005139278099756
+        ],
+        "anchor_position": [
+          281.28805274630696,
+          4.0
+        ],
+        "goal_position": [
+          266.28805274630696,
+          4.0
+        ],
+        "distance_to_goal": 3.181676977738178
+      },
+      {
+        "task_index": 1,
+        "car_id": 1,
+        "slot": "right",
+        "requested_slot": "right",
+        "elapsed_time": 7.599999999999989,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          343.0764714522442,
+          7.999826851750938
+        ],
+        "anchor_position": [
+          342.38486542221426,
+          4.0
+        ],
+        "goal_position": [
+          342.38486542221426,
+          8.0
+        ],
+        "distance_to_goal": 0.6916060517043766
+      },
+      {
+        "task_index": 2,
+        "car_id": 1,
+        "slot": "front",
+        "requested_slot": "front",
+        "elapsed_time": 12.199999999999973,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          424.0047966410323,
+          4.29426401412225
+        ],
+        "anchor_position": [
+          404.83938504647506,
+          4.0
+        ],
+        "goal_position": [
+          424.83938504647506,
+          4.0
+        ],
+        "distance_to_goal": 0.8849458268768653
+      }
+    ]
+  },
+  {
+    "seed": 10096,
+    "side": "left",
+    "events": [
+      {
+        "task_index": 0,
+        "car_id": 1,
+        "slot": "back",
+        "requested_slot": "back",
+        "elapsed_time": 3.4000000000000017,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          268.520925839244,
+          7.996643118373946
+        ],
+        "anchor_position": [
+          286.7572580779296,
+          8.0
+        ],
+        "goal_position": [
+          271.7572580779296,
+          8.0
+        ],
+        "distance_to_goal": 3.2363339796457735
+      },
+      {
+        "task_index": 1,
+        "car_id": 1,
+        "slot": "left",
+        "requested_slot": "left",
+        "elapsed_time": 44.40000000000036,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          922.2234370137254,
+          4.000000000000002
+        ],
+        "anchor_position": [
+          927.2099212341544,
+          8.0
+        ],
+        "goal_position": [
+          927.2099212341544,
+          4.0
+        ],
+        "distance_to_goal": 4.98648422042902
+      }
+    ]
+  },
+  {
+    "seed": 10097,
+    "side": "right",
+    "events": [
+      {
+        "task_index": 0,
+        "car_id": 1,
+        "slot": "back",
+        "requested_slot": "back",
+        "elapsed_time": 2.9000000000000012,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          259.53861562671295,
+          0.008590976112918265
+        ],
+        "anchor_position": [
+          278.27146586432553,
+          0.0
+        ],
+        "goal_position": [
+          263.27146586432553,
+          0.0
+        ],
+        "distance_to_goal": 3.7328601234596075
+      },
+      {
+        "task_index": 1,
+        "car_id": 1,
+        "slot": "right",
+        "requested_slot": "right",
+        "elapsed_time": 6.8999999999999915,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          328.7592265716882,
+          3.9993849776188344
+        ],
+        "anchor_position": [
+          330.8776536221564,
+          0.0
+        ],
+        "goal_position": [
+          330.8776536221564,
+          4.0
+        ],
+        "distance_to_goal": 2.118427139744939
+      },
+      {
+        "task_index": 2,
+        "car_id": 1,
+        "slot": "front",
+        "requested_slot": "front",
+        "elapsed_time": 11.099999999999977,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          403.39005854916957,
+          0.35701430273226686
+        ],
+        "anchor_position": [
+          386.1141507678788,
+          0.0
+        ],
+        "goal_position": [
+          406.1141507678788,
+          0.0
+        ],
+        "distance_to_goal": 2.7473874186921043
+      }
+    ]
+  },
+  {
+    "seed": 10098,
+    "side": "left",
+    "events": [
+      {
+        "task_index": 0,
+        "car_id": 1,
+        "slot": "back",
+        "requested_slot": "back",
+        "elapsed_time": 3.2000000000000015,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          266.14258300842965,
+          3.9976003187673985
+        ],
+        "anchor_position": [
+          285.4964093232852,
+          4.0
+        ],
+        "goal_position": [
+          270.4964093232852,
+          4.0
+        ],
+        "distance_to_goal": 4.353826976166911
+      },
+      {
+        "task_index": 1,
+        "car_id": 1,
+        "slot": "left",
+        "requested_slot": "left",
+        "elapsed_time": 49.700000000000436,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          1030.5552925054487,
+          -9.926492108619348e-17
+        ],
+        "anchor_position": [
+          1035.4664501812997,
+          4.0
+        ],
+        "goal_position": [
+          1035.4664501812997,
+          0.0
+        ],
+        "distance_to_goal": 4.911157675850973
+      },
+      {
+        "task_index": 2,
+        "car_id": 1,
+        "slot": "front",
+        "requested_slot": "front",
+        "elapsed_time": 59.30000000000057,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          1210.4288366987712,
+          4.000130718666956
+        ],
+        "anchor_position": [
+          1190.2989747455333,
+          4.0
+        ],
+        "goal_position": [
+          1210.2989747455333,
+          4.0
+        ],
+        "distance_to_goal": 0.12986201902837757
+      }
+    ]
+  },
+  {
+    "seed": 10099,
+    "side": "right",
+    "events": [
+      {
+        "task_index": 0,
+        "car_id": 1,
+        "slot": "back",
+        "requested_slot": "back",
+        "elapsed_time": 27.200000000000117,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          697.8043982596961,
+          0.0
+        ],
+        "anchor_position": [
+          717.7932666593158,
+          0.0
+        ],
+        "goal_position": [
+          702.7932666593158,
+          0.0
+        ],
+        "distance_to_goal": 4.988868399619719
+      },
+      {
+        "task_index": 1,
+        "car_id": 1,
+        "slot": "right",
+        "requested_slot": "right",
+        "elapsed_time": 31.60000000000018,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          794.1781486652332,
+          3.9998898973054002
+        ],
+        "anchor_position": [
+          796.0268301947569,
+          0.0
+        ],
+        "goal_position": [
+          796.0268301947569,
+          4.0
+        ],
+        "distance_to_goal": 1.8486815328025035
+      },
+      {
+        "task_index": 2,
+        "car_id": 1,
+        "slot": "front",
+        "requested_slot": "front",
+        "elapsed_time": 36.70000000000025,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          908.8927591396019,
+          0.09333042716117662
+        ],
+        "anchor_position": [
+          886.7066424744728,
+          0.0
+        ],
+        "goal_position": [
+          906.7066424744728,
+          0.0
+        ],
+        "distance_to_goal": 2.1881080051472357
+      }
+    ]
+  }
+]

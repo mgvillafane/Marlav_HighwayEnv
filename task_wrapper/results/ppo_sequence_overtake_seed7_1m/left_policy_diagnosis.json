@@ -1,0 +1,224 @@
+[
+  {
+    "model": "baseline_dynamic_waypoint/models/ppo_maneuver69_timeout10_dropout005_scratch_seed7_2m.zip",
+    "handoff_seconds": 6.5999999999999925,
+    "left": {
+      "state": "actual LEFT-to-FRONT handoff",
+      "active_slot": "front",
+      "slot_one_hot": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "task_index": 2,
+      "ego_lead_m": -3.7305006743864624,
+      "ego_lane": 0,
+      "target_lane": 1,
+      "speed": 15.101165993384301,
+      "navigation": {
+        "longitudinal": 23.730500674386462,
+        "lateral": -0.0013950837599094401,
+        "preferred_speed": 20.0,
+        "speed_error": 4.898834006615699,
+        "lead": -3.7305006743864624,
+        "merge_fraction": 0.0,
+        "collision_risk": 0.0,
+        "route_cost": 28.632124848521983,
+        "tracking_error": 0.22141769049666488
+      },
+      "probabilities": {
+        "LEFT": 0.0,
+        "IDLE": 2.2e-05,
+        "RIGHT": 0.999835,
+        "FASTER": 6e-05,
+        "SLOWER": 8.3e-05
+      },
+      "selected_action": "RIGHT",
+      "value": -6.596881866455078
+    },
+    "mirrored_right": {
+      "state": "reflected physical state on RIGHT; same gaps/speeds/FRONT goal",
+      "active_slot": "front",
+      "slot_one_hot": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "task_index": 2,
+      "ego_lead_m": -3.7305006743864624,
+      "ego_lane": 2,
+      "target_lane": 1,
+      "speed": 15.101165993384301,
+      "navigation": {
+        "longitudinal": 23.730500674386462,
+        "lateral": 0.00139508375990971,
+        "preferred_speed": 20.0,
+        "speed_error": 4.898834006615699,
+        "lead": -3.7305006743864624,
+        "merge_fraction": 0.0,
+        "collision_risk": 0.0,
+        "route_cost": 28.632124848521983,
+        "tracking_error": 0.22141769049666488
+      },
+      "probabilities": {
+        "LEFT": 8e-06,
+        "IDLE": 0.0282,
+        "RIGHT": 3e-05,
+        "FASTER": 0.971762,
+        "SLOWER": 0.0
+      },
+      "selected_action": "FASTER",
+      "value": 27.057104110717773
+    }
+  },
+  {
+    "model": "task_wrapper/models/ppo_sequence_overtake_seed7_1m_best.zip",
+    "handoff_seconds": 7.29999999999999,
+    "left": {
+      "state": "actual LEFT-to-FRONT handoff",
+      "active_slot": "front",
+      "slot_one_hot": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "task_index": 2,
+      "ego_lead_m": -4.427690267055198,
+      "ego_lane": 0,
+      "target_lane": 1,
+      "speed": 15.095671611918512,
+      "navigation": {
+        "longitudinal": 24.427690267055198,
+        "lateral": -0.00393603464316868,
+        "preferred_speed": 20.0,
+        "speed_error": 4.904328388081488,
+        "lead": -4.427690267055198,
+        "merge_fraction": 0.0,
+        "collision_risk": 0.0,
+        "route_cost": 29.33989072442302,
+        "tracking_error": 0.2245870542135923
+      },
+      "probabilities": {
+        "LEFT": 0.0,
+        "IDLE": 6.5e-05,
+        "RIGHT": 0.086139,
+        "FASTER": 9e-06,
+        "SLOWER": 0.913788
+      },
+      "selected_action": "SLOWER",
+      "value": 32.91905212402344
+    },
+    "mirrored_right": {
+      "state": "reflected physical state on RIGHT; same gaps/speeds/FRONT goal",
+      "active_slot": "front",
+      "slot_one_hot": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "task_index": 2,
+      "ego_lead_m": -4.427690267055198,
+      "ego_lane": 2,
+      "target_lane": 1,
+      "speed": 15.095671611918512,
+      "navigation": {
+        "longitudinal": 24.427690267055198,
+        "lateral": 0.003936034643168718,
+        "preferred_speed": 20.0,
+        "speed_error": 4.904328388081488,
+        "lead": -4.427690267055198,
+        "merge_fraction": 0.0,
+        "collision_risk": 0.0,
+        "route_cost": 29.33989072442302,
+        "tracking_error": 0.22458705421359232
+      },
+      "probabilities": {
+        "LEFT": 0.0,
+        "IDLE": 0.022562,
+        "RIGHT": 0.000146,
+        "FASTER": 0.977292,
+        "SLOWER": 0.0
+      },
+      "selected_action": "FASTER",
+      "value": 43.190345764160156
+    }
+  },
+  {
+    "model": "task_wrapper/models/ppo_sequence_overtake_seed7_1m.zip",
+    "handoff_seconds": 7.29999999999999,
+    "left": {
+      "state": "actual LEFT-to-FRONT handoff",
+      "active_slot": "front",
+      "slot_one_hot": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "task_index": 2,
+      "ego_lead_m": -4.895639949328711,
+      "ego_lane": 0,
+      "target_lane": 1,
+      "speed": 14.209112112734545,
+      "navigation": {
+        "longitudinal": 24.89563994932871,
+        "lateral": -0.002742749220285925,
+        "preferred_speed": 20.0,
+        "speed_error": 5.7908878872654554,
+        "lead": -4.895639949328711,
+        "merge_fraction": 0.0,
+        "collision_risk": 0.0,
+        "route_cost": 30.692013335034737,
+        "tracking_error": 0.24864116776485365
+      },
+      "probabilities": {
+        "LEFT": 0.0,
+        "IDLE": 3.5e-05,
+        "RIGHT": 0.059729,
+        "FASTER": 2.5e-05,
+        "SLOWER": 0.940211
+      },
+      "selected_action": "SLOWER",
+      "value": 34.490108489990234
+    },
+    "mirrored_right": {
+      "state": "reflected physical state on RIGHT; same gaps/speeds/FRONT goal",
+      "active_slot": "front",
+      "slot_one_hot": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "task_index": 2,
+      "ego_lead_m": -4.895639949328711,
+      "ego_lane": 2,
+      "target_lane": 1,
+      "speed": 14.209112112734545,
+      "navigation": {
+        "longitudinal": 24.89563994932871,
+        "lateral": 0.002742749220286278,
+        "preferred_speed": 20.0,
+        "speed_error": 5.7908878872654554,
+        "lead": -4.895639949328711,
+        "merge_fraction": 0.0,
+        "collision_risk": 0.0,
+        "route_cost": 30.692013335034737,
+        "tracking_error": 0.24864116776485368
+      },
+      "probabilities": {
+        "LEFT": 0.0,
+        "IDLE": 0.007281,
+        "RIGHT": 0.000104,
+        "FASTER": 0.992615,
+        "SLOWER": 0.0
+      },
+      "selected_action": "FASTER",
+      "value": 43.28742218017578
+    }
+  }
+]

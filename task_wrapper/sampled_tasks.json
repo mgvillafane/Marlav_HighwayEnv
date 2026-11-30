@@ -1,0 +1,7 @@
+{
+  "plans": [
+    {"name": "overtake", "probability": 0.5, "tasks": ["back", "side", "pass", "front"]},
+    {"name": "side_return", "probability": 0.25, "tasks": ["back", "side", "back", "front"]},
+    {"name": "front_return", "probability": 0.25, "tasks": ["back", "front", "back", "front"]}
+  ]
+}

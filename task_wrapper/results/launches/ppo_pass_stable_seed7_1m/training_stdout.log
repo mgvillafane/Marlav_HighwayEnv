@@ -1,0 +1,110 @@
+Run ppo_pass_stable_seed7_1m: 1,000,000 additional decisions; 4 envs; 76 inputs; pass plan; conservative settings. Source actor/critic preserved, new input columns zero, optimizer reset.
+Before training: {"overall": {"episodes": 100, "success_rate": 0.0, "collision_rate": 0.0, "timeout_rate": 1.0, "anchor_lost_rate": 0.0, "route_violation_rate": 0.0, "back_completion_rate": 1.0, "side_completion_rate": 1.0, "pass_completion_rate": 0.0, "front_completion_rate": 0.0, "average_reward": 99.22656924831864, "average_completed_tasks": 2.0, "average_success_seconds": null}, "left": {"episodes": 50, "success_rate": 0.0, "collision_rate": 0.0, "timeout_rate": 1.0, "anchor_lost_rate": 0.0, "route_violation_rate": 0.0, "back_completion_rate": 1.0, "side_completion_rate": 1.0, "pass_completion_rate": 0.0, "front_completion_rate": 0.0, "average_reward": 98.86504902721022, "average_completed_tasks": 2.0, "average_success_seconds": null}, "right": {"episodes": 50, "success_rate": 0.0, "collision_rate": 0.0, "timeout_rate": 1.0, "anchor_lost_rate": 0.0, "route_violation_rate": 0.0, "back_completion_rate": 1.0, "side_completion_rate": 1.0, "pass_completion_rate": 0.0, "front_completion_rate": 0.0, "average_reward": 99.58808946942702, "average_completed_tasks": 2.0, "average_success_seconds": null}}
+10,000/1,000,000 steps; last 100 training sequences: 0.0% success
+20,000/1,000,000 steps; last 100 training sequences: 0.0% success
+30,000/1,000,000 steps; last 100 training sequences: 0.0% success
+40,000/1,000,000 steps; last 100 training sequences: 0.0% success
+50,000/1,000,000 steps; last 100 training sequences: 0.0% success
+60,000/1,000,000 steps; last 100 training sequences: 0.0% success
+70,000/1,000,000 steps; last 100 training sequences: 0.0% success
+80,000/1,000,000 steps; last 100 training sequences: 2.0% success
+90,000/1,000,000 steps; last 100 training sequences: 5.0% success
+100,000/1,000,000 steps; last 100 training sequences: 8.0% success
+110,000/1,000,000 steps; last 100 training sequences: 13.0% success
+120,000/1,000,000 steps; last 100 training sequences: 21.0% success
+130,000/1,000,000 steps; last 100 training sequences: 28.0% success
+140,000/1,000,000 steps; last 100 training sequences: 33.0% success
+150,000/1,000,000 steps; last 100 training sequences: 37.0% success
+160,000/1,000,000 steps; last 100 training sequences: 38.0% success
+170,000/1,000,000 steps; last 100 training sequences: 43.0% success
+180,000/1,000,000 steps; last 100 training sequences: 46.0% success
+190,000/1,000,000 steps; last 100 training sequences: 47.0% success
+200,000/1,000,000 steps; last 100 training sequences: 49.0% success
+210,000/1,000,000 steps; last 100 training sequences: 51.0% success
+220,000/1,000,000 steps; last 100 training sequences: 58.0% success
+230,000/1,000,000 steps; last 100 training sequences: 71.0% success
+240,000/1,000,000 steps; last 100 training sequences: 74.0% success
+250,000/1,000,000 steps; last 100 training sequences: 77.0% success
+Evaluating checkpoint at 252,000...
+{"overall": {"episodes": 100, "success_rate": 0.69, "collision_rate": 0.27, "timeout_rate": 0.04, "anchor_lost_rate": 0.0, "route_violation_rate": 0.0, "back_completion_rate": 1.0, "side_completion_rate": 1.0, "pass_completion_rate": 0.99, "front_completion_rate": 0.69, "average_reward": 199.33492420231664, "average_completed_tasks": 3.68, "average_success_seconds": 18.62898550724641}, "left": {"episodes": 50, "success_rate": 0.38, "collision_rate": 0.54, "timeout_rate": 0.08, "anchor_lost_rate": 0.0, "route_violation_rate": 0.0, "back_completion_rate": 1.0, "side_completion_rate": 1.0, "pass_completion_rate": 0.98, "front_completion_rate": 0.38, "average_reward": 158.85937444354556, "average_completed_tasks": 3.36, "average_success_seconds": 33.21052631578968}, "right": {"episodes": 50, "success_rate": 1.0, "collision_rate": 0.0, "timeout_rate": 0.0, "anchor_lost_rate": 0.0, "route_violation_rate": 0.0, "back_completion_rate": 1.0, "side_completion_rate": 1.0, "pass_completion_rate": 1.0, "front_completion_rate": 1.0, "average_reward": 239.8104739610877, "average_completed_tasks": 4.0, "average_success_seconds": 13.087999999999973}}
+260,000/1,000,000 steps; last 100 training sequences: 79.0% success
+270,000/1,000,000 steps; last 100 training sequences: 77.0% success
+280,000/1,000,000 steps; last 100 training sequences: 76.0% success
+290,000/1,000,000 steps; last 100 training sequences: 74.0% success
+300,000/1,000,000 steps; last 100 training sequences: 77.0% success
+310,000/1,000,000 steps; last 100 training sequences: 76.0% success
+320,000/1,000,000 steps; last 100 training sequences: 76.0% success
+330,000/1,000,000 steps; last 100 training sequences: 84.0% success
+340,000/1,000,000 steps; last 100 training sequences: 89.0% success
+350,000/1,000,000 steps; last 100 training sequences: 95.0% success
+360,000/1,000,000 steps; last 100 training sequences: 99.0% success
+370,000/1,000,000 steps; last 100 training sequences: 100.0% success
+380,000/1,000,000 steps; last 100 training sequences: 100.0% success
+390,000/1,000,000 steps; last 100 training sequences: 100.0% success
+400,000/1,000,000 steps; last 100 training sequences: 100.0% success
+410,000/1,000,000 steps; last 100 training sequences: 100.0% success
+420,000/1,000,000 steps; last 100 training sequences: 100.0% success
+430,000/1,000,000 steps; last 100 training sequences: 100.0% success
+440,000/1,000,000 steps; last 100 training sequences: 100.0% success
+450,000/1,000,000 steps; last 100 training sequences: 100.0% success
+460,000/1,000,000 steps; last 100 training sequences: 100.0% success
+470,000/1,000,000 steps; last 100 training sequences: 100.0% success
+480,000/1,000,000 steps; last 100 training sequences: 100.0% success
+490,000/1,000,000 steps; last 100 training sequences: 100.0% success
+500,000/1,000,000 steps; last 100 training sequences: 100.0% success
+Evaluating checkpoint at 504,000...
+{"overall": {"episodes": 100, "success_rate": 1.0, "collision_rate": 0.0, "timeout_rate": 0.0, "anchor_lost_rate": 0.0, "route_violation_rate": 0.0, "back_completion_rate": 1.0, "side_completion_rate": 1.0, "pass_completion_rate": 1.0, "front_completion_rate": 1.0, "average_reward": 240.60909339538847, "average_completed_tasks": 4.0, "average_success_seconds": 12.562999999999972}, "left": {"episodes": 50, "success_rate": 1.0, "collision_rate": 0.0, "timeout_rate": 0.0, "anchor_lost_rate": 0.0, "route_violation_rate": 0.0, "back_completion_rate": 1.0, "side_completion_rate": 1.0, "pass_completion_rate": 1.0, "front_completion_rate": 1.0, "average_reward": 239.21313581615507, "average_completed_tasks": 4.0, "average_success_seconds": 12.72999999999997}, "right": {"episodes": 50, "success_rate": 1.0, "collision_rate": 0.0, "timeout_rate": 0.0, "anchor_lost_rate": 0.0, "route_violation_rate": 0.0, "back_completion_rate": 1.0, "side_completion_rate": 1.0, "pass_completion_rate": 1.0, "front_completion_rate": 1.0, "average_reward": 242.0050509746218, "average_completed_tasks": 4.0, "average_success_seconds": 12.395999999999972}}
+510,000/1,000,000 steps; last 100 training sequences: 100.0% success
+520,000/1,000,000 steps; last 100 training sequences: 100.0% success
+530,000/1,000,000 steps; last 100 training sequences: 100.0% success
+540,000/1,000,000 steps; last 100 training sequences: 100.0% success
+550,000/1,000,000 steps; last 100 training sequences: 100.0% success
+560,000/1,000,000 steps; last 100 training sequences: 100.0% success
+570,000/1,000,000 steps; last 100 training sequences: 100.0% success
+580,000/1,000,000 steps; last 100 training sequences: 100.0% success
+590,000/1,000,000 steps; last 100 training sequences: 100.0% success
+600,000/1,000,000 steps; last 100 training sequences: 99.0% success
+610,000/1,000,000 steps; last 100 training sequences: 99.0% success
+620,000/1,000,000 steps; last 100 training sequences: 100.0% success
+630,000/1,000,000 steps; last 100 training sequences: 100.0% success
+640,000/1,000,000 steps; last 100 training sequences: 100.0% success
+650,000/1,000,000 steps; last 100 training sequences: 100.0% success
+660,000/1,000,000 steps; last 100 training sequences: 100.0% success
+670,000/1,000,000 steps; last 100 training sequences: 100.0% success
+680,000/1,000,000 steps; last 100 training sequences: 100.0% success
+690,000/1,000,000 steps; last 100 training sequences: 100.0% success
+700,000/1,000,000 steps; last 100 training sequences: 100.0% success
+710,000/1,000,000 steps; last 100 training sequences: 100.0% success
+720,000/1,000,000 steps; last 100 training sequences: 100.0% success
+730,000/1,000,000 steps; last 100 training sequences: 100.0% success
+740,000/1,000,000 steps; last 100 training sequences: 100.0% success
+750,000/1,000,000 steps; last 100 training sequences: 100.0% success
+Evaluating checkpoint at 756,000...
+{"overall": {"episodes": 100, "success_rate": 1.0, "collision_rate": 0.0, "timeout_rate": 0.0, "anchor_lost_rate": 0.0, "route_violation_rate": 0.0, "back_completion_rate": 1.0, "side_completion_rate": 1.0, "pass_completion_rate": 1.0, "front_completion_rate": 1.0, "average_reward": 241.40671244389665, "average_completed_tasks": 4.0, "average_success_seconds": 11.75199999999997}, "left": {"episodes": 50, "success_rate": 1.0, "collision_rate": 0.0, "timeout_rate": 0.0, "anchor_lost_rate": 0.0, "route_violation_rate": 0.0, "back_completion_rate": 1.0, "side_completion_rate": 1.0, "pass_completion_rate": 1.0, "front_completion_rate": 1.0, "average_reward": 241.36728855540704, "average_completed_tasks": 4.0, "average_success_seconds": 11.639999999999976}, "right": {"episodes": 50, "success_rate": 1.0, "collision_rate": 0.0, "timeout_rate": 0.0, "anchor_lost_rate": 0.0, "route_violation_rate": 0.0, "back_completion_rate": 1.0, "side_completion_rate": 1.0, "pass_completion_rate": 1.0, "front_completion_rate": 1.0, "average_reward": 241.44613633238626, "average_completed_tasks": 4.0, "average_success_seconds": 11.863999999999974}}
+760,000/1,000,000 steps; last 100 training sequences: 100.0% success
+770,000/1,000,000 steps; last 100 training sequences: 100.0% success
+780,000/1,000,000 steps; last 100 training sequences: 100.0% success
+790,000/1,000,000 steps; last 100 training sequences: 100.0% success
+800,000/1,000,000 steps; last 100 training sequences: 100.0% success
+810,000/1,000,000 steps; last 100 training sequences: 100.0% success
+820,000/1,000,000 steps; last 100 training sequences: 100.0% success
+830,000/1,000,000 steps; last 100 training sequences: 100.0% success
+840,000/1,000,000 steps; last 100 training sequences: 100.0% success
+850,000/1,000,000 steps; last 100 training sequences: 100.0% success
+860,000/1,000,000 steps; last 100 training sequences: 100.0% success
+870,000/1,000,000 steps; last 100 training sequences: 100.0% success
+880,000/1,000,000 steps; last 100 training sequences: 100.0% success
+890,000/1,000,000 steps; last 100 training sequences: 100.0% success
+900,000/1,000,000 steps; last 100 training sequences: 100.0% success
+910,000/1,000,000 steps; last 100 training sequences: 100.0% success
+920,000/1,000,000 steps; last 100 training sequences: 100.0% success
+930,000/1,000,000 steps; last 100 training sequences: 100.0% success
+940,000/1,000,000 steps; last 100 training sequences: 100.0% success
+950,000/1,000,000 steps; last 100 training sequences: 100.0% success
+960,000/1,000,000 steps; last 100 training sequences: 100.0% success
+970,000/1,000,000 steps; last 100 training sequences: 100.0% success
+980,000/1,000,000 steps; last 100 training sequences: 100.0% success
+990,000/1,000,000 steps; last 100 training sequences: 100.0% success
+1,000,000/1,000,000 steps; last 100 training sequences: 100.0% success
+Final evaluation: {"overall": {"episodes": 100, "success_rate": 1.0, "collision_rate": 0.0, "timeout_rate": 0.0, "anchor_lost_rate": 0.0, "route_violation_rate": 0.0, "back_completion_rate": 1.0, "side_completion_rate": 1.0, "pass_completion_rate": 1.0, "front_completion_rate": 1.0, "average_reward": 242.72380216187776, "average_completed_tasks": 4.0, "average_success_seconds": 11.814999999999975}, "left": {"episodes": 50, "success_rate": 1.0, "collision_rate": 0.0, "timeout_rate": 0.0, "anchor_lost_rate": 0.0, "route_violation_rate": 0.0, "back_completion_rate": 1.0, "side_completion_rate": 1.0, "pass_completion_rate": 1.0, "front_completion_rate": 1.0, "average_reward": 242.8383828714841, "average_completed_tasks": 4.0, "average_success_seconds": 11.803999999999974}, "right": {"episodes": 50, "success_rate": 1.0, "collision_rate": 0.0, "timeout_rate": 0.0, "anchor_lost_rate": 0.0, "route_violation_rate": 0.0, "back_completion_rate": 1.0, "side_completion_rate": 1.0, "pass_completion_rate": 1.0, "front_completion_rate": 1.0, "average_reward": 242.6092214522714, "average_completed_tasks": 4.0, "average_success_seconds": 11.825999999999974}}
+Completed: C:\Users\marco\CODE\Capstone\HighwayEnv-Automaton-\task_wrapper\models\ppo_pass_stable_seed7_1m.zip

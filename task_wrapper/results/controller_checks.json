@@ -1,0 +1,374 @@
+[
+  {
+    "controller": "ppo",
+    "model": "ppo_maneuver69_timeout10_dropout005_scratch_seed7_2m.zip",
+    "side": "left",
+    "success": false,
+    "collision": true,
+    "completed_tasks": 2,
+    "time": 6.799999999999992,
+    "events": [
+      {
+        "task_index": 0,
+        "car_id": 1,
+        "slot": "back",
+        "requested_slot": "back",
+        "elapsed_time": 3.1000000000000014,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          267.9388549796363,
+          4.0
+        ],
+        "anchor_position": [
+          286.2100827628644,
+          4.0
+        ],
+        "goal_position": [
+          271.2100827628644,
+          4.0
+        ],
+        "distance_to_goal": 3.2712277832280847
+      },
+      {
+        "task_index": 1,
+        "car_id": 1,
+        "slot": "left",
+        "requested_slot": "left",
+        "elapsed_time": 6.5999999999999925,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          334.9795820884779,
+          0.0013950837599094401
+        ],
+        "anchor_position": [
+          338.7100827628644,
+          4.0
+        ],
+        "goal_position": [
+          338.7100827628644,
+          0.0
+        ],
+        "distance_to_goal": 3.7305009352440255
+      }
+    ]
+  },
+  {
+    "controller": "ppo",
+    "model": "ppo_maneuver69_timeout10_dropout005_scratch_seed7_2m.zip",
+    "side": "right",
+    "success": true,
+    "collision": false,
+    "completed_tasks": 3,
+    "time": 11.599999999999975,
+    "events": [
+      {
+        "task_index": 0,
+        "car_id": 1,
+        "slot": "back",
+        "requested_slot": "back",
+        "elapsed_time": 3.1000000000000014,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          267.9388549796363,
+          4.0
+        ],
+        "anchor_position": [
+          286.2100827628644,
+          4.0
+        ],
+        "goal_position": [
+          271.2100827628644,
+          4.0
+        ],
+        "distance_to_goal": 3.2712277832280847
+      },
+      {
+        "task_index": 1,
+        "car_id": 1,
+        "slot": "right",
+        "requested_slot": "right",
+        "elapsed_time": 6.5999999999999925,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          334.09092941146747,
+          7.997417952904028
+        ],
+        "anchor_position": [
+          338.7100827628644,
+          4.0
+        ],
+        "goal_position": [
+          338.7100827628644,
+          8.0
+        ],
+        "distance_to_goal": 4.619154073062345
+      },
+      {
+        "task_index": 2,
+        "car_id": 1,
+        "slot": "front",
+        "requested_slot": "front",
+        "elapsed_time": 11.599999999999975,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          429.0756004658814,
+          5.350073913478715
+        ],
+        "anchor_position": [
+          413.7100827628644,
+          4.0
+        ],
+        "goal_position": [
+          433.7100827628644,
+          4.0
+        ],
+        "distance_to_goal": 4.8271239607974
+      }
+    ]
+  },
+  {
+    "controller": "ppo",
+    "model": "ppo_maneuver69_notrack_side10_seed7_1p5m.zip",
+    "side": "left",
+    "success": false,
+    "collision": true,
+    "completed_tasks": 2,
+    "time": 7.099999999999991,
+    "events": [
+      {
+        "task_index": 0,
+        "car_id": 1,
+        "slot": "back",
+        "requested_slot": "back",
+        "elapsed_time": 3.1000000000000014,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          267.9388549796363,
+          4.0
+        ],
+        "anchor_position": [
+          286.2100827628644,
+          4.0
+        ],
+        "goal_position": [
+          271.2100827628644,
+          4.0
+        ],
+        "distance_to_goal": 3.2712277832280847
+      },
+      {
+        "task_index": 1,
+        "car_id": 1,
+        "slot": "left",
+        "requested_slot": "left",
+        "elapsed_time": 6.8999999999999915,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          339.9562663274264,
+          0.0006817559640938418
+        ],
+        "anchor_position": [
+          343.2100827628644,
+          4.0
+        ],
+        "goal_position": [
+          343.2100827628644,
+          0.0
+        ],
+        "distance_to_goal": 3.253816506860421
+      }
+    ]
+  },
+  {
+    "controller": "ppo",
+    "model": "ppo_maneuver69_notrack_side10_seed7_1p5m.zip",
+    "side": "right",
+    "success": true,
+    "collision": false,
+    "completed_tasks": 3,
+    "time": 11.299999999999976,
+    "events": [
+      {
+        "task_index": 0,
+        "car_id": 1,
+        "slot": "back",
+        "requested_slot": "back",
+        "elapsed_time": 3.1000000000000014,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          267.9388549796363,
+          4.0
+        ],
+        "anchor_position": [
+          286.2100827628644,
+          4.0
+        ],
+        "goal_position": [
+          271.2100827628644,
+          4.0
+        ],
+        "distance_to_goal": 3.2712277832280847
+      },
+      {
+        "task_index": 1,
+        "car_id": 1,
+        "slot": "right",
+        "requested_slot": "right",
+        "elapsed_time": 6.8999999999999915,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          339.9562663274264,
+          7.999318244035906
+        ],
+        "anchor_position": [
+          343.2100827628644,
+          4.0
+        ],
+        "goal_position": [
+          343.2100827628644,
+          8.0
+        ],
+        "distance_to_goal": 3.253816506860421
+      },
+      {
+        "task_index": 2,
+        "car_id": 1,
+        "slot": "front",
+        "requested_slot": "front",
+        "elapsed_time": 11.299999999999976,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          425.1276072138833,
+          5.341897187930901
+        ],
+        "anchor_position": [
+          409.2100827628644,
+          4.0
+        ],
+        "goal_position": [
+          429.2100827628644,
+          4.0
+        ],
+        "distance_to_goal": 4.297359034454184
+      }
+    ]
+  },
+  {
+    "controller": "ppo",
+    "model": "ppo_maneuver69_timeout10_dropout005_scratch_seed7_2m_best.zip",
+    "side": "left",
+    "success": false,
+    "collision": true,
+    "completed_tasks": 2,
+    "time": 7.099999999999991,
+    "events": [
+      {
+        "task_index": 0,
+        "car_id": 1,
+        "slot": "back",
+        "requested_slot": "back",
+        "elapsed_time": 3.4000000000000017,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          272.08995740701107,
+          4.0
+        ],
+        "anchor_position": [
+          290.7100827628644,
+          4.0
+        ],
+        "goal_position": [
+          275.7100827628644,
+          4.0
+        ],
+        "distance_to_goal": 3.620125355853304
+      },
+      {
+        "task_index": 1,
+        "car_id": 1,
+        "slot": "left",
+        "requested_slot": "left",
+        "elapsed_time": 6.8999999999999915,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          339.2373732293662,
+          0.0014098089774194898
+        ],
+        "anchor_position": [
+          343.2100827628644,
+          4.0
+        ],
+        "goal_position": [
+          343.2100827628644,
+          0.0
+        ],
+        "distance_to_goal": 3.972709783650027
+      }
+    ]
+  },
+  {
+    "controller": "ppo",
+    "model": "ppo_maneuver69_timeout10_dropout005_scratch_seed7_2m_best.zip",
+    "side": "right",
+    "success": false,
+    "collision": false,
+    "completed_tasks": 1,
+    "time": 60.00000000000058,
+    "events": [
+      {
+        "task_index": 0,
+        "car_id": 1,
+        "slot": "back",
+        "requested_slot": "back",
+        "elapsed_time": 3.4000000000000017,
+        "hold_steps": 5,
+        "hold_required": 5,
+        "ego_position": [
+          272.08995740701107,
+          4.0
+        ],
+        "anchor_position": [
+          290.7100827628644,
+          4.0
+        ],
+        "goal_position": [
+          275.7100827628644,
+          4.0
+        ],
+        "distance_to_goal": 3.620125355853304
+      }
+    ]
+  },
+  {
+    "controller": "scripted",
+    "model": null,
+    "side": "left",
+    "success": false,
+    "collision": false,
+    "completed_tasks": 0,
+    "time": 60.00000000000058,
+    "events": []
+  },
+  {
+    "controller": "scripted",
+    "model": null,
+    "side": "right",
+    "success": false,
+    "collision": false,
+    "completed_tasks": 0,
+    "time": 60.00000000000058,
+    "events": []
+  }
+]

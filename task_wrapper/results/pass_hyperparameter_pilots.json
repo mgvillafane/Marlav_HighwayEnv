@@ -1,0 +1,148 @@
+{
+  "original": {
+    "train/approx_kl": {
+      "samples": 20,
+      "mean": 0.017000010550000003,
+      "std": 0.00517287640059405,
+      "max": 0.032777578
+    },
+    "train/clip_fraction": {
+      "samples": 20,
+      "mean": 0.18302000073716043,
+      "std": 0.04070694829930545,
+      "max": 0.2612000033259392
+    },
+    "train/value_loss": {
+      "samples": 20,
+      "mean": 22.346716310977936,
+      "std": 12.319285705394536,
+      "max": 50.49406547546387
+    },
+    "train/learning_rate": {
+      "samples": 20,
+      "mean": 0.0001,
+      "std": 0.0,
+      "max": 0.0001
+    },
+    "evaluation": {
+      "overall": {
+        "episodes": 20,
+        "success_rate": 0.0,
+        "collision_rate": 0.0,
+        "timeout_rate": 1.0,
+        "anchor_lost_rate": 0.0,
+        "route_violation_rate": 0.0,
+        "back_completion_rate": 1.0,
+        "side_completion_rate": 1.0,
+        "pass_completion_rate": 0.0,
+        "front_completion_rate": 0.0,
+        "average_reward": 99.43747927310044,
+        "average_completed_tasks": 2.0,
+        "average_success_seconds": null
+      },
+      "left": {
+        "episodes": 10,
+        "success_rate": 0.0,
+        "collision_rate": 0.0,
+        "timeout_rate": 1.0,
+        "anchor_lost_rate": 0.0,
+        "route_violation_rate": 0.0,
+        "back_completion_rate": 1.0,
+        "side_completion_rate": 1.0,
+        "pass_completion_rate": 0.0,
+        "front_completion_rate": 0.0,
+        "average_reward": 98.55379358251591,
+        "average_completed_tasks": 2.0,
+        "average_success_seconds": null
+      },
+      "right": {
+        "episodes": 10,
+        "success_rate": 0.0,
+        "collision_rate": 0.0,
+        "timeout_rate": 1.0,
+        "anchor_lost_rate": 0.0,
+        "route_violation_rate": 0.0,
+        "back_completion_rate": 1.0,
+        "side_completion_rate": 1.0,
+        "pass_completion_rate": 0.0,
+        "front_completion_rate": 0.0,
+        "average_reward": 100.32116496368498,
+        "average_completed_tasks": 2.0,
+        "average_success_seconds": null
+      }
+    }
+  },
+  "conservative": {
+    "train/approx_kl": {
+      "samples": 5,
+      "mean": 0.00101809314,
+      "std": 0.000357302136289749,
+      "max": 0.0012814519
+    },
+    "train/clip_fraction": {
+      "samples": 5,
+      "mean": 0.027366666740272196,
+      "std": 0.021979384223569952,
+      "max": 0.06299999986852829
+    },
+    "train/value_loss": {
+      "samples": 5,
+      "mean": 45.192868884404504,
+      "std": 4.19603542911585,
+      "max": 52.16483290990194
+    },
+    "train/learning_rate": {
+      "samples": 5,
+      "mean": 1.8e-05,
+      "std": 5.656854249492381e-06,
+      "max": 2.6000000000000002e-05
+    },
+    "evaluation": {
+      "overall": {
+        "episodes": 20,
+        "success_rate": 0.0,
+        "collision_rate": 0.0,
+        "timeout_rate": 1.0,
+        "anchor_lost_rate": 0.0,
+        "route_violation_rate": 0.0,
+        "back_completion_rate": 1.0,
+        "side_completion_rate": 1.0,
+        "pass_completion_rate": 0.0,
+        "front_completion_rate": 0.0,
+        "average_reward": 98.92026939528611,
+        "average_completed_tasks": 2.0,
+        "average_success_seconds": null
+      },
+      "left": {
+        "episodes": 10,
+        "success_rate": 0.0,
+        "collision_rate": 0.0,
+        "timeout_rate": 1.0,
+        "anchor_lost_rate": 0.0,
+        "route_violation_rate": 0.0,
+        "back_completion_rate": 1.0,
+        "side_completion_rate": 1.0,
+        "pass_completion_rate": 0.0,
+        "front_completion_rate": 0.0,
+        "average_reward": 97.87208152619061,
+        "average_completed_tasks": 2.0,
+        "average_success_seconds": null
+      },
+      "right": {
+        "episodes": 10,
+        "success_rate": 0.0,
+        "collision_rate": 0.0,
+        "timeout_rate": 1.0,
+        "anchor_lost_rate": 0.0,
+        "route_violation_rate": 0.0,
+        "back_completion_rate": 1.0,
+        "side_completion_rate": 1.0,
+        "pass_completion_rate": 0.0,
+        "front_completion_rate": 0.0,
+        "average_reward": 99.96845726438164,
+        "average_completed_tasks": 2.0,
+        "average_success_seconds": null
+      }
+    }
+  }
+}

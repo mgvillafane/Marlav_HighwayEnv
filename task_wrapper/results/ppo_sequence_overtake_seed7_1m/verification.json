@@ -1,0 +1,59 @@
+{
+  "training_steps": 1000000,
+  "lifetime_steps": 3000000,
+  "policy_inputs": 73,
+  "ppo_update_epochs": 5000,
+  "evaluation_episodes_checked": 800,
+  "independent_scenario_pairing_verified": true,
+  "model_hash_verified": true,
+  "counts": {
+    "evaluation_before": {
+      "success": 24,
+      "collision": 36,
+      "timeout": 40,
+      "anchor_lost": 0
+    },
+    "evaluation_250000": {
+      "success": 65,
+      "collision": 6,
+      "timeout": 29,
+      "anchor_lost": 0
+    },
+    "evaluation_500000": {
+      "success": 74,
+      "collision": 13,
+      "timeout": 13,
+      "anchor_lost": 0
+    },
+    "evaluation_750000": {
+      "success": 78,
+      "collision": 0,
+      "timeout": 22,
+      "anchor_lost": 0
+    },
+    "evaluation": {
+      "success": 55,
+      "collision": 1,
+      "timeout": 44,
+      "anchor_lost": 0
+    },
+    "holdout_before": {
+      "success": 17,
+      "collision": 27,
+      "timeout": 56,
+      "anchor_lost": 0
+    },
+    "holdout": {
+      "success": 61,
+      "collision": 0,
+      "timeout": 39,
+      "anchor_lost": 0
+    },
+    "holdout_best": {
+      "success": 78,
+      "collision": 0,
+      "timeout": 22,
+      "anchor_lost": 0
+    }
+  }
+}

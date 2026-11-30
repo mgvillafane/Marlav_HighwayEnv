@@ -1,0 +1,53 @@
+{
+  "first_seed": 10000,
+  "episodes": 20,
+  "balanced_explicit_sides": true,
+  "deterministic": true,
+  "summary": {
+    "overall": {
+      "episodes": 20,
+      "success_rate": 0.0,
+      "collision_rate": 0.1,
+      "timeout_rate": 0.2,
+      "anchor_lost_rate": 0.0,
+      "route_violation_rate": 0.7,
+      "back_completion_rate": 1.0,
+      "side_completion_rate": 1.0,
+      "pass_completion_rate": 0.0,
+      "front_completion_rate": 0.0,
+      "average_reward": 77.96263215296328,
+      "average_completed_tasks": 2.0,
+      "average_success_seconds": null
+    },
+    "left": {
+      "episodes": 10,
+      "success_rate": 0.0,
+      "collision_rate": 0.2,
+      "timeout_rate": 0.0,
+      "anchor_lost_rate": 0.0,
+      "route_violation_rate": 0.8,
+      "back_completion_rate": 1.0,
+      "side_completion_rate": 1.0,
+      "pass_completion_rate": 0.0,
+      "front_completion_rate": 0.0,
+      "average_reward": 72.5538090242086,
+      "average_completed_tasks": 2.0,
+      "average_success_seconds": null
+    },
+    "right": {
+      "episodes": 10,
+      "success_rate": 0.0,
+      "collision_rate": 0.0,
+      "timeout_rate": 0.4,
+      "anchor_lost_rate": 0.0,
+      "route_violation_rate": 0.6,
+      "back_completion_rate": 1.0,
+      "side_completion_rate": 1.0,
+      "pass_completion_rate": 0.0,
+      "front_completion_rate": 0.0,
+      "average_reward": 83.37145528171796,
+      "average_completed_tasks": 2.0,
+      "average_success_seconds": null
+    }
+  }
+}

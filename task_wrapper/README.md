@@ -1,4 +1,196 @@
-# Sequential goals relative to cars
+# Goals relative to cars
+
+## Mixed static and dynamic goals (December 3, 2026)
+
+The new run is `ppo_mixed_static20_dynamic80_seed7_4m`: **4M additional steps**
+fine-tuning the previous random-task run's best monitoring checkpoint (3.528M
+prior steps). [Configuration and status](results/ppo_mixed_static20_dynamic80_seed7_4m/run.json),
+[live TensorBoard](http://127.0.0.1:6026/live).
+
+Each task draw independently chooses a **static waypoint with probability 20%**,
+otherwise one of the six dynamic tasks uniformly (13.33% each overall). This
+ratio applies to draws, not timesteps or a fixed quota per episode. Keep six
+completions per episode and a 20-second deadline for each task, with one traffic
+car in the middle of a three-lane road. No car or simulator reset occurs between goals.
+
+A static waypoint is sampled 60-90 m ahead of ego, in a uniformly sampled road
+lane. Its world position stays fixed throughout that task. Driving through the
+5 m longitudinal / 1.8 m lateral box completes it in one decision; there is no
+speed matching, stopping, or hold. The moving traffic car remains an obstacle.
+Dynamic goals retain their existing holds and passing constraints. Progress
+potentials are rebased at every handoff, including static goals.
+
+[Sampling settings](mixed_tasks.json) and [implementation](mixed_goals.py) add
+a fifth `slot` one-hot entry for STATIC and a sixth `task_progress` entry.
+STATIC is appended to the task-token vocabulary; every old task ID is retained.
+The learned embedding remains eight-dimensional. PPO expands from **86 to 88
+features**, copies actor/critic columns by feature name, initializes new one-hot
+columns to zero, and retains all seven old embedding rows. Dynamic action
+probabilities and value predictions are verified before training; the new
+static embedding is trainable. Existing 86-feature archives still load normally.
+
+The previous run's late KL was about 0.00002 with zero clipping, and timeouts
+remained common. The new learning rate is **1e-4 -> 3e-5**, with **gamma 0.995**
+(about a 20-second discount horizon at 10 Hz, versus about 10 seconds before).
+Keep four environments, 4,000 transitions per update, batch 500, three epochs,
+clip 0.1, target KL 0.01, entropy 0.01, zero dropout and the existing reward weights.
+These are experiment choices; improved performance has not yet been established.
+
+Monitoring uses the same 100 seeds before training and roughly every 250k steps.
+After training, automatically evaluate the final model on 300 independent mixed
+episodes, 100 static-only episodes and 100 dynamic-only episodes. Tests report
+both all-six episode outcomes and per-drawn-task rates for static/dynamic goals;
+these independent sets do not select the best checkpoint.
+
+```powershell
+& ./task_wrapper/launch_mixed_training.ps1 -RunName ppo_mixed_repeat_seed7_4m
+```
+
+The launcher snapshots code/settings and checks native-action feasibility for
+72 dynamic -> static -> dynamic cases before starting. These are tested-state
+witnesses, not a guarantee for every possible state. The separate diagnostic
+controllers are never used to drive PPO training. Focused simulator, sampling,
+transfer, learning/reload and test-output checks are in `test_mixed_goals.py`.
+
+## Completed random-task scratch experiment
+
+The 4M-step run finished in 11,114 seconds (about 3.09 hours). Its final 100
+monitoring episodes achieved 13% all-six success, 21% collisions, 66% timeouts
+and 2.38 completed tasks per episode. The best monitoring checkpoint at 3.528M
+achieved 15% success and 19% collisions. Monitoring seeds select checkpoints
+and are not an independent test.
+
+On December 3, both checkpoints were evaluated on the same 300 new episode seeds
+(20000-20299). [Raw results and comparison](results/ppo_random6_scratch_seed7_4m/independent_20261203/comparison.json):
+
+| Checkpoint | All-six success | Collisions | Timeouts | Mean tasks / 6 |
+| --- | ---: | ---: | ---: | ---: |
+| Final, 4M | 14.7% (44/300) | 25.0% | 60.3% | 2.38 |
+| Monitoring-selected, 3.528M | 10.3% (31/300) | 21.7% | 68.0% | 2.15 |
+
+The final model's per-drawn-task success rates were FRONT 71.9%, BACK 37.5%,
+LEFT 92.7%, RIGHT 51.4%, PASS LEFT 86.5%, PASS RIGHT 98.2%. These conditional
+task-attempt rates are distinct from completing the entire six-task episode.
+BACK and RIGHT remain weaknesses. The last 100 stochastic training episodes
+had 39% success and 60% collisions; this is not the deterministic test result.
+The mixed run's source was chosen using monitoring results before this new test.
+
+### Original scratch-run configuration
+
+`ppo_random6_scratch_seed7_4m` trains a new PPO for **4,000,000 steps from random
+weights**, including a fresh actor, critic, task embeddings and optimizer.
+[Live TensorBoard](http://127.0.0.1:6025/live),
+[configuration/status](results/ppo_random6_scratch_seed7_4m/run.json).
+It uses six independent uniform task draws per episode, a 20-second deadline
+per task, and the 86-feature current-task embedding policy described below.
+The previous model's JSON supplies settings only; no checkpoint is loaded.
+
+Four environments collect 4,000 transitions per rollout. PPO uses batch size
+500, three epochs, gamma 0.99, clip 0.1, target KL 0.01, dropout zero, and a linear
+learning rate of 3e-5 to 1e-5 over the 4M-step run. Checkpoints are saved every
+100k steps; 100 fixed monitoring seeds are evaluated before training, roughly
+every 250k steps at rollout boundaries, and at the end. Launch logs, source and
+configuration snapshots, and the repeated 216-case reachability check are under
+`results/launches/ppo_random6_scratch_seed7_4m/`.
+
+To repeat with a new run name:
+
+```powershell
+& ./task_wrapper/launch_random_scratch_training.ps1 -RunName ppo_random6_scratch_repeat_seed7_4m
+```
+
+The previous final model's [PDF results](results/ppo_pass_simple_continue_seed7_2m/analysis_20261130/results_report.pdf)
+and [video index](results/ppo_pass_simple_continue_seed7_2m/analysis_20261130/videos.json)
+include independent evaluations: 600/600 successes on the original sequence,
+66/600 all-six successes on random tasks, 533 collisions and one task timeout.
+Those random-task results use frozen original weights without the newly trained
+embedding inputs; the scratch run above trains those inputs from the start.
+
+## Online random-task experiment
+
+The prepared experiment is now `ppo_random6_tasks_embeddings_seed7_2m`.
+The previous three plan templates and future-plan token inputs have been removed.
+At reset, draw one task uniformly from FRONT, BACK, LEFT, RIGHT, PASS LEFT,
+and PASS RIGHT. Draw again only after success, independently and with replacement.
+Complete **six tasks** to finish an episode successfully. Repeats are allowed;
+there is no required first task, route order, or preselected future task list.
+
+Each task gets **20 seconds of simulation time** (200 decisions at 10 Hz).
+Its timer resets when the next task is drawn. A task timeout immediately truncates
+the whole episode and applies the existing timeout penalty once. Collision,
+target loss or a PASS route violation also ends the episode. Success on the
+deadline counts. Holds remain 0.5 seconds for slot goals and 0.1 seconds for PASS;
+each completion keeps its +50 bonus. Only one task can complete per decision.
+The physical episode and both car identities continue across task changes.
+
+The [settings](sampled_tasks.json) define the six draws and the 20-second timeout.
+To make every task available after every other task in this simple scenario:
+
+- Keep the one constant-speed target in the center lane of the three-lane road.
+  Ego's initial lane and traffic speeds remain randomized.
+- Extend the uniformly spaced ego target-speed grid to 5-25 m/s. This allows
+  returning behind the slowest 12 m/s target within the time budget.
+- PASS includes approaching the selected adjacent lane. Its lane constraint
+  starts at first entry and resets with each newly drawn task.
+- Complete PASS with a 15-25 m lead in the selected lane. The bounded success
+  region ensures the following BACK task does not start arbitrarily far away.
+- Allow up to 120 seconds for six tasks, with a one-tick native safety margin.
+  The individual deadline, rather than the old 60-second episode cap, governs failure.
+
+The policy observes a learned 8-dimensional embedding of the **current** task,
+completed-task fraction and remaining task time. There are no future-task
+embeddings. Existing compatibility inputs encode the current goal category and
+side; they have no sequence-position meaning. The resulting extractor has
+86 features (76 inherited plus 10 added). New actor/critic input columns start at
+zero, preserving the source policy's initial predictions on the supplied inputs.
+
+[Simulator reachability checks](check_task_reachability.py) exercise all 36
+directed task pairs at both traffic-speed endpoints, from task centers and
+longitudinal goal boundaries, including high-speed PASS completions.
+The driver supplies test witnesses using ordinary simulator actions; it is never
+used during policy training. Positions are set only for initial test fixtures.
+[Saved verification](results/random6_reachability.json) includes action traces and
+the exact coverage. This checks physical feasibility, not learned-policy success.
+
+Launch the prepared experiment with:
+
+```powershell
+& ./task_wrapper/launch_continuation_training.ps1 -SampledTasks
+& ./task_wrapper/open_tensorboard.ps1 -RunName ppo_random6_tasks_embeddings_seed7_2m -Port 6025
+```
+
+The launcher reruns reachability checks before starting the 2M additional-step
+run from the final 1M checkpoint. Source snapshots, copied sampling settings,
+verification and launch logs are saved together. This separate 2M warm-start
+continuation was not launched; the completed 4M scratch run and the new mixed-goal
+training are described above.
+
+TensorBoard records per-task draw counts, completions, completion times,
+timeouts, six-task episode success, reward and PPO losses. Individual task draws
+and completions are retained in `task_events.jsonl`.
+Monitoring uses the same episode seeds 10000-10099 before, during and after
+training; next-task draws are online, so successful policies encounter longer
+prefixes of each seed's task stream.
+
+After training, the prepared independent comparison uses 600 episode seeds
+starting at 20000 and reports per-task attempts, success, timeouts, collisions and
+route violations as well as all-six episode success:
+
+```powershell
+.\task_wrapper\.venv\Scripts\python.exe -B -m task_wrapper.evaluate_task_experiment --control-model task_wrapper/models/ppo_pass_simple_continue_seed7_2m.zip
+```
+
+It evaluates the source policy, fixed continuation and random-task continuation
+on the same new task definitions and traffic conditions. The experiment changes
+task sampling, embeddings and reachability settings together; its results do not
+isolate the embedding's contribution.
+
+## Existing fixed-sequence continuation
+
+`ppo_pass_simple_continue_seed7_2m` continues the final scratch-trained 1M model
+for 2M additional decisions (3M lifetime) using its original passing sequence.
+[Live TensorBoard](http://127.0.0.1:6024/live).
+That separate run retains its launch-time source and environment settings.
 
 Fresh run (November 30, 2026): `ppo_pass_simple_scratch_seed7_1m_20261130`
 trains for **1,000,000 steps from random weights**, with zero previous training

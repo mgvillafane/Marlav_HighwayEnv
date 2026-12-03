@@ -59,3 +59,31 @@ class TaskSequenceViewer(SingleCarViewer):
         pygame.draw.rect(surface, (20, 27, 40), (0, surface.get_height() - 30, surface.get_width(), 30))
         caption = f"{seq.controller_label}  |  Continuous episode; goals advance only after completion"
         surface.blit(self.font.render(caption, True, gray), (14, surface.get_height() - 25))
+
+
+class RandomTaskViewer(SingleCarViewer):
+    """Display only drawn goals and the current task's individual deadline."""
+    def __init__(self, env, task, sampler, *, seed, model_label='Frozen PPO'):
+        self.sampler, self.seed = sampler, seed
+        self.model_label = model_label
+        super().__init__(env, task)
+
+    def _draw_hud(self):
+        sampler, base, surface = self.sampler, self.task, self.sim_surface
+        failed = self.env.vehicle.crashed or getattr(base, 'route_failed', False) or base.status == 'TASK TIMED OUT'
+        color = (255, 105, 105) if failed else (100, 240, 155)
+        slot = sampler.current_task.slot.upper().replace('_', ' ') if sampler.current_task else 'ALL SIX COMPLETE'
+        remaining = max(0, sampler.timeout - (self.env.time - sampler.task_started_at)) if sampler.current_task else 0
+        pygame.draw.rect(surface, (20, 27, 40), (0, 0, surface.get_width(), 100))
+        title = f'RANDOM TASK {min(sampler.task_index + 1, sampler.task_count)}/{sampler.task_count}: {slot}'
+        title += f'  |  {remaining:.1f}/{sampler.timeout:.0f} s remaining  |  {base.status}'
+        surface.blit(self.font.render(title, True, color), (14, 8))
+        detail = (f'Completed {len(sampler.history)}/{sampler.task_count}  |  '
+                  f'Ego {self.env.vehicle.speed:.1f} m/s  |  Target {base.anchor.speed:.1f} m/s  |  '
+                  f'Episode time {self.env.time:.1f} s')
+        surface.blit(self.font.render(detail, True, (220, 230, 245)), (14, 38))
+        drawn = '  >  '.join(draw['slot'].upper().replace('_', ' ') for draw in sampler.draws)
+        surface.blit(self.font.render('Drawn so far: ' + drawn, True, (175, 210, 235)), (14, 70))
+        pygame.draw.rect(surface, (20, 27, 40), (0, surface.get_height() - 30, surface.get_width(), 30))
+        caption = f'{self.model_label}  |  Frozen weights, deterministic actions  |  Seed {self.seed}'
+        surface.blit(self.font.render(caption, True, (175, 210, 235)), (14, surface.get_height() - 25))

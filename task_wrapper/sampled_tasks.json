@@ -1,7 +1,6 @@
 {
-  "plans": [
-    {"name": "overtake", "probability": 0.5, "tasks": ["back", "side", "pass", "front"]},
-    {"name": "side_return", "probability": 0.25, "tasks": ["back", "side", "back", "front"]},
-    {"name": "front_return", "probability": 0.25, "tasks": ["back", "front", "back", "front"]}
-  ]
+  "sampling": "uniform_with_replacement",
+  "tasks": ["front", "back", "left", "right", "pass_left", "pass_right"],
+  "tasks_per_episode": 6,
+  "task_timeout_seconds": 20.0
 }

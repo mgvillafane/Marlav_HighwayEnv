@@ -57,7 +57,12 @@ def initialize_policy(vec, params, configuration, *, seed, source_path=None, sou
         }
     original = PPO.load(source_path, device="cpu")
     transfer = transfer_sequence_weights(original, model)
-    probe = make_sequence_env(configuration)
+    probe_configuration = deepcopy(configuration)
+    distribution = probe_configuration['goal_config'].get('task_distribution', {})
+    if 'static_probability' in distribution:
+        # The old checkpoint has no static token. Verify transfer on its supported inputs.
+        distribution['static_probability'] = 0.0
+    probe = make_sequence_env(probe_configuration)
     try:
         obs, _ = probe.reset(seed=10000)
         original.policy.set_training_mode(False)
@@ -103,35 +108,68 @@ class SequenceMetrics(BaseCallback):
 
     def _on_training_start(self):
         fields = ["timesteps", "side", "reward", "length", "success", "collision", "timeout", "anchor_lost", "route_violation",
-                  "completed_tasks", "elapsed_seconds"]
+                  "completed_tasks", "elapsed_seconds", "task_timeout", "failed_task"]
         handle = (self.directory / "training_episodes.csv").open("w", newline="", encoding="utf-8")
         self.handles.append(handle)
         self.writer = csv.DictWriter(handle, fieldnames=fields)
         self.writer.writeheader()
         self.episode_count = {"left": 0, "right": 0}
+        self.task_counts = {}
+        self.task_samples = {}
+        self.task_file = (self.directory / 'task_events.jsonl').open('w', encoding='utf-8')
+        self.handles.append(self.task_file)
+        for info in self.training_env.reset_infos:
+            self._record_draw(info)
+
+    def _record_draw(self, info):
+        if not info.get('task_sampled'):
+            return
+        draw = info['sampled_tasks'][-1]
+        task = draw['slot']
+        self.task_samples[task] = self.task_samples.get(task, 0) + 1
+        self.logger.record(f'sampling/tasks/{task}', self.task_samples[task])
+        if 'goal_type' in draw:
+            self.logger.record('sampling/static_task_fraction',
+                               self.task_samples.get('static', 0) / sum(self.task_samples.values()))
+        self.task_file.write(json.dumps({'timesteps': self.num_timesteps, 'event': 'sampled', **draw}) + '\n')
 
     def _on_step(self):
-        for info in self.locals["infos"]:
+        for env_index, info in enumerate(self.locals["infos"]):
+            event = info.get('completed_task')
+            if event is not None and info.get('task_sampling'):
+                task = event['slot']
+                self.task_counts[task] = self.task_counts.get(task, 0) + 1
+                self.logger.record(f'tasks/{task}/completed', self.task_counts[task])
+                self.logger.record(f'tasks/{task}/last_seconds', event['task_seconds'])
+                self.task_file.write(json.dumps({'timesteps': self.num_timesteps, 'event': 'completed', **event}) + '\n')
+            self._record_draw(info)
+            if info.get('is_task_timeout'):
+                self.logger.record(f'tasks/{info["task_kind"]}/last_timeout_step', self.num_timesteps)
             if "episode" not in info:
                 continue
+            self._record_draw(self.training_env.reset_infos[env_index])
             side = info["planned_side"]
             row = {"timesteps": self.num_timesteps, "side": side, "reward": info["episode"]["r"],
                    "length": info["episode"]["l"], "success": int(info["is_success"]),
                    "collision": int(info["is_collision"]), "timeout": int(info["is_timeout"]),
                    "anchor_lost": int(info["is_anchor_lost"]), "completed_tasks": info["completed_tasks"],
                    "route_violation": int(info.get("is_route_violation", False)),
-                   "elapsed_seconds": info["elapsed_time"]}
+                   "elapsed_seconds": info["elapsed_time"], 'task_timeout': int(info.get('is_task_timeout', False)),
+                   'failed_task': info.get('task_kind') if not info['is_success'] else ''}
             self.writer.writerow(row)
             self.recent.append(row)
-            self.episode_count[side] += 1
-            for label, selected in [("overall", list(self.recent)),
-                                    ("left", [item for item in self.recent if item["side"] == "left"]),
-                                    ("right", [item for item in self.recent if item["side"] == "right"])]:
+            self.episode_count[side] = self.episode_count.get(side, 0) + 1
+            groups = [("overall", list(self.recent)),
+                      ("left", [item for item in self.recent if item["side"] == "left"]),
+                      ("right", [item for item in self.recent if item["side"] == "right"])]
+            for label, selected in groups:
                 if not selected:
                     continue
                 for key in ("success", "collision", "timeout", "route_violation", "reward", "completed_tasks"):
                     self.logger.record(f"episodes/{label}/{key}_mean_100", np.mean([item[key] for item in selected]))
                 stages = (("back", 1), ("side", 2), ("pass", 3), ("front", 4)) if info["task_count"] == 4 else (("back", 1), ("side", 2), ("front", 3))
+                if info.get('task_sampling'):
+                    stages = tuple((f'tasks_{i}', i) for i in range(1, info['task_count'] + 1))
                 for stage, n in stages:
                     self.logger.record(f"stages/{label}/{stage}_completion_mean_100",
                                        np.mean([item["completed_tasks"] >= n for item in selected]))
@@ -144,7 +182,7 @@ class SequenceMetrics(BaseCallback):
         if self.num_timesteps - self.last_report >= 10000:
             success = np.mean([row["success"] for row in self.recent]) if self.recent else 0
             print(f"{self.num_timesteps:,}/{self.metadata['requested_timesteps']:,} steps; "
-                  f"last 100 training sequences: {success:.1%} success", flush=True)
+                  f"last 100 training episodes: {success:.1%} success", flush=True)
             self.last_report = self.num_timesteps
             self._status("running")
         return True
@@ -205,10 +243,22 @@ def main():
     parser.add_argument("--eval-every", type=int, default=250000)
     parser.add_argument("--plan", choices=("visit", "pass"), default="visit")
     parser.add_argument("--hyperparameters", choices=("original", "conservative"), default="original")
-    parser.add_argument('--task-distribution', type=Path, help='JSON categorical task-plan distribution with learned embeddings.')
+    parser.add_argument('--learning-rate', type=float, help='Override the initial PPO learning rate.')
+    parser.add_argument('--final-learning-rate', type=float, help='Use a linear schedule ending at this rate.')
+    parser.add_argument('--gamma', type=float, help='Override the per-decision discount.')
+    parser.add_argument('--holdout-episodes', type=int, default=0, help='Independent final mixed-task test episodes.')
+    parser.add_argument('--goal-type-eval-episodes', type=int, default=0, help='Final static-only and dynamic-only test episodes.')
+    parser.add_argument('--task-distribution', type=Path, help='JSON settings for online random tasks, embeddings and per-task deadlines.')
     args = parser.parse_args()
     if args.config_from and not args.from_scratch:
         parser.error("--config-from requires --from-scratch; use --init-model to transfer learned weights.")
+    for rate in (args.learning_rate, args.final_learning_rate):
+        if rate is not None and (not np.isfinite(rate) or rate <= 0):
+            parser.error('Learning rates must be finite and positive.')
+    if args.gamma is not None and (not np.isfinite(args.gamma) or not 0 < args.gamma <= 1):
+        parser.error('gamma must be in (0, 1].')
+    if args.holdout_episodes < 0 or args.goal_type_eval_episodes < 0:
+        parser.error('Test episode counts must be nonnegative.')
     if (args.timesteps <= 0 or args.num_envs <= 0 or args.rollout_steps <= 0 or args.eval_episodes < 0
             or args.timesteps % (args.num_envs * args.rollout_steps)):
         parser.error("Positive training sizes are required and timesteps must be divisible by num-envs * rollout-steps.")
@@ -231,12 +281,16 @@ def main():
     else:
         configuration["goal_config"].pop("pass_task", None)
     if args.task_distribution:
-        if args.plan != 'pass':
-            parser.error('--task-distribution requires --plan pass.')
         from task_wrapper.task_distribution import validate_distribution
         settings = json.loads(args.task_distribution.read_text(encoding='utf-8-sig'))
         validate_distribution(settings)
         configuration['goal_config']['task_distribution'] = settings
+    random_tasks = bool(configuration['goal_config'].get('task_distribution'))
+    if random_tasks:
+        from task_wrapper.task_distribution import sampling_configuration
+        configuration = sampling_configuration(configuration)
+    if args.goal_type_eval_episodes and 'static_probability' not in configuration['goal_config'].get('task_distribution', {}):
+        parser.error('Goal-type tests require a mixed-goal distribution.')
     factories = [partial(training_env, configuration) for _ in range(args.num_envs)]
     vec = DummyVecEnv(factories) if args.num_envs == 1 else SubprocVecEnv(factories, start_method="spawn")
     vec.seed(args.seed)
@@ -247,21 +301,35 @@ def main():
         params.update(learning_rate=3e-5, batch_size=min(500, args.num_envs * args.rollout_steps),
                       n_epochs=3, clip_range=0.1, target_kl=0.01)
         params["policy_kwargs"]["dropout_rate"] = 0.0
+    if args.learning_rate is not None:
+        params['learning_rate'] = args.learning_rate
+    if args.gamma is not None:
+        params['gamma'] = args.gamma
     recorded_params = deepcopy(params)
-    if args.task_distribution:
+    if configuration['goal_config'].get('task_distribution'):
         from task_wrapper.task_distribution import TaskEmbeddingExtractor
-        recorded_params['policy_kwargs']['features_extractor_class'] = 'task_wrapper.task_distribution.TaskEmbeddingExtractor'
-        params['policy_kwargs']['features_extractor_class'] = TaskEmbeddingExtractor
-    if args.hyperparameters == "conservative":
-        recorded_params["learning_rate_schedule"] = {"initial": 3e-5, "final": 1e-5, "shape": "linear"}
-        params["learning_rate"] = linear_learning_rate(3e-5, 1e-5)
+        extractor = TaskEmbeddingExtractor
+        if 'static_probability' in configuration['goal_config']['task_distribution']:
+            from task_wrapper.mixed_goals import MixedTaskEmbeddingExtractor
+            extractor = MixedTaskEmbeddingExtractor
+        recorded_params['policy_kwargs']['features_extractor_class'] = f'{extractor.__module__}.{extractor.__name__}'
+        params['policy_kwargs']['features_extractor_class'] = extractor
+    final_rate = args.final_learning_rate
+    if final_rate is None and args.hyperparameters == 'conservative':
+        final_rate = 1e-5
+    if final_rate is not None:
+        initial_rate = params['learning_rate']
+        recorded_params['learning_rate_schedule'] = {'initial': initial_rate, 'final': final_rate, 'shape': 'linear'}
+        params['learning_rate'] = linear_learning_rate(initial_rate, final_rate)
+    logger = None
     try:
         model, initialization = initialize_policy(vec, params, configuration, seed=args.seed,
                                                  source_path=source_path, source_metadata=source_meta)
         directory.mkdir(parents=True)
         model_path.parent.mkdir(parents=True, exist_ok=True)
         metadata = {
-            "task": "sequential_overtake", "created_utc": datetime.now(timezone.utc).isoformat(),
+            "task": "random_relative_tasks" if random_tasks else "sequential_overtake",
+            "created_utc": datetime.now(timezone.utc).isoformat(),
             "seed": args.seed, "requested_timesteps": args.timesteps, "num_envs": args.num_envs,
             "initialization": initialization,
             "configuration_source": {"metadata": str(configuration_path),
@@ -278,6 +346,17 @@ def main():
             "monitoring_seeds": [10000, 10000 + args.eval_episodes - 1],
             "evaluation_every": args.eval_every, "status": "initial_evaluation",
         }
+        if random_tasks:
+            metadata.pop('sequence')
+            metadata['random_tasks'] = {**configuration['goal_config']['task_distribution'],
+                                        'total_inputs': model.policy.features_extractor.features_dim,
+                                        'embedding_dimension': 8, 'future_task_inputs': False}
+        if 'static_probability' in configuration['goal_config'].get('task_distribution', {}):
+            metadata['task'] = 'mixed_static_dynamic_tasks'
+            metadata['test_protocol'] = {'mixed_holdout_episodes': args.holdout_episodes,
+                'goal_type_episodes': args.goal_type_eval_episodes,
+                'first_seed': 30000, 'checkpoint': 'final', 'used_for_checkpoint_selection': False,
+                'status': 'pending'}
         (directory / "run.json").write_text(json.dumps(metadata, indent=2) + "\n")
         logger = configure(str(directory), ["csv", "tensorboard"])
         model.set_logger(logger)
@@ -291,9 +370,13 @@ def main():
         logger.record("progress/total_timesteps", 0)
         logger.record("progress/fraction_complete", 0)
         logger.record("setup/episode_duration", configuration["env_config"]["duration"])
+        if random_tasks:
+            logger.record('setup/tasks_per_episode', configuration['goal_config']['task_distribution']['tasks_per_episode'])
+            logger.record('setup/task_timeout_seconds', configuration['goal_config']['task_distribution']['task_timeout_seconds'])
         logger.dump(step=0)
         print(f"Run {args.run_name}: {args.timesteps:,} training decisions; {args.num_envs} envs; "
-              f"{model.policy.features_extractor.features_dim} inputs; {args.plan} plan; {args.hyperparameters} settings. "
+              f"{model.policy.features_extractor.features_dim} inputs; "
+              f"{'independent random tasks' if random_tasks else args.plan + ' plan'}; {args.hyperparameters} settings. "
               + ("Random actor and critic, fresh optimizer; no pretrained weights loaded." if args.from_scratch else
                  "Source actor/critic preserved, new input columns mapped, optimizer reset."), flush=True)
         if args.eval_episodes:
@@ -316,8 +399,23 @@ def main():
             result = evaluate(model, configuration, directory, episodes=args.eval_episodes, prefix="evaluation")
             callback.record_evaluation(result, model.num_timesteps)
             print("Final evaluation: " + json.dumps(result["summary"]), flush=True)
+        if args.holdout_episodes:
+            result = evaluate(model, configuration, directory, episodes=args.holdout_episodes,
+                              seed=30000, prefix='holdout_mixed', progress_every=50)
+            print('Independent final test: ' + json.dumps(result['summary']), flush=True)
+        if args.goal_type_eval_episodes:
+            for label, probability in (('static', 1.0), ('dynamic', 0.0)):
+                test_configuration = deepcopy(configuration)
+                test_configuration['goal_config']['task_distribution']['static_probability'] = probability
+                evaluate(model, test_configuration, directory, episodes=args.goal_type_eval_episodes,
+                         seed=31000, prefix=f'holdout_{label}', progress_every=50)
+        if 'test_protocol' in metadata:
+            metadata['test_protocol']['status'] = 'complete'
+            (directory / 'run.json').write_text(json.dumps(metadata, indent=2) + '\n')
         print(f"Completed: {model_path}", flush=True)
     finally:
+        if logger is not None:
+            logger.close()
         vec.close()
 
 

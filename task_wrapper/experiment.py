@@ -16,6 +16,9 @@ def sampling_goal_options(env, options):
 
 def make_sequence_env(configuration, **kwargs):
     if configuration['goal_config'].get('task_distribution'):
+        if 'static_probability' in configuration['goal_config']['task_distribution']:
+            from task_wrapper.mixed_goals import MixedGoalSampledTaskEnv
+            return MixedGoalSampledTaskEnv(configuration, **kwargs)
         from task_wrapper.task_distribution import SampledTaskEnv
         return SampledTaskEnv(configuration, **kwargs)
     if configuration["goal_config"].get("pass_task"):

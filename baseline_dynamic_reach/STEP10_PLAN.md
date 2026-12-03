@@ -33,7 +33,7 @@ The user's list from the team meeting, in the order it was given:
 - **Result:** all 500 test goals and 97% of chained goals are feasible, including FRONT then RIGHT of the same car and crossing the car.
 - **The chain drop is unchanged** on feasible goals only (0.45 / 0.39 / 0.65), so the failure is the policy's, not the sampler's.
 
-Nothing beyond 10a/10b/10c is built yet. The rest of this document is the plan only: what each item changes, why, what it costs, what it breaks, and what is still open. Bars and predictions are written here, before any run, as in Steps 8 and 9.
+Nothing beyond 10a/10b/10c is built yet, and nothing more will be in this folder: on 2026-12-03 the shared baseline moved to `task_wrapper/` ([`../SHARED_BASELINE.md`](../SHARED_BASELINE.md)). Items 10d (MetaDrive rewards) and 10f (progress conditioning) continue there as Track B. The rest of this document is the plan only: what each item changes, why, what it costs, what it breaks, and what is still open. Bars and predictions are written here, before any run, as in Steps 8 and 9.
 
 ## 0. Where this starts
 

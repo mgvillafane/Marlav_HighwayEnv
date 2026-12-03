@@ -1,0 +1,224 @@
+{
+  "first_seed": 10000,
+  "episodes": 2000,
+  "task_of": "O3_c1w0t4_n256",
+  "same_goal_share": 0.215,
+  "self_check_section3": {
+    "back": 61,
+    "front": 62,
+    "left": 40,
+    "right": 37
+  },
+  "anchor_first": {
+    "episodes": 2000,
+    "slots": {
+      "front": {
+        "count": 626,
+        "share": 0.313,
+        "ci95": [
+          0.2930520082418912,
+          0.3336649674525865
+        ]
+      },
+      "back": {
+        "count": 607,
+        "share": 0.3035,
+        "ci95": [
+          0.28374259389290285,
+          0.3240108057004922
+        ]
+      },
+      "left": {
+        "count": 386,
+        "share": 0.193,
+        "ci95": [
+          0.17629898733295726,
+          0.21087807971626552
+        ]
+      },
+      "right": {
+        "count": 381,
+        "share": 0.1905,
+        "ci95": [
+          0.17388927363928394,
+          0.20829737864649603
+        ]
+      }
+    },
+    "chi2_uniform": 108.964,
+    "chi2_p": 1.8335038110204324e-23,
+    "slot_by_anchor_lane": {
+      "front": [
+        221,
+        176,
+        229
+      ],
+      "back": [
+        213,
+        169,
+        225
+      ],
+      "left": [
+        0,
+        167,
+        219
+      ],
+      "right": [
+        218,
+        163,
+        0
+      ]
+    },
+    "legal_pairs_filled": 10,
+    "redraw_share": 0.0,
+    "redraws_by_slot": {
+      "front": 0,
+      "back": 0,
+      "left": 0,
+      "right": 0
+    },
+    "max_goal_resets": 1,
+    "median_distance": {
+      "front": 103.16436958093952,
+      "back": 53.73799356503422,
+      "left": 68.88742010639083,
+      "right": 68.81789200591737
+    },
+    "lane_changes": {
+      "front": [
+        368,
+        161,
+        97
+      ],
+      "back": [
+        341,
+        157,
+        109
+      ],
+      "left": [
+        88,
+        263,
+        35
+      ],
+      "right": [
+        84,
+        269,
+        28
+      ]
+    },
+    "lead_car_anchor_share": 0.339,
+    "lead_car_anchor_by_slot": {
+      "front": 217,
+      "back": 204,
+      "left": 131,
+      "right": 126
+    },
+    "blocked_share_of_blr": 0.2954876273653566
+  },
+  "slot_first": {
+    "episodes": 2000,
+    "slots": {
+      "front": {
+        "count": 503,
+        "share": 0.2515,
+        "ci95": [
+          0.23297357628343118,
+          0.2709791962303534
+        ]
+      },
+      "back": {
+        "count": 513,
+        "share": 0.2565,
+        "ci95": [
+          0.23784054465374738,
+          0.2760930573869229
+        ]
+      },
+      "left": {
+        "count": 514,
+        "share": 0.257,
+        "ci95": [
+          0.23832742275005267,
+          0.2766042622433062
+        ]
+      },
+      "right": {
+        "count": 470,
+        "share": 0.235,
+        "ci95": [
+          0.21693666157647712,
+          0.25407937349858484
+        ]
+      }
+    },
+    "chi2_uniform": 2.548,
+    "chi2_p": 0.46667882855038695,
+    "slot_by_anchor_lane": {
+      "front": [
+        174,
+        169,
+        160
+      ],
+      "back": [
+        159,
+        174,
+        180
+      ],
+      "left": [
+        0,
+        242,
+        272
+      ],
+      "right": [
+        240,
+        230,
+        0
+      ]
+    },
+    "legal_pairs_filled": 10,
+    "redraw_share": 0.017,
+    "redraws_by_slot": {
+      "front": 0,
+      "back": 0,
+      "left": 9,
+      "right": 25
+    },
+    "max_goal_resets": 3,
+    "median_distance": {
+      "front": 103.59038377090651,
+      "back": 53.75323121138001,
+      "left": 68.35517696799381,
+      "right": 68.60531280311102
+    },
+    "lane_changes": {
+      "front": [
+        278,
+        149,
+        76
+      ],
+      "back": [
+        292,
+        142,
+        79
+      ],
+      "left": [
+        112,
+        360,
+        42
+      ],
+      "right": [
+        117,
+        322,
+        31
+      ]
+    },
+    "lead_car_anchor_share": 0.35,
+    "lead_car_anchor_by_slot": {
+      "front": 183,
+      "back": 169,
+      "left": 191,
+      "right": 157
+    },
+    "blocked_share_of_blr": 0.3092852371409486
+  }
+}

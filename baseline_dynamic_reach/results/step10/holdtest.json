@@ -1,0 +1,619 @@
+{
+  "first_seed": 80000,
+  "episodes": 500,
+  "seeds": [
+    7,
+    10,
+    13,
+    16,
+    19,
+    22,
+    25,
+    28
+  ],
+  "environment": {
+    "env_config": {
+      "lanes_count": 3,
+      "vehicles_count": 8,
+      "controlled_vehicles": 1,
+      "vehicles_density": 0.7,
+      "traffic_speed_range": [
+        12.0,
+        17.0
+      ],
+      "lead_vehicle_gap": 35.0,
+      "ego_spacing": 2.0,
+      "duration": 25.0,
+      "simulation_frequency": 10,
+      "policy_frequency": 10,
+      "offroad_terminal": false,
+      "action": {
+        "type": "DiscreteMetaAction",
+        "target_speeds": [
+          10.0,
+          12.5,
+          15.0,
+          17.5,
+          20.0,
+          22.5,
+          25.0
+        ]
+      },
+      "observation": {
+        "type": "Kinematics",
+        "vehicles_count": 7,
+        "features": [
+          "presence",
+          "x",
+          "y",
+          "vx",
+          "vy"
+        ],
+        "absolute": false,
+        "normalize": true,
+        "clip": true,
+        "see_behind": true,
+        "include_obstacles": false,
+        "order": "sorted",
+        "features_range": {
+          "x": [
+            -200,
+            200
+          ],
+          "y": [
+            -12,
+            12
+          ],
+          "vx": [
+            -30,
+            30
+          ],
+          "vy": [
+            -10,
+            10
+          ]
+        }
+      },
+      "screen_width": 1200,
+      "screen_height": 360,
+      "scaling": 5.0,
+      "centering_position": [
+        0.18,
+        0.55
+      ],
+      "real_time_rendering": false
+    },
+    "goal_config": {
+      "distance_range": [
+        30.0,
+        120.0
+      ],
+      "slot_offsets": {
+        "front": 35.0,
+        "back": 15.0
+      },
+      "radius": 3.0,
+      "lateral_tolerance": 1.5,
+      "hold_seconds": 1.0,
+      "initial_speed": 20.0,
+      "position_scale": [
+        200.0,
+        12.0
+      ],
+      "slot_error_features": true,
+      "slot_error_scale": [
+        10.0,
+        4.0,
+        10.0
+      ],
+      "shaping_range": 30.0,
+      "pass_margin": 10.0,
+      "goal_sampling": "slot_first"
+    },
+    "reward_weights": {
+      "goal": 50.0,
+      "collision": 50.0,
+      "progress": 0.0,
+      "time": 0.2,
+      "hold": 0.0,
+      "potential_progress": {
+        "weight": 0.0,
+        "gamma": 0.99
+      }
+    },
+    "reward_scale": 0.02,
+    "scenario": null
+  },
+  "policies": {
+    "scratch": {
+      "episodes": 4000,
+      "successes": 3422,
+      "success_rate": 0.8555,
+      "success_ci95": [
+        0.8442629333935452,
+        0.8660549024167259
+      ],
+      "crash_rate": 0.13675,
+      "timeout_rate": 0.00775,
+      "by_slot": {
+        "front": [
+          754,
+          1064
+        ],
+        "back": [
+          976,
+          1064
+        ],
+        "left": [
+          878,
+          960
+        ],
+        "right": [
+          814,
+          912
+        ]
+      },
+      "entered_share": 0.86875,
+      "entry_relative_speed_median": 5.268570159395656,
+      "entry_relative_speed_share_above_5": 0.5979856115107913,
+      "longest_stay_median_entered": 10,
+      "failure_modes": {
+        "crash before reaching": 525,
+        "left the box (overshoot)": 31,
+        "crash in box": 17,
+        "crash after leaving": 5
+      },
+      "first_exits": {
+        "overshoot": 170,
+        "fell_back": 0,
+        "sideways": 29
+      },
+      "held_on_arrival": 0.81475,
+      "crash_by_slot": {
+        "front": [
+          308,
+          1064
+        ],
+        "back": [
+          87,
+          1064
+        ],
+        "left": [
+          67,
+          960
+        ],
+        "right": [
+          85,
+          912
+        ]
+      }
+    },
+    "finetune": {
+      "episodes": 4000,
+      "successes": 3572,
+      "success_rate": 0.893,
+      "success_ci95": [
+        0.8830407708437359,
+        0.9022051067186733
+      ],
+      "crash_rate": 0.10475,
+      "timeout_rate": 0.00225,
+      "by_slot": {
+        "front": [
+          830,
+          1064
+        ],
+        "back": [
+          1002,
+          1064
+        ],
+        "left": [
+          881,
+          960
+        ],
+        "right": [
+          859,
+          912
+        ]
+      },
+      "entered_share": 0.89975,
+      "entry_relative_speed_median": 4.554720753337239,
+      "entry_relative_speed_share_above_5": 0.3801055848846902,
+      "longest_stay_median_entered": 10,
+      "failure_modes": {
+        "crash before reaching": 401,
+        "crash in box": 16,
+        "left the box (overshoot)": 9,
+        "crash after leaving": 2
+      },
+      "first_exits": {
+        "overshoot": 55,
+        "fell_back": 2,
+        "sideways": 18
+      },
+      "held_on_arrival": 0.877,
+      "crash_by_slot": {
+        "front": [
+          232,
+          1064
+        ],
+        "back": [
+          62,
+          1064
+        ],
+        "left": [
+          75,
+          960
+        ],
+        "right": [
+          50,
+          912
+        ]
+      }
+    },
+    "zero_shot": {
+      "episodes": 4000,
+      "successes": 879,
+      "success_rate": 0.21975,
+      "success_ci95": [
+        0.2071900731419187,
+        0.23284769483043452
+      ],
+      "crash_rate": 0.49725,
+      "timeout_rate": 0.283,
+      "by_slot": {
+        "front": [
+          136,
+          1064
+        ],
+        "back": [
+          239,
+          1064
+        ],
+        "left": [
+          272,
+          960
+        ],
+        "right": [
+          232,
+          912
+        ]
+      },
+      "entered_share": 0.90925,
+      "entry_relative_speed_median": 12.01079022663903,
+      "entry_relative_speed_share_above_5": 0.9989001924663184,
+      "longest_stay_median_entered": 5,
+      "failure_modes": {
+        "crash after leaving": 1553,
+        "left the box (overshoot)": 1093,
+        "crash before reaching": 354,
+        "crash in box": 82,
+        "left the box (sideways)": 30,
+        "never reached": 9
+      },
+      "first_exits": {
+        "overshoot": 3495,
+        "fell_back": 0,
+        "sideways": 70
+      },
+      "held_on_arrival": 0.0055,
+      "crash_by_slot": {
+        "front": [
+          577,
+          1064
+        ],
+        "back": [
+          685,
+          1064
+        ],
+        "left": [
+          423,
+          960
+        ],
+        "right": [
+          304,
+          912
+        ]
+      }
+    },
+    "scripted": {
+      "episodes": 500,
+      "successes": 357,
+      "success_rate": 0.714,
+      "success_ci95": [
+        0.6728768351633478,
+        0.7518599470680205
+      ],
+      "crash_rate": 0.024,
+      "timeout_rate": 0.262,
+      "by_slot": {
+        "front": [
+          81,
+          133
+        ],
+        "back": [
+          115,
+          133
+        ],
+        "left": [
+          80,
+          120
+        ],
+        "right": [
+          81,
+          114
+        ]
+      },
+      "entered_share": 0.716,
+      "entry_relative_speed_median": 3.8503413408461027,
+      "entry_relative_speed_share_above_5": 0.17039106145251395,
+      "longest_stay_median_entered": 10.0,
+      "failure_modes": {
+        "never reached": 130,
+        "crash before reaching": 12,
+        "left the box (fell_back)": 1
+      },
+      "first_exits": {
+        "overshoot": 0,
+        "fell_back": 1,
+        "sideways": 0
+      },
+      "held_on_arrival": 0.714,
+      "crash_by_slot": {
+        "front": [
+          7,
+          133
+        ],
+        "back": [
+          2,
+          133
+        ],
+        "left": [
+          3,
+          120
+        ],
+        "right": [
+          0,
+          114
+        ]
+      }
+    }
+  },
+  "per_seed_success": {
+    "scratch": [
+      0.844,
+      0.888,
+      0.806,
+      0.952,
+      0.884,
+      0.882,
+      0.816,
+      0.772
+    ],
+    "finetune": [
+      0.928,
+      0.88,
+      0.906,
+      0.72,
+      0.894,
+      0.958,
+      0.92,
+      0.938
+    ],
+    "zero_shot": [
+      0.244,
+      0.058,
+      0.176,
+      0.394,
+      0.0,
+      0.386,
+      0.012,
+      0.488
+    ]
+  },
+  "finetune_vs_scratch": {
+    "n": 8,
+    "mean": 0.037500000000000006,
+    "ci95": [
+      -0.06437407077153648,
+      0.1393740707715365
+    ],
+    "p": 0.4129213761922954,
+    "ahead": 6,
+    "verdict": "inconclusive"
+  },
+  "finetune_vs_zero_shot": {
+    "n": 8,
+    "mean": 0.67325,
+    "ci95": [
+      0.4973232780689808,
+      0.8491767219310192
+    ],
+    "p": 4.1172515342619115e-05,
+    "ahead": 8
+  },
+  "scratch_vs_zero_shot": {
+    "n": 8,
+    "mean": 0.63575,
+    "ci95": [
+      0.4690591142421535,
+      0.8024408857578466
+    ],
+    "p": 4.208950879003379e-05,
+    "ahead": 8
+  },
+  "training_curves": [
+    {
+      "transitions": 200000,
+      "scratch": 0.8716308275384755,
+      "finetune": 0.527299502209157,
+      "finetune_minus_scratch": {
+        "n": 8,
+        "mean": -0.34433132532931854,
+        "ci95": [
+          -0.42852484825049475,
+          -0.2601378024081423
+        ],
+        "p": 2.6666127515207573e-05,
+        "ahead": 0
+      }
+    },
+    {
+      "transitions": 400000,
+      "scratch": 0.8742126268996191,
+      "finetune": 0.8349565143869584,
+      "finetune_minus_scratch": {
+        "n": 8,
+        "mean": -0.03925611251266069,
+        "ci95": [
+          -0.0845509163510019,
+          0.006038691325680516
+        ],
+        "p": 0.07960400798165991,
+        "ahead": 3
+      }
+    },
+    {
+      "transitions": 600000,
+      "scratch": 0.8798148195412223,
+      "finetune": 0.8670084633211077,
+      "finetune_minus_scratch": {
+        "n": 8,
+        "mean": -0.012806356220114543,
+        "ci95": [
+          -0.035875225907051694,
+          0.01026251346682261
+        ],
+        "p": 0.23068580729152977,
+        "ahead": 3
+      }
+    },
+    {
+      "transitions": 800000,
+      "scratch": 0.8875871031256476,
+      "finetune": 0.8883119243899502,
+      "finetune_minus_scratch": {
+        "n": 8,
+        "mean": 0.000724821264302622,
+        "ci95": [
+          -0.0098666828004804,
+          0.011316325329085644
+        ],
+        "p": 0.8760184523291296,
+        "ahead": 3
+      }
+    },
+    {
+      "transitions": 1000000,
+      "scratch": 0.8813149945578503,
+      "finetune": 0.8834389236187696,
+      "finetune_minus_scratch": {
+        "n": 8,
+        "mean": 0.0021239290609193356,
+        "ci95": [
+          -0.010050539706914295,
+          0.014298397828752966
+        ],
+        "p": 0.6922948274890484,
+        "ahead": 5
+      }
+    },
+    {
+      "transitions": 1200000,
+      "scratch": 0.8807725024258425,
+      "finetune": 0.8892874569851019,
+      "finetune_minus_scratch": {
+        "n": 8,
+        "mean": 0.00851495455925945,
+        "ci95": [
+          -0.0019086455946390433,
+          0.018938554713157942
+        ],
+        "p": 0.09469309792209915,
+        "ahead": 6
+      }
+    },
+    {
+      "transitions": 1400000,
+      "scratch": 0.8751426546016309,
+      "finetune": 0.8921984182968183,
+      "finetune_minus_scratch": {
+        "n": 8,
+        "mean": 0.01705576369518745,
+        "ci95": [
+          0.00726167745069637,
+          0.02684984993967853
+        ],
+        "p": 0.004471674886414185,
+        "ahead": 7
+      }
+    },
+    {
+      "transitions": 1600000,
+      "scratch": 0.882910431441188,
+      "finetune": 0.8885385976494801,
+      "finetune_minus_scratch": {
+        "n": 8,
+        "mean": 0.0056281662082921236,
+        "ci95": [
+          -0.007121312738715,
+          0.018377645155299247
+        ],
+        "p": 0.3312587251506547,
+        "ahead": 5
+      }
+    },
+    {
+      "transitions": 1800000,
+      "scratch": 0.8880249763708228,
+      "finetune": 0.8954029024300727,
+      "finetune_minus_scratch": {
+        "n": 8,
+        "mean": 0.007377926059249931,
+        "ci95": [
+          -0.0005251383270537726,
+          0.015280990445553635
+        ],
+        "p": 0.06302928750577284,
+        "ahead": 7
+      }
+    },
+    {
+      "transitions": 2000000,
+      "scratch": 0.8897290144378495,
+      "finetune": 0.8958591276137954,
+      "finetune_minus_scratch": {
+        "n": 8,
+        "mean": 0.006130113175945959,
+        "ci95": [
+          -0.007212223164049554,
+          0.019472449515941473
+        ],
+        "p": 0.3132813876325853,
+        "ahead": 5
+      }
+    }
+  ],
+  "scratch_earlier_rounds_last_window": {
+    "E1_n256_h10": 0.8030647576165272,
+    "O2_c1w0t4_n256_h10": 0.9175444942082666
+  },
+  "reach_by_slot": {
+    "front": [
+      772,
+      1000
+    ],
+    "back": [
+      948,
+      992
+    ],
+    "left": [
+      855,
+      912
+    ],
+    "right": [
+      1013,
+      1096
+    ]
+  }
+}

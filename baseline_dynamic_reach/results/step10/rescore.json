@@ -1,0 +1,740 @@
+{
+  "recipe": "O3_c1w0t4_n256",
+  "seeds": [
+    7,
+    10,
+    13,
+    16,
+    19,
+    22,
+    25,
+    28
+  ],
+  "first_seed": 60000,
+  "episodes": 500,
+  "control_reproduces_8f": true,
+  "conditions": {
+    "control": {
+      "ppo": {
+        "episodes": 4000,
+        "successes": 3580,
+        "success_rate": 0.895,
+        "success_ci95": [
+          0.8851180040316688,
+          0.9041240357575211
+        ],
+        "crash_rate": 0.1035,
+        "timeout_rate": 0.0015,
+        "by_slot": {
+          "front": [
+            931,
+            1224
+          ],
+          "back": [
+            1167,
+            1200
+          ],
+          "left": [
+            648,
+            696
+          ],
+          "right": [
+            834,
+            880
+          ]
+        },
+        "entered_share": 0.895,
+        "entry_relative_speed_median": 12.160527259831177,
+        "entry_relative_speed_share_above_5": 0.9986033519553073,
+        "longest_stay_median_entered": 1.0,
+        "failure_modes": {
+          "crash before reaching": 414,
+          "never reached": 6
+        },
+        "first_exits": {
+          "overshoot": 0,
+          "fell_back": 0,
+          "sideways": 0
+        }
+      },
+      "per_seed_success": [
+        0.91,
+        0.916,
+        0.922,
+        0.922,
+        0.882,
+        0.908,
+        0.862,
+        0.838
+      ],
+      "scripted": {
+        "episodes": 500,
+        "successes": 391,
+        "success_rate": 0.782,
+        "success_ci95": [
+          0.7437335980983019,
+          0.8159662738140624
+        ],
+        "crash_rate": 0.024,
+        "timeout_rate": 0.194,
+        "by_slot": {
+          "front": [
+            96,
+            153
+          ],
+          "back": [
+            141,
+            150
+          ],
+          "left": [
+            70,
+            87
+          ],
+          "right": [
+            84,
+            110
+          ]
+        },
+        "entered_share": 0.782,
+        "entry_relative_speed_median": 3.811648121053139,
+        "entry_relative_speed_share_above_5": 0.17647058823529413,
+        "longest_stay_median_entered": 1,
+        "failure_modes": {
+          "never reached": 97,
+          "crash before reaching": 12
+        },
+        "first_exits": {
+          "overshoot": 0,
+          "fell_back": 0,
+          "sideways": 0
+        }
+      }
+    },
+    "slot_first": {
+      "ppo": {
+        "episodes": 4000,
+        "successes": 3588,
+        "success_rate": 0.897,
+        "success_ci95": [
+          0.8871963089367355,
+          0.9060418930792352
+        ],
+        "crash_rate": 0.102,
+        "timeout_rate": 0.001,
+        "by_slot": {
+          "front": [
+            772,
+            1000
+          ],
+          "back": [
+            948,
+            992
+          ],
+          "left": [
+            855,
+            912
+          ],
+          "right": [
+            1013,
+            1096
+          ]
+        },
+        "entered_share": 0.897,
+        "entry_relative_speed_median": 12.163041576678888,
+        "entry_relative_speed_share_above_5": 0.9986064659977704,
+        "longest_stay_median_entered": 1.0,
+        "failure_modes": {
+          "crash before reaching": 408,
+          "never reached": 4
+        },
+        "first_exits": {
+          "overshoot": 0,
+          "fell_back": 0,
+          "sideways": 0
+        }
+      },
+      "per_seed_success": [
+        0.9,
+        0.926,
+        0.926,
+        0.922,
+        0.884,
+        0.914,
+        0.86,
+        0.844
+      ],
+      "scripted": {
+        "episodes": 500,
+        "successes": 369,
+        "success_rate": 0.738,
+        "success_ci95": [
+          0.6977470830275749,
+          0.7746237308559096
+        ],
+        "crash_rate": 0.026,
+        "timeout_rate": 0.236,
+        "by_slot": {
+          "front": [
+            77,
+            125
+          ],
+          "back": [
+            108,
+            124
+          ],
+          "left": [
+            85,
+            114
+          ],
+          "right": [
+            99,
+            137
+          ]
+        },
+        "entered_share": 0.738,
+        "entry_relative_speed_median": 3.8619078834356415,
+        "entry_relative_speed_share_above_5": 0.16802168021680217,
+        "longest_stay_median_entered": 1,
+        "failure_modes": {
+          "never reached": 118,
+          "crash before reaching": 13
+        },
+        "first_exits": {
+          "overshoot": 0,
+          "fell_back": 0,
+          "sideways": 0
+        }
+      },
+      "paired_vs_control": {
+        "n": 8,
+        "mean": 0.0020000000000000018,
+        "ci95": [
+          -0.003134168163118879,
+          0.007134168163118883
+        ],
+        "p": 0.38762508821688146,
+        "ahead": 5
+      }
+    },
+    "hold05": {
+      "ppo": {
+        "episodes": 4000,
+        "successes": 2872,
+        "success_rate": 0.718,
+        "success_ci95": [
+          0.7038514012730819,
+          0.7317302814460154
+        ],
+        "crash_rate": 0.2015,
+        "timeout_rate": 0.0805,
+        "by_slot": {
+          "front": [
+            683,
+            1224
+          ],
+          "back": [
+            1009,
+            1200
+          ],
+          "left": [
+            515,
+            696
+          ],
+          "right": [
+            665,
+            880
+          ]
+        },
+        "entered_share": 0.895,
+        "entry_relative_speed_median": 12.160527259831177,
+        "entry_relative_speed_share_above_5": 0.9986033519553073,
+        "longest_stay_median_entered": 5.0,
+        "failure_modes": {
+          "crash before reaching": 414,
+          "crash after leaving": 335,
+          "left the box (overshoot)": 300,
+          "crash in box": 57,
+          "left the box (sideways)": 16,
+          "never reached": 6
+        },
+        "first_exits": {
+          "overshoot": 776,
+          "fell_back": 0,
+          "sideways": 44
+        }
+      },
+      "per_seed_success": [
+        0.704,
+        0.74,
+        0.756,
+        0.76,
+        0.65,
+        0.732,
+        0.646,
+        0.756
+      ],
+      "scripted": {
+        "episodes": 500,
+        "successes": 389,
+        "success_rate": 0.778,
+        "success_ci95": [
+          0.739530217766317,
+          0.8122306488706945
+        ],
+        "crash_rate": 0.026,
+        "timeout_rate": 0.196,
+        "by_slot": {
+          "front": [
+            94,
+            153
+          ],
+          "back": [
+            141,
+            150
+          ],
+          "left": [
+            70,
+            87
+          ],
+          "right": [
+            84,
+            110
+          ]
+        },
+        "entered_share": 0.782,
+        "entry_relative_speed_median": 3.811648121053139,
+        "entry_relative_speed_share_above_5": 0.17647058823529413,
+        "longest_stay_median_entered": 5,
+        "failure_modes": {
+          "never reached": 97,
+          "crash before reaching": 12,
+          "left the box (still inside)": 1,
+          "crash in box": 1
+        },
+        "first_exits": {
+          "overshoot": 0,
+          "fell_back": 0,
+          "sideways": 0
+        }
+      },
+      "paired_vs_control": {
+        "n": 8,
+        "mean": -0.17700000000000002,
+        "ci95": [
+          -0.21538939824911163,
+          -0.1386106017508884
+        ],
+        "p": 1.2071086792789164e-05,
+        "ahead": 0
+      }
+    },
+    "hold10": {
+      "ppo": {
+        "episodes": 4000,
+        "successes": 733,
+        "success_rate": 0.18325,
+        "success_ci95": [
+          0.17156675650057998,
+          0.19554105083302534
+        ],
+        "crash_rate": 0.543,
+        "timeout_rate": 0.27375,
+        "by_slot": {
+          "front": [
+            121,
+            1224
+          ],
+          "back": [
+            199,
+            1200
+          ],
+          "left": [
+            189,
+            696
+          ],
+          "right": [
+            224,
+            880
+          ]
+        },
+        "entered_share": 0.895,
+        "entry_relative_speed_median": 12.160527259831177,
+        "entry_relative_speed_share_above_5": 0.9986033519553073,
+        "longest_stay_median_entered": 5.0,
+        "failure_modes": {
+          "crash after leaving": 1651,
+          "left the box (overshoot)": 1071,
+          "crash before reaching": 414,
+          "crash in box": 107,
+          "left the box (sideways)": 18,
+          "never reached": 6
+        },
+        "first_exits": {
+          "overshoot": 3427,
+          "fell_back": 0,
+          "sideways": 57
+        }
+      },
+      "per_seed_success": [
+        0.226,
+        0.032,
+        0.14,
+        0.288,
+        0.006,
+        0.322,
+        0.014,
+        0.438
+      ],
+      "scripted": {
+        "episodes": 500,
+        "successes": 386,
+        "success_rate": 0.772,
+        "success_ci95": [
+          0.7332341275833166,
+          0.8066182311406659
+        ],
+        "crash_rate": 0.028,
+        "timeout_rate": 0.2,
+        "by_slot": {
+          "front": [
+            93,
+            153
+          ],
+          "back": [
+            141,
+            150
+          ],
+          "left": [
+            70,
+            87
+          ],
+          "right": [
+            82,
+            110
+          ]
+        },
+        "entered_share": 0.782,
+        "entry_relative_speed_median": 3.811648121053139,
+        "entry_relative_speed_share_above_5": 0.17647058823529413,
+        "longest_stay_median_entered": 10,
+        "failure_modes": {
+          "never reached": 97,
+          "crash before reaching": 12,
+          "left the box (still inside)": 2,
+          "crash in box": 2,
+          "left the box (fell_back)": 1
+        },
+        "first_exits": {
+          "overshoot": 0,
+          "fell_back": 1,
+          "sideways": 0
+        }
+      },
+      "paired_vs_control": {
+        "n": 8,
+        "mean": -0.71175,
+        "ci95": [
+          -0.8530504323619394,
+          -0.5704495676380605
+        ],
+        "p": 6.684160034525688e-06,
+        "ahead": 0
+      }
+    },
+    "hold20": {
+      "ppo": {
+        "episodes": 4000,
+        "successes": 468,
+        "success_rate": 0.117,
+        "success_ci95": [
+          0.10740473226639026,
+          0.12733020130510406
+        ],
+        "crash_rate": 0.548,
+        "timeout_rate": 0.335,
+        "by_slot": {
+          "front": [
+            79,
+            1224
+          ],
+          "back": [
+            147,
+            1200
+          ],
+          "left": [
+            122,
+            696
+          ],
+          "right": [
+            120,
+            880
+          ]
+        },
+        "entered_share": 0.895,
+        "entry_relative_speed_median": 12.160527259831177,
+        "entry_relative_speed_share_above_5": 0.9986033519553073,
+        "longest_stay_median_entered": 5.0,
+        "failure_modes": {
+          "crash after leaving": 1657,
+          "left the box (overshoot)": 1308,
+          "crash before reaching": 414,
+          "crash in box": 121,
+          "left the box (sideways)": 26,
+          "never reached": 6
+        },
+        "first_exits": {
+          "overshoot": 3441,
+          "fell_back": 0,
+          "sideways": 61
+        }
+      },
+      "per_seed_success": [
+        0.156,
+        0.008,
+        0.108,
+        0.174,
+        0.0,
+        0.2,
+        0.006,
+        0.284
+      ],
+      "scripted": {
+        "episodes": 500,
+        "successes": 385,
+        "success_rate": 0.77,
+        "success_ci95": [
+          0.7311377810040138,
+          0.8047450750822922
+        ],
+        "crash_rate": 0.028,
+        "timeout_rate": 0.202,
+        "by_slot": {
+          "front": [
+            92,
+            153
+          ],
+          "back": [
+            141,
+            150
+          ],
+          "left": [
+            70,
+            87
+          ],
+          "right": [
+            82,
+            110
+          ]
+        },
+        "entered_share": 0.782,
+        "entry_relative_speed_median": 3.811648121053139,
+        "entry_relative_speed_share_above_5": 0.17647058823529413,
+        "longest_stay_median_entered": 20,
+        "failure_modes": {
+          "never reached": 97,
+          "crash before reaching": 12,
+          "left the box (still inside)": 3,
+          "crash in box": 2,
+          "left the box (fell_back)": 1
+        },
+        "first_exits": {
+          "overshoot": 1,
+          "fell_back": 1,
+          "sideways": 0
+        }
+      },
+      "paired_vs_control": {
+        "n": 8,
+        "mean": -0.778,
+        "ci95": [
+          -0.873659833773925,
+          -0.6823401662260751
+        ],
+        "p": 2.5606608185521424e-07,
+        "ahead": 0
+      }
+    },
+    "hold10_g03": {
+      "ppo": {
+        "episodes": 4000,
+        "successes": 750,
+        "success_rate": 0.1875,
+        "success_ci95": [
+          0.17570622910632405,
+          0.19989342295919027
+        ],
+        "crash_rate": 0.54375,
+        "timeout_rate": 0.26875,
+        "by_slot": {
+          "front": [
+            129,
+            1224
+          ],
+          "back": [
+            203,
+            1200
+          ],
+          "left": [
+            190,
+            696
+          ],
+          "right": [
+            228,
+            880
+          ]
+        },
+        "entered_share": 0.895,
+        "entry_relative_speed_median": 12.160527259831177,
+        "entry_relative_speed_share_above_5": 0.9986033519553073,
+        "longest_stay_median_entered": 5.0,
+        "failure_modes": {
+          "crash after leaving": 1655,
+          "left the box (overshoot)": 1052,
+          "crash before reaching": 414,
+          "crash in box": 106,
+          "left the box (sideways)": 17,
+          "never reached": 6
+        },
+        "first_exits": {
+          "overshoot": 3427,
+          "fell_back": 0,
+          "sideways": 57
+        }
+      },
+      "per_seed_success": [
+        0.232,
+        0.032,
+        0.14,
+        0.292,
+        0.006,
+        0.336,
+        0.014,
+        0.448
+      ],
+      "scripted": {
+        "episodes": 500,
+        "successes": 386,
+        "success_rate": 0.772,
+        "success_ci95": [
+          0.7332341275833166,
+          0.8066182311406659
+        ],
+        "crash_rate": 0.028,
+        "timeout_rate": 0.2,
+        "by_slot": {
+          "front": [
+            93,
+            153
+          ],
+          "back": [
+            141,
+            150
+          ],
+          "left": [
+            70,
+            87
+          ],
+          "right": [
+            82,
+            110
+          ]
+        },
+        "entered_share": 0.782,
+        "entry_relative_speed_median": 3.811648121053139,
+        "entry_relative_speed_share_above_5": 0.17647058823529413,
+        "longest_stay_median_entered": 10,
+        "failure_modes": {
+          "never reached": 97,
+          "crash before reaching": 12,
+          "left the box (still inside)": 2,
+          "crash in box": 2,
+          "left the box (fell_back)": 1
+        },
+        "first_exits": {
+          "overshoot": 0,
+          "fell_back": 1,
+          "sideways": 0
+        }
+      },
+      "paired_vs_control": {
+        "n": 8,
+        "mean": -0.7075,
+        "ci95": [
+          -0.8526054628764963,
+          -0.5623945371235037
+        ],
+        "p": 8.31310629405601e-06,
+        "ahead": 0
+      }
+    },
+    "hold10_mask": {
+      "ppo": {
+        "episodes": 4000,
+        "successes": 743,
+        "success_rate": 0.18575,
+        "success_ci95": [
+          0.17400145249186405,
+          0.19810155762521714
+        ],
+        "crash_rate": 0.541,
+        "timeout_rate": 0.27325,
+        "by_slot": {
+          "front": [
+            122,
+            1224
+          ],
+          "back": [
+            199,
+            1200
+          ],
+          "left": [
+            194,
+            696
+          ],
+          "right": [
+            228,
+            880
+          ]
+        },
+        "entered_share": 0.895,
+        "entry_relative_speed_median": 12.160527259831177,
+        "entry_relative_speed_share_above_5": 0.9986033519553073,
+        "longest_stay_median_entered": 5.0,
+        "failure_modes": {
+          "crash after leaving": 1648,
+          "left the box (overshoot)": 1068,
+          "crash before reaching": 414,
+          "crash in box": 102,
+          "left the box (sideways)": 19,
+          "never reached": 6
+        },
+        "first_exits": {
+          "overshoot": 3421,
+          "fell_back": 0,
+          "sideways": 62
+        }
+      },
+      "per_seed_success": [
+        0.232,
+        0.032,
+        0.142,
+        0.29,
+        0.006,
+        0.326,
+        0.014,
+        0.444
+      ],
+      "paired_vs_control": {
+        "n": 8,
+        "mean": -0.70925,
+        "ci95": [
+          -0.8523605334247468,
+          -0.5661394665752533
+        ],
+        "p": 7.453181371607116e-06,
+        "ahead": 0
+      }
+    }
+  },
+  "slot_first_expected_from_mix": 0.9032883635544082
+}

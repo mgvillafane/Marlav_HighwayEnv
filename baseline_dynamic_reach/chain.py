@@ -10,6 +10,10 @@ Every chained goal passes the feasibility check in environment.py (goal_time_nee
     python -B baseline_dynamic_reach/chain.py run        # all chains, one process per (policy, condition)
     python -B baseline_dynamic_reach/chain.py summary    # tables, bar, figures -> results/chains/
     python -B baseline_dynamic_reach/chain.py demos      # 3 chains per condition, training seed 7, as videos
+
+Step 10c re-runs it on another arm, on fresh chain seeds and into its own folder (each option applies to every command):
+
+    python -B baseline_dynamic_reach/chain.py --arm F3_c1w0t4_n256_h10 --first 81000 --out results/step10/chains run
 """
 import argparse
 from concurrent.futures import ProcessPoolExecutor
@@ -35,7 +39,8 @@ CONDITIONS = {"new car": {"mode": "new car", "origin": "reset"},
               "same car": {"mode": "same car", "origin": "reset"},
               "origin kept": {"mode": "new car", "origin": "keep"}}
 FIRST, COUNT, GOALS = 70_000, 500, 5
-OUT = RESULTS_DIR / "chains"
+STEP9_OUT = RESULTS_DIR / "chains"
+OUT = STEP9_OUT
 CHECK_FIRST = 50  # Goal 1 of these chains is also played as an ordinary episode and must match exactly.
 SWITCH_WINDOW = 3.0  # s: "right after a switch"
 FLAG_BELOW = 0.20    # a from -> to pair the scripted driver reaches less often than this is flagged
@@ -57,21 +62,21 @@ def outcome_of(info):
             else "L" if info.get("is_anchor_lost") else "T")
 
 
-def make_env(condition, render_mode=None):
+def make_env(condition, render_mode=None, arm=None):
     from baseline_dynamic_reach.environment import ReachEnv
-    settings = deepcopy(arm_config(ARM)["environment"])
+    settings = deepcopy(arm_config(arm or ARM)["environment"])
     return ReachEnv(render_mode=render_mode, **settings, chain={"goals": GOALS, **CONDITIONS[condition]})
 
 
 def play_chains(job):
     """One (policy, condition): a row per goal and a row per chain."""
     from baseline_dynamic_reach.environment import ReachEnv, goal_time_needed
-    name, condition = job
-    env = make_env(condition)
+    name, condition, arm, first = job  # arm and first travel with the job: spawned workers re-import this module.
+    env = make_env(condition, arm=arm)
     act = policy(name, env)
     goals, chains, mismatches = [], [], []
     try:
-        for chain_seed in range(FIRST, FIRST + COUNT):
+        for chain_seed in range(first, first + COUNT):
             obs, info = env.reset(seed=chain_seed)
             ego = env.highway.vehicle
 
@@ -106,10 +111,10 @@ def play_chains(job):
                                    "last_excluded": info.get("chain_excluded")})
                     break
         # Goal 1 against the ordinary episode (no chain) on the first chains.
-        plain = ReachEnv(**deepcopy(arm_config(ARM)["environment"]))
+        plain = ReachEnv(**deepcopy(arm_config(arm)["environment"]))
         act_plain = policy(name, plain)
         first_goals = {g["chain"]: g for g in goals if g["goal"] == 1}
-        for chain_seed in range(FIRST, FIRST + CHECK_FIRST):
+        for chain_seed in range(first, first + CHECK_FIRST):
             obs, _ = plain.reset(seed=chain_seed)
             steps, done = 0, False
             while not done:
@@ -127,7 +132,7 @@ def play_chains(job):
 
 def run(args):
     names = [run_name(ARM, s) for s in SEEDS] + [SCRIPTED]
-    jobs = [(n, c) for c in CONDITIONS for n in names]
+    jobs = [(n, c, ARM, FIRST) for c in CONDITIONS for n in names]
     OUT.mkdir(parents=True, exist_ok=True)
     all_goals, all_chains, checks = [], [], {}
     with ProcessPoolExecutor(max_workers=args.jobs) as pool:
@@ -199,9 +204,14 @@ def summary(args):
     import pandas as pd
     goals, chains = load("goals.csv"), load("chains.csv")
     checks = json.loads((OUT / "goal1_check.json").read_text(encoding="utf-8"))
-    envelope = json.loads((OUT / "envelope.json").read_text(encoding="utf-8"))
+    # The feasibility threshold is Step 9's, fixed: re-runs (Step 10c) read it from Step 9's folder.
+    envelope = json.loads((STEP9_OUT / "envelope.json").read_text(encoding="utf-8"))
     model = goals[goals.policy != SCRIPTED]
-    lines = ["# Step 9: consecutive goals (chained goals, evaluation only)", "",
+    # Step 9's hand-written reading of its own numbers (below) is printed only in Step 9's own report.
+    step9 = Path(OUT).resolve() == STEP9_OUT.resolve()
+    title = ("# Step 9: consecutive goals (chained goals, evaluation only)" if step9
+             else f"# Consecutive goals, re-run on {ARM} (Step 9's chains on new chain seeds, evaluation only)")
+    lines = [title, "",
              f"Model {ARM}, seeds {', '.join(map(str, SEEDS))}; the scripted driver as yardstick. {COUNT} chains per "
              f"condition (chain seeds {FIRST:,}–{FIRST + COUNT - 1:,}), up to {GOALS} goals, 25 s per goal. Score per goal: "
              "+1 reached, −1 crash, 0 timeout or lost anchor. Every chained goal passed the feasibility check "
@@ -225,11 +235,13 @@ def summary(args):
                          f"{score(one) - score(later):+.3f}"])
     lines += table(["Condition", "Driver", "Goal 1: reached / crash / timeout", "Goal 1 score", "Goals 2–5 (n)",
                     "Goals 2–5: reached / crash / timeout", "Goals 2–5 score", "Drop"], both)
-    lines += ["", "- **New car and origin kept:** the scripted driver drops too, by timing out more (24% → 47%), with "
-              "almost no crashes. The model drops more, by crashing more (11% → 31–32%). Part of the model's drop is "
-              "the later goals being harder for any driver; the rest (0.16 with a new car, 0.19 with the origin kept) is its own.",
-              "- **Same car:** the scripted driver does better on later goals than on goal 1, and the model drops "
-              "further than in the other conditions, so the whole drop is the model's.", ""]
+    lines += [""]
+    if step9:
+        lines += ["- **New car and origin kept:** the scripted driver drops too, by timing out more (24% → 47%), with "
+                  "almost no crashes. The model drops more, by crashing more (11% → 31–32%). Part of the model's drop is "
+                  "the later goals being harder for any driver; the rest (0.16 with a new car, 0.19 with the origin kept) is its own.",
+                  "- **Same car:** the scripted driver does better on later goals than on goal 1, and the model drops "
+                  "further than in the other conditions, so the whole drop is the model's.", ""]
     verdicts = {}
     for condition in CONDITIONS:
         rows = drop_rows(goals, condition)
@@ -381,9 +393,10 @@ def figures(goals):
         ax.set_title("share of goals", loc="left", fontsize=8, color=muted)
     fig.legend(handles=[Patch(color=c, label=n) for n, c in outcome_colors.items()], loc="lower center", ncol=3,
                frameon=False, fontsize=8, bbox_to_anchor=(0.5, 0.0))
-    fig.suptitle("Consecutive goals. With a new car, both drivers score lower after goal 1: the scripted driver times "
-                 "out more, the model crashes more.\nWith the same car, only the model drops. "
-                 "(The scripted driver reads the true state, so 'origin kept' is identical to 'new car' for it.)",
+    headline = ("Consecutive goals. With a new car, both drivers score lower after goal 1: the scripted driver times "
+                "out more, the model crashes more.\nWith the same car, only the model drops. "
+                if Path(OUT).resolve() == STEP9_OUT.resolve() else f"Consecutive goals, {ARM}.\n")
+    fig.suptitle(headline + "(The scripted driver reads the true state, so 'origin kept' is identical to 'new car' for it.)",
                  x=0.01, ha="left", fontsize=9.5)
     fig.tight_layout(rect=(0, 0.04, 1, 1))
     fig.savefig(OUT / "chains.png", dpi=120)
@@ -440,7 +453,11 @@ def demos(args):
 
 
 def main():
+    global ARM, FIRST, OUT
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--arm", default=ARM, help=f"Arm whose 8 final models are chained (default {ARM}, Step 9).")
+    parser.add_argument("--first", type=int, default=FIRST, help=f"First chain seed (default {FIRST:,}, Step 9's).")
+    parser.add_argument("--out", type=Path, default=OUT, help="Output folder (default results/chains, Step 9's).")
     sub = parser.add_subparsers(dest="command", required=True)
     r = sub.add_parser("run")
     r.add_argument("--jobs", type=int, default=27)
@@ -448,6 +465,9 @@ def main():
     d = sub.add_parser("demos")
     d.add_argument("--illustrative", action="store_true", help="also the 3 chains that show the main findings")
     args = parser.parse_args()
+    if args.arm != ARM and (args.first == FIRST or args.out == OUT):
+        parser.error("Another arm needs its own chain seeds and output folder: Step 9's are used once.")
+    ARM, FIRST, OUT = args.arm, args.first, args.out
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     {"run": run, "summary": summary, "demos": demos}[args.command](args)

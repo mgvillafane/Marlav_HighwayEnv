@@ -9,7 +9,31 @@ The user's list from the team meeting, in the order it was given:
 5. Try conditioning on progress
 6. Test on static goals (about 20% static, 80% dynamic), possibly by adding another entry to the one-hot vector indicating the static waypoint
 
-Nothing here is built yet. This document is the plan only: what each item changes, why, what it costs, what it breaks, and what is still open. Bars and predictions are written here, before any run, as in Steps 8 and 9.
+**Progress (2026-12-01):** 10a and 10b are done. Results are in EXPERIMENT_NOTES.md (Steps 10a and 10b) and `results/step10/`.
+- The sampler fix leaves the adopted recipe level: 89.7% against 89.5%. So the baseline is not retrained.
+- A 1.0 s hold drops the recipe to 18.3%. Only 0.5% of episodes are held on arrival; the rest are second entries after an overshoot.
+- 10c is ready to launch as written, with hold 1.0 s and no grace.
+- The evaluation scripts are `sampling_check.py` and `rescore.py` (in place of `holdcheck.py`). Two claims in section 2 were corrected; see the note there.
+
+**10c launched (2026-12-02).**
+- Arms: `E1_n256_h10` -> `O2_c1w0t4_n256_h10` -> `O3_c1w0t4_n256_h10` (scratch), and `F3_c1w0t4_n256_h10` (fine-tune, one round of 2M from `O3_c1w0t4_n256`). 8 seeds each.
+- Test, pre-registered in EXPERIMENT_NOTES.md (Step 10c): `holdtest.py` on fresh seeds 80,000–80,499; then the chain re-run on chain seeds 81,000–81,499.
+- One correction to section 4: the comparison is checked on the final round, not with `check_pipeline`; see the note there.
+
+**10c done (2026-12-02; EXPERIMENT_NOTES.md, Step 10c results).**
+- **Hold is learned:** fine-tune 89.3%, scratch 85.5%, zero-shot 22.0%.
+- **Fine-tune against scratch:** inconclusive (+3.8 pts, p 0.41, ahead on 6 of 8 seeds).
+- **Chain bar not met:** drops of 0.48 / 0.40 / 0.67 against a bar of 0.20.
+- **Why:** later goals crash right after the switch, often into the car just held, from start states no training episode begins in.
+- **Section 4 said** that if holding did not reduce the drop, item 5 would become the main line. The crash replay points first to training on chained goals, which needs no new input. That is proposed for the user's approval; nothing is trained.
+
+**10a redone as feasibility (2026-12-03; EXPERIMENT_NOTES.md, "Step 10a, redone").**
+- **The user's clarification:** item 2 means every sampled task must be one ego can do.
+- **The check** (`feasibility.py`) drives the scripted driver, ~60 plans and then a search on copies of the episode.
+- **Result:** all 500 test goals and 97% of chained goals are feasible, including FRONT then RIGHT of the same car and crossing the car.
+- **The chain drop is unchanged** on feasible goals only (0.45 / 0.39 / 0.65), so the failure is the policy's, not the sampler's.
+
+Nothing beyond 10a/10b/10c is built yet. The rest of this document is the plan only: what each item changes, why, what it costs, what it breaks, and what is still open. Bars and predictions are written here, before any run, as in Steps 8 and 9.
 
 ## 0. Where this starts
 
@@ -54,6 +78,8 @@ slot = options.get("slot", valid[rng.integers(len(valid))])
 On the study's 3 lanes this gives P(FRONT) = P(BACK) = (1/3 + 1/4 + 1/3)/3 = 0.306 and P(LEFT) = P(RIGHT) = (0 + 1/4 + 1/3)/3 = 0.194. The saved evaluation episodes match: over the 600 episodes of B0's three seeds, FRONT 31.0%, BACK 30.5%, LEFT 20.0%, RIGHT 18.5% (section 3 reports 62/61/40/37 of 200). So LEFT and RIGHT are drawn about **1.6x less often** than FRONT and BACK.
 
 The coupling matters more than the imbalance. A LEFT goal never occurs with an anchor in lane 0, and a RIGHT goal never with an anchor in lane 2, so the policy never sees those combinations and the two factors cannot be separated in any per-slot result.
+
+> **Correction (2026-12-01, after 10a's check):** the coupling is not a defect. Those two pairs are off the road under any sampler. Over 2,000 seeds, all 10 legal (slot, anchor lane) pairs occur under anchor_first. The imbalance is the only defect. Also, defect (ii) below is about 34% of episodes, not 25%: the 25% came from one 200-episode sample.
 
 **(ii) A quarter of episodes are the same easy scenario.** Section 3: the inherited lead car is the anchor in 51 of 200 episodes (25%); it is always 12 m/s and always starts 35 m ahead in ego's lane. These episodes are much easier — random actions succeed in 15 of 51, against 8 of the other 149. The notes keep it deliberately, as part of the inherited task, and say removing it would be its own IV.
 
@@ -108,6 +134,8 @@ Both on all 8 seeds, both on the post-10a sampling.
 - Fine-tuning **wins**: +0.10 success or better, p < 0.05, ahead on at least 6 of 8 seeds.
 - Fine-tuning **loses**: -0.10 or worse on the same terms.
 - Otherwise inconclusive. The study's existing `ivcheck.check_pipeline` enforces that the two differ only in `init_policy`.
+
+> **Correction (2026-12-02, at launch):** `check_pipeline` cannot do this. It walks both chains back round by round, and here the earlier rounds differ by design (hold practice against reach training). The check is on the final round instead: `ivcheck.check` with IV `init_policy`. `train.py` ran it at launch, and it is re-run on the saved sidecars after training.
 
 **Predictions.**
 1. Both arms reach a far lower success rate than the 89.5% of the reach task. Hold is a harder task, not the same task scored differently.

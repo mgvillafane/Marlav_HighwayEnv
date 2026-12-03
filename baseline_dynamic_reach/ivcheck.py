@@ -22,6 +22,8 @@ MISSING = "<missing>"
 # Settings added to the configuration later (such as init_policy) are absent from older sidecars.
 # Absent means the setting's default, which is None, so the two compare equal.
 EQUIVALENT = ({MISSING, None},)
+# Later settings whose default is not None: absent compares as this value (Step 10a, 2026-12-01).
+PATH_DEFAULTS = {"environment.goal_config.goal_sampling": "anchor_first"}
 # Recorded but not compared. The host name is set by the network on this Mac (DHCP over Wi-Fi), so
 # it changes between sessions on the same machine; the operating system, its release, the processor
 # and the Python version still pin the machine. (Decision log, 2026-11-15.)
@@ -51,6 +53,9 @@ def differences(parent, child):
     """{path: (parent value, child value)} over the compared sections."""
     old = flatten({key: parent[key] for key in COMPARED if key in parent})
     new = flatten({key: child[key] for key in COMPARED if key in child})
+    for leaves in (old, new):
+        for path, default in PATH_DEFAULTS.items():
+            leaves.setdefault(path, default)
     return {path: (old.get(path, MISSING), new.get(path, MISSING))
             for path in sorted((set(old) | set(new)) - BOOKKEEPING)
             if not same(old.get(path, MISSING), new.get(path, MISSING))}

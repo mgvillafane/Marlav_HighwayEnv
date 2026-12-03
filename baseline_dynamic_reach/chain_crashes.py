@@ -5,7 +5,11 @@ every crash on goals 2-5, records the car hit (the previous goal's anchor, the n
 was, the time since the switch and the speeds. Outcomes are checked against chain.py's saved goal rows.
 
     python -B baseline_dynamic_reach/chain_crashes.py
+    python -B baseline_dynamic_reach/chain_crashes.py --arm F3_c1w0t4_n256_h10 --first 81000 --out <chain.py's --out>
+
+The options replay another arm's chain.py run (Step 10c); they must match that run's own options.
 """
+import argparse
 from collections import Counter
 from concurrent.futures import ProcessPoolExecutor
 import json
@@ -18,19 +22,20 @@ if __package__ in (None, ""):
 
 import numpy as np
 
-from baseline_dynamic_reach.chain import ARM, FIRST, OUT, SEEDS, make_env, outcome_of, policy
+from baseline_dynamic_reach.chain import ARM, FIRST, OUT, SEEDS, make_env, outcome_of, policy  # Step 9's defaults
 from baseline_dynamic_reach.config import run_name
 
 CHAINS = 200
 
 
-def replay(seed):
-    name = run_name(ARM, seed)
-    env = make_env("new car")
+def replay(job):
+    seed, arm, first = job  # arm and first travel with the job: spawned workers re-import this module.
+    name = run_name(arm, seed)
+    env = make_env("new car", arm=arm)
     act = policy(name, env)
     crashes, outcomes = [], {}
     try:
-        for chain_seed in range(FIRST, FIRST + CHAINS):
+        for chain_seed in range(first, first + CHAINS):
             obs, info = env.reset(seed=chain_seed)
             previous_anchor, previous_slot, switch_time, index = None, "start", 0.0, 1
             while True:
@@ -63,13 +68,20 @@ def replay(seed):
 
 
 def main():
+    global ARM, FIRST, OUT
     import pandas as pd
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--arm", default=ARM)
+    parser.add_argument("--first", type=int, default=FIRST)
+    parser.add_argument("--out", type=Path, default=OUT)
+    args = parser.parse_args()
+    ARM, FIRST, OUT = args.arm, args.first, args.out
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     saved = pd.read_csv(OUT / "goals.csv")
     saved = saved[saved.condition == "new car"]
     with ProcessPoolExecutor(max_workers=len(SEEDS)) as pool:
-        results = list(pool.map(replay, SEEDS))
+        results = list(pool.map(replay, [(seed, ARM, FIRST) for seed in SEEDS]))
     crashes, mismatches = [], 0
     for seed, rows, outcomes in results:
         crashes += rows
@@ -79,7 +91,8 @@ def main():
                 mismatches += 1
     frame = pd.DataFrame(crashes)
     early = frame[frame.since_switch <= 3.0]
-    lines = [f"# What the adopted recipe hits on chained goals (new car; first {CHAINS} chains of each of the 8 seeds)", "",
+    lines = [f"# What {ARM} hits on chained goals (new car; first {CHAINS} chains of each of the 8 seeds, "
+             f"chain seeds {FIRST:,}-{FIRST + CHAINS - 1:,})", "",
              f"Replayed goal outcomes against chain.py's saved rows: {mismatches} mismatches.", "",
              f"{len(frame)} crashes on goals 2–5; {len(early)} ({len(early) / len(frame):.0%}) within 3 s of the switch.", "",
              "| Car hit, where | All crashes on goals 2–5 | Within 3 s of the switch |", "|---|---:|---:|"]

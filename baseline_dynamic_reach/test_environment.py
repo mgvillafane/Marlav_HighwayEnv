@@ -1,4 +1,5 @@
 """Checks for the reach chain: B0 is reach with R0, arms change one IV, ivcheck enforces it."""
+from collections import Counter
 from copy import deepcopy
 import json
 from pathlib import Path
@@ -519,6 +520,116 @@ class ShapingTests(unittest.TestCase):
         config["environment"]["reward_weights"]["potential_progress"]["gamma"] = 1.0
         with self.assertRaises(ValueError):
             check_shaping(config)
+
+
+ADOPTED = "O3_c1w0t4_n256"  # The Step 8f recipe; its task is the full task, the one Step 10 changes.
+
+
+def sampler_env(test, sampling=None, **goal):
+    environment = arm_config(ADOPTED)["environment"]
+    if sampling is not None:
+        environment["goal_config"]["goal_sampling"] = sampling
+    environment["goal_config"].update(goal)
+    env = ReachEnv(**environment)
+    test.addCleanup(env.close)
+    return env
+
+
+def goal_of(env):
+    return (env.slot, env.anchor_id, int(env.anchor.lane_index[2]), tuple(env.goal_position))
+
+
+class GoalSamplingTests(unittest.TestCase):
+    """Step 10a: goal_sampling "slot_first" draws the slot first; "anchor_first" (the default) is unchanged."""
+
+    def test_anchor_first_named_explicitly_is_the_default(self):
+        default, named = sampler_env(self), sampler_env(self, "anchor_first")
+        for seed in range(10_000, 10_040):
+            obs_a, info_a = default.reset(seed=seed)
+            obs_b, info_b = named.reset(seed=seed)
+            self.assertEqual(goal_of(default), goal_of(named))
+            self.assertNotIn("goal_resets", info_b)
+            for key in obs_a:
+                np.testing.assert_array_equal(obs_a[key], obs_b[key])
+
+    def test_slot_first_seed_names_one_episode(self):
+        env = sampler_env(self, "slot_first")
+        for seed in (10_000, 10_007, 60_123):
+            env.reset(seed=seed)
+            first = goal_of(env)
+            env.reset(seed=seed + 1)
+            env.reset(seed=seed)
+            self.assertEqual(goal_of(env), first)
+
+    def test_slot_first_marginal_is_uniform_and_every_legal_pair_occurs(self):
+        env = sampler_env(self, "slot_first")
+        last = env.env_config["lanes_count"] - 1
+        slots, pairs = Counter(), set()
+        for seed in range(10_000, 10_800):
+            _, info = env.reset(seed=seed)
+            lane = int(env.anchor.lane_index[2])
+            self.assertTrue(env._slot_lanes_ok(env.slot, lane), (seed, env.slot, lane))
+            slots[env.slot] += 1
+            pairs.add((env.slot, lane))
+        # 800 draws, p = 1/4: each count is 200 +- 12.2 (1 sd); 160..240 is beyond 3 sd.
+        for slot in chain.SLOTS:
+            self.assertTrue(160 <= slots[slot] <= 240, slots)
+        legal = {(slot, lane) for slot in chain.SLOTS for lane in range(last + 1) if env._slot_lanes_ok(slot, lane)}
+        self.assertEqual(pairs, legal)
+
+    def test_anchor_first_marginal_is_the_documented_imbalance(self):
+        env = sampler_env(self)
+        slots = Counter(env.reset(seed=seed)[1]["slot"] for seed in range(10_000, 10_800))
+        # Expected 0.306 / 0.194 (STEP10_PLAN.md section 2): 245 / 155 of 800.
+        self.assertGreater(min(slots["front"], slots["back"]), max(slots["left"], slots["right"]))
+
+    def test_slot_first_draws_new_traffic_and_keeps_the_slot_when_no_car_can_host_it(self):
+        # Traffic is a chain: the inherited lead car at 35 m, then one car every ~30-37 m. A 60-80 m window
+        # holds exactly one car, so a LEFT (RIGHT) goal has no host whenever that car is in lane 0 (the last).
+        env = sampler_env(self, "slot_first", distance_range=[60.0, 80.0])
+        redrawn = 0
+        for seed in range(10_000, 10_100):
+            _, info = env.reset(seed=seed)
+            self.assertGreaterEqual(info["goal_resets"], 1)
+            gap = env.anchor.position[0] - env.highway.vehicle.position[0]
+            self.assertTrue(60.0 <= gap <= 80.0)
+            redrawn += info["goal_resets"] > 1
+        self.assertGreater(redrawn, 0, "The test never exercised a traffic redraw.")
+        # The kept slot is the one drawn first: replaying the first draw by hand gives the same slot.
+        from baseline_dynamic_waypoint.environment import NoEligibleAnchor
+        for seed in range(10_000, 10_100):
+            _, info = env.reset(seed=seed)
+            if info["goal_resets"] == 1:
+                continue
+            final_slot = env.slot
+            with self.assertRaises(NoEligibleAnchor) as caught:
+                super(type(env).__mro__[1], env).reset(seed=seed)  # GoalHighwayEnv.reset: one draw, no retry.
+            self.assertEqual(caught.exception.slot, final_slot)
+            break
+
+    def test_explicit_options_mean_the_same_under_both_samplers(self):
+        old, new = sampler_env(self), sampler_env(self, "slot_first")
+        for seed in range(10_000, 10_020):
+            for slot in ("back", "front"):
+                try:
+                    old.reset(seed=seed, options={"anchor_index": 0, "slot": slot})
+                except ValueError:
+                    continue
+                new.reset(seed=seed, options={"anchor_index": 0, "slot": slot})
+                self.assertEqual(goal_of(old), goal_of(new))
+
+    def test_unknown_sampler_is_refused(self):
+        with self.assertRaises(ValueError):
+            sampler_env(self, "lane_first")
+
+    def test_ivcheck_reads_a_missing_sampler_as_anchor_first(self):
+        parent = sidecar(arm_config(ADOPTED))
+        named = deepcopy(parent)
+        named["environment"]["goal_config"]["goal_sampling"] = "anchor_first"
+        self.assertEqual(differences(parent, named), {})
+        named["environment"]["goal_config"]["goal_sampling"] = "slot_first"
+        self.assertEqual(differences(parent, named),
+                         {"environment.goal_config.goal_sampling": ("anchor_first", "slot_first")})
 
 
 if __name__ == "__main__":

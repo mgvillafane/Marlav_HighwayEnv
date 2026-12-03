@@ -5,6 +5,18 @@ import numpy as np
 from baseline_dynamic_waypoint.config import ENV_CONFIG, GOAL_CONFIG, REWARD_WEIGHTS, SLOTS
 from baseline_waypoint.environment import GoalHighwayEnv
 
+# goal_config["goal_sampling"]; absent means "anchor_first", the behaviour of every run before 2026-12-01.
+GOAL_SAMPLERS = ("anchor_first", "slot_first")
+MAX_GOAL_RESETS = 1000
+
+
+class NoEligibleAnchor(ValueError):
+    """slot_first drew a slot that no car in distance_range can host; reset draws new traffic."""
+
+    def __init__(self, slot):
+        super().__init__(f"No car inside distance_range can host slot {slot!r}.")
+        self.slot = slot
+
 
 class DynamicGoalHighwayEnv(GoalHighwayEnv):
     """GoalHighwayEnv whose target is recomputed every step from an anchor car.
@@ -12,6 +24,19 @@ class DynamicGoalHighwayEnv(GoalHighwayEnv):
     The slot is defined in the anchor's lane frame: FRONT/BACK are slot_offsets
     meters along its lane, LEFT/RIGHT are beside it in the adjacent lane. Success
     means collecting hold_seconds in the slot, with an optional brief exit grace.
+
+    goal_config["goal_sampling"] chooses how a random goal is drawn:
+    - "anchor_first" (default): an anchor uniformly among the cars in distance_range,
+      then a slot uniformly among those legal in its lane. On 3 lanes this gives
+      FRONT/BACK 30.6% each and LEFT/RIGHT 19.4% each, and never a LEFT goal on an
+      anchor in lane 0 or a RIGHT goal on an anchor in the last lane.
+    - "slot_first": a slot uniformly among the four, then an anchor uniformly among
+      the cars in distance_range whose lane makes that slot legal. If there is none,
+      reset draws new traffic (continuing the seeded stream, so a seed still names one
+      episode) and keeps the slot already drawn, so the slot marginal stays exactly
+      uniform; info["goal_resets"] counts the traffic draws.
+    Explicit options (anchor_index, slot) mean the same thing under both samplers.
+    Chained goals (baseline_dynamic_reach.environment) draw their later goals their own way.
     """
 
     def __init__(self, render_mode=None, env_config=None, goal_config=None, reward_weights=None):
@@ -85,11 +110,30 @@ class DynamicGoalHighwayEnv(GoalHighwayEnv):
         grace = goal.get("hold_grace_seconds", 0.0)
         if not np.isfinite(grace) or grace < 0:
             raise ValueError("hold_grace_seconds must be finite and nonnegative.")
+        if goal.get("goal_sampling", "anchor_first") not in GOAL_SAMPLERS:
+            raise ValueError(f"goal_sampling must be one of {GOAL_SAMPLERS}.")
         if "front_lane_blend" in goal:
             blend = goal["front_lane_blend"]
             if (len(blend) != 2 or not np.isfinite(blend).all()
                     or not 0 <= blend[0] < blend[1]):
                 raise ValueError("front_lane_blend must be two finite ordered nonnegative lead distances.")
+
+    def reset(self, *, seed=None, options=None):
+        if self.goal_config.get("goal_sampling", "anchor_first") == "anchor_first":
+            return super().reset(seed=seed, options=options)
+        options = {} if options is None else dict(options)
+        for draw in range(1, MAX_GOAL_RESETS + 1):
+            try:
+                observation, info = super().reset(seed=seed if draw == 1 else None, options=options)
+            except NoEligibleAnchor as error:
+                options["slot"] = error.slot  # Keep the drawn slot: its marginal stays exactly uniform.
+                continue
+            info["goal_resets"] = draw
+            return observation, info
+        raise RuntimeError(f"No car could host slot {options['slot']!r} in {MAX_GOAL_RESETS} traffic draws.")
+
+    def _slot_lanes_ok(self, slot, lane_id):
+        return (slot != "left" or lane_id > 0) and (slot != "right" or lane_id < self.env_config["lanes_count"] - 1)
 
     def _generate_goal(self, options):
         rng = self.highway.np_random
@@ -98,6 +142,16 @@ class DynamicGoalHighwayEnv(GoalHighwayEnv):
         candidates = sorted((car for car in self.highway.road.vehicles
                              if car is not ego and low <= car.position[0] - ego.position[0] <= high),
                             key=lambda car: car.position[0])
+        if self.goal_config.get("goal_sampling", "anchor_first") == "slot_first" and "anchor_index" not in options:
+            slot = options["slot"] if "slot" in options else SLOTS[int(rng.integers(len(SLOTS)))]
+            if slot not in SLOTS:
+                raise ValueError(f"Unknown slot {slot!r}; slots: {SLOTS}.")
+            eligible = [car for car in candidates if self._slot_lanes_ok(slot, car.lane_index[2])]
+            if not eligible:
+                raise NoEligibleAnchor(slot)
+            anchor = eligible[int(rng.integers(len(eligible)))]
+            self._install_goal(anchor, slot)
+            return
         if not candidates:
             raise ValueError("No traffic car is inside distance_range to anchor the waypoint.")
         index = int(options.get("anchor_index", rng.integers(len(candidates))))
@@ -110,6 +164,9 @@ class DynamicGoalHighwayEnv(GoalHighwayEnv):
         slot = options.get("slot", valid[rng.integers(len(valid))])
         if slot not in valid:
             raise ValueError(f"Slot {slot!r} is off the road for an anchor in lane {lane_id}; valid: {valid}.")
+        self._install_goal(anchor, slot)
+
+    def _install_goal(self, anchor, slot):
         # IDM still sets the anchor's speed; it just never moves its LEFT/RIGHT slot off the road.
         anchor.enable_lane_change = False
         anchor.target_lane_index = anchor.lane_index

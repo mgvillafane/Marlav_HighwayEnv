@@ -150,6 +150,8 @@ def arm_config(name):
         raise KeyError(f"Unknown arm {name!r}; defined arms: {', '.join(ARMS)}")
     if name in STEP8_ARMS:  # Generated from the Step 8 tables below.
         return step8_config(name)
+    if name in STEP10_ARMS:  # Step 10c: Step 8 runs on the hold task.
+        return step10_config(name)
     arm = ARMS[name]
     if arm["parent"] is None:
         return deepcopy(ROOT)
@@ -293,3 +295,67 @@ def _step8_arms():
 
 STEP8_ARMS = _step8_arms()
 ARMS.update(STEP8_ARMS)
+
+
+# ---------------------------------------------------------------------------------------------
+# Step 10c: hold time, from scratch and fine-tuned (STEP10_PLAN.md section 4; EXPERIMENT_NOTES.md, Step 10c).
+#
+# Every Step 10c arm uses the post-10a task: slot-first goal sampling, and a 1.0 s hold (10 consecutive
+# decisions in the slot box, no exit grace; hold_grace_seconds stays at its default, 0). Suffix _h10 marks it.
+# - Scratch: the adopted recipe's pipeline (order O, reward c1w0t4, 256 wide, 3 rounds of 2M) on that task,
+#   E1_n256_h10 -> O2_c1w0t4_n256_h10 -> O3_c1w0t4_n256_h10. Round 1 differs from E1_n256 in one compound
+#   setting, environment.goal_config (the task). Rounds 2 and 3 continue the previous round, as in Step 8.
+# - Fine-tune: F3_c1w0t4_n256_h10 is round 3's run exactly, but starts from the adopted reach recipe's final
+#   policy (O3_c1w0t4_n256, same seed) instead of round 2's. One IV against O3_c1w0t4_n256_h10: init_policy.
+#   The observation is unchanged (hold_progress is already an input), so no weight surgery is needed.
+# ---------------------------------------------------------------------------------------------
+HOLD_TASK = {"hold_seconds": 1.0, "goal_sampling": "slot_first"}
+ADOPTED_REWARD, ADOPTED_WIDTH = "c1w0t4", "n256"
+ADOPTED = step8_name("O", 3, ADOPTED_REWARD, ADOPTED_WIDTH)  # O3_c1w0t4_n256, Step 8f.
+STEP10_SEEDS = STEP8_SCREEN_SEEDS + STEP8_CONFIRM_SEEDS      # The adopted recipe's 8 seeds.
+STEP10_SUFFIX = "_h10"
+FINETUNE_ARM = f"F3_{ADOPTED_REWARD}_{ADOPTED_WIDTH}{STEP10_SUFFIX}"
+
+
+def _step10_arms():
+    arms = {}
+    for round_number in (1, 2, 3):
+        source = step8_name("O", round_number, ADOPTED_REWARD if round_number > 1 else None, ADOPTED_WIDTH)
+        if round_number == 1:
+            parent, iv, value = source, "environment.goal_config", dict(HOLD_TASK)
+            reason = ("Step 10c scratch, round 1: E1_n256 (practice with easy starts, success only, fresh weights) on the "
+                      "hold task. Compound IV environment.goal_config: hold_seconds 0.1 -> 1.0 and goal_sampling "
+                      "anchor_first -> slot_first. 10b: the reach recipe holds 1.0 s in 18.3% of episodes, and only 0.5% "
+                      "on arrival, because it arrives ~12 m/s faster than the anchor. Approved 2026-12-02.")
+        else:
+            parent, iv, value = step8_name("O", round_number - 1, ADOPTED_REWARD if round_number > 2 else None,
+                                           ADOPTED_WIDTH) + STEP10_SUFFIX, "round", None
+            reason = (f"Step 10c scratch, round {round_number}: {source} on the hold task, from the previous round's "
+                      f"policy. Approved 2026-12-02.")
+        arms[source + STEP10_SUFFIX] = {"parent": parent, "iv": iv, "value": value, "reason": reason, "step": 10,
+                                        "order": "O", "round": round_number, "source": source,
+                                        "reward": ADOPTED_REWARD if round_number > 1 else None, "width": ADOPTED_WIDTH}
+    arms[FINETUNE_ARM] = {
+        "parent": ADOPTED + STEP10_SUFFIX, "iv": "init_policy", "value": ADOPTED, "step": 10, "order": "F", "round": 3,
+        "source": ADOPTED, "reward": ADOPTED_REWARD, "width": ADOPTED_WIDTH,
+        "reason": ("Step 10c fine-tune (items 1 and 3 of the team-meeting list): round 3 of the scratch pipeline exactly "
+                   "(full task, c1w0t4, hold 1.0 s, slot-first, 2M), but starting from the adopted reach recipe's final "
+                   "policy, which already approaches every slot but arrives too fast to hold. Budget: one round (2M); "
+                   "the user approved 2026-12-02.")}
+    return arms
+
+
+def step10_config(name):
+    """The full configuration of a Step 10c arm: its Step 8 source run's, on the hold task."""
+    arm = STEP10_ARMS[name]
+    config = step8_config(arm["source"])
+    config["environment"]["goal_config"].update(HOLD_TASK)
+    if arm["iv"] == "round":
+        config["init_policy"] = arm["parent"]  # The previous round of this pipeline, not of the reach pipeline.
+    if name == FINETUNE_ARM:
+        config["init_policy"] = ADOPTED
+    return config
+
+
+STEP10_ARMS = _step10_arms()
+ARMS.update(STEP10_ARMS)

@@ -8,6 +8,7 @@
     python -B baseline_dynamic_reach/grid_run.py --stage 8e --cells N_c05w0t1 N_c1w0t4 O_c1w0t4  # 256 + round 4
     python -B baseline_dynamic_reach/grid_run.py --arms E1 --seeds 7 --runs 4        # any list of arms
     python -B baseline_dynamic_reach/grid_run.py --arms N3_c05w0t1 O3_c1w0t4_n256 --seeds 7 10 --final-test s60000 --evaluate-only
+    python -B baseline_dynamic_reach/grid_run.py --stage 10c --runs 16   # hold task: scratch pipeline + fine-tune, 8 seeds
 
 A run starts when the run it continues from (its init_policy, same seed) has been trained. Each run is
 `train.py --no-tensorboard --checkpoint-every 200000 --skip-evaluation`, at most --runs at once, with
@@ -20,6 +21,9 @@ Evaluation, deterministic PPO only (random and scripted are measured once per ep
 - runs trained on practice episodes, also on the 200 natural-start passing episodes (H1's task).
 Outputs: results/<run>/eval8/<set>_<snapshot>/; references in results/grid8/references/. Finished work is
 skipped, so the launcher can be re-run after an interruption. Logs: results/logs/<run>.log.
+
+Step 10c (and --train-only) trains only. The evaluation above is Step 8's: it would score practice rounds on the old
+reach task (hold 0.1 s, anchor-first). Step 10c is scored by holdtest.py, on its own task.
 """
 import argparse
 from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
@@ -33,7 +37,7 @@ if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from baseline_dynamic_reach.config import (ARMS, MODELS_DIR, P6_REWARD, RESULTS_DIR, REWARDS, SMOKE_DIR, STEP8_ARMS,
-                                           TIME_REWARDS,
+                                           STEP10_ARMS, STEP10_SEEDS, TIME_REWARDS,
                                            STEP8_CHECKPOINT_EVERY, STEP8_CONFIRM_SEEDS, STEP8_SCREEN_SEEDS,
                                            arm_config, run_name, step8_name)
 
@@ -87,6 +91,8 @@ def stage_arms(args):
                 order, reward = cell.split("_")
                 arms += [step8_name(order, r, reward if r > 1 else None, w) for r in (1, 2, 3, 4)]
         return list(dict.fromkeys(arms))  # Runs already trained (64-wide rounds 1-3, E1_n256 on 7/10/13) are skipped.
+    if args.stage == "10c":  # Scratch rounds 1-3 and the fine-tune; the fine-tune starts at once (its init is trained).
+        return list(STEP10_ARMS)
     raise SystemExit("Give --stage or --arms.")
 
 
@@ -202,8 +208,8 @@ def run_process(label, command, log_path):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--stage", choices=("8a", "8b", "8c", "8c2", "8d", "8e"))
-    parser.add_argument("--arms", nargs="+", choices=list(STEP8_ARMS))
+    parser.add_argument("--stage", choices=("8a", "8b", "8c", "8c2", "8d", "8e", "10c"))
+    parser.add_argument("--arms", nargs="+", choices=list(STEP8_ARMS) + list(STEP10_ARMS))
     parser.add_argument("--width", choices=("n64", "n256"), default="n64")
     parser.add_argument("--order", nargs="+", choices=("N", "H", "E", "O"), help="8c: the order(s) that get the grid.")
     parser.add_argument("--cells", nargs="+", help="8d: finalist cells as <order>_<reward>, e.g. E_c1w01.")
@@ -215,6 +221,7 @@ def main():
     parser.add_argument("--final-test", nargs="?", const="s50000", choices=tuple(TEST_SETS),
                         help="Evaluate the final models on a fresh test set only (default s50000, the 8d final test).")
     parser.add_argument("--evaluate-only", action="store_true")
+    parser.add_argument("--train-only", action="store_true", help="No evaluation (implied by --stage 10c).")
     parser.add_argument("--smoke", action="store_true", help="Tiny runs and evaluations under smoke/ (tests the launcher).")
     args = parser.parse_args()
     global SMOKE, MODELS_DIR, RESULTS_DIR, GRID_DIR, SELECTION_SETS, PASSING_SET, FINAL_TEST, STEP8_CHECKPOINT_EVERY
@@ -228,9 +235,12 @@ def main():
         FINAL_TEST = {name: (first, 3) for name, (first, _) in FINAL_TEST.items()}
     from baseline_dynamic_reach.train import ignore_console_interrupts
     ignore_console_interrupts()
-    seeds = args.seeds or {"8d": STEP8_CONFIRM_SEEDS, "8e": STEP8_SCREEN_SEEDS + STEP8_CONFIRM_SEEDS}.get(
-        args.stage, STEP8_SCREEN_SEEDS)
+    seeds = args.seeds or {"8d": STEP8_CONFIRM_SEEDS, "8e": STEP8_SCREEN_SEEDS + STEP8_CONFIRM_SEEDS,
+                           "10c": STEP10_SEEDS}.get(args.stage, STEP8_SCREEN_SEEDS)
     arms = stage_arms(args)
+    train_only = args.train_only or args.stage == "10c" or any(arm in STEP10_ARMS for arm in arms)
+    if train_only and args.evaluate_only:
+        raise SystemExit("Step 10c runs are evaluated by holdtest.py, not by this launcher.")
     runs = [(arm, seed) for arm in arms for seed in seeds]
     log(f"{len(runs)} runs: {', '.join(arms)} x seeds {', '.join(map(str, seeds))}; "
         f"up to {args.runs} runs and {args.eval_jobs} evaluations at once")
@@ -240,13 +250,13 @@ def main():
     pending_train = [] if args.evaluate_only else [(a, s) for a, s in runs if not trained(run_name(a, s))]
     pending_eval = []
     failed = set()
-    for job in reference_jobs(args.final_test):
+    for job in [] if train_only else reference_jobs(args.final_test):
         if not (job[2] / "evaluation.json").exists():
             pending_eval.append(("ref", job))
     # The 8d final test also scores P6 itself (trained on the Mac, P4 -> P5 -> P6, 1M per round) on the same episodes.
     p6_runs = [run_name("P6", seed) for seed in P6_SEEDS] if args.final_test == "s50000" else []
     for run in [run_name(arm, seed) for arm, seed in runs] + p6_runs:
-        if trained(run):
+        if trained(run) and not train_only:
             pending_eval += [("run", job) for job in evaluation_jobs(run, args.final_test)
                              if not (evaluation_output(job[0], job[2], job[3]) / "evaluation.json").exists()]
     running = {}
@@ -293,9 +303,9 @@ def main():
                 label, code, seconds = future.result()
                 log(f"{'done' if code == 0 else 'FAILED'} ({seconds / 60:.1f} min): {label}")
                 if kind == "train":
-                    if code == 0 and trained(label):
+                    if code == 0 and trained(label) and not train_only:
                         pending_eval += [("run", job) for job in evaluation_jobs(label, args.final_test)]
-                    else:
+                    elif not (code == 0 and trained(label)):
                         failed.add(label)
     log(f"Finished. Failed: {sorted(failed) or 'none'}")
     sys.exit(1 if failed else 0)

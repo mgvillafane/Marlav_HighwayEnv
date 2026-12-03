@@ -4,6 +4,8 @@ A living record of the dynamic-waypoint *reach* experiments. Each step is added 
 the [experiment log](#9-experiment-log), and every decision gets a line in the
 [decision log](#10-decision-log). All numbers come from files in this folder.
 
+**Latest (2026-12-02).** Step 10 planned ([`STEP10_PLAN.md`](STEP10_PLAN.md)). **10a:** goals can now be drawn slot-first (uniform slots); the adopted recipe scores the same under it (89.7% against 89.5%), so it is not retrained. **10b (no training):** a 1.0 s hold drops it to 18.3%, and only 0.5% of episodes hold on arrival: it flies through every slot about 12 m/s faster than the anchor and overshoots. **10c (2026-12-02):** with a 1.0 s hold, the adopted recipe fine-tuned for one round scores 89.3% and the O pipeline from scratch 85.5% (fresh seeds 80,000–80,499): holding is learned, and the overshoot is gone. Fine-tune against scratch is inconclusive (+3.8 pts, p 0.41, 6 of 8 seeds). **Chained goals still break:** the drop is 0.48 / 0.40 / 0.67 (bar: below 0.20; Step 9: 0.41 / 0.50 / 0.43). Ego crashes right after a switch, often into the car it just held, from start states no training episode begins in. **10a redone (2026-12-03):** a simulator check of whether ego can do each goal finds all 500 test goals and 97% of chained goals feasible, and the drop on feasible goals only is unchanged (0.45 / 0.39 / 0.65). Proposed next, not approved: train on chained goals.
+
 **Status (2026-11-15, evening).** Step 7a: training audit; B5 fixed a gradient-clip throttle without changing outcomes. Steps 7b–7e on the passing task (blocked episodes, slow car held in its lane): P1 learned to pass once and gave up; P1s, P2 and P3 (mixed practice starts) give up from the start. Cause: from fresh weights most attempts crash, and with crash = −goal stopping is learned first (B1's collapse). Step 7f (success-only reward first, then the crash cost, as B0 → B2): **P4 passes** (34–50% of the natural-start passing episodes, scripted 2.5%) but crashes in the rest; **P5** (crash cost from P4's policy) passes in 62–64% on seeds 7 and 8 and reaches 119 and 121 of 138 BACK/LEFT/RIGHT on the full task, the first arms above the scripted driver's 113 (seed 9 ends in a checkpoint dip). **P6** (full task from P5's policy) reaches 123–134 of 138 BACK/LEFT/RIGHT on every seed (scripted 113) and 41–48 of 62 FRONT on two seeds (scripted 40); crashes remain, mostly on FRONT. Since 2026-11-09 FRONT is set aside. **Step 7h (2026-11-18, held-out episodes 40,000–40,199, no training):** P6's own success is unchanged on fresh episodes (±1.6 points) and it beats B5 on every seed (significant); only seed 7 beats the scripted driver beyond noise, while seeds 8 and 9 match it in success and crash 5–6× as often. **Step 8 (planned 2026-11-18):** a staged grid to settle network width, training order (no practice / practice / practice with easy starts / the original P4→P5→P6) and reward (crash cost 0–2 × progress on/off), scored as reached − crash. Step 8-0 (training speed on the PC) is done: training is bit-identical with today's code, and up to 32 runs at once give 2.3× the old throughput. **8a:** 64-64 is kept (256-256 missed the bar). **8b:** the rule chooses no practice (N), and the original order (O) scores highest within noise, so both got the reward grid. **8c and 8c2 (2026-11-19):** across 12 rewards per order, none beats success only (c0w0) by the rule; P6's reward (c1w01) scores highest in both orders. **8d:** the winner is no practice with crash 0.5 and a small time cost (N_c05w0t1). It is level with every other crash-cost recipe, including P6's, and below the scripted driver on the final test (−0.146, p 0.029). The whole gap is FRONT, where runs give up or crash. **8e (2026-11-20):** 256 wide and 3M more training (round 4) for three finalists on all 8 seeds. By the bars written beforehand nothing changes (64-64, 6M, N_c05w0t1). But 256 removes the FRONT give-up (13 → 2 of 24 runs), makes the original order beat no practice, and O_c1w0t4 at 256 and 9M is above the scripted driver on every seed (+0.797 against +0.725, selection episodes). Its learning curves are flat over the last 1M at both widths, so no further round; at 256 the original order already reaches that level by the end of its practice rounds (4M). **8f (2026-11-22), 500 fresh episodes:** the 256-wide original-order recipe (O_c1w0t4, 6M) beats the 64-wide winner by +0.177 (p 0.006, ahead on 8 of 8), without more crashes and with no seed giving up, so it is adopted as the Step 8 recipe. It is level with the scripted driver (+0.033, p 0.16): it reaches far more but crashes about four times as often, mostly on FRONT (23% against 4%). **8g (2026-11-23, diagnosis):** 91% of those FRONT crashes are rear-ends at full speed (25 m/s, 12 m/s faster than the car hit, almost never braking). It passes but does not brake, which is the B chain's old failure moved to FRONT. **Step 9 (2026-11-23, consecutive goals, evaluation only, adopted recipe):** chaining breaks in every condition. Later goals score about 0.4 below the first, because the model reaches each slot at full speed and then rams a car right after the switch; with the same car, it also cannot drop back to a slot behind. With a new car the scripted driver drops too (0.25, by timing out), so the model's own part there is about 0.16; with the same car the scripted driver does better on later goals, so the whole drop is the model's. Every attempt so far has its own page in [`attempts/`](attempts/README.md).
 
 | Arm | Change | Success | Crash | BACK/LEFT/RIGHT reached of 138 (seeds 7, 8, 9) | Main failure |
@@ -88,7 +90,7 @@ What the samples show:
   | LEFT | 9 | 29 | 2 |
   | RIGHT | 8 | 24 | 5 |
 
-- **The inherited lead car is the anchor in 51 of the 200 episodes (25%).**
+- **The inherited lead car is the anchor in 51 of the 200 episodes (25%).** Over 2,000 seeds it is about 34% (Step 10a); 51 of 200 was a low draw.
   - It is always 12 m/s and always starts 35 m ahead in ego's lane.
   - That is why the top plot has tight clusters at 20 m (its BACK slot) and at 35 m one lane over (its LEFT/RIGHT slots).
   - These episodes are much easier: random actions succeed in 15 of 51 of them, against 8 of the other 149.
@@ -2163,6 +2165,276 @@ The scripted driver reads the true state, so "origin kept" is identical to "new 
   - `illustrative_new_car_chain70003.mp4`: all 5 goals reached;
   - `illustrative_same_car_chain70004.mp4`: after FRONT, fails to drop back to a slot behind.
 
+### Step 10a: fix task sampling, and re-score the adopted recipe (2026-12-01, no training)
+
+Plan: [`STEP10_PLAN.md`](STEP10_PLAN.md) section 2. Approved by the user with 10b on 2026-12-01.
+
+**The change.** A new goal setting, `goal_config.goal_sampling`, in the shared `baseline_dynamic_waypoint/environment.py`:
+- `"anchor_first"` (the default, and what every run so far used): an anchor among the cars 30–120 m ahead, then a slot legal for its lane. The code path is unchanged; `test_replay` still reproduces the saved evaluations bit for bit.
+- `"slot_first"`: a slot uniformly among the four, then an anchor uniformly among the cars in range whose lane makes that slot legal. If none can host it, reset draws new traffic (continuing the seeded stream, so a seed still names one episode) and keeps the slot already drawn, so the marginal stays exactly uniform.
+- Explicit options (`anchor_index`, `slot`) mean the same under both. Chained goals (Step 9) still draw their later goals their own way.
+- `ivcheck` reads a missing `goal_sampling` as `"anchor_first"`, so old sidecars compare correctly against new arms.
+- Tests: 8 new ones in `test_environment.py` (`GoalSamplingTests`). The reach suites pass (79 tests). Three tests in `baseline_dynamic_waypoint` fail with or without this change (a missing single-car model file, and two scripted-driver tests tied to the waypoint package's current defaults), so they were already failing on that side.
+
+**Sampling check** ([`results/step10/sampling_check.md`](results/step10/sampling_check.md), `sampling_check.py`). Resets only, 2,000 traffic seeds (10,000–11,999), both samplers on the same traffic. The tool first reproduces section 3's counts on seeds 10,000–10,199.
+
+| Slot | anchor_first | slot_first |
+|---|---|---|
+| FRONT | 31.3% | 25.1% |
+| BACK | 30.3% | 25.7% |
+| LEFT | 19.3% | 25.7% |
+| RIGHT | 19.1% | 23.5% |
+| chi-square against 25% each | p 2e-23 | p 0.47 |
+
+- slot_first redraws traffic in 1.7% of episodes (LEFT/RIGHT only, at most 3 draws).
+- Median distances and the lane-change mix per slot are unchanged.
+- **Two corrections to the plan and to section 3:**
+  1. **There was no coupling defect.** The plan said LEFT never occurs with an anchor in lane 0, so the policy never sees that pair. That pair is off the road under any sampler. All 10 legal (slot, anchor lane) pairs already occur under anchor_first. The only real defect was the imbalance in the table above.
+  2. **The inherited lead car is the anchor in about 34% of episodes, not 25%** (33.9% over 2,000 seeds; 35.0% under slot_first). Traffic is a near-regular chain: the lead car at exactly 35 m, then one car every 30–37 m. So there are usually three cars in range, and the lead car is one of them. Section 3's 51 of 200 was a low draw. Defect (ii) is therefore larger than the plan assumed, and slot_first does not change it.
+
+**Re-score** ([`results/step10/rescore.md`](results/step10/rescore.md), `rescore.py`). The adopted recipe's 8 final models on the 500 episodes of the 8f test (seeds 60,000–60,499). These episodes are reused on purpose: nothing is selected here. The control reproduces 8f's saved evaluation exactly, episode by episode (outcome, length and return).
+
+| Sampling | PPO success, 8 x 500 | paired by seed | FRONT | BACK | LEFT | RIGHT | Scripted |
+|---|---|---|---|---|---|---|---|
+| anchor_first (8f) | 89.5% | | 76.1% | 97.2% | 93.1% | 94.8% | 78.2% |
+| slot_first | 89.7% | +0.2 pts, p 0.39, ahead on 5 of 8 | 77.2% | 95.6% | 93.8% | 92.4% | 73.8% |
+
+- The control's per-slot rates, weighted by slot_first's mix, predict 90.3%; slot_first measures 89.7%.
+- No slot moves by more than 2.4 points.
+- **By the rule written in the plan, the baseline is not retrained.** The per-slot pattern is stable, so the existing checkpoints stay the fine-tune source for 10c. Their training sampled LEFT/RIGHT about 1.6x less often; that mismatch is recorded, not corrected.
+- The scripted driver is the reference whose number moves (78.2% to 73.8%). It is weaker on LEFT/RIGHT, which are now drawn more often.
+
+### Step 10b: what a hold requirement costs, with no training (2026-12-01)
+
+Plan: [`STEP10_PLAN.md`](STEP10_PLAN.md) section 3.
+- The same 8 models, 4,000 episodes and anchor_first sampling as the 8f control, with only `hold_seconds` raised.
+- `rescore.py` also records, per episode:
+  - the first entry into the slot box, and the speed over the anchor at that moment;
+  - the longest run of decisions inside the box;
+  - which way ego left it.
+- **Added, as a diagnostic:** 1.0 s with the `hold_progress` input shown as 0.
+  - The policy has only ever seen 0 there: at a 0.1 s hold, the input stays 0 until the episode ends.
+  - So a collapse could come from that new input rather than from the driving.
+
+| Condition | PPO success, 8 x 500 | vs control, paired | crash | timeout | Scripted |
+|---|---|---|---|---|---|
+| hold 0.1 s (control) | 89.5% | | 10.3% | 0.1% | 78.2% |
+| hold 0.5 s | 71.8% | −17.7 pts, p 1e-5, 0 of 8 ahead | 20.2% | 8.1% | 77.8% |
+| hold 1.0 s | 18.3% | −71.2 pts, p 7e-6, 0 of 8 ahead | 54.3% | 27.4% | 77.2% |
+| hold 2.0 s | 11.7% | −77.8 pts, p 3e-7, 0 of 8 ahead | 54.8% | 33.5% | 77.0% |
+| hold 1.0 s, 0.3 s exit grace | 18.8% | −70.8 pts | 54.4% | 26.9% | 77.2% |
+| hold 1.0 s, hold_progress shown as 0 | 18.6% | −70.9 pts | 54.1% | 27.3% | — |
+
+**How the episodes end:**
+- **Entry speed.** 99.9% of first entries into the box come more than 5 m/s faster than the anchor; the median is +12.2 m/s.
+- **Time in the box.** At every hold length, the median longest stay is 5 decisions (0.5 s): the time a 6 m box takes to cross at +12 m/s.
+- **Exits.** At 1.0 s, 3,427 of 3,484 first exits are overshoots past the slot, 57 sideways and none falling back.
+- **Crashes.** After the overshoot, 1,651 episodes end in a crash ahead of the slot: the Step 8g/Step 9 rear-end at full speed.
+- **What the 18% at 1.0 s is.** Of the 733 successes, 686 first overshot and then succeeded on a second entry, when the moving slot drifted back over ego. Only **20 of 4,000 (0.5%) held the slot on arrival.**
+
+**Predictions (STEP10_PLAN.md section 3) checked:**
+- "Success collapses to near zero at 0.5 s": **wrong**, 71.8%.
+  - The plan put the crossing time at ~0.3 s by using the box's radius (3 m). The box is 6 m long, and crossing it at +12 m/s takes ~0.5 s: exactly the 0.5 s requirement.
+- "Zero at 1.0 s": **wrong in the headline (18.3%), right in substance.** Holding on arrival is 0.5%. The rest are second entries after an overshoot.
+- The plan's falsification rule was "if success does not collapse, the fly-through account is wrong". **It collapsed**: −71 points on every seed. The diagnostics now show the fly-through directly. 10c can go ahead as written.
+
+**What it settles for 10c:**
+- **Hold length 1.0 s (open question 1).** 0.5 s does not forbid the fly-through (72% pass by crossing the box at full speed); 1.0 s does. 2.0 s removes only 6.6 more points, so it adds little.
+- **Grace and the hold_progress input.**
+  - The 0.3 s exit grace changes nothing (+0.5 pts), so 10c keeps the inherited 0.
+  - Showing hold_progress as 0 changes nothing either (+0.3 pts). The input that becomes informative under a hold is not what makes the policy fail.
+- **The task is achievable.** The scripted driver holds 1.0 s and 2.0 s as often as 0.1 s (77% against 78%), so the gap is the policy's.
+- **Prediction 2 for 10c is now more likely to fail.** It said fine-tuning would lead early and then match or trail. The pretrained policy's habit is exactly what fails here (arrive at +12 m/s), so fine-tuning has more to unlearn than this study's earlier warm starts did.
+
+### Step 10c: hold 1.0 s, from scratch and fine-tuned (2026-12-02)
+
+Plan: [`STEP10_PLAN.md`](STEP10_PLAN.md) section 4. The user approved the launch on 2026-12-02, with a fine-tune budget of one round (2M).
+
+**Arms** (`config.py`, Step 10c section). All use the hold task: hold 1.0 s, no exit grace, slot-first sampling. All are 256 wide and run on seeds 7–28.
+
+| Arm | Round | Task and reward | Starts from | Transitions |
+|---|---|---|---|---|
+| `E1_n256_h10` | 1 | practice with easy starts, success only | fresh weights | 2M |
+| `O2_c1w0t4_n256_h10` | 2 | practice with easy starts, c1w0t4 | `E1_n256_h10` | 2M |
+| `O3_c1w0t4_n256_h10` (**scratch**) | 3 | the full task, c1w0t4 | `O2_c1w0t4_n256_h10` | 2M |
+| `F3_c1w0t4_n256_h10` (**fine-tune**) | 3 | the full task, c1w0t4 | `O3_c1w0t4_n256`, the adopted reach recipe | 2M |
+
+**The comparison has one IV.** Fine-tune and scratch round 3 differ only in `init_policy`.
+- `train.py` checked this at launch for every seed.
+- After training it is re-checked on the saved sidecars with `ivcheck.check`.
+- What the starting weights carry differs by design:
+  - scratch starts from 4M transitions of hold practice;
+  - fine-tune starts from the reach recipe's 6M transitions on the reach task.
+- So the fine-tuned policy has seen 8M transitions in all, against 6M for scratch. This answers item 3's question (start from the pretrained reach policy or not). It is not an equal-compute comparison.
+- **Correction to the plan.** The plan said `ivcheck.check_pipeline` would enforce the comparison. It cannot: that check walks both chains back round by round, and here the earlier rounds differ by design. The right check is on the final round.
+- Round 1 is one compound IV from `E1_n256`: `environment.goal_config`, which changes `hold_seconds` from 0.1 to 1.0 and `goal_sampling` from anchor_first to slot_first.
+
+**Launch.**
+- Command: `grid_run.py --stage 10c --runs 16`, at 06:52 on the Windows PC.
+- 16 runs start at once (8 round-1 runs, 8 fine-tunes). Rounds 2 and 3 start as each seed's previous round finishes.
+- **Training only.** Step 8's evaluation would score the practice rounds on the old reach task, so the launcher skips it for Step 10 arms.
+- Log: `results/step10/train10c_run.log`.
+
+**Test.** `holdtest.py` was written and smoke-tested on smoke models and other seeds, while training ran and before any 10c run finished.
+- **Episodes:** 500 fresh ones, seeds 80,000–80,499.
+  - A search of the 7,428 saved CSVs, the code and the notes found these seeds nowhere.
+  - They are used once, for this comparison only.
+- **Scored:** the final models of scratch and fine-tune on all 8 seeds, plus two references on the same task:
+  - the adopted reach recipe zero-shot, which is where the fine-tune starts;
+  - the scripted driver.
+  - The script refuses any run whose saved environment is not exactly the hold task.
+- **Bar** (from the plan): fine-tune wins at +0.10 or better, p < 0.05, and ahead on at least 6 of 8 seeds. It loses on the same terms in reverse. Anything else is inconclusive.
+- **Also reported:**
+  - per-slot success;
+  - share of episodes held on arrival;
+  - speed over the anchor at first entry;
+  - first exits;
+  - round-3 training curves per 200k transitions, paired by seed (prediction 2).
+- **Then the chain re-run (Step 9)** on the better arm:
+  - "Better" means the arm with the higher mean test success, whatever the bar's verdict.
+  - It uses `chain.py` with 3 conditions x 500 chains, on chain seeds 81,000–81,499 (also checked unused).
+  - Bar from the plan: the drop falls below 0.20.
+
+#### 10c results (2026-12-02)
+
+**Training.** All 32 runs finished at 09:13 with no failure: 2 h 21 min, 16 at a time. (The plan's 27 h per pipeline assumed one run at a time.) The one-IV checks were re-run on the saved sidecars and pass for all 8 seeds:
+- round 1 differs from `E1_n256` only in the hold and the sampler;
+- each later scratch round differs from the one before only in task, reward and starting weights;
+- the fine-tune differs from scratch round 3 only in `init_policy`.
+
+**Test** ([`results/step10/holdtest.md`](results/step10/holdtest.md); 8 seeds x 500 episodes, seeds 80,000–80,499, now spent):
+
+| Policy | Success | 95% CI | Crash | Timeout | Held on arrival | Median speed over the anchor at first entry |
+|---|---|---|---|---|---|---|
+| fine-tune | 89.3% | 88.3–90.2% | 10.5% | 0.2% | 87.7% | +4.6 m/s |
+| scratch | 85.5% | 84.4–86.6% | 13.7% | 0.8% | 81.5% | +5.3 m/s |
+| adopted reach recipe, zero-shot | 22.0% | 20.7–23.3% | 49.7% | 28.3% | 0.5% | +12.0 m/s |
+| scripted driver | 71.4% | 67.3–75.2% | 2.4% | 26.2% | 71.4% | +3.9 m/s |
+
+**The bar: inconclusive.** Fine-tune minus scratch, paired by seed: +3.8 pts (95% interval −6.4 to +13.9, p 0.41), fine-tune ahead on 6 of 8 seeds. Both the mean (+0.10) and p (0.05) fall short.
+- Per seed, scratch / fine-tune: 7: 84.4 / 92.8; 10: 88.8 / 88.0; 13: 80.6 / 90.6; 16: 95.2 / 72.0; 19: 88.4 / 89.4; 22: 88.2 / 95.8; 25: 81.6 / 92.0; 28: 77.2 / 93.8.
+- **Seed 16 is the one large reversal.** Its fine-tune scored 87–90% on its own training episodes from 800k on, but 72% on the test. 139 of its 140 test crashes come before reaching the slot (FRONT 45% success, BACK 76%). It is reported, not removed.
+- Both arms gain 64–67 points over the zero-shot reach recipe (p < 1e-4, 8 of 8 seeds).
+
+**How episodes end.** Both arms learned to arrive slowly and stay:
+- first exits that overshoot the slot: 3,495 zero-shot, 55 fine-tune, 170 scratch;
+- entries more than 5 m/s faster than the anchor: 99.9%, 38% and 60%.
+- What remains is crashing on the way to the slot: 401 of the fine-tune's 4,000 episodes, 525 of scratch's.
+
+**Predictions (STEP10_PLAN.md section 4) checked:**
+1. "Both arms far lower than the reach task's 89.5%": **wrong.** The fine-tune matches it (89.3%); scratch is 4 points lower. Once learned, a 1.0 s hold costs almost nothing, so 10b's collapse was the arrival habit alone.
+2. "Fine-tune ahead early, level or behind by the end": **wrong in the first half.** On round-3 training episodes the fine-tune starts 34 points behind (52.7% against 87.2% in the first 200k; scratch's round 3 starts after 4M transitions of hold practice). It is level by 800k and 0.6–1.7 points ahead from 1.2M on. 10b had already called this prediction likely to fail.
+3. "Scratch does not collapse": **right.** Its practice rounds ended at 80.3% (round 1) and 91.8% (round 2) on their own task. Round 1 started slower than the old one (0–8% at 180k on six seeds, against 17–29%), because entering the box no longer counts as success.
+4. "BACK improves most relative to the reach task's per-slot pattern": **wrong.** Against the reach recipe on the reach task (10a, slot-first), the fine-tune moves −2.0 to +1.8 points per slot and scratch −2.3 to −6.3. BACK (−1.4 and −3.8) was already at 95.6% and had no room to improve.
+5. "FRONT stays worst and crashes most": **right.** FRONT scores 78.0% (fine-tune) and 70.9% (scratch), with 21.8% and 28.9% crashes. The other slots score 89–94%, with 5.5–9.3% crashes.
+
+**Two fixes to the report after its first print** (neither touches the bar):
+- The training-curve table printed a last "window" made only of the few hundred transitions past 2M. It is now dropped. The earlier-round figures read from that scrap were 89.9% and 97.5%; over whole windows they are 80.3% and 91.8%.
+- The per-slot comparison with the reach task, needed for predictions 4 and 5, was saved but not printed. It is now printed, with crash rates by slot.
+
+**Chain re-run** ([`results/step10/chains/summary.md`](results/step10/chains/summary.md)):
+- **Model:** the fine-tune, which has the higher mean test success, as pre-registered.
+- **Chains:** chain seeds 81,000–81,499 (now spent); 3 conditions x 500 chains x 8 seeds.
+- **Check:** goal 1 matched the ordinary episode in every checked chain.
+
+**The bar is not met: holding did not reduce the drop.**
+
+| Condition | Drop, Step 9 (reach recipe) | Drop, 10c (hold fine-tune) | 95% interval | Later goals reached / crash, Step 9 | Later goals reached / crash, 10c | Scripted driver's drop, 10c |
+|---|---|---|---|---|---|---|
+| new car | 0.41 | **0.48** | 0.42 to 0.53 | 68.6% / 31.1% | 64.8% / 32.8% | 0.20 |
+| same car | 0.50 | **0.40** | 0.27 to 0.53 | 55.9% / 26.8% | 67.3% / 27.6% | −0.16 |
+| origin kept | 0.43 | **0.67** | 0.54 to 0.79 | 67.1% / 32.1% | 51.6% / 39.4% | 0.20 |
+
+The two runs differ in more than the model, so this compares them only roughly:
+- they use different chain seeds;
+- since 10a, goals are sampled differently;
+- each 10c goal must also be held.
+
+The scripted driver's drops are close to Step 9's in all three conditions (0.25, −0.16, 0.25 there).
+
+**Why later goals still fail.** `chain_crashes.py` replayed the first 200 new-car chains per seed, with 0 mismatches against the saved rows ([`results/step10/chains/crashes_new_car.md`](results/step10/chains/crashes_new_car.md)).
+- Of 950 crashes on goals 2–5, 52% are into another car ahead and 30% into the previous goal's anchor, nearly all of the latter within 3 s of the switch. Step 9's split was 52% and 24%. **Holding changed how ego arrives, not what it does next.**
+- After a BACK goal, 53% of crashes are into the car ego was just holding behind, a median 2.4 s after the switch. Given a new goal, ego accelerates into it.
+- **Later goals start from states no training episode starts from.**
+  - Every training episode starts with ego at exactly 20 m/s and at least 35 m from the slot.
+  - After a held goal, ego is at a median 15 m/s, matched to the anchor it held. With the same car, the next slot is within 20 m in every case.
+  - With a new car, 15.3% of later goals end in a crash within 3 s of starting, against 2.2% of first goals.
+
+**What it settles.**
+- **Item 1:** holding is learned, quickly, from either start.
+- **Item 3** (fine-tune against scratch): inconclusive here, +3.8 points.
+- **Composing goals:** holding is necessary but not sufficient. The policy fails right after a switch because it has only ever learned to start a goal from a reset.
+
+**Added 2026-12-03, after the user's comment on 10a (not part of either bar).** The user meant more by "fix the sampling of test cases" than uniform slots: every task should be one ego *can* do, given how it moves. The only check now is `goal_time_needed`, and it applies only to chained goals: the gap closed at the speed limits, plus 2 s per lane change. It does not see the anchor itself in the way, or a car that follows ego. The saved results, split by what each later goal asks of ego:
+
+| Later goal | Share | Model reached / crash | Scripted reached |
+|---|---|---|---|
+| new car or origin kept: always ahead (the new anchor is 30–120 m ahead, as at reset) | 100% | 65% / 33% (new car), 52% / 39% (origin kept) | 51% |
+| same car, slot ahead of ego | 57% | 82% / 17% | 95% |
+| same car, slot behind ego: ego must fall back (e.g. FRONT then RIGHT of the same car) | 32% | 65% / 21% | 93% |
+| same car, LEFT then RIGHT or the reverse: ego must cross the car it is beside | 11% | 0% / 100% | 0% |
+
+- **Falling back is possible by ego's mechanism but never trained.** Ego can drive at 10 m/s, below every car's 12–17 m/s, and the scripted driver does it. But every training goal is 30–120 m ahead with ego at 20 m/s, so no training episode ever asks ego to let a car come back to it.
+- **Crossing the car: every model attempt crashes into the anchor, and the scripted driver never succeeds.** (Corrected by the feasibility check below: 99.8% of these goals can be done, mostly by speeding up about 8 m ahead of the car and cutting across in front of it.)
+- **With the same car, ahead-only later goals drop 0.15 from goal 1, against 0.40 for all later goals.** Most of that condition's drop is these two kinds of goal. With a new car, no later goal is of either kind, so its 0.48 drop is unaffected. (The feasibility check below shows both kinds can be done: they are goals the model fails, not impossible ones.)
+- **Single goals are nearly all achievable.** 494 of the 500 test episodes were reached by at least one of the 16 models or the scripted driver. The other 6 (5 FRONT, 1 LEFT) may be infeasible.
+
+**Proposed next (awaiting the user's approval; nothing trained):** train on chained goals, after the goal sampler checks feasibility (above).
+- **The IV:** `environment.chain` (new car, 5 goals), the setting `chain.py` already evaluates with.
+- **The arms:** two arms from the fine-tune's checkpoints, 2M each, on single goals and on chained goals. They differ only in that setting, at equal compute.
+
+### Step 10a, redone: is every goal achievable by ego's mechanism? (2026-12-03, evaluation only)
+
+**Why.** The user meant more by "fix the sampling of test cases" than uniform slots: every task should be one ego can do, given how it moves. The only existing check, `goal_time_needed`, applies to chained goals only. It closes the gap at the speed limits and adds 2 s per lane change, and it cannot see the anchor itself in the way or a car that follows ego. The user approved building a check that uses the simulator.
+
+**The check** ([`feasibility.py`](feasibility.py); tests in `test_feasibility.py`). From the exact moment a goal begins, it drives plans on copies of the episode with ego's real actions (lane left/right, one speed step faster or slower, idle; 10–25 m/s; no reverse) and the real traffic, which reacts to ego as usual. A goal is **feasible** if some plan reaches the slot and holds it for 1.0 s before the goal's time limit, without a crash.
+1. **The scripted driver**, as it is.
+2. **About 60 fixed plans.** Each one:
+   - takes a route: straight to the slot's lane, or through another lane first;
+   - aims, until it is in the slot's lane, at a point level with the slot or 8 m or 20 m behind or ahead of it;
+   - either merges at once, or waits until lined up;
+   - keeps loose or strict lane-change gaps.
+
+   Speed follows the slot and keeps a safe gap behind the car ahead, as the scripted driver does.
+3. **A search, only if every plan fails.**
+   - **Each second it chooses** a target lane and a point to follow (the slot, or up to 40 m behind or ahead of it).
+   - **It keeps** the 10 most promising drives that have not crashed, at most one per lane, 10 m and 2.5 m/s cell.
+   - **It uses tight gaps:** lane changes with 6 m ahead and 4 m behind, and following down to 6 m plus 0.3 s of speed. That is how the learned models drive (one fine-tune follows at a 9.7 m centre gap at 24 m/s), and the simulator allows anything that does not collide.
+
+**What a verdict means.** "Feasible" is a proof: a plan did it on an exact copy of the episode. "Infeasible" means nothing found a way, so it is a judgement. The check's misses (goals a model reached that the check calls infeasible) measure how complete it is.
+
+**Checks.**
+- **The check never moves the episode** (tested).
+- **Its fast simulation is exact:** it advances and judges a copy exactly as `env.step` does, with the same outcome and the same number of decisions on every plan compared (tested).
+- **It finds everything the scripted driver finds:** a goal the scripted driver reaches is found by plan 1 (tested).
+- **Cost:** 1.1 s per goal at reset on average; about 20–50 s when the search runs.
+
+**Built in two stages, because the first missed too much.**
+- **The plans alone** called 13 of the 500 test goals and 2,844 later chain goals infeasible.
+- **The models reached many of those:** 58 test episodes and 706 chain goals (25%). They tailgate and cut in more tightly than the plans' gaps allow.
+- **Adding the search** (with the models' tight gaps) cut the misses to none on the test and 133 on chains.
+
+**Results** ([`results/step10/feasibility/summary.md`](results/step10/feasibility/summary.md); `feasibility_10c.py` replays the 10c test and chain re-run exactly, 0 mismatches over 34,183 goals, and labels every goal at its start; no new seeds):
+- **Single goals: all 500 test goals are feasible.** The scripted driver proves 357, the other plans 130, the search 13. Goals drawn at reset need no filter. Every 10c test number is unchanged on feasible goals, including fine-tune against scratch (+3.8 pts, p 0.41).
+- **Chained goals: 97.3% are feasible** (553 of 20,683 later goals are not, spread over all slots). A model reached 133 of those 553, so at most 420 (2.0%) can be truly infeasible.
+
+| Later goal | Feasible | Model reached / crash, feasible goals |
+|---|---|---|
+| new car (always ahead) | 96.8% | 66.1% / 31.5% |
+| same car, ahead | 98.6% | 82.6% / 16.3% |
+| same car, fall back (e.g. FRONT then RIGHT) | 96.7% | 66.6% / 19.1% |
+| same car, cross the car (LEFT then RIGHT, or the reverse) | 99.8% | 0.0% / 100.0% |
+| origin kept (always ahead) | 96.7% | 52.5% / 38.3% |
+
+- **The user's example is achievable.** FRONT then LEFT, RIGHT or BACK of the same car is feasible in 99.4% of cases, and the scripted driver alone does most of them: ego slows to 10 m/s, below every car's 12–17 m/s, and lets the car come back to it. The model reaches 67% of fall-back goals, without ever having trained on one.
+- **Crossing the car is achievable too.** 99.8% of these goals can be done, almost all by speeding up about 8 m ahead of the car and cutting across in front of it. The model crashes on every one, because it changes lanes while still beside the car.
+- **The chain drop is not caused by infeasible goals.** On feasible goals only it is 0.45 (new car), 0.39 (same car) and 0.65 (origin kept), against 0.48, 0.40 and 0.67 on all goals. It is still above 0.20 in every condition, on every seed. Counting every goal the check rejects as feasible instead does not change that.
+
+**What it settles.**
+- The sampler is not why chains break. The policy fails goals that can be done, from start states it never trained from (Step 10c), including two kinds no training goal ever asks for: falling back, and crossing the car.
+- Training has to cover them; filtering cannot.
+- For tests, the check should still decide which chained goals count, so that every test goal is one ego can do. Doing that at draw time costs about 2 h per chain test on this PC.
+
 ## 10. Decision log
 
 | Date | Decision | Reason |
@@ -2271,6 +2543,26 @@ The scripted driver reads the true state, so "origin kept" is identical to "new 
 | 2026-12-01 | Requiring the slot to be held is reinstated as the first experiment, reversing the 2026-11-23 decision to drop it | The 11-23 objection was that holding restricts the intermediate task and so does not serve a DFA-conditioned policy. Step 9 showed the opposite: a reach satisfied by a 25 m/s fly-through is not an atom a DFA can sequence, because its end state is not one the next goal can start from. Holding is what makes the atom composable. |
 | 2026-12-01 | Items 1 and 3 of the list are one experiment, not two | "Hold from scratch and fine-tune" and "compare scratch against fine-tune from pretrained" are the two arms of the same one-IV comparison (`init_policy`), as B1 against B2 and P1 against P1s were. |
 | 2026-12-01 | Recent work attributed: Steps 7h-9 (the recipe grid search and the chained-goal evaluation) are the user's; the multi-stage training line is mostly Marcos's, now in `task_wrapper/` on `main` | Recorded because the two lines are converging: his `task_distribution.py` already holds token embeddings for a task sequence, which is item 5's level 3. |
+| 2026-12-01 | Step 10a: `goal_sampling` added ("anchor_first" default, "slot_first" new), default-off in the shared waypoint environment | Default-off keeps every earlier arm, sidecar and saved evaluation unchanged (test_replay passes bit for bit). The slot drawn first is kept across traffic redraws, so its marginal is exactly uniform. |
+| 2026-12-01 | Step 10a/10b re-scoring reuses the 8f test episodes (60,000–60,499) | Nothing is selected, and the control must reproduce 8f episode by episode, which proves the new evaluation loop measures what evaluate.py measured. A fresh range is still needed for 10c's final test. |
+| 2026-12-01 | The adopted baseline is not retrained after 10a | Under slot_first it scores 89.7% against 89.5% (+0.2 pts, p 0.39), and no slot moves more than 2.4 points: the plan's own condition for keeping the checkpoints as 10c's fine-tune source. |
+| 2026-12-01 | Section 3 and the plan corrected: no slot-lane coupling defect; the lead car is the anchor in ~34% of episodes, not 25% | Over 2,000 seeds every legal (slot, anchor lane) pair occurs under anchor_first; the missing pairs are off the road. Section 3's 25% came from one 200-episode sample. |
+| 2026-12-01 | 10b supports a 1.0 s hold for 10c, with no exit grace | 0.5 s is passed by flying through the 6 m box (72%); 1.0 s is held on arrival in 0.5% of episodes; a 0.3 s grace and the hold_progress input each change nothing. The scripted driver holds 1.0 s as often as 0.1 s. |
+| 2026-12-02 | 10c launched as planned: scratch pipeline and fine-tune, 8 seeds; fine-tune budget one round (2M) | Approved by the user. One round makes the fine-tune exactly scratch's round 3 except for its starting weights, so the two differ in one setting. |
+| 2026-12-02 | 10c is checked on the final round (`ivcheck.check`, IV `init_policy`), not with `check_pipeline` | The two pipelines differ in every earlier round by design (hold practice vs reach training); that difference is what the IV is. The plan's mention of `check_pipeline` is corrected. |
+| 2026-12-02 | Step 10 arms: suffix `_h10`; round 1 is a compound IV (`environment.goal_config`: hold and sampler) from `E1_n256` | Both settings define the post-10a hold task that every 10c arm shares; neither is compared within 10c. |
+| 2026-12-02 | `grid_run.py` trains only for Step 10 arms; `holdtest.py` scores them | Step 8's evaluation would score practice rounds on the old reach task (hold 0.1 s, anchor-first). |
+| 2026-12-02 | 10c test seeds 80,000–80,499 and chain seeds 81,000–81,499, checked unused | Each test set is used once. Searched in 7,428 saved CSVs, the code and the notes. |
+| 2026-12-02 | The adopted reach recipe, zero-shot, is scored on the 10c test as a reference (not part of the bar) | It is where the fine-tune starts, so it shows how much the fine-tune's round of training added. 10b measured it on another set (18.3%). |
+| 2026-12-02 | 10c result: fine-tune against scratch inconclusive (+3.8 pts, p 0.41, ahead on 6 of 8); the chain re-run used the fine-tune | The pre-registered rule picks the arm with the higher mean test success whatever the verdict: 89.3% against 85.5%. |
+| 2026-12-02 | The chain bar is not met: drops 0.48 / 0.40 / 0.67 against a bar of 0.20 | Holding removed the overshoot but not the crashes right after a switch; it is necessary for composition, not sufficient. |
+| 2026-12-02 | `holdtest.py` report fixed after its first print: partial last training window dropped; per-slot table with crash rates and the reach task's rates added | The partial window held only the episodes that ended in the 640 transitions past 2M. Neither change touches the bar or any test episode. |
+| 2026-12-02 | `chain.py`: Step 9's hand-written conclusions and figure headline print only in Step 9's own folder | They describe Step 9's numbers and would be false in a re-run's report. Step 9's own output is unchanged. |
+| 2026-12-02 | `chain_crashes.py` takes `--arm --first --out`, and replayed the first 200 new-car chains of the 10c re-run | It replays chains already scored and checks every outcome against the saved rows (0 mismatches), so it spends no new seeds. |
+| 2026-12-03 | Item 2 (sampling) redone as feasibility: a goal counts only if ego can do it, judged by the simulator | The user's clarification: uniform slots were only part of it. The time estimate cannot see the anchor in the way or a car that follows ego. Approved by the user ("build it"). |
+| 2026-12-03 | The check is the scripted driver, ~60 fixed plans, then a search with tight gaps | The plans alone missed 25% of the chain goals they rejected (the models reached them). The search, with the gaps the models actually use, cut the misses to 133 of 553. A found plan is a proof; a rejection is a judgement, and its misses are reported. |
+| 2026-12-03 | 10c re-scored on feasible goals only (post hoc, not part of any bar) | All 500 test goals and 97% of chained goals are feasible. The drop is 0.45 / 0.39 / 0.65 on feasible goals against 0.48 / 0.40 / 0.67 on all goals, so the chain failure is the policy's, not the sampler's. |
+| 2026-12-03 | Correction: crossing the car (LEFT then RIGHT of the same car) is achievable | Earlier wording said it had never been shown to fit in 25 s. The check finds a way for 99.8% of these goals: speed ahead and cut across in front of the car. |
 
 ## 11. Investigating failures yourself
 

@@ -409,8 +409,10 @@ collision (41%), not timeout (4.3%).
 ## 9. Open issues
 
 1. **Shared baseline decisions** are proposed, not agreed. Decision 3.4 waits on Marcos.
-2. **Repository name.** Decision 1.1 names `mgvillafane/Marlav_HighwayEnv`; this checkout's remote is
-   `mgvillafane/HighwayEnv-Automaton-`.
+2. **Remote URL.** The repository was renamed to `mgvillafane/Marlav_HighwayEnv`, the name decision 1.1
+   uses. Checkouts made before the rename still point at `mgvillafane/HighwayEnv-Automaton-`; GitHub
+   redirects them, and `git remote set-url origin https://github.com/mgvillafane/Marlav_HighwayEnv.git`
+   updates one.
 3. **Two old failing tests** in `baseline_dynamic_waypoint/test_environment.py`
    (`test_scripted_driver_can_hold_every_slot_for_five_seconds`, `test_shaping_terms_telescope_and_sum_to_the_reward`).
 4. **Collisions dominate failures** in the mixed runs (41% of episodes), and BACK is the weakest task.

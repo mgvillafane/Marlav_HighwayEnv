@@ -1,0 +1,284 @@
+{
+  "task": "mixed_static_dynamic_tasks",
+  "created_utc": "2026-12-03T20:10:01.880259+00:00",
+  "seed": 7,
+  "requested_timesteps": 4000000,
+  "num_envs": 4,
+  "initialization": {
+    "model": "C:\\Users\\marco\\CODE\\Capstone\\HighwayEnv-Automaton-\\task_wrapper\\models\\ppo_random6_scratch_seed7_4m_best.zip",
+    "sha256": "9557c4ee943b5cfbd1b3765bbe7ce9c3fdfe0bc18ddd97b84aec5ace5cb26b29",
+    "lifetime_timesteps": 3528000,
+    "kind": "semantic_observation_transfer",
+    "old_features": 86,
+    "new_features": 88,
+    "optimizer_reset": true,
+    "pretrained_weights_loaded": true,
+    "stage_mapping": "Existing context columns copied unchanged",
+    "new_input_connections": "Existing columns copied by key; added feature columns initialized to zero",
+    "action_and_value_preservation_verified": true
+  },
+  "configuration_source": {
+    "metadata": "C:\\Users\\marco\\CODE\\Capstone\\HighwayEnv-Automaton-\\task_wrapper\\models\\ppo_random6_scratch_seed7_4m_best.json",
+    "sha256": "bec9be74c07defd5446d4da402264759cc5c0a145ec4a671bc0bc75309b008c2"
+  },
+  "environment": {
+    "env_config": {
+      "lanes_count": 3,
+      "vehicles_count": 1,
+      "controlled_vehicles": 1,
+      "vehicles_density": 0.7,
+      "traffic_speed_range": [
+        12.0,
+        18.0
+      ],
+      "lead_vehicle_gap": 35.0,
+      "ego_spacing": 2.0,
+      "duration": 120.1,
+      "simulation_frequency": 10,
+      "policy_frequency": 10,
+      "offroad_terminal": false,
+      "action": {
+        "type": "DiscreteMetaAction",
+        "target_speeds": [
+          5.0,
+          7.5,
+          10.0,
+          12.5,
+          15.0,
+          17.5,
+          20.0,
+          22.5,
+          25.0
+        ]
+      },
+      "observation": {
+        "type": "Kinematics",
+        "vehicles_count": 7,
+        "features": [
+          "presence",
+          "x",
+          "y",
+          "vx",
+          "vy"
+        ],
+        "absolute": false,
+        "normalize": true,
+        "clip": true,
+        "see_behind": true,
+        "include_obstacles": false,
+        "order": "sorted",
+        "features_range": {
+          "x": [
+            -200,
+            200
+          ],
+          "y": [
+            -12,
+            12
+          ],
+          "vx": [
+            -30,
+            30
+          ],
+          "vy": [
+            -10,
+            10
+          ]
+        }
+      },
+      "screen_width": 1200,
+      "screen_height": 360,
+      "scaling": 8.0,
+      "centering_position": [
+        0.18,
+        0.55
+      ],
+      "real_time_rendering": false,
+      "initial_lane_id": null,
+      "traffic_behavior": "constant_speed",
+      "randomize_traffic_speed": true,
+      "randomize_traffic_lane": false
+    },
+    "goal_config": {
+      "observation_schema": "legacy",
+      "distance_range": [
+        30.0,
+        40.0
+      ],
+      "slot_offsets": {
+        "front": 20.0,
+        "back": 15.0
+      },
+      "radius": 5.0,
+      "lateral_tolerance": 1.8,
+      "hold_seconds": 0.5,
+      "initial_speed": 20.0,
+      "position_scale": [
+        200.0,
+        12.0
+      ],
+      "slot_error_features": true,
+      "slot_error_scale": [
+        10.0,
+        4.0,
+        10.0
+      ],
+      "shaping_range": 30.0,
+      "pass_margin": 10.0,
+      "default_slot": "random",
+      "speed_tolerance": 2.0,
+      "hold_grace_seconds": 0.3,
+      "maneuver_guidance": {
+        "front_merge_lead": [
+          10.0,
+          20.0
+        ],
+        "speed_gain": 0.25,
+        "max_relative_speed": 5.0,
+        "longitudinal_scale": 60.0,
+        "lateral_scale": 8.0,
+        "speed_scale": 10.0,
+        "lane_width": 4.0,
+        "route_lateral_weight": 2.0,
+        "route_speed_weight": 1.0,
+        "ttc_horizon": 5.0
+      },
+      "task_distribution": {
+        "sampling": "uniform_with_replacement",
+        "tasks": [
+          "front",
+          "back",
+          "left",
+          "right",
+          "pass_left",
+          "pass_right"
+        ],
+        "tasks_per_episode": 6,
+        "task_timeout_seconds": 20.0,
+        "static_probability": 0.2,
+        "static_waypoint": {
+          "distance_range": [
+            60.0,
+            90.0
+          ],
+          "completion": "drive_through"
+        }
+      },
+      "pass_task": {
+        "clearance": 15.0,
+        "route_penalty": 50.0,
+        "conditioning": "side",
+        "lane_rule": "after_entry",
+        "bounded_success": true
+      }
+    },
+    "reward_weights": {
+      "goal": 50.0,
+      "collision": 50.0,
+      "progress": 0.1,
+      "time": 0.05,
+      "hold": 0.2,
+      "lane": 0.0,
+      "speed_match": 0.0,
+      "overtake": 0.0,
+      "timeout": 10.0,
+      "route_progress": 0.5,
+      "tracking": 0.05
+    }
+  },
+  "ppo_config": {
+    "learning_rate": 0.0001,
+    "n_steps": 1000,
+    "batch_size": 500,
+    "n_epochs": 3,
+    "gamma": 0.995,
+    "gae_lambda": 0.95,
+    "clip_range": 0.1,
+    "ent_coef": 0.01,
+    "vf_coef": 0.5,
+    "max_grad_norm": 0.5,
+    "policy_kwargs": {
+      "net_arch": {
+        "pi": [
+          256,
+          256
+        ],
+        "vf": [
+          256,
+          256
+        ]
+      },
+      "dropout_rate": 0.0,
+      "features_extractor_class": "task_wrapper.mixed_goals.MixedTaskEmbeddingExtractor"
+    },
+    "device": "cpu",
+    "target_kl": 0.01,
+    "learning_rate_schedule": {
+      "initial": 0.0001,
+      "final": 3e-05,
+      "shape": "linear"
+    }
+  },
+  "hyperparameters": "conservative",
+  "task_distribution": {
+    "sampling": "uniform_with_replacement",
+    "tasks": [
+      "front",
+      "back",
+      "left",
+      "right",
+      "pass_left",
+      "pass_right"
+    ],
+    "tasks_per_episode": 6,
+    "task_timeout_seconds": 20.0,
+    "static_probability": 0.2,
+    "static_waypoint": {
+      "distance_range": [
+        60.0,
+        90.0
+      ],
+      "completion": "drive_through"
+    }
+  },
+  "monitoring_seeds": [
+    10000,
+    10099
+  ],
+  "evaluation_every": 250000,
+  "status": "checkpoint",
+  "random_tasks": {
+    "sampling": "uniform_with_replacement",
+    "tasks": [
+      "front",
+      "back",
+      "left",
+      "right",
+      "pass_left",
+      "pass_right"
+    ],
+    "tasks_per_episode": 6,
+    "task_timeout_seconds": 20.0,
+    "static_probability": 0.2,
+    "static_waypoint": {
+      "distance_range": [
+        60.0,
+        90.0
+      ],
+      "completion": "drive_through"
+    },
+    "total_inputs": 88,
+    "embedding_dimension": 8,
+    "future_task_inputs": false
+  },
+  "test_protocol": {
+    "mixed_holdout_episodes": 300,
+    "goal_type_episodes": 100,
+    "first_seed": 30000,
+    "checkpoint": "final",
+    "used_for_checkpoint_selection": false,
+    "status": "pending"
+  },
+  "actual_timesteps": 2000000,
+  "total_lifetime_timesteps": 5528000
+}

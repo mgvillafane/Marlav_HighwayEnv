@@ -1,0 +1,7392 @@
+[
+  {
+    "seed": 10000,
+    "side": "mixed",
+    "events": [
+      {
+        "task_index": 0,
+        "slot": "front",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0,
+        "elapsed_time": 9.89999999999998,
+        "task_seconds": 9.89999999999998,
+        "success": true,
+        "ego_position": [
+          399.5280801534691,
+          3.261551198182162
+        ],
+        "anchor_position": [
+          380.6314083918905,
+          4.0
+        ]
+      },
+      {
+        "task_index": 1,
+        "slot": "pass_left",
+        "car_id": 1,
+        "started_at": 9.89999999999998,
+        "deadline": 29.89999999999998,
+        "elapsed_time": 10.599999999999978,
+        "task_seconds": 0.6999999999999975,
+        "success": true,
+        "ego_position": [
+          410.66306959567436,
+          1.4792894013613742
+        ],
+        "anchor_position": [
+          390.740391576215,
+          4.0
+        ]
+      },
+      {
+        "task_index": 2,
+        "slot": "front",
+        "car_id": 1,
+        "started_at": 10.599999999999978,
+        "deadline": 30.59999999999998,
+        "elapsed_time": 12.299999999999972,
+        "task_seconds": 1.699999999999994,
+        "success": true,
+        "ego_position": [
+          435.93325547221065,
+          3.2834926817390144
+        ],
+        "anchor_position": [
+          415.2907793095746,
+          4.0
+        ]
+      },
+      {
+        "task_index": 3,
+        "slot": "left",
+        "car_id": 1,
+        "started_at": 12.299999999999972,
+        "deadline": 32.29999999999997,
+        "elapsed_time": 17.69999999999998,
+        "task_seconds": 5.400000000000009,
+        "success": true,
+        "ego_position": [
+          494.52503707422295,
+          0.004827051144411162
+        ],
+        "anchor_position": [
+          493.2743638743638,
+          4.0
+        ]
+      }
+    ],
+    "sampled_tasks": [
+      {
+        "task_index": 0,
+        "slot": "front",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0
+      },
+      {
+        "task_index": 1,
+        "slot": "pass_left",
+        "car_id": 1,
+        "started_at": 9.89999999999998,
+        "deadline": 29.89999999999998
+      },
+      {
+        "task_index": 2,
+        "slot": "front",
+        "car_id": 1,
+        "started_at": 10.599999999999978,
+        "deadline": 30.59999999999998
+      },
+      {
+        "task_index": 3,
+        "slot": "left",
+        "car_id": 1,
+        "started_at": 12.299999999999972,
+        "deadline": 32.29999999999997
+      },
+      {
+        "task_index": 4,
+        "slot": "pass_right",
+        "car_id": 1,
+        "started_at": 17.69999999999998,
+        "deadline": 37.69999999999998
+      }
+    ]
+  },
+  {
+    "seed": 10001,
+    "side": "mixed",
+    "events": [
+      {
+        "task_index": 0,
+        "slot": "pass_left",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0,
+        "elapsed_time": 5.099999999999998,
+        "task_seconds": 5.099999999999998,
+        "success": true,
+        "ego_position": [
+          317.29650182126676,
+          1.3033285624228491e-05
+        ],
+        "anchor_position": [
+          301.8250224601764,
+          4.0
+        ]
+      }
+    ],
+    "sampled_tasks": [
+      {
+        "task_index": 0,
+        "slot": "pass_left",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0
+      },
+      {
+        "task_index": 1,
+        "slot": "back",
+        "car_id": 1,
+        "started_at": 5.099999999999998,
+        "deadline": 25.099999999999998
+      }
+    ]
+  },
+  {
+    "seed": 10002,
+    "side": "mixed",
+    "events": [],
+    "sampled_tasks": [
+      {
+        "task_index": 0,
+        "slot": "right",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0
+      }
+    ]
+  },
+  {
+    "seed": 10003,
+    "side": "mixed",
+    "events": [
+      {
+        "task_index": 0,
+        "slot": "pass_left",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0,
+        "elapsed_time": 4.999999999999998,
+        "task_seconds": 4.999999999999998,
+        "success": true,
+        "ego_position": [
+          326.7422494407606,
+          0.0
+        ],
+        "anchor_position": [
+          311.4781939804009,
+          4.0
+        ]
+      },
+      {
+        "task_index": 1,
+        "slot": "pass_right",
+        "car_id": 1,
+        "started_at": 4.999999999999998,
+        "deadline": 25.0,
+        "elapsed_time": 5.899999999999995,
+        "task_seconds": 0.8999999999999968,
+        "success": true,
+        "ego_position": [
+          345.9050088804534,
+          6.338683138121264
+        ],
+        "anchor_position": [
+          324.1895051878707,
+          4.0
+        ]
+      }
+    ],
+    "sampled_tasks": [
+      {
+        "task_index": 0,
+        "slot": "pass_left",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0
+      },
+      {
+        "task_index": 1,
+        "slot": "pass_right",
+        "car_id": 1,
+        "started_at": 4.999999999999998,
+        "deadline": 25.0
+      },
+      {
+        "task_index": 2,
+        "slot": "front",
+        "car_id": 1,
+        "started_at": 5.899999999999995,
+        "deadline": 25.899999999999995
+      }
+    ]
+  },
+  {
+    "seed": 10004,
+    "side": "mixed",
+    "events": [
+      {
+        "task_index": 0,
+        "slot": "pass_right",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0,
+        "elapsed_time": 5.099999999999998,
+        "task_seconds": 5.099999999999998,
+        "success": true,
+        "ego_position": [
+          324.59486225542685,
+          7.999994023206742
+        ],
+        "anchor_position": [
+          308.74208739581877,
+          4.0
+        ]
+      }
+    ],
+    "sampled_tasks": [
+      {
+        "task_index": 0,
+        "slot": "pass_right",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0
+      },
+      {
+        "task_index": 1,
+        "slot": "front",
+        "car_id": 1,
+        "started_at": 5.099999999999998,
+        "deadline": 25.099999999999998
+      }
+    ]
+  },
+  {
+    "seed": 10005,
+    "side": "mixed",
+    "events": [
+      {
+        "task_index": 0,
+        "slot": "left",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0,
+        "elapsed_time": 6.499999999999993,
+        "task_seconds": 6.499999999999993,
+        "success": true,
+        "ego_position": [
+          339.8542008929637,
+          5.83622533186751e-07
+        ],
+        "anchor_position": [
+          339.44036895502654,
+          4.0
+        ]
+      }
+    ],
+    "sampled_tasks": [
+      {
+        "task_index": 0,
+        "slot": "left",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0
+      },
+      {
+        "task_index": 1,
+        "slot": "front",
+        "car_id": 1,
+        "started_at": 6.499999999999993,
+        "deadline": 26.499999999999993
+      }
+    ]
+  },
+  {
+    "seed": 10006,
+    "side": "mixed",
+    "events": [],
+    "sampled_tasks": [
+      {
+        "task_index": 0,
+        "slot": "right",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0
+      }
+    ]
+  },
+  {
+    "seed": 10007,
+    "side": "mixed",
+    "events": [
+      {
+        "task_index": 0,
+        "slot": "pass_left",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0,
+        "elapsed_time": 5.699999999999996,
+        "task_seconds": 5.699999999999996,
+        "success": true,
+        "ego_position": [
+          325.5889783797312,
+          0.0
+        ],
+        "anchor_position": [
+          309.88819104756084,
+          4.0
+        ]
+      },
+      {
+        "task_index": 1,
+        "slot": "pass_right",
+        "car_id": 1,
+        "started_at": 5.699999999999996,
+        "deadline": 25.699999999999996,
+        "elapsed_time": 6.5999999999999925,
+        "task_seconds": 0.8999999999999968,
+        "success": true,
+        "ego_position": [
+          343.19396146812915,
+          6.378076555624312
+        ],
+        "anchor_position": [
+          321.88938978462676,
+          4.0
+        ]
+      }
+    ],
+    "sampled_tasks": [
+      {
+        "task_index": 0,
+        "slot": "pass_left",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0
+      },
+      {
+        "task_index": 1,
+        "slot": "pass_right",
+        "car_id": 1,
+        "started_at": 5.699999999999996,
+        "deadline": 25.699999999999996
+      },
+      {
+        "task_index": 2,
+        "slot": "right",
+        "car_id": 1,
+        "started_at": 6.5999999999999925,
+        "deadline": 26.599999999999994
+      }
+    ]
+  },
+  {
+    "seed": 10008,
+    "side": "mixed",
+    "events": [
+      {
+        "task_index": 0,
+        "slot": "left",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0,
+        "elapsed_time": 6.499999999999993,
+        "task_seconds": 6.499999999999993,
+        "success": true,
+        "ego_position": [
+          326.6047351972919,
+          1.827428321833407e-06
+        ],
+        "anchor_position": [
+          325.8961965217197,
+          4.0
+        ]
+      },
+      {
+        "task_index": 1,
+        "slot": "left",
+        "car_id": 1,
+        "started_at": 6.499999999999993,
+        "deadline": 26.499999999999993,
+        "elapsed_time": 6.999999999999991,
+        "task_seconds": 0.4999999999999982,
+        "success": true,
+        "ego_position": [
+          333.3016079314326,
+          7.114479305114148e-07
+        ],
+        "anchor_position": [
+          332.6614559058624,
+          4.0
+        ]
+      },
+      {
+        "task_index": 2,
+        "slot": "pass_left",
+        "car_id": 1,
+        "started_at": 6.999999999999991,
+        "deadline": 26.999999999999993,
+        "elapsed_time": 9.99999999999998,
+        "task_seconds": 2.9999999999999893,
+        "success": true,
+        "ego_position": [
+          388.4561312345554,
+          6.637546429177128e-10
+        ],
+        "anchor_position": [
+          373.25301221071874,
+          4.0
+        ]
+      }
+    ],
+    "sampled_tasks": [
+      {
+        "task_index": 0,
+        "slot": "left",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0
+      },
+      {
+        "task_index": 1,
+        "slot": "left",
+        "car_id": 1,
+        "started_at": 6.499999999999993,
+        "deadline": 26.499999999999993
+      },
+      {
+        "task_index": 2,
+        "slot": "pass_left",
+        "car_id": 1,
+        "started_at": 6.999999999999991,
+        "deadline": 26.999999999999993
+      },
+      {
+        "task_index": 3,
+        "slot": "back",
+        "car_id": 1,
+        "started_at": 9.99999999999998,
+        "deadline": 29.99999999999998
+      }
+    ]
+  },
+  {
+    "seed": 10009,
+    "side": "mixed",
+    "events": [],
+    "sampled_tasks": [
+      {
+        "task_index": 0,
+        "slot": "right",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0
+      }
+    ]
+  },
+  {
+    "seed": 10010,
+    "side": "mixed",
+    "events": [
+      {
+        "task_index": 0,
+        "slot": "left",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0,
+        "elapsed_time": 6.499999999999993,
+        "task_seconds": 6.499999999999993,
+        "success": true,
+        "ego_position": [
+          336.4598620408178,
+          6.073091205723409e-07
+        ],
+        "anchor_position": [
+          336.0044791311638,
+          4.0
+        ]
+      }
+    ],
+    "sampled_tasks": [
+      {
+        "task_index": 0,
+        "slot": "left",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0
+      },
+      {
+        "task_index": 1,
+        "slot": "back",
+        "car_id": 1,
+        "started_at": 6.499999999999993,
+        "deadline": 26.499999999999993
+      }
+    ]
+  },
+  {
+    "seed": 10011,
+    "side": "mixed",
+    "events": [],
+    "sampled_tasks": [
+      {
+        "task_index": 0,
+        "slot": "right",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0
+      }
+    ]
+  },
+  {
+    "seed": 10012,
+    "side": "mixed",
+    "events": [
+      {
+        "task_index": 0,
+        "slot": "pass_left",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0,
+        "elapsed_time": 4.899999999999999,
+        "task_seconds": 4.899999999999999,
+        "success": true,
+        "ego_position": [
+          318.44631965998036,
+          1.9426998595986375e-05
+        ],
+        "anchor_position": [
+          303.35606053162263,
+          4.0
+        ]
+      },
+      {
+        "task_index": 1,
+        "slot": "right",
+        "car_id": 1,
+        "started_at": 4.899999999999999,
+        "deadline": 24.9,
+        "elapsed_time": 24.400000000000077,
+        "task_seconds": 19.500000000000078,
+        "success": true,
+        "ego_position": [
+          578.1956689463399,
+          7.9999999999999085
+        ],
+        "anchor_position": [
+          573.8660561466075,
+          4.0
+        ]
+      },
+      {
+        "task_index": 2,
+        "slot": "right",
+        "car_id": 1,
+        "started_at": 24.400000000000077,
+        "deadline": 44.40000000000008,
+        "elapsed_time": 24.900000000000084,
+        "task_seconds": 0.5000000000000071,
+        "success": true,
+        "ego_position": [
+          584.4456689463399,
+          7.999999999999963
+        ],
+        "anchor_position": [
+          580.8022098803251,
+          4.0
+        ]
+      }
+    ],
+    "sampled_tasks": [
+      {
+        "task_index": 0,
+        "slot": "pass_left",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0
+      },
+      {
+        "task_index": 1,
+        "slot": "right",
+        "car_id": 1,
+        "started_at": 4.899999999999999,
+        "deadline": 24.9
+      },
+      {
+        "task_index": 2,
+        "slot": "right",
+        "car_id": 1,
+        "started_at": 24.400000000000077,
+        "deadline": 44.40000000000008
+      },
+      {
+        "task_index": 3,
+        "slot": "back",
+        "car_id": 1,
+        "started_at": 24.900000000000084,
+        "deadline": 44.900000000000084
+      }
+    ]
+  },
+  {
+    "seed": 10013,
+    "side": "mixed",
+    "events": [
+      {
+        "task_index": 0,
+        "slot": "front",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0,
+        "elapsed_time": 8.199999999999987,
+        "task_seconds": 8.199999999999987,
+        "success": true,
+        "ego_position": [
+          362.6470773430229,
+          3.248862437137428
+        ],
+        "anchor_position": [
+          343.9685861138569,
+          4.0
+        ]
+      },
+      {
+        "task_index": 1,
+        "slot": "pass_left",
+        "car_id": 1,
+        "started_at": 8.199999999999987,
+        "deadline": 28.19999999999999,
+        "elapsed_time": 9.099999999999984,
+        "task_seconds": 0.8999999999999968,
+        "success": true,
+        "ego_position": [
+          375.3778165010746,
+          1.4930096818245124
+        ],
+        "anchor_position": [
+          355.4753938625154,
+          4.0
+        ]
+      },
+      {
+        "task_index": 2,
+        "slot": "front",
+        "car_id": 1,
+        "started_at": 9.099999999999984,
+        "deadline": 29.099999999999984,
+        "elapsed_time": 10.699999999999978,
+        "task_seconds": 1.5999999999999943,
+        "success": true,
+        "ego_position": [
+          396.57743342976613,
+          3.1348226699944597
+        ],
+        "anchor_position": [
+          375.9319409712416,
+          4.0
+        ]
+      },
+      {
+        "task_index": 3,
+        "slot": "right",
+        "car_id": 1,
+        "started_at": 10.699999999999978,
+        "deadline": 30.699999999999978,
+        "elapsed_time": 20.600000000000023,
+        "task_seconds": 9.900000000000045,
+        "success": true,
+        "ego_position": [
+          497.83560695763344,
+          7.9999995727624
+        ],
+        "anchor_position": [
+          502.50682620648513,
+          4.0
+        ]
+      },
+      {
+        "task_index": 4,
+        "slot": "pass_right",
+        "car_id": 1,
+        "started_at": 20.600000000000023,
+        "deadline": 40.60000000000002,
+        "elapsed_time": 24.70000000000008,
+        "task_seconds": 4.100000000000058,
+        "success": true,
+        "ego_position": [
+          570.4281947444784,
+          7.999999999957235
+        ],
+        "anchor_position": [
+          554.9267281725961,
+          4.0
+        ]
+      }
+    ],
+    "sampled_tasks": [
+      {
+        "task_index": 0,
+        "slot": "front",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0
+      },
+      {
+        "task_index": 1,
+        "slot": "pass_left",
+        "car_id": 1,
+        "started_at": 8.199999999999987,
+        "deadline": 28.19999999999999
+      },
+      {
+        "task_index": 2,
+        "slot": "front",
+        "car_id": 1,
+        "started_at": 9.099999999999984,
+        "deadline": 29.099999999999984
+      },
+      {
+        "task_index": 3,
+        "slot": "right",
+        "car_id": 1,
+        "started_at": 10.699999999999978,
+        "deadline": 30.699999999999978
+      },
+      {
+        "task_index": 4,
+        "slot": "pass_right",
+        "car_id": 1,
+        "started_at": 20.600000000000023,
+        "deadline": 40.60000000000002
+      },
+      {
+        "task_index": 5,
+        "slot": "back",
+        "car_id": 1,
+        "started_at": 24.70000000000008,
+        "deadline": 44.70000000000008
+      }
+    ]
+  },
+  {
+    "seed": 10014,
+    "side": "mixed",
+    "events": [],
+    "sampled_tasks": [
+      {
+        "task_index": 0,
+        "slot": "right",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0
+      }
+    ]
+  },
+  {
+    "seed": 10015,
+    "side": "mixed",
+    "events": [
+      {
+        "task_index": 0,
+        "slot": "front",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0,
+        "elapsed_time": 10.19999999999998,
+        "task_seconds": 10.19999999999998,
+        "success": true,
+        "ego_position": [
+          403.92193847646115,
+          3.2614917376542802
+        ],
+        "anchor_position": [
+          385.09331990302803,
+          4.0
+        ]
+      },
+      {
+        "task_index": 1,
+        "slot": "front",
+        "car_id": 1,
+        "started_at": 10.19999999999998,
+        "deadline": 30.19999999999998,
+        "elapsed_time": 10.699999999999978,
+        "task_seconds": 0.4999999999999982,
+        "success": true,
+        "ego_position": [
+          411.4439616228229,
+          3.7308671259648705
+        ],
+        "anchor_position": [
+          392.37777243335705,
+          4.0
+        ]
+      },
+      {
+        "task_index": 2,
+        "slot": "pass_left",
+        "car_id": 1,
+        "started_at": 10.699999999999978,
+        "deadline": 30.699999999999978,
+        "elapsed_time": 11.599999999999975,
+        "task_seconds": 0.8999999999999968,
+        "success": true,
+        "ego_position": [
+          425.7030553746728,
+          1.6164359585367574
+        ],
+        "anchor_position": [
+          405.4897869879493,
+          4.0
+        ]
+      }
+    ],
+    "sampled_tasks": [
+      {
+        "task_index": 0,
+        "slot": "front",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0
+      },
+      {
+        "task_index": 1,
+        "slot": "front",
+        "car_id": 1,
+        "started_at": 10.19999999999998,
+        "deadline": 30.19999999999998
+      },
+      {
+        "task_index": 2,
+        "slot": "pass_left",
+        "car_id": 1,
+        "started_at": 10.699999999999978,
+        "deadline": 30.699999999999978
+      },
+      {
+        "task_index": 3,
+        "slot": "back",
+        "car_id": 1,
+        "started_at": 11.599999999999975,
+        "deadline": 31.599999999999973
+      }
+    ]
+  },
+  {
+    "seed": 10016,
+    "side": "mixed",
+    "events": [
+      {
+        "task_index": 0,
+        "slot": "pass_right",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0,
+        "elapsed_time": 5.599999999999996,
+        "task_seconds": 5.599999999999996,
+        "success": true,
+        "ego_position": [
+          326.8638930446497,
+          8.0
+        ],
+        "anchor_position": [
+          311.76505414282246,
+          4.0
+        ]
+      }
+    ],
+    "sampled_tasks": [
+      {
+        "task_index": 0,
+        "slot": "pass_right",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0
+      },
+      {
+        "task_index": 1,
+        "slot": "back",
+        "car_id": 1,
+        "started_at": 5.599999999999996,
+        "deadline": 25.599999999999994
+      }
+    ]
+  },
+  {
+    "seed": 10017,
+    "side": "mixed",
+    "events": [],
+    "sampled_tasks": [
+      {
+        "task_index": 0,
+        "slot": "right",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0
+      }
+    ]
+  },
+  {
+    "seed": 10018,
+    "side": "mixed",
+    "events": [],
+    "sampled_tasks": [
+      {
+        "task_index": 0,
+        "slot": "right",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0
+      }
+    ]
+  },
+  {
+    "seed": 10019,
+    "side": "mixed",
+    "events": [
+      {
+        "task_index": 0,
+        "slot": "pass_right",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0,
+        "elapsed_time": 7.19999999999999,
+        "task_seconds": 7.19999999999999,
+        "success": true,
+        "ego_position": [
+          379.4129776276324,
+          7.999999884967682
+        ],
+        "anchor_position": [
+          364.0891024493256,
+          4.0
+        ]
+      },
+      {
+        "task_index": 1,
+        "slot": "pass_left",
+        "car_id": 1,
+        "started_at": 7.19999999999999,
+        "deadline": 27.19999999999999,
+        "elapsed_time": 9.099999999999984,
+        "task_seconds": 1.8999999999999932,
+        "success": true,
+        "ego_position": [
+          420.262607198316,
+          1.4984823395889189
+        ],
+        "anchor_position": [
+          397.1765837423377,
+          4.0
+        ]
+      },
+      {
+        "task_index": 2,
+        "slot": "pass_left",
+        "car_id": 1,
+        "started_at": 9.099999999999984,
+        "deadline": 29.099999999999984,
+        "elapsed_time": 9.199999999999983,
+        "task_seconds": 0.09999999999999964,
+        "success": true,
+        "ego_position": [
+          422.03575732727217,
+          1.2171031162465706
+        ],
+        "anchor_position": [
+          398.91803012618044,
+          4.0
+        ]
+      },
+      {
+        "task_index": 3,
+        "slot": "right",
+        "car_id": 1,
+        "started_at": 9.199999999999983,
+        "deadline": 29.19999999999998,
+        "elapsed_time": 21.400000000000034,
+        "task_seconds": 12.20000000000005,
+        "success": true,
+        "ego_position": [
+          607.5378001563947,
+          7.999999999820447
+        ],
+        "anchor_position": [
+          611.3744889549982,
+          4.0
+        ]
+      },
+      {
+        "task_index": 4,
+        "slot": "right",
+        "car_id": 1,
+        "started_at": 21.400000000000034,
+        "deadline": 41.400000000000034,
+        "elapsed_time": 21.90000000000004,
+        "task_seconds": 0.5000000000000071,
+        "success": true,
+        "ego_position": [
+          615.9272421731927,
+          7.999999999939416
+        ],
+        "anchor_position": [
+          620.0817208742122,
+          4.0
+        ]
+      }
+    ],
+    "sampled_tasks": [
+      {
+        "task_index": 0,
+        "slot": "pass_right",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0
+      },
+      {
+        "task_index": 1,
+        "slot": "pass_left",
+        "car_id": 1,
+        "started_at": 7.19999999999999,
+        "deadline": 27.19999999999999
+      },
+      {
+        "task_index": 2,
+        "slot": "pass_left",
+        "car_id": 1,
+        "started_at": 9.099999999999984,
+        "deadline": 29.099999999999984
+      },
+      {
+        "task_index": 3,
+        "slot": "right",
+        "car_id": 1,
+        "started_at": 9.199999999999983,
+        "deadline": 29.19999999999998
+      },
+      {
+        "task_index": 4,
+        "slot": "right",
+        "car_id": 1,
+        "started_at": 21.400000000000034,
+        "deadline": 41.400000000000034
+      },
+      {
+        "task_index": 5,
+        "slot": "back",
+        "car_id": 1,
+        "started_at": 21.90000000000004,
+        "deadline": 41.90000000000004
+      }
+    ]
+  },
+  {
+    "seed": 10020,
+    "side": "mixed",
+    "events": [
+      {
+        "task_index": 0,
+        "slot": "back",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0,
+        "elapsed_time": 4.899999999999999,
+        "task_seconds": 4.899999999999999,
+        "success": true,
+        "ego_position": [
+          298.14189299756794,
+          3.2697859602568426
+        ],
+        "anchor_position": [
+          317.532500620846,
+          4.0
+        ]
+      },
+      {
+        "task_index": 1,
+        "slot": "left",
+        "car_id": 1,
+        "started_at": 4.899999999999999,
+        "deadline": 24.9,
+        "elapsed_time": 8.999999999999984,
+        "task_seconds": 4.099999999999985,
+        "success": true,
+        "ego_position": [
+          379.68067129465857,
+          0.0005778950447900724
+        ],
+        "anchor_position": [
+          379.6657654694744,
+          4.0
+        ]
+      },
+      {
+        "task_index": 2,
+        "slot": "left",
+        "car_id": 1,
+        "started_at": 8.999999999999984,
+        "deadline": 28.999999999999986,
+        "elapsed_time": 9.499999999999982,
+        "task_seconds": 0.4999999999999982,
+        "success": true,
+        "ego_position": [
+          387.5531457166054,
+          0.00020704410355411928
+        ],
+        "anchor_position": [
+          387.24299289003886,
+          4.0
+        ]
+      },
+      {
+        "task_index": 3,
+        "slot": "pass_left",
+        "car_id": 1,
+        "started_at": 9.499999999999982,
+        "deadline": 29.499999999999982,
+        "elapsed_time": 12.499999999999972,
+        "task_seconds": 2.9999999999999893,
+        "success": true,
+        "ego_position": [
+          447.8521999543739,
+          1.3090169012193032e-07
+        ],
+        "anchor_position": [
+          432.7063574134255,
+          4.0
+        ]
+      },
+      {
+        "task_index": 4,
+        "slot": "right",
+        "car_id": 1,
+        "started_at": 12.499999999999972,
+        "deadline": 32.49999999999997,
+        "elapsed_time": 24.70000000000008,
+        "task_seconds": 12.20000000000011,
+        "success": true,
+        "ego_position": [
+          613.5471677418434,
+          7.999999982711006
+        ],
+        "anchor_position": [
+          617.5907064751979,
+          4.0
+        ]
+      }
+    ],
+    "sampled_tasks": [
+      {
+        "task_index": 0,
+        "slot": "back",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0
+      },
+      {
+        "task_index": 1,
+        "slot": "left",
+        "car_id": 1,
+        "started_at": 4.899999999999999,
+        "deadline": 24.9
+      },
+      {
+        "task_index": 2,
+        "slot": "left",
+        "car_id": 1,
+        "started_at": 8.999999999999984,
+        "deadline": 28.999999999999986
+      },
+      {
+        "task_index": 3,
+        "slot": "pass_left",
+        "car_id": 1,
+        "started_at": 9.499999999999982,
+        "deadline": 29.499999999999982
+      },
+      {
+        "task_index": 4,
+        "slot": "right",
+        "car_id": 1,
+        "started_at": 12.499999999999972,
+        "deadline": 32.49999999999997
+      },
+      {
+        "task_index": 5,
+        "slot": "left",
+        "car_id": 1,
+        "started_at": 24.70000000000008,
+        "deadline": 44.70000000000008
+      }
+    ]
+  },
+  {
+    "seed": 10021,
+    "side": "mixed",
+    "events": [
+      {
+        "task_index": 0,
+        "slot": "front",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0,
+        "elapsed_time": 10.09999999999998,
+        "task_seconds": 10.09999999999998,
+        "success": true,
+        "ego_position": [
+          407.47730986049083,
+          3.258228447476946
+        ],
+        "anchor_position": [
+          388.58127699561487,
+          4.0
+        ]
+      },
+      {
+        "task_index": 1,
+        "slot": "front",
+        "car_id": 1,
+        "started_at": 10.09999999999998,
+        "deadline": 30.09999999999998,
+        "elapsed_time": 10.599999999999978,
+        "task_seconds": 0.4999999999999982,
+        "success": true,
+        "ego_position": [
+          415.2200455803302,
+          3.7336641021947123
+        ],
+        "anchor_position": [
+          396.12486862304587,
+          4.0
+        ]
+      }
+    ],
+    "sampled_tasks": [
+      {
+        "task_index": 0,
+        "slot": "front",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0
+      },
+      {
+        "task_index": 1,
+        "slot": "front",
+        "car_id": 1,
+        "started_at": 10.09999999999998,
+        "deadline": 30.09999999999998
+      },
+      {
+        "task_index": 2,
+        "slot": "back",
+        "car_id": 1,
+        "started_at": 10.599999999999978,
+        "deadline": 30.59999999999998
+      }
+    ]
+  },
+  {
+    "seed": 10022,
+    "side": "mixed",
+    "events": [],
+    "sampled_tasks": [
+      {
+        "task_index": 0,
+        "slot": "right",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0
+      }
+    ]
+  },
+  {
+    "seed": 10023,
+    "side": "mixed",
+    "events": [
+      {
+        "task_index": 0,
+        "slot": "pass_left",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0,
+        "elapsed_time": 7.499999999999989,
+        "task_seconds": 7.499999999999989,
+        "success": true,
+        "ego_position": [
+          389.3288292157188,
+          0.0
+        ],
+        "anchor_position": [
+          373.6780202697311,
+          4.0
+        ]
+      },
+      {
+        "task_index": 1,
+        "slot": "pass_right",
+        "car_id": 1,
+        "started_at": 7.499999999999989,
+        "deadline": 27.49999999999999,
+        "elapsed_time": 8.399999999999986,
+        "task_seconds": 0.8999999999999968,
+        "success": true,
+        "ego_position": [
+          410.78690589936684,
+          6.4395671202415095
+        ],
+        "anchor_position": [
+          389.6199238334869,
+          4.0
+        ]
+      },
+      {
+        "task_index": 2,
+        "slot": "left",
+        "car_id": 1,
+        "started_at": 8.399999999999986,
+        "deadline": 28.399999999999984,
+        "elapsed_time": 15.89999999999996,
+        "task_seconds": 7.499999999999973,
+        "success": true,
+        "ego_position": [
+          525.6248585963135,
+          0.022557637433200287
+        ],
+        "anchor_position": [
+          522.4691201981183,
+          4.0
+        ]
+      }
+    ],
+    "sampled_tasks": [
+      {
+        "task_index": 0,
+        "slot": "pass_left",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0
+      },
+      {
+        "task_index": 1,
+        "slot": "pass_right",
+        "car_id": 1,
+        "started_at": 7.499999999999989,
+        "deadline": 27.49999999999999
+      },
+      {
+        "task_index": 2,
+        "slot": "left",
+        "car_id": 1,
+        "started_at": 8.399999999999986,
+        "deadline": 28.399999999999984
+      },
+      {
+        "task_index": 3,
+        "slot": "right",
+        "car_id": 1,
+        "started_at": 15.89999999999996,
+        "deadline": 35.89999999999996
+      }
+    ]
+  },
+  {
+    "seed": 10024,
+    "side": "mixed",
+    "events": [
+      {
+        "task_index": 0,
+        "slot": "front",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0,
+        "elapsed_time": 9.399999999999983,
+        "task_seconds": 9.399999999999983,
+        "success": true,
+        "ego_position": [
+          383.43577511120765,
+          3.24699581052164
+        ],
+        "anchor_position": [
+          364.4424285408949,
+          4.0
+        ]
+      },
+      {
+        "task_index": 1,
+        "slot": "front",
+        "car_id": 1,
+        "started_at": 9.399999999999983,
+        "deadline": 29.399999999999984,
+        "elapsed_time": 9.89999999999998,
+        "task_seconds": 0.4999999999999982,
+        "success": true,
+        "ego_position": [
+          390.2832942808041,
+          3.710863961850263
+        ],
+        "anchor_position": [
+          371.10478316854693,
+          4.0
+        ]
+      },
+      {
+        "task_index": 2,
+        "slot": "pass_right",
+        "car_id": 1,
+        "started_at": 9.89999999999998,
+        "deadline": 29.89999999999998,
+        "elapsed_time": 10.399999999999979,
+        "task_seconds": 0.4999999999999982,
+        "success": true,
+        "ego_position": [
+          396.86649583196026,
+          6.273494613882966
+        ],
+        "anchor_position": [
+          377.76713779619894,
+          4.0
+        ]
+      },
+      {
+        "task_index": 3,
+        "slot": "pass_right",
+        "car_id": 1,
+        "started_at": 10.399999999999979,
+        "deadline": 30.399999999999977,
+        "elapsed_time": 10.499999999999979,
+        "task_seconds": 0.09999999999999964,
+        "success": true,
+        "ego_position": [
+          398.2884301682672,
+          6.578905751974555
+        ],
+        "anchor_position": [
+          379.09960872172934,
+          4.0
+        ]
+      },
+      {
+        "task_index": 4,
+        "slot": "left",
+        "car_id": 1,
+        "started_at": 10.499999999999979,
+        "deadline": 30.49999999999998,
+        "elapsed_time": 14.799999999999963,
+        "task_seconds": 4.299999999999985,
+        "success": true,
+        "ego_position": [
+          439.8515736593261,
+          0.4206148198423312
+        ],
+        "anchor_position": [
+          436.3958585195366,
+          4.0
+        ]
+      }
+    ],
+    "sampled_tasks": [
+      {
+        "task_index": 0,
+        "slot": "front",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0
+      },
+      {
+        "task_index": 1,
+        "slot": "front",
+        "car_id": 1,
+        "started_at": 9.399999999999983,
+        "deadline": 29.399999999999984
+      },
+      {
+        "task_index": 2,
+        "slot": "pass_right",
+        "car_id": 1,
+        "started_at": 9.89999999999998,
+        "deadline": 29.89999999999998
+      },
+      {
+        "task_index": 3,
+        "slot": "pass_right",
+        "car_id": 1,
+        "started_at": 10.399999999999979,
+        "deadline": 30.399999999999977
+      },
+      {
+        "task_index": 4,
+        "slot": "left",
+        "car_id": 1,
+        "started_at": 10.499999999999979,
+        "deadline": 30.49999999999998
+      },
+      {
+        "task_index": 5,
+        "slot": "pass_right",
+        "car_id": 1,
+        "started_at": 14.799999999999963,
+        "deadline": 34.79999999999996
+      }
+    ]
+  },
+  {
+    "seed": 10025,
+    "side": "mixed",
+    "events": [
+      {
+        "task_index": 0,
+        "slot": "front",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0,
+        "elapsed_time": 13.999999999999966,
+        "task_seconds": 13.999999999999966,
+        "success": true,
+        "ego_position": [
+          433.76011909257267,
+          3.2035671901068556
+        ],
+        "anchor_position": [
+          414.93507840291926,
+          4.0
+        ]
+      },
+      {
+        "task_index": 1,
+        "slot": "right",
+        "car_id": 1,
+        "started_at": 13.999999999999966,
+        "deadline": 33.999999999999964,
+        "elapsed_time": 25.100000000000087,
+        "task_seconds": 11.10000000000012,
+        "success": true,
+        "ego_position": [
+          546.5303386760429,
+          7.999999936006608
+        ],
+        "anchor_position": [
+          550.9528677081396,
+          4.0
+        ]
+      },
+      {
+        "task_index": 2,
+        "slot": "front",
+        "car_id": 1,
+        "started_at": 25.100000000000087,
+        "deadline": 45.10000000000009,
+        "elapsed_time": 30.500000000000163,
+        "task_seconds": 5.400000000000077,
+        "success": true,
+        "ego_position": [
+          635.4888394018739,
+          4.004084339230138
+        ],
+        "anchor_position": [
+          617.1236841268976,
+          4.0
+        ]
+      },
+      {
+        "task_index": 3,
+        "slot": "pass_left",
+        "car_id": 1,
+        "started_at": 30.500000000000163,
+        "deadline": 50.50000000000016,
+        "elapsed_time": 31.500000000000178,
+        "task_seconds": 1.0000000000000142,
+        "success": true,
+        "ego_position": [
+          649.6547256432489,
+          1.6456677372200057
+        ],
+        "anchor_position": [
+          629.3775390192602,
+          4.0
+        ]
+      },
+      {
+        "task_index": 4,
+        "slot": "front",
+        "car_id": 1,
+        "started_at": 31.500000000000178,
+        "deadline": 51.50000000000018,
+        "elapsed_time": 33.0000000000002,
+        "task_seconds": 1.5000000000000213,
+        "success": true,
+        "ego_position": [
+          668.4037733239844,
+          3.185712932033341
+        ],
+        "anchor_position": [
+          647.7583213578041,
+          4.0
+        ]
+      },
+      {
+        "task_index": 5,
+        "slot": "pass_right",
+        "car_id": 1,
+        "started_at": 33.0000000000002,
+        "deadline": 53.0000000000002,
+        "elapsed_time": 33.60000000000021,
+        "task_seconds": 0.6000000000000085,
+        "success": true,
+        "ego_position": [
+          674.2983700113467,
+          6.3744401111252955
+        ],
+        "anchor_position": [
+          655.1106342932217,
+          4.0
+        ]
+      }
+    ],
+    "sampled_tasks": [
+      {
+        "task_index": 0,
+        "slot": "front",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0
+      },
+      {
+        "task_index": 1,
+        "slot": "right",
+        "car_id": 1,
+        "started_at": 13.999999999999966,
+        "deadline": 33.999999999999964
+      },
+      {
+        "task_index": 2,
+        "slot": "front",
+        "car_id": 1,
+        "started_at": 25.100000000000087,
+        "deadline": 45.10000000000009
+      },
+      {
+        "task_index": 3,
+        "slot": "pass_left",
+        "car_id": 1,
+        "started_at": 30.500000000000163,
+        "deadline": 50.50000000000016
+      },
+      {
+        "task_index": 4,
+        "slot": "front",
+        "car_id": 1,
+        "started_at": 31.500000000000178,
+        "deadline": 51.50000000000018
+      },
+      {
+        "task_index": 5,
+        "slot": "pass_right",
+        "car_id": 1,
+        "started_at": 33.0000000000002,
+        "deadline": 53.0000000000002
+      }
+    ]
+  },
+  {
+    "seed": 10026,
+    "side": "mixed",
+    "events": [
+      {
+        "task_index": 0,
+        "slot": "pass_right",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0,
+        "elapsed_time": 5.4999999999999964,
+        "task_seconds": 5.4999999999999964,
+        "success": true,
+        "ego_position": [
+          332.15991351363465,
+          7.999996592644792
+        ],
+        "anchor_position": [
+          316.98231925386176,
+          4.0
+        ]
+      }
+    ],
+    "sampled_tasks": [
+      {
+        "task_index": 0,
+        "slot": "pass_right",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0
+      },
+      {
+        "task_index": 1,
+        "slot": "back",
+        "car_id": 1,
+        "started_at": 5.4999999999999964,
+        "deadline": 25.499999999999996
+      }
+    ]
+  },
+  {
+    "seed": 10027,
+    "side": "mixed",
+    "events": [
+      {
+        "task_index": 0,
+        "slot": "left",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0,
+        "elapsed_time": 5.799999999999995,
+        "task_seconds": 5.799999999999995,
+        "success": true,
+        "ego_position": [
+          309.4110849525436,
+          0.0
+        ],
+        "anchor_position": [
+          309.438244134346,
+          4.0
+        ]
+      },
+      {
+        "task_index": 1,
+        "slot": "left",
+        "car_id": 1,
+        "started_at": 5.799999999999995,
+        "deadline": 25.799999999999997,
+        "elapsed_time": 6.299999999999994,
+        "task_seconds": 0.4999999999999982,
+        "success": true,
+        "ego_position": [
+          316.0357656818665,
+          0.0
+        ],
+        "anchor_position": [
+          315.95985887799304,
+          4.0
+        ]
+      },
+      {
+        "task_index": 2,
+        "slot": "pass_left",
+        "car_id": 1,
+        "started_at": 6.299999999999994,
+        "deadline": 26.299999999999994,
+        "elapsed_time": 9.499999999999982,
+        "task_seconds": 3.1999999999999886,
+        "success": true,
+        "ego_position": [
+          372.821390174949,
+          0.0
+        ],
+        "anchor_position": [
+          357.69819323733407,
+          4.0
+        ]
+      }
+    ],
+    "sampled_tasks": [
+      {
+        "task_index": 0,
+        "slot": "left",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0
+      },
+      {
+        "task_index": 1,
+        "slot": "left",
+        "car_id": 1,
+        "started_at": 5.799999999999995,
+        "deadline": 25.799999999999997
+      },
+      {
+        "task_index": 2,
+        "slot": "pass_left",
+        "car_id": 1,
+        "started_at": 6.299999999999994,
+        "deadline": 26.299999999999994
+      },
+      {
+        "task_index": 3,
+        "slot": "back",
+        "car_id": 1,
+        "started_at": 9.499999999999982,
+        "deadline": 29.499999999999982
+      }
+    ]
+  },
+  {
+    "seed": 10028,
+    "side": "mixed",
+    "events": [
+      {
+        "task_index": 0,
+        "slot": "pass_left",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0,
+        "elapsed_time": 5.1999999999999975,
+        "task_seconds": 5.1999999999999975,
+        "success": true,
+        "ego_position": [
+          332.48574108378773,
+          0.0
+        ],
+        "anchor_position": [
+          317.36774040148373,
+          4.0
+        ]
+      }
+    ],
+    "sampled_tasks": [
+      {
+        "task_index": 0,
+        "slot": "pass_left",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0
+      },
+      {
+        "task_index": 1,
+        "slot": "back",
+        "car_id": 1,
+        "started_at": 5.1999999999999975,
+        "deadline": 25.199999999999996
+      }
+    ]
+  },
+  {
+    "seed": 10029,
+    "side": "mixed",
+    "events": [
+      {
+        "task_index": 0,
+        "slot": "pass_left",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0,
+        "elapsed_time": 5.999999999999995,
+        "task_seconds": 5.999999999999995,
+        "success": true,
+        "ego_position": [
+          341.76744968902887,
+          0.0
+        ],
+        "anchor_position": [
+          326.3304296624231,
+          4.0
+        ]
+      },
+      {
+        "task_index": 1,
+        "slot": "pass_right",
+        "car_id": 1,
+        "started_at": 5.999999999999995,
+        "deadline": 25.999999999999993,
+        "elapsed_time": 6.8999999999999915,
+        "task_seconds": 0.8999999999999968,
+        "success": true,
+        "ego_position": [
+          359.37244982096587,
+          6.378075975851426
+        ],
+        "anchor_position": [
+          338.7836306515099,
+          4.0
+        ]
+      },
+      {
+        "task_index": 2,
+        "slot": "pass_right",
+        "car_id": 1,
+        "started_at": 6.8999999999999915,
+        "deadline": 26.89999999999999,
+        "elapsed_time": 6.999999999999991,
+        "task_seconds": 0.09999999999999964,
+        "success": true,
+        "ego_position": [
+          361.3785690787246,
+          6.711545813178727
+        ],
+        "anchor_position": [
+          340.1673196502973,
+          4.0
+        ]
+      }
+    ],
+    "sampled_tasks": [
+      {
+        "task_index": 0,
+        "slot": "pass_left",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0
+      },
+      {
+        "task_index": 1,
+        "slot": "pass_right",
+        "car_id": 1,
+        "started_at": 5.999999999999995,
+        "deadline": 25.999999999999993
+      },
+      {
+        "task_index": 2,
+        "slot": "pass_right",
+        "car_id": 1,
+        "started_at": 6.8999999999999915,
+        "deadline": 26.89999999999999
+      },
+      {
+        "task_index": 3,
+        "slot": "front",
+        "car_id": 1,
+        "started_at": 6.999999999999991,
+        "deadline": 26.999999999999993
+      }
+    ]
+  },
+  {
+    "seed": 10030,
+    "side": "mixed",
+    "events": [
+      {
+        "task_index": 0,
+        "slot": "pass_right",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0,
+        "elapsed_time": 4.699999999999999,
+        "task_seconds": 4.699999999999999,
+        "success": true,
+        "ego_position": [
+          313.37817563201423,
+          7.99994101550281
+        ],
+        "anchor_position": [
+          297.2671992002713,
+          4.0
+        ]
+      },
+      {
+        "task_index": 1,
+        "slot": "pass_left",
+        "car_id": 1,
+        "started_at": 4.699999999999999,
+        "deadline": 24.7,
+        "elapsed_time": 13.799999999999967,
+        "task_seconds": 9.099999999999968,
+        "success": true,
+        "ego_position": [
+          440.0274564552572,
+          0.0037899088629864985
+        ],
+        "anchor_position": [
+          415.0754347334989,
+          4.0
+        ]
+      },
+      {
+        "task_index": 2,
+        "slot": "pass_left",
+        "car_id": 1,
+        "started_at": 13.799999999999967,
+        "deadline": 33.79999999999997,
+        "elapsed_time": 13.899999999999967,
+        "task_seconds": 0.09999999999999964,
+        "success": true,
+        "ego_position": [
+          441.3006507328622,
+          0.0031522723773997844
+        ],
+        "anchor_position": [
+          416.37003072836956,
+          4.0
+        ]
+      }
+    ],
+    "sampled_tasks": [
+      {
+        "task_index": 0,
+        "slot": "pass_right",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0
+      },
+      {
+        "task_index": 1,
+        "slot": "pass_left",
+        "car_id": 1,
+        "started_at": 4.699999999999999,
+        "deadline": 24.7
+      },
+      {
+        "task_index": 2,
+        "slot": "pass_left",
+        "car_id": 1,
+        "started_at": 13.799999999999967,
+        "deadline": 33.79999999999997
+      },
+      {
+        "task_index": 3,
+        "slot": "back",
+        "car_id": 1,
+        "started_at": 13.899999999999967,
+        "deadline": 33.89999999999996
+      }
+    ]
+  },
+  {
+    "seed": 10031,
+    "side": "mixed",
+    "events": [
+      {
+        "task_index": 0,
+        "slot": "back",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0,
+        "elapsed_time": 4.999999999999998,
+        "task_seconds": 4.999999999999998,
+        "success": true,
+        "ego_position": [
+          285.4130094277672,
+          3.6641953906116482
+        ],
+        "anchor_position": [
+          304.74288571610265,
+          4.0
+        ]
+      },
+      {
+        "task_index": 1,
+        "slot": "pass_right",
+        "car_id": 1,
+        "started_at": 4.999999999999998,
+        "deadline": 25.0,
+        "elapsed_time": 9.799999999999981,
+        "task_seconds": 4.799999999999983,
+        "success": true,
+        "ego_position": [
+          384.4401888021958,
+          7.999828457668522
+        ],
+        "anchor_position": [
+          368.9807470862684,
+          4.0
+        ]
+      }
+    ],
+    "sampled_tasks": [
+      {
+        "task_index": 0,
+        "slot": "back",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0
+      },
+      {
+        "task_index": 1,
+        "slot": "pass_right",
+        "car_id": 1,
+        "started_at": 4.999999999999998,
+        "deadline": 25.0
+      },
+      {
+        "task_index": 2,
+        "slot": "right",
+        "car_id": 1,
+        "started_at": 9.799999999999981,
+        "deadline": 29.799999999999983
+      }
+    ]
+  },
+  {
+    "seed": 10032,
+    "side": "mixed",
+    "events": [
+      {
+        "task_index": 0,
+        "slot": "pass_right",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0,
+        "elapsed_time": 7.599999999999989,
+        "task_seconds": 7.599999999999989,
+        "success": true,
+        "ego_position": [
+          384.7137452556796,
+          8.0
+        ],
+        "anchor_position": [
+          369.3135504960054,
+          4.0
+        ]
+      }
+    ],
+    "sampled_tasks": [
+      {
+        "task_index": 0,
+        "slot": "pass_right",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0
+      },
+      {
+        "task_index": 1,
+        "slot": "back",
+        "car_id": 1,
+        "started_at": 7.599999999999989,
+        "deadline": 27.599999999999987
+      }
+    ]
+  },
+  {
+    "seed": 10033,
+    "side": "mixed",
+    "events": [
+      {
+        "task_index": 0,
+        "slot": "left",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0,
+        "elapsed_time": 6.199999999999994,
+        "task_seconds": 6.199999999999994,
+        "success": true,
+        "ego_position": [
+          349.95965552933717,
+          4.748925779532954e-06
+        ],
+        "anchor_position": [
+          350.2466418748111,
+          4.0
+        ]
+      },
+      {
+        "task_index": 1,
+        "slot": "pass_left",
+        "car_id": 1,
+        "started_at": 6.199999999999994,
+        "deadline": 26.199999999999996,
+        "elapsed_time": 9.099999999999984,
+        "task_seconds": 2.8999999999999897,
+        "success": true,
+        "ego_position": [
+          416.6267060252093,
+          1.8121361370537993e-09
+        ],
+        "anchor_position": [
+          401.5558364026261,
+          4.0
+        ]
+      },
+      {
+        "task_index": 2,
+        "slot": "front",
+        "car_id": 1,
+        "started_at": 9.099999999999984,
+        "deadline": 29.099999999999984,
+        "elapsed_time": 11.799999999999974,
+        "task_seconds": 2.6999999999999904,
+        "success": true,
+        "ego_position": [
+          470.4846320613505,
+          3.2647959187196554
+        ],
+        "anchor_position": [
+          449.3264657905918,
+          4.0
+        ]
+      },
+      {
+        "task_index": 3,
+        "slot": "pass_left",
+        "car_id": 1,
+        "started_at": 11.799999999999974,
+        "deadline": 31.799999999999976,
+        "elapsed_time": 12.79999999999997,
+        "task_seconds": 0.9999999999999964,
+        "success": true,
+        "ego_position": [
+          488.8691373384649,
+          1.6271255549947736
+        ],
+        "anchor_position": [
+          467.01929148983834,
+          4.0
+        ]
+      },
+      {
+        "task_index": 4,
+        "slot": "pass_right",
+        "car_id": 1,
+        "started_at": 12.79999999999997,
+        "deadline": 32.79999999999997,
+        "elapsed_time": 13.599999999999968,
+        "task_seconds": 0.7999999999999972,
+        "success": true,
+        "ego_position": [
+          502.8463027311738,
+          6.242961557863574
+        ],
+        "anchor_position": [
+          481.1735520492356,
+          4.0
+        ]
+      },
+      {
+        "task_index": 5,
+        "slot": "left",
+        "car_id": 1,
+        "started_at": 13.599999999999968,
+        "deadline": 33.599999999999966,
+        "elapsed_time": 18.19999999999999,
+        "task_seconds": 4.600000000000021,
+        "success": true,
+        "ego_position": [
+          566.3365916579842,
+          0.5017932657088935
+        ],
+        "anchor_position": [
+          562.5605502657681,
+          4.0
+        ]
+      }
+    ],
+    "sampled_tasks": [
+      {
+        "task_index": 0,
+        "slot": "left",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0
+      },
+      {
+        "task_index": 1,
+        "slot": "pass_left",
+        "car_id": 1,
+        "started_at": 6.199999999999994,
+        "deadline": 26.199999999999996
+      },
+      {
+        "task_index": 2,
+        "slot": "front",
+        "car_id": 1,
+        "started_at": 9.099999999999984,
+        "deadline": 29.099999999999984
+      },
+      {
+        "task_index": 3,
+        "slot": "pass_left",
+        "car_id": 1,
+        "started_at": 11.799999999999974,
+        "deadline": 31.799999999999976
+      },
+      {
+        "task_index": 4,
+        "slot": "pass_right",
+        "car_id": 1,
+        "started_at": 12.79999999999997,
+        "deadline": 32.79999999999997
+      },
+      {
+        "task_index": 5,
+        "slot": "left",
+        "car_id": 1,
+        "started_at": 13.599999999999968,
+        "deadline": 33.599999999999966
+      }
+    ]
+  },
+  {
+    "seed": 10034,
+    "side": "mixed",
+    "events": [
+      {
+        "task_index": 0,
+        "slot": "front",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0,
+        "elapsed_time": 11.499999999999975,
+        "task_seconds": 11.499999999999975,
+        "success": true,
+        "ego_position": [
+          454.02753493423086,
+          3.2786765733990966
+        ],
+        "anchor_position": [
+          434.9384387569546,
+          4.0
+        ]
+      },
+      {
+        "task_index": 1,
+        "slot": "pass_right",
+        "car_id": 1,
+        "started_at": 11.499999999999975,
+        "deadline": 31.499999999999975,
+        "elapsed_time": 12.099999999999973,
+        "task_seconds": 0.5999999999999979,
+        "success": true,
+        "ego_position": [
+          464.6510841072734,
+          6.458087950220758
+        ],
+        "anchor_position": [
+          445.1863049786772,
+          4.0
+        ]
+      },
+      {
+        "task_index": 2,
+        "slot": "pass_left",
+        "car_id": 1,
+        "started_at": 12.099999999999973,
+        "deadline": 32.09999999999997,
+        "elapsed_time": 12.99999999999997,
+        "task_seconds": 0.8999999999999968,
+        "success": true,
+        "ego_position": [
+          481.6966378536176,
+          1.6376043120639971
+        ],
+        "anchor_position": [
+          460.55810431126105,
+          4.0
+        ]
+      },
+      {
+        "task_index": 3,
+        "slot": "left",
+        "car_id": 1,
+        "started_at": 12.99999999999997,
+        "deadline": 32.99999999999997,
+        "elapsed_time": 19.0,
+        "task_seconds": 6.00000000000003,
+        "success": true,
+        "ego_position": [
+          565.2370410295429,
+          1.6048904963886203e-05
+        ],
+        "anchor_position": [
+          563.0367665284884,
+          4.0
+        ]
+      },
+      {
+        "task_index": 4,
+        "slot": "pass_left",
+        "car_id": 1,
+        "started_at": 19.0,
+        "deadline": 39.0,
+        "elapsed_time": 21.90000000000004,
+        "task_seconds": 2.900000000000041,
+        "success": true,
+        "ego_position": [
+          628.1542704148995,
+          7.959871902900655e-09
+        ],
+        "anchor_position": [
+          612.5681199334825,
+          4.0
+        ]
+      },
+      {
+        "task_index": 5,
+        "slot": "pass_left",
+        "car_id": 1,
+        "started_at": 21.90000000000004,
+        "deadline": 41.90000000000004,
+        "elapsed_time": 22.000000000000043,
+        "task_seconds": 0.10000000000000142,
+        "success": true,
+        "ego_position": [
+          630.5610345947496,
+          6.026210515723168e-09
+        ],
+        "anchor_position": [
+          614.276097637103,
+          4.0
+        ]
+      }
+    ],
+    "sampled_tasks": [
+      {
+        "task_index": 0,
+        "slot": "front",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0
+      },
+      {
+        "task_index": 1,
+        "slot": "pass_right",
+        "car_id": 1,
+        "started_at": 11.499999999999975,
+        "deadline": 31.499999999999975
+      },
+      {
+        "task_index": 2,
+        "slot": "pass_left",
+        "car_id": 1,
+        "started_at": 12.099999999999973,
+        "deadline": 32.09999999999997
+      },
+      {
+        "task_index": 3,
+        "slot": "left",
+        "car_id": 1,
+        "started_at": 12.99999999999997,
+        "deadline": 32.99999999999997
+      },
+      {
+        "task_index": 4,
+        "slot": "pass_left",
+        "car_id": 1,
+        "started_at": 19.0,
+        "deadline": 39.0
+      },
+      {
+        "task_index": 5,
+        "slot": "pass_left",
+        "car_id": 1,
+        "started_at": 21.90000000000004,
+        "deadline": 41.90000000000004
+      }
+    ]
+  },
+  {
+    "seed": 10035,
+    "side": "mixed",
+    "events": [
+      {
+        "task_index": 0,
+        "slot": "pass_left",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0,
+        "elapsed_time": 5.299999999999997,
+        "task_seconds": 5.299999999999997,
+        "success": true,
+        "ego_position": [
+          331.2369287461139,
+          1.1251030909506765e-05
+        ],
+        "anchor_position": [
+          315.95213993153226,
+          4.0
+        ]
+      },
+      {
+        "task_index": 1,
+        "slot": "right",
+        "car_id": 1,
+        "started_at": 5.299999999999997,
+        "deadline": 25.299999999999997,
+        "elapsed_time": 22.000000000000043,
+        "task_seconds": 16.700000000000045,
+        "success": true,
+        "ego_position": [
+          556.6480743342054,
+          7.999999999987931
+        ],
+        "anchor_position": [
+          561.0721793219069,
+          4.0
+        ]
+      },
+      {
+        "task_index": 2,
+        "slot": "front",
+        "car_id": 1,
+        "started_at": 22.000000000000043,
+        "deadline": 42.00000000000004,
+        "elapsed_time": 27.40000000000012,
+        "task_seconds": 5.400000000000077,
+        "success": true,
+        "ego_position": [
+          658.6846687532825,
+          4.002721767805941
+        ],
+        "anchor_position": [
+          640.3325513403514,
+          4.0
+        ]
+      }
+    ],
+    "sampled_tasks": [
+      {
+        "task_index": 0,
+        "slot": "pass_left",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0
+      },
+      {
+        "task_index": 1,
+        "slot": "right",
+        "car_id": 1,
+        "started_at": 5.299999999999997,
+        "deadline": 25.299999999999997
+      },
+      {
+        "task_index": 2,
+        "slot": "front",
+        "car_id": 1,
+        "started_at": 22.000000000000043,
+        "deadline": 42.00000000000004
+      },
+      {
+        "task_index": 3,
+        "slot": "back",
+        "car_id": 1,
+        "started_at": 27.40000000000012,
+        "deadline": 47.40000000000012
+      }
+    ]
+  },
+  {
+    "seed": 10036,
+    "side": "mixed",
+    "events": [
+      {
+        "task_index": 0,
+        "slot": "front",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0,
+        "elapsed_time": 16.79999999999997,
+        "task_seconds": 16.79999999999997,
+        "success": true,
+        "ego_position": [
+          550.1522233963543,
+          3.287365329179809
+        ],
+        "anchor_position": [
+          530.8195040060951,
+          4.0
+        ]
+      },
+      {
+        "task_index": 1,
+        "slot": "left",
+        "car_id": 1,
+        "started_at": 16.79999999999997,
+        "deadline": 36.79999999999997,
+        "elapsed_time": 21.400000000000034,
+        "task_seconds": 4.600000000000065,
+        "success": true,
+        "ego_position": [
+          614.1546266304784,
+          0.05166846429920087
+        ],
+        "anchor_position": [
+          610.9033295675616,
+          4.0
+        ]
+      }
+    ],
+    "sampled_tasks": [
+      {
+        "task_index": 0,
+        "slot": "front",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0
+      },
+      {
+        "task_index": 1,
+        "slot": "left",
+        "car_id": 1,
+        "started_at": 16.79999999999997,
+        "deadline": 36.79999999999997
+      },
+      {
+        "task_index": 2,
+        "slot": "right",
+        "car_id": 1,
+        "started_at": 21.400000000000034,
+        "deadline": 41.400000000000034
+      }
+    ]
+  },
+  {
+    "seed": 10037,
+    "side": "mixed",
+    "events": [
+      {
+        "task_index": 0,
+        "slot": "front",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0,
+        "elapsed_time": 16.29999999999996,
+        "task_seconds": 16.29999999999996,
+        "success": true,
+        "ego_position": [
+          545.9211916464919,
+          3.2780715618187837
+        ],
+        "anchor_position": [
+          526.6867828999211,
+          4.0
+        ]
+      },
+      {
+        "task_index": 1,
+        "slot": "front",
+        "car_id": 1,
+        "started_at": 16.29999999999996,
+        "deadline": 36.29999999999996,
+        "elapsed_time": 16.79999999999997,
+        "task_seconds": 0.5000000000000071,
+        "success": true,
+        "ego_position": [
+          555.0826455324577,
+          3.7650813332812145
+        ],
+        "anchor_position": [
+          535.649142957118,
+          4.0
+        ]
+      },
+      {
+        "task_index": 2,
+        "slot": "pass_right",
+        "car_id": 1,
+        "started_at": 16.79999999999997,
+        "deadline": 36.79999999999997,
+        "elapsed_time": 17.399999999999977,
+        "task_seconds": 0.6000000000000085,
+        "success": true,
+        "ego_position": [
+          564.8896621584668,
+          6.523364664249073
+        ],
+        "anchor_position": [
+          546.4039750257542,
+          4.0
+        ]
+      },
+      {
+        "task_index": 3,
+        "slot": "pass_right",
+        "car_id": 1,
+        "started_at": 17.399999999999977,
+        "deadline": 37.39999999999998,
+        "elapsed_time": 17.49999999999998,
+        "task_seconds": 0.10000000000000142,
+        "success": true,
+        "ego_position": [
+          566.4672960721715,
+          6.792189607791506
+        ],
+        "anchor_position": [
+          548.1964470371936,
+          4.0
+        ]
+      },
+      {
+        "task_index": 4,
+        "slot": "pass_right",
+        "car_id": 1,
+        "started_at": 17.49999999999998,
+        "deadline": 37.49999999999998,
+        "elapsed_time": 17.59999999999998,
+        "task_seconds": 0.10000000000000142,
+        "success": true,
+        "ego_position": [
+          568.0354360458318,
+          7.013249367332119
+        ],
+        "anchor_position": [
+          549.988919048633,
+          4.0
+        ]
+      }
+    ],
+    "sampled_tasks": [
+      {
+        "task_index": 0,
+        "slot": "front",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0
+      },
+      {
+        "task_index": 1,
+        "slot": "front",
+        "car_id": 1,
+        "started_at": 16.29999999999996,
+        "deadline": 36.29999999999996
+      },
+      {
+        "task_index": 2,
+        "slot": "pass_right",
+        "car_id": 1,
+        "started_at": 16.79999999999997,
+        "deadline": 36.79999999999997
+      },
+      {
+        "task_index": 3,
+        "slot": "pass_right",
+        "car_id": 1,
+        "started_at": 17.399999999999977,
+        "deadline": 37.39999999999998
+      },
+      {
+        "task_index": 4,
+        "slot": "pass_right",
+        "car_id": 1,
+        "started_at": 17.49999999999998,
+        "deadline": 37.49999999999998
+      },
+      {
+        "task_index": 5,
+        "slot": "back",
+        "car_id": 1,
+        "started_at": 17.59999999999998,
+        "deadline": 37.59999999999998
+      }
+    ]
+  },
+  {
+    "seed": 10038,
+    "side": "mixed",
+    "events": [
+      {
+        "task_index": 0,
+        "slot": "pass_right",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0,
+        "elapsed_time": 5.099999999999998,
+        "task_seconds": 5.099999999999998,
+        "success": true,
+        "ego_position": [
+          328.67758200869565,
+          7.999995498463676
+        ],
+        "anchor_position": [
+          312.74406801754793,
+          4.0
+        ]
+      },
+      {
+        "task_index": 1,
+        "slot": "pass_right",
+        "car_id": 1,
+        "started_at": 5.099999999999998,
+        "deadline": 25.099999999999998,
+        "elapsed_time": 5.1999999999999975,
+        "task_seconds": 0.09999999999999964,
+        "success": true,
+        "ego_position": [
+          331.1774975732004,
+          7.999996623729924
+        ],
+        "anchor_position": [
+          314.15048136155445,
+          4.0
+        ]
+      },
+      {
+        "task_index": 2,
+        "slot": "pass_left",
+        "car_id": 1,
+        "started_at": 5.1999999999999975,
+        "deadline": 25.199999999999996,
+        "elapsed_time": 13.399999999999968,
+        "task_seconds": 8.19999999999997,
+        "success": true,
+        "ego_position": [
+          454.4456517153655,
+          0.004940156716719593
+        ],
+        "anchor_position": [
+          429.4763755700894,
+          4.0
+        ]
+      }
+    ],
+    "sampled_tasks": [
+      {
+        "task_index": 0,
+        "slot": "pass_right",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0
+      },
+      {
+        "task_index": 1,
+        "slot": "pass_right",
+        "car_id": 1,
+        "started_at": 5.099999999999998,
+        "deadline": 25.099999999999998
+      },
+      {
+        "task_index": 2,
+        "slot": "pass_left",
+        "car_id": 1,
+        "started_at": 5.1999999999999975,
+        "deadline": 25.199999999999996
+      },
+      {
+        "task_index": 3,
+        "slot": "back",
+        "car_id": 1,
+        "started_at": 13.399999999999968,
+        "deadline": 33.39999999999997
+      }
+    ]
+  },
+  {
+    "seed": 10039,
+    "side": "mixed",
+    "events": [],
+    "sampled_tasks": [
+      {
+        "task_index": 0,
+        "slot": "right",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0
+      }
+    ]
+  },
+  {
+    "seed": 10040,
+    "side": "mixed",
+    "events": [
+      {
+        "task_index": 0,
+        "slot": "pass_left",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0,
+        "elapsed_time": 6.099999999999994,
+        "task_seconds": 6.099999999999994,
+        "success": true,
+        "ego_position": [
+          356.5463250645808,
+          0.0
+        ],
+        "anchor_position": [
+          341.1284449563071,
+          4.0
+        ]
+      }
+    ],
+    "sampled_tasks": [
+      {
+        "task_index": 0,
+        "slot": "pass_left",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0
+      },
+      {
+        "task_index": 1,
+        "slot": "right",
+        "car_id": 1,
+        "started_at": 6.099999999999994,
+        "deadline": 26.099999999999994
+      }
+    ]
+  },
+  {
+    "seed": 10041,
+    "side": "mixed",
+    "events": [
+      {
+        "task_index": 0,
+        "slot": "left",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0,
+        "elapsed_time": 6.199999999999994,
+        "task_seconds": 6.199999999999994,
+        "success": true,
+        "ego_position": [
+          318.2143344945571,
+          3.4023713432513343e-06
+        ],
+        "anchor_position": [
+          318.1418810877554,
+          4.0
+        ]
+      }
+    ],
+    "sampled_tasks": [
+      {
+        "task_index": 0,
+        "slot": "left",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0
+      },
+      {
+        "task_index": 1,
+        "slot": "right",
+        "car_id": 1,
+        "started_at": 6.199999999999994,
+        "deadline": 26.199999999999996
+      }
+    ]
+  },
+  {
+    "seed": 10042,
+    "side": "mixed",
+    "events": [
+      {
+        "task_index": 0,
+        "slot": "left",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0,
+        "elapsed_time": 6.499999999999993,
+        "task_seconds": 6.499999999999993,
+        "success": true,
+        "ego_position": [
+          327.2469970026052,
+          1.7727633201326622e-06
+        ],
+        "anchor_position": [
+          326.5681434796692,
+          4.0
+        ]
+      }
+    ],
+    "sampled_tasks": [
+      {
+        "task_index": 0,
+        "slot": "left",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0
+      },
+      {
+        "task_index": 1,
+        "slot": "right",
+        "car_id": 1,
+        "started_at": 6.499999999999993,
+        "deadline": 26.499999999999993
+      }
+    ]
+  },
+  {
+    "seed": 10043,
+    "side": "mixed",
+    "events": [
+      {
+        "task_index": 0,
+        "slot": "pass_left",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0,
+        "elapsed_time": 7.19999999999999,
+        "task_seconds": 7.19999999999999,
+        "success": true,
+        "ego_position": [
+          379.7717359440783,
+          8.891574937572127e-07
+        ],
+        "anchor_position": [
+          364.4354604015913,
+          4.0
+        ]
+      },
+      {
+        "task_index": 1,
+        "slot": "pass_left",
+        "car_id": 1,
+        "started_at": 7.19999999999999,
+        "deadline": 27.19999999999999,
+        "elapsed_time": 7.29999999999999,
+        "task_seconds": 0.09999999999999964,
+        "success": true,
+        "ego_position": [
+          382.27173441461997,
+          6.669247007668839e-07
+        ],
+        "anchor_position": [
+          366.1768906690486,
+          4.0
+        ]
+      },
+      {
+        "task_index": 2,
+        "slot": "front",
+        "car_id": 1,
+        "started_at": 7.29999999999999,
+        "deadline": 27.29999999999999,
+        "elapsed_time": 10.09999999999998,
+        "task_seconds": 2.79999999999999,
+        "success": true,
+        "ego_position": [
+          436.53878779960263,
+          3.2486284433410164
+        ],
+        "anchor_position": [
+          414.9369381578531,
+          4.0
+        ]
+      }
+    ],
+    "sampled_tasks": [
+      {
+        "task_index": 0,
+        "slot": "pass_left",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0
+      },
+      {
+        "task_index": 1,
+        "slot": "pass_left",
+        "car_id": 1,
+        "started_at": 7.19999999999999,
+        "deadline": 27.19999999999999
+      },
+      {
+        "task_index": 2,
+        "slot": "front",
+        "car_id": 1,
+        "started_at": 7.29999999999999,
+        "deadline": 27.29999999999999
+      },
+      {
+        "task_index": 3,
+        "slot": "right",
+        "car_id": 1,
+        "started_at": 10.09999999999998,
+        "deadline": 30.09999999999998
+      }
+    ]
+  },
+  {
+    "seed": 10044,
+    "side": "mixed",
+    "events": [
+      {
+        "task_index": 0,
+        "slot": "pass_right",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0,
+        "elapsed_time": 5.799999999999995,
+        "task_seconds": 5.799999999999995,
+        "success": true,
+        "ego_position": [
+          345.3920997951054,
+          7.99999416854959
+        ],
+        "anchor_position": [
+          329.77036758072353,
+          4.0
+        ]
+      }
+    ],
+    "sampled_tasks": [
+      {
+        "task_index": 0,
+        "slot": "pass_right",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0
+      },
+      {
+        "task_index": 1,
+        "slot": "right",
+        "car_id": 1,
+        "started_at": 5.799999999999995,
+        "deadline": 25.799999999999997
+      }
+    ]
+  },
+  {
+    "seed": 10045,
+    "side": "mixed",
+    "events": [
+      {
+        "task_index": 0,
+        "slot": "pass_right",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0,
+        "elapsed_time": 7.899999999999988,
+        "task_seconds": 7.899999999999988,
+        "success": true,
+        "ego_position": [
+          400.58954057757927,
+          7.999999896175791
+        ],
+        "anchor_position": [
+          385.05725691770056,
+          4.0
+        ]
+      }
+    ],
+    "sampled_tasks": [
+      {
+        "task_index": 0,
+        "slot": "pass_right",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0
+      },
+      {
+        "task_index": 1,
+        "slot": "front",
+        "car_id": 1,
+        "started_at": 7.899999999999988,
+        "deadline": 27.899999999999988
+      }
+    ]
+  },
+  {
+    "seed": 10046,
+    "side": "mixed",
+    "events": [
+      {
+        "task_index": 0,
+        "slot": "front",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0,
+        "elapsed_time": 9.499999999999982,
+        "task_seconds": 9.499999999999982,
+        "success": true,
+        "ego_position": [
+          379.19099136939855,
+          3.247078259460405
+        ],
+        "anchor_position": [
+          360.19034756001616,
+          4.0
+        ]
+      },
+      {
+        "task_index": 1,
+        "slot": "pass_right",
+        "car_id": 1,
+        "started_at": 9.499999999999982,
+        "deadline": 29.499999999999982,
+        "elapsed_time": 10.09999999999998,
+        "task_seconds": 0.5999999999999979,
+        "success": true,
+        "ego_position": [
+          386.4309489169239,
+          6.404422238777875
+        ],
+        "anchor_position": [
+          368.16361073346303,
+          4.0
+        ]
+      },
+      {
+        "task_index": 2,
+        "slot": "pass_right",
+        "car_id": 1,
+        "started_at": 10.09999999999998,
+        "deadline": 30.09999999999998,
+        "elapsed_time": 10.19999999999998,
+        "task_seconds": 0.09999999999999964,
+        "success": true,
+        "ego_position": [
+          387.6905534998531,
+          6.673611153893491
+        ],
+        "anchor_position": [
+          369.4924879290375,
+          4.0
+        ]
+      },
+      {
+        "task_index": 3,
+        "slot": "right",
+        "car_id": 1,
+        "started_at": 10.19999999999998,
+        "deadline": 30.19999999999998,
+        "elapsed_time": 27.50000000000012,
+        "task_seconds": 17.30000000000014,
+        "success": true,
+        "ego_position": [
+          604.0671194694922,
+          7.999999999999974
+        ],
+        "anchor_position": [
+          599.3882427634222,
+          4.0
+        ]
+      }
+    ],
+    "sampled_tasks": [
+      {
+        "task_index": 0,
+        "slot": "front",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0
+      },
+      {
+        "task_index": 1,
+        "slot": "pass_right",
+        "car_id": 1,
+        "started_at": 9.499999999999982,
+        "deadline": 29.499999999999982
+      },
+      {
+        "task_index": 2,
+        "slot": "pass_right",
+        "car_id": 1,
+        "started_at": 10.09999999999998,
+        "deadline": 30.09999999999998
+      },
+      {
+        "task_index": 3,
+        "slot": "right",
+        "car_id": 1,
+        "started_at": 10.19999999999998,
+        "deadline": 30.19999999999998
+      },
+      {
+        "task_index": 4,
+        "slot": "back",
+        "car_id": 1,
+        "started_at": 27.50000000000012,
+        "deadline": 47.50000000000012
+      }
+    ]
+  },
+  {
+    "seed": 10047,
+    "side": "mixed",
+    "events": [
+      {
+        "task_index": 0,
+        "slot": "pass_right",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0,
+        "elapsed_time": 5.999999999999995,
+        "task_seconds": 5.999999999999995,
+        "success": true,
+        "ego_position": [
+          344.106854429525,
+          7.999995585889251
+        ],
+        "anchor_position": [
+          328.55110827249285,
+          4.0
+        ]
+      }
+    ],
+    "sampled_tasks": [
+      {
+        "task_index": 0,
+        "slot": "pass_right",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0
+      },
+      {
+        "task_index": 1,
+        "slot": "front",
+        "car_id": 1,
+        "started_at": 5.999999999999995,
+        "deadline": 25.999999999999993
+      }
+    ]
+  },
+  {
+    "seed": 10048,
+    "side": "mixed",
+    "events": [
+      {
+        "task_index": 0,
+        "slot": "left",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0,
+        "elapsed_time": 6.799999999999992,
+        "task_seconds": 6.799999999999992,
+        "success": true,
+        "ego_position": [
+          328.8941127782714,
+          1.7289495795258984e-06
+        ],
+        "anchor_position": [
+          328.5252310020167,
+          4.0
+        ]
+      },
+      {
+        "task_index": 1,
+        "slot": "front",
+        "car_id": 1,
+        "started_at": 6.799999999999992,
+        "deadline": 26.79999999999999,
+        "elapsed_time": 12.69999999999997,
+        "task_seconds": 5.899999999999979,
+        "success": true,
+        "ego_position": [
+          429.8946713510476,
+          3.261669576398219
+        ],
+        "anchor_position": [
+          410.94280362113767,
+          4.0
+        ]
+      },
+      {
+        "task_index": 2,
+        "slot": "pass_right",
+        "car_id": 1,
+        "started_at": 12.69999999999997,
+        "deadline": 32.699999999999974,
+        "elapsed_time": 13.299999999999969,
+        "task_seconds": 0.5999999999999979,
+        "success": true,
+        "ego_position": [
+          437.5769350010147,
+          6.39656349677235
+        ],
+        "anchor_position": [
+          419.3242516840991,
+          4.0
+        ]
+      }
+    ],
+    "sampled_tasks": [
+      {
+        "task_index": 0,
+        "slot": "left",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0
+      },
+      {
+        "task_index": 1,
+        "slot": "front",
+        "car_id": 1,
+        "started_at": 6.799999999999992,
+        "deadline": 26.79999999999999
+      },
+      {
+        "task_index": 2,
+        "slot": "pass_right",
+        "car_id": 1,
+        "started_at": 12.69999999999997,
+        "deadline": 32.699999999999974
+      },
+      {
+        "task_index": 3,
+        "slot": "front",
+        "car_id": 1,
+        "started_at": 13.299999999999969,
+        "deadline": 33.29999999999997
+      }
+    ]
+  },
+  {
+    "seed": 10049,
+    "side": "mixed",
+    "events": [
+      {
+        "task_index": 0,
+        "slot": "left",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0,
+        "elapsed_time": 8.499999999999986,
+        "task_seconds": 8.499999999999986,
+        "success": true,
+        "ego_position": [
+          371.9582908407105,
+          0.0
+        ],
+        "anchor_position": [
+          371.8142082039154,
+          4.0
+        ]
+      }
+    ],
+    "sampled_tasks": [
+      {
+        "task_index": 0,
+        "slot": "left",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0
+      },
+      {
+        "task_index": 1,
+        "slot": "back",
+        "car_id": 1,
+        "started_at": 8.499999999999986,
+        "deadline": 28.499999999999986
+      }
+    ]
+  },
+  {
+    "seed": 10050,
+    "side": "mixed",
+    "events": [
+      {
+        "task_index": 0,
+        "slot": "pass_left",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0,
+        "elapsed_time": 7.29999999999999,
+        "task_seconds": 7.29999999999999,
+        "success": true,
+        "ego_position": [
+          380.7651356353077,
+          8.909203956199455e-07
+        ],
+        "anchor_position": [
+          365.6177755834745,
+          4.0
+        ]
+      }
+    ],
+    "sampled_tasks": [
+      {
+        "task_index": 0,
+        "slot": "pass_left",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0
+      },
+      {
+        "task_index": 1,
+        "slot": "back",
+        "car_id": 1,
+        "started_at": 7.29999999999999,
+        "deadline": 27.29999999999999
+      }
+    ]
+  },
+  {
+    "seed": 10051,
+    "side": "mixed",
+    "events": [],
+    "sampled_tasks": [
+      {
+        "task_index": 0,
+        "slot": "right",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0
+      }
+    ]
+  },
+  {
+    "seed": 10052,
+    "side": "mixed",
+    "events": [
+      {
+        "task_index": 0,
+        "slot": "left",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0,
+        "elapsed_time": 6.399999999999993,
+        "task_seconds": 6.399999999999993,
+        "success": true,
+        "ego_position": [
+          325.333597152303,
+          0.0
+        ],
+        "anchor_position": [
+          324.94982560193756,
+          4.0
+        ]
+      },
+      {
+        "task_index": 1,
+        "slot": "pass_left",
+        "car_id": 1,
+        "started_at": 6.399999999999993,
+        "deadline": 26.39999999999999,
+        "elapsed_time": 8.999999999999984,
+        "task_seconds": 2.5999999999999908,
+        "success": true,
+        "ego_position": [
+          376.084995124556,
+          0.0
+        ],
+        "anchor_position": [
+          360.4735675267786,
+          4.0
+        ]
+      },
+      {
+        "task_index": 2,
+        "slot": "front",
+        "car_id": 1,
+        "started_at": 8.999999999999984,
+        "deadline": 28.999999999999986,
+        "elapsed_time": 12.099999999999973,
+        "task_seconds": 3.099999999999989,
+        "success": true,
+        "ego_position": [
+          424.9137204954544,
+          3.2187306209787883
+        ],
+        "anchor_position": [
+          402.8287982833198,
+          4.0
+        ]
+      },
+      {
+        "task_index": 3,
+        "slot": "pass_left",
+        "car_id": 1,
+        "started_at": 12.099999999999973,
+        "deadline": 32.09999999999997,
+        "elapsed_time": 13.199999999999969,
+        "task_seconds": 1.099999999999996,
+        "success": true,
+        "ego_position": [
+          439.95304522154146,
+          1.5348571524942036
+        ],
+        "anchor_position": [
+          417.85807371306026,
+          4.0
+        ]
+      },
+      {
+        "task_index": 4,
+        "slot": "left",
+        "car_id": 1,
+        "started_at": 13.199999999999969,
+        "deadline": 33.19999999999997,
+        "elapsed_time": 18.39999999999999,
+        "task_seconds": 5.200000000000022,
+        "success": true,
+        "ego_position": [
+          492.1875377909335,
+          0.00035563456900907566
+        ],
+        "anchor_position": [
+          488.90555756274233,
+          4.0
+        ]
+      },
+      {
+        "task_index": 5,
+        "slot": "front",
+        "car_id": 1,
+        "started_at": 18.39999999999999,
+        "deadline": 38.39999999999999,
+        "elapsed_time": 25.700000000000095,
+        "task_seconds": 7.300000000000104,
+        "success": true,
+        "ego_position": [
+          608.147233642563,
+          3.2604650365320476
+        ],
+        "anchor_position": [
+          588.6452945055652,
+          4.0
+        ]
+      }
+    ],
+    "sampled_tasks": [
+      {
+        "task_index": 0,
+        "slot": "left",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0
+      },
+      {
+        "task_index": 1,
+        "slot": "pass_left",
+        "car_id": 1,
+        "started_at": 6.399999999999993,
+        "deadline": 26.39999999999999
+      },
+      {
+        "task_index": 2,
+        "slot": "front",
+        "car_id": 1,
+        "started_at": 8.999999999999984,
+        "deadline": 28.999999999999986
+      },
+      {
+        "task_index": 3,
+        "slot": "pass_left",
+        "car_id": 1,
+        "started_at": 12.099999999999973,
+        "deadline": 32.09999999999997
+      },
+      {
+        "task_index": 4,
+        "slot": "left",
+        "car_id": 1,
+        "started_at": 13.199999999999969,
+        "deadline": 33.19999999999997
+      },
+      {
+        "task_index": 5,
+        "slot": "front",
+        "car_id": 1,
+        "started_at": 18.39999999999999,
+        "deadline": 38.39999999999999
+      }
+    ]
+  },
+  {
+    "seed": 10053,
+    "side": "mixed",
+    "events": [
+      {
+        "task_index": 0,
+        "slot": "pass_right",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0,
+        "elapsed_time": 4.999999999999998,
+        "task_seconds": 4.999999999999998,
+        "success": true,
+        "ego_position": [
+          326.49902871391055,
+          7.999968444726804
+        ],
+        "anchor_position": [
+          310.5774950444033,
+          4.0
+        ]
+      }
+    ],
+    "sampled_tasks": [
+      {
+        "task_index": 0,
+        "slot": "pass_right",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0
+      },
+      {
+        "task_index": 1,
+        "slot": "front",
+        "car_id": 1,
+        "started_at": 4.999999999999998,
+        "deadline": 25.0
+      }
+    ]
+  },
+  {
+    "seed": 10054,
+    "side": "mixed",
+    "events": [
+      {
+        "task_index": 0,
+        "slot": "back",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0,
+        "elapsed_time": 4.300000000000001,
+        "task_seconds": 4.300000000000001,
+        "success": true,
+        "ego_position": [
+          289.6938734929372,
+          4.001105818896213
+        ],
+        "anchor_position": [
+          308.943556320559,
+          4.0
+        ]
+      },
+      {
+        "task_index": 1,
+        "slot": "left",
+        "car_id": 1,
+        "started_at": 4.300000000000001,
+        "deadline": 24.3,
+        "elapsed_time": 8.399999999999986,
+        "task_seconds": 4.099999999999985,
+        "success": true,
+        "ego_position": [
+          380.6420326956388,
+          0.00036067774370302565
+        ],
+        "anchor_position": [
+          380.36419462308504,
+          4.0
+        ]
+      }
+    ],
+    "sampled_tasks": [
+      {
+        "task_index": 0,
+        "slot": "back",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0
+      },
+      {
+        "task_index": 1,
+        "slot": "left",
+        "car_id": 1,
+        "started_at": 4.300000000000001,
+        "deadline": 24.3
+      },
+      {
+        "task_index": 2,
+        "slot": "pass_right",
+        "car_id": 1,
+        "started_at": 8.399999999999986,
+        "deadline": 28.399999999999984
+      }
+    ]
+  },
+  {
+    "seed": 10055,
+    "side": "mixed",
+    "events": [],
+    "sampled_tasks": [
+      {
+        "task_index": 0,
+        "slot": "right",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0
+      }
+    ]
+  },
+  {
+    "seed": 10056,
+    "side": "mixed",
+    "events": [
+      {
+        "task_index": 0,
+        "slot": "left",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0,
+        "elapsed_time": 5.699999999999996,
+        "task_seconds": 5.699999999999996,
+        "success": true,
+        "ego_position": [
+          319.0082585718359,
+          1.1189419813090142e-05
+        ],
+        "anchor_position": [
+          318.751575393505,
+          4.0
+        ]
+      },
+      {
+        "task_index": 1,
+        "slot": "left",
+        "car_id": 1,
+        "started_at": 5.699999999999996,
+        "deadline": 25.699999999999996,
+        "elapsed_time": 6.199999999999994,
+        "task_seconds": 0.4999999999999982,
+        "success": true,
+        "ego_position": [
+          326.7684139029022,
+          4.03054880708955e-06
+        ],
+        "anchor_position": [
+          326.02654101798566,
+          4.0
+        ]
+      }
+    ],
+    "sampled_tasks": [
+      {
+        "task_index": 0,
+        "slot": "left",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0
+      },
+      {
+        "task_index": 1,
+        "slot": "left",
+        "car_id": 1,
+        "started_at": 5.699999999999996,
+        "deadline": 25.699999999999996
+      },
+      {
+        "task_index": 2,
+        "slot": "back",
+        "car_id": 1,
+        "started_at": 6.199999999999994,
+        "deadline": 26.199999999999996
+      }
+    ]
+  },
+  {
+    "seed": 10057,
+    "side": "mixed",
+    "events": [
+      {
+        "task_index": 0,
+        "slot": "pass_right",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0,
+        "elapsed_time": 5.399999999999997,
+        "task_seconds": 5.399999999999997,
+        "success": true,
+        "ego_position": [
+          333.2110619077348,
+          8.0
+        ],
+        "anchor_position": [
+          318.11101201409866,
+          4.0
+        ]
+      },
+      {
+        "task_index": 1,
+        "slot": "left",
+        "car_id": 1,
+        "started_at": 5.399999999999997,
+        "deadline": 25.4,
+        "elapsed_time": 14.199999999999966,
+        "task_seconds": 8.799999999999969,
+        "success": true,
+        "ego_position": [
+          451.33769221779835,
+          0.013024084584429732
+        ],
+        "anchor_position": [
+          449.9483658870402,
+          4.0
+        ]
+      },
+      {
+        "task_index": 2,
+        "slot": "left",
+        "car_id": 1,
+        "started_at": 14.199999999999966,
+        "deadline": 34.19999999999997,
+        "elapsed_time": 14.699999999999964,
+        "task_seconds": 0.4999999999999982,
+        "success": true,
+        "ego_position": [
+          458.52974256123474,
+          0.004839047979949483
+        ],
+        "anchor_position": [
+          457.439124629821,
+          4.0
+        ]
+      },
+      {
+        "task_index": 3,
+        "slot": "left",
+        "car_id": 1,
+        "started_at": 14.699999999999964,
+        "deadline": 34.69999999999996,
+        "elapsed_time": 15.199999999999962,
+        "task_seconds": 0.4999999999999982,
+        "success": true,
+        "ego_position": [
+          465.90598583619663,
+          0.0017770509961522768
+        ],
+        "anchor_position": [
+          464.92988337260175,
+          4.0
+        ]
+      }
+    ],
+    "sampled_tasks": [
+      {
+        "task_index": 0,
+        "slot": "pass_right",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0
+      },
+      {
+        "task_index": 1,
+        "slot": "left",
+        "car_id": 1,
+        "started_at": 5.399999999999997,
+        "deadline": 25.4
+      },
+      {
+        "task_index": 2,
+        "slot": "left",
+        "car_id": 1,
+        "started_at": 14.199999999999966,
+        "deadline": 34.19999999999997
+      },
+      {
+        "task_index": 3,
+        "slot": "left",
+        "car_id": 1,
+        "started_at": 14.699999999999964,
+        "deadline": 34.69999999999996
+      },
+      {
+        "task_index": 4,
+        "slot": "pass_right",
+        "car_id": 1,
+        "started_at": 15.199999999999962,
+        "deadline": 35.19999999999996
+      }
+    ]
+  },
+  {
+    "seed": 10058,
+    "side": "mixed",
+    "events": [],
+    "sampled_tasks": [
+      {
+        "task_index": 0,
+        "slot": "right",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0
+      }
+    ]
+  },
+  {
+    "seed": 10059,
+    "side": "mixed",
+    "events": [
+      {
+        "task_index": 0,
+        "slot": "left",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0,
+        "elapsed_time": 10.19999999999998,
+        "task_seconds": 10.19999999999998,
+        "success": true,
+        "ego_position": [
+          411.0665223888415,
+          0.0
+        ],
+        "anchor_position": [
+          410.8640223299008,
+          4.0
+        ]
+      }
+    ],
+    "sampled_tasks": [
+      {
+        "task_index": 0,
+        "slot": "left",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0
+      },
+      {
+        "task_index": 1,
+        "slot": "pass_right",
+        "car_id": 1,
+        "started_at": 10.19999999999998,
+        "deadline": 30.19999999999998
+      }
+    ]
+  },
+  {
+    "seed": 10060,
+    "side": "mixed",
+    "events": [
+      {
+        "task_index": 0,
+        "slot": "front",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0,
+        "elapsed_time": 11.099999999999977,
+        "task_seconds": 11.099999999999977,
+        "success": true,
+        "ego_position": [
+          441.7608706192331,
+          3.2828134262452036
+        ],
+        "anchor_position": [
+          422.59906029844564,
+          4.0
+        ]
+      },
+      {
+        "task_index": 1,
+        "slot": "right",
+        "car_id": 1,
+        "started_at": 11.099999999999977,
+        "deadline": 31.099999999999977,
+        "elapsed_time": 22.300000000000047,
+        "task_seconds": 11.20000000000007,
+        "success": true,
+        "ego_position": [
+          610.1241949610053,
+          7.999999999176966
+        ],
+        "anchor_position": [
+          605.6710201291721,
+          4.0
+        ]
+      },
+      {
+        "task_index": 2,
+        "slot": "right",
+        "car_id": 1,
+        "started_at": 22.300000000000047,
+        "deadline": 42.30000000000005,
+        "elapsed_time": 22.800000000000054,
+        "task_seconds": 0.5000000000000071,
+        "success": true,
+        "ego_position": [
+          617.6241949618048,
+          7.999999999699776
+        ],
+        "anchor_position": [
+          613.8438754787583,
+          4.0
+        ]
+      },
+      {
+        "task_index": 3,
+        "slot": "pass_right",
+        "car_id": 1,
+        "started_at": 22.800000000000054,
+        "deadline": 42.800000000000054,
+        "elapsed_time": 26.0000000000001,
+        "task_seconds": 3.2000000000000455,
+        "success": true,
+        "ego_position": [
+          681.6648535771459,
+          7.999999999999881
+        ],
+        "anchor_position": [
+          666.1501497161096,
+          4.0
+        ]
+      },
+      {
+        "task_index": 4,
+        "slot": "pass_left",
+        "car_id": 1,
+        "started_at": 26.0000000000001,
+        "deadline": 46.0000000000001,
+        "elapsed_time": 27.200000000000117,
+        "task_seconds": 1.200000000000017,
+        "success": true,
+        "ego_position": [
+          705.9278960722995,
+          1.7976367035328686
+        ],
+        "anchor_position": [
+          685.7650025551163,
+          4.0
+        ]
+      },
+      {
+        "task_index": 5,
+        "slot": "left",
+        "car_id": 1,
+        "started_at": 27.200000000000117,
+        "deadline": 47.20000000000012,
+        "elapsed_time": 33.1000000000002,
+        "task_seconds": 5.900000000000084,
+        "success": true,
+        "ego_position": [
+          785.8047754057786,
+          2.6098164173058242e-05
+        ],
+        "anchor_position": [
+          782.2046956802328,
+          4.0
+        ]
+      }
+    ],
+    "sampled_tasks": [
+      {
+        "task_index": 0,
+        "slot": "front",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0
+      },
+      {
+        "task_index": 1,
+        "slot": "right",
+        "car_id": 1,
+        "started_at": 11.099999999999977,
+        "deadline": 31.099999999999977
+      },
+      {
+        "task_index": 2,
+        "slot": "right",
+        "car_id": 1,
+        "started_at": 22.300000000000047,
+        "deadline": 42.30000000000005
+      },
+      {
+        "task_index": 3,
+        "slot": "pass_right",
+        "car_id": 1,
+        "started_at": 22.800000000000054,
+        "deadline": 42.800000000000054
+      },
+      {
+        "task_index": 4,
+        "slot": "pass_left",
+        "car_id": 1,
+        "started_at": 26.0000000000001,
+        "deadline": 46.0000000000001
+      },
+      {
+        "task_index": 5,
+        "slot": "left",
+        "car_id": 1,
+        "started_at": 27.200000000000117,
+        "deadline": 47.20000000000012
+      }
+    ]
+  },
+  {
+    "seed": 10061,
+    "side": "mixed",
+    "events": [
+      {
+        "task_index": 0,
+        "slot": "left",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0,
+        "elapsed_time": 5.799999999999995,
+        "task_seconds": 5.799999999999995,
+        "success": true,
+        "ego_position": [
+          312.41870737674276,
+          0.0
+        ],
+        "anchor_position": [
+          312.1881686604551,
+          4.0
+        ]
+      }
+    ],
+    "sampled_tasks": [
+      {
+        "task_index": 0,
+        "slot": "left",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0
+      },
+      {
+        "task_index": 1,
+        "slot": "back",
+        "car_id": 1,
+        "started_at": 5.799999999999995,
+        "deadline": 25.799999999999997
+      }
+    ]
+  },
+  {
+    "seed": 10062,
+    "side": "mixed",
+    "events": [
+      {
+        "task_index": 0,
+        "slot": "back",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0,
+        "elapsed_time": 4.999999999999998,
+        "task_seconds": 4.999999999999998,
+        "success": true,
+        "ego_position": [
+          286.8955699628326,
+          3.503864772693889
+        ],
+        "anchor_position": [
+          306.25355568297914,
+          4.0
+        ]
+      },
+      {
+        "task_index": 1,
+        "slot": "pass_left",
+        "car_id": 1,
+        "started_at": 4.999999999999998,
+        "deadline": 25.0,
+        "elapsed_time": 9.799999999999981,
+        "task_seconds": 4.799999999999983,
+        "success": true,
+        "ego_position": [
+          385.7342440700916,
+          0.001092848901523454
+        ],
+        "anchor_position": [
+          370.7249332833701,
+          4.0
+        ]
+      },
+      {
+        "task_index": 2,
+        "slot": "pass_right",
+        "car_id": 1,
+        "started_at": 9.799999999999981,
+        "deadline": 29.799999999999983,
+        "elapsed_time": 10.699999999999978,
+        "task_seconds": 0.8999999999999968,
+        "success": true,
+        "ego_position": [
+          403.33731547174114,
+          6.378272763925712
+        ],
+        "anchor_position": [
+          382.8133165834434,
+          4.0
+        ]
+      },
+      {
+        "task_index": 3,
+        "slot": "pass_right",
+        "car_id": 1,
+        "started_at": 10.699999999999978,
+        "deadline": 30.699999999999978,
+        "elapsed_time": 10.799999999999978,
+        "task_seconds": 0.09999999999999964,
+        "success": true,
+        "ego_position": [
+          405.34335605026763,
+          6.71170174487087
+        ],
+        "anchor_position": [
+          384.15647028345154,
+          4.0
+        ]
+      }
+    ],
+    "sampled_tasks": [
+      {
+        "task_index": 0,
+        "slot": "back",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0
+      },
+      {
+        "task_index": 1,
+        "slot": "pass_left",
+        "car_id": 1,
+        "started_at": 4.999999999999998,
+        "deadline": 25.0
+      },
+      {
+        "task_index": 2,
+        "slot": "pass_right",
+        "car_id": 1,
+        "started_at": 9.799999999999981,
+        "deadline": 29.799999999999983
+      },
+      {
+        "task_index": 3,
+        "slot": "pass_right",
+        "car_id": 1,
+        "started_at": 10.699999999999978,
+        "deadline": 30.699999999999978
+      },
+      {
+        "task_index": 4,
+        "slot": "back",
+        "car_id": 1,
+        "started_at": 10.799999999999978,
+        "deadline": 30.799999999999976
+      }
+    ]
+  },
+  {
+    "seed": 10063,
+    "side": "mixed",
+    "events": [
+      {
+        "task_index": 0,
+        "slot": "back",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0,
+        "elapsed_time": 4.899999999999999,
+        "task_seconds": 4.899999999999999,
+        "success": true,
+        "ego_position": [
+          288.2891624009088,
+          3.4009083043837673
+        ],
+        "anchor_position": [
+          307.7548962025318,
+          4.0
+        ]
+      },
+      {
+        "task_index": 1,
+        "slot": "pass_left",
+        "car_id": 1,
+        "started_at": 4.899999999999999,
+        "deadline": 24.9,
+        "elapsed_time": 9.399999999999983,
+        "task_seconds": 4.499999999999984,
+        "success": true,
+        "ego_position": [
+          390.5807108400511,
+          0.00112284395391517
+        ],
+        "anchor_position": [
+          374.99950292122975,
+          4.0
+        ]
+      },
+      {
+        "task_index": 2,
+        "slot": "pass_left",
+        "car_id": 1,
+        "started_at": 9.399999999999983,
+        "deadline": 29.399999999999984,
+        "elapsed_time": 9.499999999999982,
+        "task_seconds": 0.09999999999999964,
+        "success": true,
+        "ego_position": [
+          392.9503612160478,
+          0.0008570982720547912
+        ],
+        "anchor_position": [
+          376.4938275149786,
+          4.0
+        ]
+      },
+      {
+        "task_index": 3,
+        "slot": "pass_right",
+        "car_id": 1,
+        "started_at": 9.499999999999982,
+        "deadline": 29.499999999999982,
+        "elapsed_time": 10.399999999999979,
+        "task_seconds": 0.8999999999999968,
+        "success": true,
+        "ego_position": [
+          411.2613787499958,
+          6.354681370131441
+        ],
+        "anchor_position": [
+          389.9427488587182,
+          4.0
+        ]
+      }
+    ],
+    "sampled_tasks": [
+      {
+        "task_index": 0,
+        "slot": "back",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0
+      },
+      {
+        "task_index": 1,
+        "slot": "pass_left",
+        "car_id": 1,
+        "started_at": 4.899999999999999,
+        "deadline": 24.9
+      },
+      {
+        "task_index": 2,
+        "slot": "pass_left",
+        "car_id": 1,
+        "started_at": 9.399999999999983,
+        "deadline": 29.399999999999984
+      },
+      {
+        "task_index": 3,
+        "slot": "pass_right",
+        "car_id": 1,
+        "started_at": 9.499999999999982,
+        "deadline": 29.499999999999982
+      },
+      {
+        "task_index": 4,
+        "slot": "back",
+        "car_id": 1,
+        "started_at": 10.399999999999979,
+        "deadline": 30.399999999999977
+      }
+    ]
+  },
+  {
+    "seed": 10064,
+    "side": "mixed",
+    "events": [
+      {
+        "task_index": 0,
+        "slot": "back",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0,
+        "elapsed_time": 4.899999999999999,
+        "task_seconds": 4.899999999999999,
+        "success": true,
+        "ego_position": [
+          291.20192164319815,
+          3.258711813155056
+        ],
+        "anchor_position": [
+          310.7804973803568,
+          4.0
+        ]
+      }
+    ],
+    "sampled_tasks": [
+      {
+        "task_index": 0,
+        "slot": "back",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0
+      },
+      {
+        "task_index": 1,
+        "slot": "right",
+        "car_id": 1,
+        "started_at": 4.899999999999999,
+        "deadline": 24.9
+      }
+    ]
+  },
+  {
+    "seed": 10065,
+    "side": "mixed",
+    "events": [
+      {
+        "task_index": 0,
+        "slot": "pass_right",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0,
+        "elapsed_time": 4.799999999999999,
+        "task_seconds": 4.799999999999999,
+        "success": true,
+        "ego_position": [
+          314.08194389309585,
+          7.999955752262841
+        ],
+        "anchor_position": [
+          298.5163764093916,
+          4.0
+        ]
+      },
+      {
+        "task_index": 1,
+        "slot": "pass_right",
+        "car_id": 1,
+        "started_at": 4.799999999999999,
+        "deadline": 24.799999999999997,
+        "elapsed_time": 4.899999999999999,
+        "task_seconds": 0.09999999999999964,
+        "success": true,
+        "ego_position": [
+          316.58179798853604,
+          7.999966807997258
+        ],
+        "anchor_position": [
+          299.8474440265056,
+          4.0
+        ]
+      }
+    ],
+    "sampled_tasks": [
+      {
+        "task_index": 0,
+        "slot": "pass_right",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0
+      },
+      {
+        "task_index": 1,
+        "slot": "pass_right",
+        "car_id": 1,
+        "started_at": 4.799999999999999,
+        "deadline": 24.799999999999997
+      },
+      {
+        "task_index": 2,
+        "slot": "front",
+        "car_id": 1,
+        "started_at": 4.899999999999999,
+        "deadline": 24.9
+      }
+    ]
+  },
+  {
+    "seed": 10066,
+    "side": "mixed",
+    "events": [
+      {
+        "task_index": 0,
+        "slot": "pass_left",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0,
+        "elapsed_time": 5.999999999999995,
+        "task_seconds": 5.999999999999995,
+        "success": true,
+        "ego_position": [
+          349.1974758911096,
+          0.0
+        ],
+        "anchor_position": [
+          333.9891873467588,
+          4.0
+        ]
+      },
+      {
+        "task_index": 1,
+        "slot": "pass_left",
+        "car_id": 1,
+        "started_at": 5.999999999999995,
+        "deadline": 25.999999999999993,
+        "elapsed_time": 6.099999999999994,
+        "task_seconds": 0.09999999999999964,
+        "success": true,
+        "ego_position": [
+          351.62107336541686,
+          0.0
+        ],
+        "anchor_position": [
+          335.58502279025555,
+          4.0
+        ]
+      }
+    ],
+    "sampled_tasks": [
+      {
+        "task_index": 0,
+        "slot": "pass_left",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0
+      },
+      {
+        "task_index": 1,
+        "slot": "pass_left",
+        "car_id": 1,
+        "started_at": 5.999999999999995,
+        "deadline": 25.999999999999993
+      },
+      {
+        "task_index": 2,
+        "slot": "right",
+        "car_id": 1,
+        "started_at": 6.099999999999994,
+        "deadline": 26.099999999999994
+      }
+    ]
+  },
+  {
+    "seed": 10067,
+    "side": "mixed",
+    "events": [
+      {
+        "task_index": 0,
+        "slot": "front",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0,
+        "elapsed_time": 11.399999999999975,
+        "task_seconds": 11.399999999999975,
+        "success": true,
+        "ego_position": [
+          427.4595802633631,
+          3.2702365903550543
+        ],
+        "anchor_position": [
+          408.5058987040866,
+          4.0
+        ]
+      },
+      {
+        "task_index": 1,
+        "slot": "pass_left",
+        "car_id": 1,
+        "started_at": 11.399999999999975,
+        "deadline": 31.399999999999977,
+        "elapsed_time": 12.299999999999972,
+        "task_seconds": 0.8999999999999968,
+        "success": true,
+        "ego_position": [
+          441.94716286632496,
+          1.542771110847497
+        ],
+        "anchor_position": [
+          421.8236003116129,
+          4.0
+        ]
+      },
+      {
+        "task_index": 2,
+        "slot": "right",
+        "car_id": 1,
+        "started_at": 12.299999999999972,
+        "deadline": 32.29999999999997,
+        "elapsed_time": 25.100000000000087,
+        "task_seconds": 12.800000000000114,
+        "success": true,
+        "ego_position": [
+          607.1304639967402,
+          7.999999999252782
+        ],
+        "anchor_position": [
+          611.2309120631021,
+          4.0
+        ]
+      },
+      {
+        "task_index": 3,
+        "slot": "right",
+        "car_id": 1,
+        "started_at": 25.100000000000087,
+        "deadline": 45.10000000000009,
+        "elapsed_time": 25.600000000000094,
+        "task_seconds": 0.5000000000000071,
+        "success": true,
+        "ego_position": [
+          614.2699060133991,
+          7.999999999721327
+        ],
+        "anchor_position": [
+          618.6296351783948,
+          4.0
+        ]
+      },
+      {
+        "task_index": 4,
+        "slot": "pass_right",
+        "car_id": 1,
+        "started_at": 25.600000000000094,
+        "deadline": 45.600000000000094,
+        "elapsed_time": 29.300000000000146,
+        "task_seconds": 3.7000000000000526,
+        "success": true,
+        "ego_position": [
+          688.7971874953581,
+          7.999999999999968
+        ],
+        "anchor_position": [
+          673.3801862315606,
+          4.0
+        ]
+      }
+    ],
+    "sampled_tasks": [
+      {
+        "task_index": 0,
+        "slot": "front",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0
+      },
+      {
+        "task_index": 1,
+        "slot": "pass_left",
+        "car_id": 1,
+        "started_at": 11.399999999999975,
+        "deadline": 31.399999999999977
+      },
+      {
+        "task_index": 2,
+        "slot": "right",
+        "car_id": 1,
+        "started_at": 12.299999999999972,
+        "deadline": 32.29999999999997
+      },
+      {
+        "task_index": 3,
+        "slot": "right",
+        "car_id": 1,
+        "started_at": 25.100000000000087,
+        "deadline": 45.10000000000009
+      },
+      {
+        "task_index": 4,
+        "slot": "pass_right",
+        "car_id": 1,
+        "started_at": 25.600000000000094,
+        "deadline": 45.600000000000094
+      },
+      {
+        "task_index": 5,
+        "slot": "back",
+        "car_id": 1,
+        "started_at": 29.300000000000146,
+        "deadline": 49.300000000000146
+      }
+    ]
+  },
+  {
+    "seed": 10068,
+    "side": "mixed",
+    "events": [
+      {
+        "task_index": 0,
+        "slot": "front",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0,
+        "elapsed_time": 11.399999999999975,
+        "task_seconds": 11.399999999999975,
+        "success": true,
+        "ego_position": [
+          452.2888764229812,
+          3.2786524762168336
+        ],
+        "anchor_position": [
+          433.2423635424788,
+          4.0
+        ]
+      },
+      {
+        "task_index": 1,
+        "slot": "pass_right",
+        "car_id": 1,
+        "started_at": 11.399999999999975,
+        "deadline": 31.399999999999977,
+        "elapsed_time": 11.999999999999973,
+        "task_seconds": 0.5999999999999979,
+        "success": true,
+        "ego_position": [
+          462.91263683113397,
+          6.458072756423833
+        ],
+        "anchor_position": [
+          443.5297552250394,
+          4.0
+        ]
+      },
+      {
+        "task_index": 2,
+        "slot": "pass_left",
+        "car_id": 1,
+        "started_at": 11.999999999999973,
+        "deadline": 31.99999999999997,
+        "elapsed_time": 12.89999999999997,
+        "task_seconds": 0.8999999999999968,
+        "success": true,
+        "ego_position": [
+          479.95827963885677,
+          1.6376056938083
+        ],
+        "anchor_position": [
+          458.96084274888034,
+          4.0
+        ]
+      },
+      {
+        "task_index": 3,
+        "slot": "front",
+        "car_id": 1,
+        "started_at": 12.89999999999997,
+        "deadline": 32.89999999999997,
+        "elapsed_time": 14.399999999999965,
+        "task_seconds": 1.4999999999999947,
+        "success": true,
+        "ego_position": [
+          505.71066034883256,
+          3.3245275173319535
+        ],
+        "anchor_position": [
+          484.67932195528186,
+          4.0
+        ]
+      },
+      {
+        "task_index": 4,
+        "slot": "pass_left",
+        "car_id": 1,
+        "started_at": 14.399999999999965,
+        "deadline": 34.39999999999996,
+        "elapsed_time": 15.399999999999961,
+        "task_seconds": 0.9999999999999964,
+        "success": true,
+        "ego_position": [
+          523.71085811859,
+          1.6294467660721481
+        ],
+        "anchor_position": [
+          501.82497475954955,
+          4.0
+        ]
+      },
+      {
+        "task_index": 5,
+        "slot": "right",
+        "car_id": 1,
+        "started_at": 15.399999999999961,
+        "deadline": 35.39999999999996,
+        "elapsed_time": 28.600000000000136,
+        "task_seconds": 13.200000000000175,
+        "success": true,
+        "ego_position": [
+          724.4689417995876,
+          7.9999999999732525
+        ],
+        "anchor_position": [
+          728.1475917758829,
+          4.0
+        ]
+      }
+    ],
+    "sampled_tasks": [
+      {
+        "task_index": 0,
+        "slot": "front",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0
+      },
+      {
+        "task_index": 1,
+        "slot": "pass_right",
+        "car_id": 1,
+        "started_at": 11.399999999999975,
+        "deadline": 31.399999999999977
+      },
+      {
+        "task_index": 2,
+        "slot": "pass_left",
+        "car_id": 1,
+        "started_at": 11.999999999999973,
+        "deadline": 31.99999999999997
+      },
+      {
+        "task_index": 3,
+        "slot": "front",
+        "car_id": 1,
+        "started_at": 12.89999999999997,
+        "deadline": 32.89999999999997
+      },
+      {
+        "task_index": 4,
+        "slot": "pass_left",
+        "car_id": 1,
+        "started_at": 14.399999999999965,
+        "deadline": 34.39999999999996
+      },
+      {
+        "task_index": 5,
+        "slot": "right",
+        "car_id": 1,
+        "started_at": 15.399999999999961,
+        "deadline": 35.39999999999996
+      }
+    ]
+  },
+  {
+    "seed": 10069,
+    "side": "mixed",
+    "events": [
+      {
+        "task_index": 0,
+        "slot": "pass_left",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0,
+        "elapsed_time": 5.699999999999996,
+        "task_seconds": 5.699999999999996,
+        "success": true,
+        "ego_position": [
+          330.0091981597137,
+          0.0
+        ],
+        "anchor_position": [
+          314.7780650236422,
+          4.0
+        ]
+      },
+      {
+        "task_index": 1,
+        "slot": "left",
+        "car_id": 1,
+        "started_at": 5.699999999999996,
+        "deadline": 25.699999999999996,
+        "elapsed_time": 12.99999999999997,
+        "task_seconds": 7.299999999999974,
+        "success": true,
+        "ego_position": [
+          415.5789962338693,
+          0.0
+        ],
+        "anchor_position": [
+          412.7226083994087,
+          4.0
+        ]
+      },
+      {
+        "task_index": 2,
+        "slot": "pass_left",
+        "car_id": 1,
+        "started_at": 12.99999999999997,
+        "deadline": 32.99999999999997,
+        "elapsed_time": 15.99999999999996,
+        "task_seconds": 2.9999999999999893,
+        "success": true,
+        "ego_position": [
+          468.49755329554375,
+          0.0
+        ],
+        "anchor_position": [
+          452.97379060862784,
+          4.0
+        ]
+      },
+      {
+        "task_index": 3,
+        "slot": "left",
+        "car_id": 1,
+        "started_at": 15.99999999999996,
+        "deadline": 35.99999999999996,
+        "elapsed_time": 22.900000000000055,
+        "task_seconds": 6.900000000000096,
+        "success": true,
+        "ego_position": [
+          549.3551794175696,
+          0.0
+        ],
+        "anchor_position": [
+          545.5515096898304,
+          4.0
+        ]
+      }
+    ],
+    "sampled_tasks": [
+      {
+        "task_index": 0,
+        "slot": "pass_left",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0
+      },
+      {
+        "task_index": 1,
+        "slot": "left",
+        "car_id": 1,
+        "started_at": 5.699999999999996,
+        "deadline": 25.699999999999996
+      },
+      {
+        "task_index": 2,
+        "slot": "pass_left",
+        "car_id": 1,
+        "started_at": 12.99999999999997,
+        "deadline": 32.99999999999997
+      },
+      {
+        "task_index": 3,
+        "slot": "left",
+        "car_id": 1,
+        "started_at": 15.99999999999996,
+        "deadline": 35.99999999999996
+      },
+      {
+        "task_index": 4,
+        "slot": "back",
+        "car_id": 1,
+        "started_at": 22.900000000000055,
+        "deadline": 42.900000000000055
+      }
+    ]
+  },
+  {
+    "seed": 10070,
+    "side": "mixed",
+    "events": [
+      {
+        "task_index": 0,
+        "slot": "front",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0,
+        "elapsed_time": 13.699999999999967,
+        "task_seconds": 13.699999999999967,
+        "success": true,
+        "ego_position": [
+          508.8300786450267,
+          3.2766968971691
+        ],
+        "anchor_position": [
+          489.7221833248973,
+          4.0
+        ]
+      },
+      {
+        "task_index": 1,
+        "slot": "pass_right",
+        "car_id": 1,
+        "started_at": 13.699999999999967,
+        "deadline": 33.69999999999997,
+        "elapsed_time": 14.299999999999965,
+        "task_seconds": 0.5999999999999979,
+        "success": true,
+        "ego_position": [
+          519.688648794688,
+          6.448806418680823
+        ],
+        "anchor_position": [
+          500.5083619005343,
+          4.0
+        ]
+      },
+      {
+        "task_index": 2,
+        "slot": "pass_right",
+        "car_id": 1,
+        "started_at": 14.299999999999965,
+        "deadline": 34.29999999999997,
+        "elapsed_time": 14.399999999999965,
+        "task_seconds": 0.09999999999999964,
+        "success": true,
+        "ego_position": [
+          521.6075988056344,
+          6.758155876359648
+        ],
+        "anchor_position": [
+          502.3060583298071,
+          4.0
+        ]
+      },
+      {
+        "task_index": 3,
+        "slot": "left",
+        "car_id": 1,
+        "started_at": 14.399999999999965,
+        "deadline": 34.39999999999996,
+        "elapsed_time": 19.200000000000003,
+        "task_seconds": 4.800000000000038,
+        "success": true,
+        "ego_position": [
+          591.8874673540656,
+          0.12102657889719975
+        ],
+        "anchor_position": [
+          588.5954869349031,
+          4.0
+        ]
+      },
+      {
+        "task_index": 4,
+        "slot": "pass_left",
+        "car_id": 1,
+        "started_at": 19.200000000000003,
+        "deadline": 39.2,
+        "elapsed_time": 22.50000000000005,
+        "task_seconds": 3.300000000000047,
+        "success": true,
+        "ego_position": [
+          663.0512051552457,
+          2.2126816493983994e-05
+        ],
+        "anchor_position": [
+          647.9194691009066,
+          4.0
+        ]
+      },
+      {
+        "task_index": 5,
+        "slot": "right",
+        "car_id": 1,
+        "started_at": 22.50000000000005,
+        "deadline": 42.50000000000005,
+        "elapsed_time": 33.0000000000002,
+        "task_seconds": 10.50000000000015,
+        "success": true,
+        "ego_position": [
+          833.7828899993256,
+          7.999999905666239
+        ],
+        "anchor_position": [
+          836.677594174554,
+          4.0
+        ]
+      }
+    ],
+    "sampled_tasks": [
+      {
+        "task_index": 0,
+        "slot": "front",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0
+      },
+      {
+        "task_index": 1,
+        "slot": "pass_right",
+        "car_id": 1,
+        "started_at": 13.699999999999967,
+        "deadline": 33.69999999999997
+      },
+      {
+        "task_index": 2,
+        "slot": "pass_right",
+        "car_id": 1,
+        "started_at": 14.299999999999965,
+        "deadline": 34.29999999999997
+      },
+      {
+        "task_index": 3,
+        "slot": "left",
+        "car_id": 1,
+        "started_at": 14.399999999999965,
+        "deadline": 34.39999999999996
+      },
+      {
+        "task_index": 4,
+        "slot": "pass_left",
+        "car_id": 1,
+        "started_at": 19.200000000000003,
+        "deadline": 39.2
+      },
+      {
+        "task_index": 5,
+        "slot": "right",
+        "car_id": 1,
+        "started_at": 22.50000000000005,
+        "deadline": 42.50000000000005
+      }
+    ]
+  },
+  {
+    "seed": 10071,
+    "side": "mixed",
+    "events": [
+      {
+        "task_index": 0,
+        "slot": "pass_right",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0,
+        "elapsed_time": 4.999999999999998,
+        "task_seconds": 4.999999999999998,
+        "success": true,
+        "ego_position": [
+          326.27150368600957,
+          8.0
+        ],
+        "anchor_position": [
+          310.8945734090493,
+          4.0
+        ]
+      },
+      {
+        "task_index": 1,
+        "slot": "pass_left",
+        "car_id": 1,
+        "started_at": 4.999999999999998,
+        "deadline": 25.0,
+        "elapsed_time": 12.299999999999972,
+        "task_seconds": 7.299999999999974,
+        "success": true,
+        "ego_position": [
+          438.97284506433004,
+          0.018485929835653225
+        ],
+        "anchor_position": [
+          414.00499485962365,
+          4.0
+        ]
+      },
+      {
+        "task_index": 2,
+        "slot": "pass_left",
+        "car_id": 1,
+        "started_at": 12.299999999999972,
+        "deadline": 32.29999999999997,
+        "elapsed_time": 12.399999999999972,
+        "task_seconds": 0.09999999999999964,
+        "success": true,
+        "ego_position": [
+          440.32330825876585,
+          0.015290260714193192
+        ],
+        "anchor_position": [
+          415.41746638634385,
+          4.0
+        ]
+      }
+    ],
+    "sampled_tasks": [
+      {
+        "task_index": 0,
+        "slot": "pass_right",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0
+      },
+      {
+        "task_index": 1,
+        "slot": "pass_left",
+        "car_id": 1,
+        "started_at": 4.999999999999998,
+        "deadline": 25.0
+      },
+      {
+        "task_index": 2,
+        "slot": "pass_left",
+        "car_id": 1,
+        "started_at": 12.299999999999972,
+        "deadline": 32.29999999999997
+      },
+      {
+        "task_index": 3,
+        "slot": "back",
+        "car_id": 1,
+        "started_at": 12.399999999999972,
+        "deadline": 32.39999999999997
+      }
+    ]
+  },
+  {
+    "seed": 10072,
+    "side": "mixed",
+    "events": [
+      {
+        "task_index": 0,
+        "slot": "pass_right",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0,
+        "elapsed_time": 4.899999999999999,
+        "task_seconds": 4.899999999999999,
+        "success": true,
+        "ego_position": [
+          324.7768378619705,
+          8.0
+        ],
+        "anchor_position": [
+          309.1870702579611,
+          4.0
+        ]
+      },
+      {
+        "task_index": 1,
+        "slot": "left",
+        "car_id": 1,
+        "started_at": 4.899999999999999,
+        "deadline": 24.9,
+        "elapsed_time": 13.599999999999968,
+        "task_seconds": 8.699999999999969,
+        "success": true,
+        "ego_position": [
+          433.19468694895363,
+          0.04298709632855242
+        ],
+        "anchor_position": [
+          429.7634602343951,
+          4.0
+        ]
+      },
+      {
+        "task_index": 2,
+        "slot": "pass_left",
+        "car_id": 1,
+        "started_at": 13.599999999999968,
+        "deadline": 33.599999999999966,
+        "elapsed_time": 16.599999999999966,
+        "task_seconds": 2.9999999999999982,
+        "success": true,
+        "ego_position": [
+          486.4987152000684,
+          4.6370333914867624e-05
+        ],
+        "anchor_position": [
+          471.34152574351026,
+          4.0
+        ]
+      }
+    ],
+    "sampled_tasks": [
+      {
+        "task_index": 0,
+        "slot": "pass_right",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0
+      },
+      {
+        "task_index": 1,
+        "slot": "left",
+        "car_id": 1,
+        "started_at": 4.899999999999999,
+        "deadline": 24.9
+      },
+      {
+        "task_index": 2,
+        "slot": "pass_left",
+        "car_id": 1,
+        "started_at": 13.599999999999968,
+        "deadline": 33.599999999999966
+      },
+      {
+        "task_index": 3,
+        "slot": "back",
+        "car_id": 1,
+        "started_at": 16.599999999999966,
+        "deadline": 36.599999999999966
+      }
+    ]
+  },
+  {
+    "seed": 10073,
+    "side": "mixed",
+    "events": [
+      {
+        "task_index": 0,
+        "slot": "left",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0,
+        "elapsed_time": 5.899999999999995,
+        "task_seconds": 5.899999999999995,
+        "success": true,
+        "ego_position": [
+          336.7140286408911,
+          5.602971202671104e-06
+        ],
+        "anchor_position": [
+          336.3298815570054,
+          4.0
+        ]
+      }
+    ],
+    "sampled_tasks": [
+      {
+        "task_index": 0,
+        "slot": "left",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0
+      },
+      {
+        "task_index": 1,
+        "slot": "back",
+        "car_id": 1,
+        "started_at": 5.899999999999995,
+        "deadline": 25.899999999999995
+      }
+    ]
+  },
+  {
+    "seed": 10074,
+    "side": "mixed",
+    "events": [
+      {
+        "task_index": 0,
+        "slot": "left",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0,
+        "elapsed_time": 8.299999999999986,
+        "task_seconds": 8.299999999999986,
+        "success": true,
+        "ego_position": [
+          371.0340126447999,
+          0.0
+        ],
+        "anchor_position": [
+          371.42348629318155,
+          4.0
+        ]
+      }
+    ],
+    "sampled_tasks": [
+      {
+        "task_index": 0,
+        "slot": "left",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0
+      },
+      {
+        "task_index": 1,
+        "slot": "right",
+        "car_id": 1,
+        "started_at": 8.299999999999986,
+        "deadline": 28.299999999999986
+      }
+    ]
+  },
+  {
+    "seed": 10075,
+    "side": "mixed",
+    "events": [
+      {
+        "task_index": 0,
+        "slot": "pass_left",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0,
+        "elapsed_time": 4.999999999999998,
+        "task_seconds": 4.999999999999998,
+        "success": true,
+        "ego_position": [
+          327.6941013833872,
+          1.477271056559081e-05
+        ],
+        "anchor_position": [
+          311.7758482649503,
+          4.0
+        ]
+      },
+      {
+        "task_index": 1,
+        "slot": "right",
+        "car_id": 1,
+        "started_at": 4.999999999999998,
+        "deadline": 25.0,
+        "elapsed_time": 23.800000000000068,
+        "task_seconds": 18.800000000000068,
+        "success": true,
+        "ego_position": [
+          577.5488760664192,
+          7.999999999999726
+        ],
+        "anchor_position": [
+          573.24958415079,
+          4.0
+        ]
+      }
+    ],
+    "sampled_tasks": [
+      {
+        "task_index": 0,
+        "slot": "pass_left",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0
+      },
+      {
+        "task_index": 1,
+        "slot": "right",
+        "car_id": 1,
+        "started_at": 4.999999999999998,
+        "deadline": 25.0
+      },
+      {
+        "task_index": 2,
+        "slot": "back",
+        "car_id": 1,
+        "started_at": 23.800000000000068,
+        "deadline": 43.80000000000007
+      }
+    ]
+  },
+  {
+    "seed": 10076,
+    "side": "mixed",
+    "events": [
+      {
+        "task_index": 0,
+        "slot": "front",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0,
+        "elapsed_time": 9.99999999999998,
+        "task_seconds": 9.99999999999998,
+        "success": true,
+        "ego_position": [
+          381.81864674762187,
+          3.226525091763631
+        ],
+        "anchor_position": [
+          363.0753512181577,
+          4.0
+        ]
+      }
+    ],
+    "sampled_tasks": [
+      {
+        "task_index": 0,
+        "slot": "front",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0
+      },
+      {
+        "task_index": 1,
+        "slot": "back",
+        "car_id": 1,
+        "started_at": 9.99999999999998,
+        "deadline": 29.99999999999998
+      }
+    ]
+  },
+  {
+    "seed": 10077,
+    "side": "mixed",
+    "events": [
+      {
+        "task_index": 0,
+        "slot": "back",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0,
+        "elapsed_time": 4.899999999999999,
+        "task_seconds": 4.899999999999999,
+        "success": true,
+        "ego_position": [
+          286.0517345552046,
+          3.396838923401794
+        ],
+        "anchor_position": [
+          305.5699943142546,
+          4.0
+        ]
+      },
+      {
+        "task_index": 1,
+        "slot": "pass_right",
+        "car_id": 1,
+        "started_at": 4.899999999999999,
+        "deadline": 24.9,
+        "elapsed_time": 10.09999999999998,
+        "task_seconds": 5.1999999999999815,
+        "success": true,
+        "ego_position": [
+          396.5835145011356,
+          7.999938979619671
+        ],
+        "anchor_position": [
+          381.3467883170314,
+          4.0
+        ]
+      },
+      {
+        "task_index": 2,
+        "slot": "pass_right",
+        "car_id": 1,
+        "started_at": 10.09999999999998,
+        "deadline": 30.09999999999998,
+        "elapsed_time": 10.19999999999998,
+        "task_seconds": 0.09999999999999964,
+        "success": true,
+        "ego_position": [
+          398.833399115536,
+          7.9999529857154394
+        ],
+        "anchor_position": [
+          382.8040343555463,
+          4.0
+        ]
+      },
+      {
+        "task_index": 3,
+        "slot": "pass_left",
+        "car_id": 1,
+        "started_at": 10.19999999999998,
+        "deadline": 30.19999999999998,
+        "elapsed_time": 12.599999999999971,
+        "task_seconds": 2.3999999999999915,
+        "success": true,
+        "ego_position": [
+          442.30573902948663,
+          1.694968397252186
+        ],
+        "anchor_position": [
+          417.77793927990484,
+          4.0
+        ]
+      },
+      {
+        "task_index": 4,
+        "slot": "front",
+        "car_id": 1,
+        "started_at": 12.599999999999971,
+        "deadline": 32.59999999999997,
+        "elapsed_time": 13.799999999999967,
+        "task_seconds": 1.1999999999999957,
+        "success": true,
+        "ego_position": [
+          458.1513954936,
+          3.6265294682617544
+        ],
+        "anchor_position": [
+          435.2648917420841,
+          4.0
+        ]
+      },
+      {
+        "task_index": 5,
+        "slot": "left",
+        "car_id": 1,
+        "started_at": 13.799999999999967,
+        "deadline": 33.79999999999997,
+        "elapsed_time": 19.300000000000004,
+        "task_seconds": 5.500000000000037,
+        "success": true,
+        "ego_position": [
+          517.035599526534,
+          0.0024223708808432907
+        ],
+        "anchor_position": [
+          515.4134238604056,
+          4.0
+        ]
+      }
+    ],
+    "sampled_tasks": [
+      {
+        "task_index": 0,
+        "slot": "back",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0
+      },
+      {
+        "task_index": 1,
+        "slot": "pass_right",
+        "car_id": 1,
+        "started_at": 4.899999999999999,
+        "deadline": 24.9
+      },
+      {
+        "task_index": 2,
+        "slot": "pass_right",
+        "car_id": 1,
+        "started_at": 10.09999999999998,
+        "deadline": 30.09999999999998
+      },
+      {
+        "task_index": 3,
+        "slot": "pass_left",
+        "car_id": 1,
+        "started_at": 10.19999999999998,
+        "deadline": 30.19999999999998
+      },
+      {
+        "task_index": 4,
+        "slot": "front",
+        "car_id": 1,
+        "started_at": 12.599999999999971,
+        "deadline": 32.59999999999997
+      },
+      {
+        "task_index": 5,
+        "slot": "left",
+        "car_id": 1,
+        "started_at": 13.799999999999967,
+        "deadline": 33.79999999999997
+      }
+    ]
+  },
+  {
+    "seed": 10078,
+    "side": "mixed",
+    "events": [],
+    "sampled_tasks": [
+      {
+        "task_index": 0,
+        "slot": "right",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0
+      }
+    ]
+  },
+  {
+    "seed": 10079,
+    "side": "mixed",
+    "events": [
+      {
+        "task_index": 0,
+        "slot": "pass_left",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0,
+        "elapsed_time": 4.999999999999998,
+        "task_seconds": 4.999999999999998,
+        "success": true,
+        "ego_position": [
+          324.9357802644723,
+          6.791653410462528e-05
+        ],
+        "anchor_position": [
+          309.4592877454859,
+          4.0
+        ]
+      },
+      {
+        "task_index": 1,
+        "slot": "right",
+        "car_id": 1,
+        "started_at": 4.999999999999998,
+        "deadline": 25.0,
+        "elapsed_time": 24.900000000000084,
+        "task_seconds": 19.900000000000084,
+        "success": true,
+        "ego_position": [
+          588.5404867693622,
+          7.999999999999963
+        ],
+        "anchor_position": [
+          584.0685054457033,
+          4.0
+        ]
+      },
+      {
+        "task_index": 2,
+        "slot": "pass_right",
+        "car_id": 1,
+        "started_at": 24.900000000000084,
+        "deadline": 44.900000000000084,
+        "elapsed_time": 27.900000000000126,
+        "task_seconds": 3.0000000000000426,
+        "success": true,
+        "ego_position": [
+          640.5990351746816,
+          7.999999999999998
+        ],
+        "anchor_position": [
+          625.4668799733743,
+          4.0
+        ]
+      }
+    ],
+    "sampled_tasks": [
+      {
+        "task_index": 0,
+        "slot": "pass_left",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0
+      },
+      {
+        "task_index": 1,
+        "slot": "right",
+        "car_id": 1,
+        "started_at": 4.999999999999998,
+        "deadline": 25.0
+      },
+      {
+        "task_index": 2,
+        "slot": "pass_right",
+        "car_id": 1,
+        "started_at": 24.900000000000084,
+        "deadline": 44.900000000000084
+      },
+      {
+        "task_index": 3,
+        "slot": "back",
+        "car_id": 1,
+        "started_at": 27.900000000000126,
+        "deadline": 47.90000000000013
+      }
+    ]
+  },
+  {
+    "seed": 10080,
+    "side": "mixed",
+    "events": [
+      {
+        "task_index": 0,
+        "slot": "pass_left",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0,
+        "elapsed_time": 6.999999999999991,
+        "task_seconds": 6.999999999999991,
+        "success": true,
+        "ego_position": [
+          373.02616337868255,
+          0.0
+        ],
+        "anchor_position": [
+          357.95117303758013,
+          4.0
+        ]
+      },
+      {
+        "task_index": 1,
+        "slot": "front",
+        "car_id": 1,
+        "started_at": 6.999999999999991,
+        "deadline": 26.999999999999993,
+        "elapsed_time": 9.89999999999998,
+        "task_seconds": 2.8999999999999897,
+        "success": true,
+        "ego_position": [
+          429.6821551541925,
+          3.2414598587376897
+        ],
+        "anchor_position": [
+          408.0486825137102,
+          4.0
+        ]
+      },
+      {
+        "task_index": 2,
+        "slot": "left",
+        "car_id": 1,
+        "started_at": 9.89999999999998,
+        "deadline": 29.89999999999998,
+        "elapsed_time": 15.099999999999962,
+        "task_seconds": 5.1999999999999815,
+        "success": true,
+        "ego_position": [
+          499.5215062672117,
+          0.0017655982924009578
+        ],
+        "anchor_position": [
+          497.87869950539175,
+          4.0
+        ]
+      }
+    ],
+    "sampled_tasks": [
+      {
+        "task_index": 0,
+        "slot": "pass_left",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0
+      },
+      {
+        "task_index": 1,
+        "slot": "front",
+        "car_id": 1,
+        "started_at": 6.999999999999991,
+        "deadline": 26.999999999999993
+      },
+      {
+        "task_index": 2,
+        "slot": "left",
+        "car_id": 1,
+        "started_at": 9.89999999999998,
+        "deadline": 29.89999999999998
+      },
+      {
+        "task_index": 3,
+        "slot": "right",
+        "car_id": 1,
+        "started_at": 15.099999999999962,
+        "deadline": 35.099999999999966
+      }
+    ]
+  },
+  {
+    "seed": 10081,
+    "side": "mixed",
+    "events": [
+      {
+        "task_index": 0,
+        "slot": "back",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0,
+        "elapsed_time": 4.100000000000001,
+        "task_seconds": 4.100000000000001,
+        "success": true,
+        "ego_position": [
+          280.1506276346448,
+          4.0
+        ],
+        "anchor_position": [
+          299.56507326948065,
+          4.0
+        ]
+      },
+      {
+        "task_index": 1,
+        "slot": "pass_left",
+        "car_id": 1,
+        "started_at": 4.100000000000001,
+        "deadline": 24.1,
+        "elapsed_time": 8.499999999999986,
+        "task_seconds": 4.399999999999984,
+        "success": true,
+        "ego_position": [
+          376.88145874250847,
+          0.0014554640002437174
+        ],
+        "anchor_position": [
+          361.69883938817327,
+          4.0
+        ]
+      },
+      {
+        "task_index": 2,
+        "slot": "right",
+        "car_id": 1,
+        "started_at": 8.499999999999986,
+        "deadline": 28.499999999999986,
+        "elapsed_time": 24.400000000000077,
+        "task_seconds": 15.900000000000091,
+        "success": true,
+        "ego_position": [
+          590.473805446407,
+          7.999999999945784
+        ],
+        "anchor_position": [
+          586.227676044358,
+          4.0
+        ]
+      }
+    ],
+    "sampled_tasks": [
+      {
+        "task_index": 0,
+        "slot": "back",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0
+      },
+      {
+        "task_index": 1,
+        "slot": "pass_left",
+        "car_id": 1,
+        "started_at": 4.100000000000001,
+        "deadline": 24.1
+      },
+      {
+        "task_index": 2,
+        "slot": "right",
+        "car_id": 1,
+        "started_at": 8.499999999999986,
+        "deadline": 28.499999999999986
+      },
+      {
+        "task_index": 3,
+        "slot": "back",
+        "car_id": 1,
+        "started_at": 24.400000000000077,
+        "deadline": 44.40000000000008
+      }
+    ]
+  },
+  {
+    "seed": 10082,
+    "side": "mixed",
+    "events": [
+      {
+        "task_index": 0,
+        "slot": "back",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0,
+        "elapsed_time": 4.799999999999999,
+        "task_seconds": 4.799999999999999,
+        "success": true,
+        "ego_position": [
+          280.8307051814871,
+          3.5851453392437307
+        ],
+        "anchor_position": [
+          300.14537212839656,
+          4.0
+        ]
+      },
+      {
+        "task_index": 1,
+        "slot": "pass_left",
+        "car_id": 1,
+        "started_at": 4.799999999999999,
+        "deadline": 24.799999999999997,
+        "elapsed_time": 9.399999999999983,
+        "task_seconds": 4.599999999999984,
+        "success": true,
+        "ego_position": [
+          374.22996632299015,
+          0.0014038310311393243
+        ],
+        "anchor_position": [
+          358.78961008446294,
+          4.0
+        ]
+      }
+    ],
+    "sampled_tasks": [
+      {
+        "task_index": 0,
+        "slot": "back",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0
+      },
+      {
+        "task_index": 1,
+        "slot": "pass_left",
+        "car_id": 1,
+        "started_at": 4.799999999999999,
+        "deadline": 24.799999999999997
+      },
+      {
+        "task_index": 2,
+        "slot": "back",
+        "car_id": 1,
+        "started_at": 9.399999999999983,
+        "deadline": 29.399999999999984
+      }
+    ]
+  },
+  {
+    "seed": 10083,
+    "side": "mixed",
+    "events": [
+      {
+        "task_index": 0,
+        "slot": "front",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0,
+        "elapsed_time": 12.89999999999997,
+        "task_seconds": 12.89999999999997,
+        "success": true,
+        "ego_position": [
+          416.73240327810566,
+          3.249362565496253
+        ],
+        "anchor_position": [
+          397.9126681326137,
+          4.0
+        ]
+      },
+      {
+        "task_index": 1,
+        "slot": "pass_right",
+        "car_id": 1,
+        "started_at": 12.89999999999997,
+        "deadline": 32.89999999999997,
+        "elapsed_time": 13.499999999999968,
+        "task_seconds": 0.5999999999999979,
+        "success": true,
+        "ego_position": [
+          424.1999701051561,
+          6.448501163816869
+        ],
+        "anchor_position": [
+          405.2601833948793,
+          4.0
+        ]
+      },
+      {
+        "task_index": 2,
+        "slot": "pass_left",
+        "car_id": 1,
+        "started_at": 13.499999999999968,
+        "deadline": 33.49999999999997,
+        "elapsed_time": 14.399999999999965,
+        "task_seconds": 0.8999999999999968,
+        "success": true,
+        "ego_position": [
+          436.68694194480497,
+          1.579634274702635
+        ],
+        "anchor_position": [
+          416.28145628827764,
+          4.0
+        ]
+      }
+    ],
+    "sampled_tasks": [
+      {
+        "task_index": 0,
+        "slot": "front",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0
+      },
+      {
+        "task_index": 1,
+        "slot": "pass_right",
+        "car_id": 1,
+        "started_at": 12.89999999999997,
+        "deadline": 32.89999999999997
+      },
+      {
+        "task_index": 2,
+        "slot": "pass_left",
+        "car_id": 1,
+        "started_at": 13.499999999999968,
+        "deadline": 33.49999999999997
+      },
+      {
+        "task_index": 3,
+        "slot": "back",
+        "car_id": 1,
+        "started_at": 14.399999999999965,
+        "deadline": 34.39999999999996
+      }
+    ]
+  },
+  {
+    "seed": 10084,
+    "side": "mixed",
+    "events": [],
+    "sampled_tasks": [
+      {
+        "task_index": 0,
+        "slot": "right",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0
+      }
+    ]
+  },
+  {
+    "seed": 10085,
+    "side": "mixed",
+    "events": [
+      {
+        "task_index": 0,
+        "slot": "pass_left",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0,
+        "elapsed_time": 5.699999999999996,
+        "task_seconds": 5.699999999999996,
+        "success": true,
+        "ego_position": [
+          343.0073240480114,
+          4.814128313923684e-06
+        ],
+        "anchor_position": [
+          327.20464897221257,
+          4.0
+        ]
+      },
+      {
+        "task_index": 1,
+        "slot": "front",
+        "car_id": 1,
+        "started_at": 5.699999999999996,
+        "deadline": 25.699999999999996,
+        "elapsed_time": 9.399999999999983,
+        "task_seconds": 3.699999999999987,
+        "success": true,
+        "ego_position": [
+          406.20447122453845,
+          3.6955148416550263
+        ],
+        "anchor_position": [
+          383.8599870435171,
+          4.0
+        ]
+      },
+      {
+        "task_index": 2,
+        "slot": "pass_left",
+        "car_id": 1,
+        "started_at": 9.399999999999983,
+        "deadline": 29.399999999999984,
+        "elapsed_time": 10.19999999999998,
+        "task_seconds": 0.7999999999999972,
+        "success": true,
+        "ego_position": [
+          418.4994303147639,
+          1.5930270182761963
+        ],
+        "anchor_position": [
+          396.1097898697451,
+          4.0
+        ]
+      },
+      {
+        "task_index": 3,
+        "slot": "right",
+        "car_id": 1,
+        "started_at": 10.19999999999998,
+        "deadline": 30.19999999999998,
+        "elapsed_time": 20.50000000000002,
+        "task_seconds": 10.300000000000042,
+        "success": true,
+        "ego_position": [
+          549.5410908190654,
+          7.999999952418119
+        ],
+        "anchor_position": [
+          553.8260012574307,
+          4.0
+        ]
+      },
+      {
+        "task_index": 4,
+        "slot": "pass_left",
+        "car_id": 1,
+        "started_at": 20.50000000000002,
+        "deadline": 40.50000000000002,
+        "elapsed_time": 24.300000000000075,
+        "task_seconds": 3.800000000000054,
+        "success": true,
+        "ego_position": [
+          627.8229798292001,
+          0.26824086615826714
+        ],
+        "anchor_position": [
+          612.0125646820137,
+          4.0
+        ]
+      },
+      {
+        "task_index": 5,
+        "slot": "front",
+        "car_id": 1,
+        "started_at": 24.300000000000075,
+        "deadline": 44.300000000000075,
+        "elapsed_time": 27.200000000000117,
+        "task_seconds": 2.900000000000041,
+        "success": true,
+        "ego_position": [
+          678.523554394122,
+          3.239555005208334
+        ],
+        "anchor_position": [
+          656.4180999270902,
+          4.0
+        ]
+      }
+    ],
+    "sampled_tasks": [
+      {
+        "task_index": 0,
+        "slot": "pass_left",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0
+      },
+      {
+        "task_index": 1,
+        "slot": "front",
+        "car_id": 1,
+        "started_at": 5.699999999999996,
+        "deadline": 25.699999999999996
+      },
+      {
+        "task_index": 2,
+        "slot": "pass_left",
+        "car_id": 1,
+        "started_at": 9.399999999999983,
+        "deadline": 29.399999999999984
+      },
+      {
+        "task_index": 3,
+        "slot": "right",
+        "car_id": 1,
+        "started_at": 10.19999999999998,
+        "deadline": 30.19999999999998
+      },
+      {
+        "task_index": 4,
+        "slot": "pass_left",
+        "car_id": 1,
+        "started_at": 20.50000000000002,
+        "deadline": 40.50000000000002
+      },
+      {
+        "task_index": 5,
+        "slot": "front",
+        "car_id": 1,
+        "started_at": 24.300000000000075,
+        "deadline": 44.300000000000075
+      }
+    ]
+  },
+  {
+    "seed": 10086,
+    "side": "mixed",
+    "events": [
+      {
+        "task_index": 0,
+        "slot": "back",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0,
+        "elapsed_time": 4.200000000000001,
+        "task_seconds": 4.200000000000001,
+        "success": true,
+        "ego_position": [
+          285.28966581934156,
+          4.000807693272022
+        ],
+        "anchor_position": [
+          304.6278622466858,
+          4.0
+        ]
+      },
+      {
+        "task_index": 1,
+        "slot": "pass_left",
+        "car_id": 1,
+        "started_at": 4.200000000000001,
+        "deadline": 24.200000000000003,
+        "elapsed_time": 8.799999999999985,
+        "task_seconds": 4.599999999999984,
+        "success": true,
+        "ego_position": [
+          391.1868750886339,
+          0.0008457363944365684
+        ],
+        "anchor_position": [
+          376.04113886661503,
+          4.0
+        ]
+      },
+      {
+        "task_index": 2,
+        "slot": "pass_right",
+        "car_id": 1,
+        "started_at": 8.799999999999985,
+        "deadline": 28.799999999999983,
+        "elapsed_time": 9.699999999999982,
+        "task_seconds": 0.8999999999999968,
+        "success": true,
+        "ego_position": [
+          411.02507652462106,
+          6.400166833079646
+        ],
+        "anchor_position": [
+          390.0133016835577,
+          4.0
+        ]
+      }
+    ],
+    "sampled_tasks": [
+      {
+        "task_index": 0,
+        "slot": "back",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0
+      },
+      {
+        "task_index": 1,
+        "slot": "pass_left",
+        "car_id": 1,
+        "started_at": 4.200000000000001,
+        "deadline": 24.200000000000003
+      },
+      {
+        "task_index": 2,
+        "slot": "pass_right",
+        "car_id": 1,
+        "started_at": 8.799999999999985,
+        "deadline": 28.799999999999983
+      },
+      {
+        "task_index": 3,
+        "slot": "right",
+        "car_id": 1,
+        "started_at": 9.699999999999982,
+        "deadline": 29.69999999999998
+      }
+    ]
+  },
+  {
+    "seed": 10087,
+    "side": "mixed",
+    "events": [
+      {
+        "task_index": 0,
+        "slot": "pass_left",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0,
+        "elapsed_time": 6.499999999999993,
+        "task_seconds": 6.499999999999993,
+        "success": true,
+        "ego_position": [
+          360.2992563277749,
+          0.0
+        ],
+        "anchor_position": [
+          345.00453198893666,
+          4.0
+        ]
+      },
+      {
+        "task_index": 1,
+        "slot": "pass_left",
+        "car_id": 1,
+        "started_at": 6.499999999999993,
+        "deadline": 26.499999999999993,
+        "elapsed_time": 6.5999999999999925,
+        "task_seconds": 0.09999999999999964,
+        "success": true,
+        "ego_position": [
+          362.7575841807826,
+          0.0
+        ],
+        "anchor_position": [
+          346.66922904344614,
+          4.0
+        ]
+      },
+      {
+        "task_index": 2,
+        "slot": "left",
+        "car_id": 1,
+        "started_at": 6.5999999999999925,
+        "deadline": 26.599999999999994,
+        "elapsed_time": 13.899999999999967,
+        "task_seconds": 7.299999999999974,
+        "success": true,
+        "ego_position": [
+          470.6380501180359,
+          0.0
+        ],
+        "anchor_position": [
+          468.1921140226378,
+          4.0
+        ]
+      }
+    ],
+    "sampled_tasks": [
+      {
+        "task_index": 0,
+        "slot": "pass_left",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0
+      },
+      {
+        "task_index": 1,
+        "slot": "pass_left",
+        "car_id": 1,
+        "started_at": 6.499999999999993,
+        "deadline": 26.499999999999993
+      },
+      {
+        "task_index": 2,
+        "slot": "left",
+        "car_id": 1,
+        "started_at": 6.5999999999999925,
+        "deadline": 26.599999999999994
+      },
+      {
+        "task_index": 3,
+        "slot": "back",
+        "car_id": 1,
+        "started_at": 13.899999999999967,
+        "deadline": 33.89999999999996
+      }
+    ]
+  },
+  {
+    "seed": 10088,
+    "side": "mixed",
+    "events": [
+      {
+        "task_index": 0,
+        "slot": "back",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0,
+        "elapsed_time": 4.899999999999999,
+        "task_seconds": 4.899999999999999,
+        "success": true,
+        "ego_position": [
+          288.51055197470083,
+          3.5062094015577676
+        ],
+        "anchor_position": [
+          308.01126663267746,
+          4.0
+        ]
+      },
+      {
+        "task_index": 1,
+        "slot": "front",
+        "car_id": 1,
+        "started_at": 4.899999999999999,
+        "deadline": 24.9,
+        "elapsed_time": 14.199999999999966,
+        "task_seconds": 9.299999999999967,
+        "success": true,
+        "ego_position": [
+          461.0416622580054,
+          3.262634568882616
+        ],
+        "anchor_position": [
+          441.9800099515157,
+          4.0
+        ]
+      },
+      {
+        "task_index": 2,
+        "slot": "pass_left",
+        "car_id": 1,
+        "started_at": 14.199999999999966,
+        "deadline": 34.19999999999997,
+        "elapsed_time": 14.999999999999963,
+        "task_seconds": 0.7999999999999972,
+        "success": true,
+        "ego_position": [
+          473.8643420683643,
+          1.5230818213305746
+        ],
+        "anchor_position": [
+          453.5042029251792,
+          4.0
+        ]
+      },
+      {
+        "task_index": 3,
+        "slot": "pass_right",
+        "car_id": 1,
+        "started_at": 14.999999999999963,
+        "deadline": 34.999999999999964,
+        "elapsed_time": 15.79999999999996,
+        "task_seconds": 0.7999999999999972,
+        "success": true,
+        "ego_position": [
+          485.6305205548285,
+          6.2569655975064595
+        ],
+        "anchor_position": [
+          465.0283958988427,
+          4.0
+        ]
+      },
+      {
+        "task_index": 4,
+        "slot": "left",
+        "car_id": 1,
+        "started_at": 15.79999999999996,
+        "deadline": 35.79999999999996,
+        "elapsed_time": 20.50000000000002,
+        "task_seconds": 4.7000000000000615,
+        "success": true,
+        "ego_position": [
+          536.0282172738002,
+          0.18888209439190956
+        ],
+        "anchor_position": [
+          532.7330296191166,
+          4.0
+        ]
+      }
+    ],
+    "sampled_tasks": [
+      {
+        "task_index": 0,
+        "slot": "back",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0
+      },
+      {
+        "task_index": 1,
+        "slot": "front",
+        "car_id": 1,
+        "started_at": 4.899999999999999,
+        "deadline": 24.9
+      },
+      {
+        "task_index": 2,
+        "slot": "pass_left",
+        "car_id": 1,
+        "started_at": 14.199999999999966,
+        "deadline": 34.19999999999997
+      },
+      {
+        "task_index": 3,
+        "slot": "pass_right",
+        "car_id": 1,
+        "started_at": 14.999999999999963,
+        "deadline": 34.999999999999964
+      },
+      {
+        "task_index": 4,
+        "slot": "left",
+        "car_id": 1,
+        "started_at": 15.79999999999996,
+        "deadline": 35.79999999999996
+      },
+      {
+        "task_index": 5,
+        "slot": "right",
+        "car_id": 1,
+        "started_at": 20.50000000000002,
+        "deadline": 40.50000000000002
+      }
+    ]
+  },
+  {
+    "seed": 10089,
+    "side": "mixed",
+    "events": [
+      {
+        "task_index": 0,
+        "slot": "back",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0,
+        "elapsed_time": 4.000000000000002,
+        "task_seconds": 4.000000000000002,
+        "success": true,
+        "ego_position": [
+          281.19498766819146,
+          4.0
+        ],
+        "anchor_position": [
+          300.5763704901988,
+          4.0
+        ]
+      },
+      {
+        "task_index": 1,
+        "slot": "front",
+        "car_id": 1,
+        "started_at": 4.000000000000002,
+        "deadline": 24.0,
+        "elapsed_time": 13.199999999999969,
+        "task_seconds": 9.199999999999967,
+        "success": true,
+        "ego_position": [
+          453.75408604146565,
+          3.261343526408358
+        ],
+        "anchor_position": [
+          434.8545330234959,
+          4.0
+        ]
+      },
+      {
+        "task_index": 2,
+        "slot": "front",
+        "car_id": 1,
+        "started_at": 13.199999999999969,
+        "deadline": 33.19999999999997,
+        "elapsed_time": 13.699999999999967,
+        "task_seconds": 0.4999999999999982,
+        "success": true,
+        "ego_position": [
+          461.394941835011,
+          3.733474079714061
+        ],
+        "anchor_position": [
+          442.1522592481316,
+          4.0
+        ]
+      },
+      {
+        "task_index": 3,
+        "slot": "pass_right",
+        "car_id": 1,
+        "started_at": 13.699999999999967,
+        "deadline": 33.69999999999997,
+        "elapsed_time": 14.199999999999966,
+        "task_seconds": 0.4999999999999982,
+        "success": true,
+        "ego_position": [
+          468.9759511870081,
+          6.263000913512353
+        ],
+        "anchor_position": [
+          449.4499854727673,
+          4.0
+        ]
+      },
+      {
+        "task_index": 4,
+        "slot": "left",
+        "car_id": 1,
+        "started_at": 14.199999999999966,
+        "deadline": 34.19999999999997,
+        "elapsed_time": 19.300000000000004,
+        "task_seconds": 5.100000000000039,
+        "success": true,
+        "ego_position": [
+          526.8655509654316,
+          0.1226231824514056
+        ],
+        "anchor_position": [
+          523.886792964052,
+          4.0
+        ]
+      },
+      {
+        "task_index": 5,
+        "slot": "pass_left",
+        "car_id": 1,
+        "started_at": 19.300000000000004,
+        "deadline": 39.300000000000004,
+        "elapsed_time": 22.100000000000044,
+        "task_seconds": 2.80000000000004,
+        "success": true,
+        "ego_position": [
+          580.3354251872863,
+          0.00015365947740629795
+        ],
+        "anchor_position": [
+          564.7540598220136,
+          4.0
+        ]
+      }
+    ],
+    "sampled_tasks": [
+      {
+        "task_index": 0,
+        "slot": "back",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0
+      },
+      {
+        "task_index": 1,
+        "slot": "front",
+        "car_id": 1,
+        "started_at": 4.000000000000002,
+        "deadline": 24.0
+      },
+      {
+        "task_index": 2,
+        "slot": "front",
+        "car_id": 1,
+        "started_at": 13.199999999999969,
+        "deadline": 33.19999999999997
+      },
+      {
+        "task_index": 3,
+        "slot": "pass_right",
+        "car_id": 1,
+        "started_at": 13.699999999999967,
+        "deadline": 33.69999999999997
+      },
+      {
+        "task_index": 4,
+        "slot": "left",
+        "car_id": 1,
+        "started_at": 14.199999999999966,
+        "deadline": 34.19999999999997
+      },
+      {
+        "task_index": 5,
+        "slot": "pass_left",
+        "car_id": 1,
+        "started_at": 19.300000000000004,
+        "deadline": 39.300000000000004
+      }
+    ]
+  },
+  {
+    "seed": 10090,
+    "side": "mixed",
+    "events": [
+      {
+        "task_index": 0,
+        "slot": "left",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0,
+        "elapsed_time": 6.5999999999999925,
+        "task_seconds": 6.5999999999999925,
+        "success": true,
+        "ego_position": [
+          337.6396098490357,
+          1.494655515034626e-06
+        ],
+        "anchor_position": [
+          337.1803645090081,
+          4.0
+        ]
+      },
+      {
+        "task_index": 1,
+        "slot": "front",
+        "car_id": 1,
+        "started_at": 6.5999999999999925,
+        "deadline": 26.599999999999994,
+        "elapsed_time": 16.19999999999996,
+        "task_seconds": 9.599999999999968,
+        "success": true,
+        "ego_position": [
+          507.1171003753484,
+          3.269045633985004
+        ],
+        "anchor_position": [
+          487.9752219845327,
+          4.0
+        ]
+      }
+    ],
+    "sampled_tasks": [
+      {
+        "task_index": 0,
+        "slot": "left",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0
+      },
+      {
+        "task_index": 1,
+        "slot": "front",
+        "car_id": 1,
+        "started_at": 6.5999999999999925,
+        "deadline": 26.599999999999994
+      },
+      {
+        "task_index": 2,
+        "slot": "back",
+        "car_id": 1,
+        "started_at": 16.19999999999996,
+        "deadline": 36.19999999999996
+      }
+    ]
+  },
+  {
+    "seed": 10091,
+    "side": "mixed",
+    "events": [
+      {
+        "task_index": 0,
+        "slot": "pass_right",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0,
+        "elapsed_time": 5.899999999999995,
+        "task_seconds": 5.899999999999995,
+        "success": true,
+        "ego_position": [
+          341.9126613885137,
+          7.9999941152880325
+        ],
+        "anchor_position": [
+          325.9789780594037,
+          4.0
+        ]
+      }
+    ],
+    "sampled_tasks": [
+      {
+        "task_index": 0,
+        "slot": "pass_right",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0
+      },
+      {
+        "task_index": 1,
+        "slot": "right",
+        "car_id": 1,
+        "started_at": 5.899999999999995,
+        "deadline": 25.899999999999995
+      }
+    ]
+  },
+  {
+    "seed": 10092,
+    "side": "mixed",
+    "events": [
+      {
+        "task_index": 0,
+        "slot": "front",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0,
+        "elapsed_time": 10.899999999999977,
+        "task_seconds": 10.899999999999977,
+        "success": true,
+        "ego_position": [
+          440.88367810178966,
+          3.2742922768324227
+        ],
+        "anchor_position": [
+          421.7508712153198,
+          4.0
+        ]
+      }
+    ],
+    "sampled_tasks": [
+      {
+        "task_index": 0,
+        "slot": "front",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0
+      },
+      {
+        "task_index": 1,
+        "slot": "back",
+        "car_id": 1,
+        "started_at": 10.899999999999977,
+        "deadline": 30.899999999999977
+      }
+    ]
+  },
+  {
+    "seed": 10093,
+    "side": "mixed",
+    "events": [],
+    "sampled_tasks": [
+      {
+        "task_index": 0,
+        "slot": "right",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0
+      }
+    ]
+  },
+  {
+    "seed": 10094,
+    "side": "mixed",
+    "events": [
+      {
+        "task_index": 0,
+        "slot": "pass_left",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0,
+        "elapsed_time": 7.599999999999989,
+        "task_seconds": 7.599999999999989,
+        "success": true,
+        "ego_position": [
+          385.9232790195204,
+          4.266810740156184e-05
+        ],
+        "anchor_position": [
+          370.34356339443656,
+          4.0
+        ]
+      },
+      {
+        "task_index": 1,
+        "slot": "pass_right",
+        "car_id": 1,
+        "started_at": 7.599999999999989,
+        "deadline": 27.599999999999987,
+        "elapsed_time": 8.499999999999986,
+        "task_seconds": 0.8999999999999968,
+        "success": true,
+        "ego_position": [
+          407.3813683581907,
+          6.4395702562602555
+        ],
+        "anchor_position": [
+          386.29399387675556,
+          4.0
+        ]
+      }
+    ],
+    "sampled_tasks": [
+      {
+        "task_index": 0,
+        "slot": "pass_left",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0
+      },
+      {
+        "task_index": 1,
+        "slot": "pass_right",
+        "car_id": 1,
+        "started_at": 7.599999999999989,
+        "deadline": 27.599999999999987
+      },
+      {
+        "task_index": 2,
+        "slot": "front",
+        "car_id": 1,
+        "started_at": 8.499999999999986,
+        "deadline": 28.499999999999986
+      }
+    ]
+  },
+  {
+    "seed": 10095,
+    "side": "mixed",
+    "events": [
+      {
+        "task_index": 0,
+        "slot": "left",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0,
+        "elapsed_time": 6.699999999999992,
+        "task_seconds": 6.699999999999992,
+        "success": true,
+        "ego_position": [
+          331.0447655999575,
+          2.476113850926737e-06
+        ],
+        "anchor_position": [
+          330.1655028870328,
+          4.0
+        ]
+      }
+    ],
+    "sampled_tasks": [
+      {
+        "task_index": 0,
+        "slot": "left",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0
+      },
+      {
+        "task_index": 1,
+        "slot": "pass_right",
+        "car_id": 1,
+        "started_at": 6.699999999999992,
+        "deadline": 26.699999999999992
+      }
+    ]
+  },
+  {
+    "seed": 10096,
+    "side": "mixed",
+    "events": [
+      {
+        "task_index": 0,
+        "slot": "pass_left",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0,
+        "elapsed_time": 5.799999999999995,
+        "task_seconds": 5.799999999999995,
+        "success": true,
+        "ego_position": [
+          339.60500058126854,
+          0.0
+        ],
+        "anchor_position": [
+          324.24717006756225,
+          4.0
+        ]
+      },
+      {
+        "task_index": 1,
+        "slot": "right",
+        "car_id": 1,
+        "started_at": 5.799999999999995,
+        "deadline": 25.799999999999997,
+        "elapsed_time": 17.999999999999986,
+        "task_seconds": 12.19999999999999,
+        "success": true,
+        "ego_position": [
+          510.29537776436683,
+          7.999999976626006
+        ],
+        "anchor_position": [
+          514.820889348195,
+          4.0
+        ]
+      }
+    ],
+    "sampled_tasks": [
+      {
+        "task_index": 0,
+        "slot": "pass_left",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0
+      },
+      {
+        "task_index": 1,
+        "slot": "right",
+        "car_id": 1,
+        "started_at": 5.799999999999995,
+        "deadline": 25.799999999999997
+      },
+      {
+        "task_index": 2,
+        "slot": "left",
+        "car_id": 1,
+        "started_at": 17.999999999999986,
+        "deadline": 37.999999999999986
+      }
+    ]
+  },
+  {
+    "seed": 10097,
+    "side": "mixed",
+    "events": [
+      {
+        "task_index": 0,
+        "slot": "pass_left",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0,
+        "elapsed_time": 4.6,
+        "task_seconds": 4.6,
+        "success": true,
+        "ego_position": [
+          315.6856523749976,
+          2.556400022497019e-05
+        ],
+        "anchor_position": [
+          300.62909566140365,
+          4.0
+        ]
+      }
+    ],
+    "sampled_tasks": [
+      {
+        "task_index": 0,
+        "slot": "pass_left",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0
+      },
+      {
+        "task_index": 1,
+        "slot": "back",
+        "car_id": 1,
+        "started_at": 4.6,
+        "deadline": 24.6
+      }
+    ]
+  },
+  {
+    "seed": 10098,
+    "side": "mixed",
+    "events": [
+      {
+        "task_index": 0,
+        "slot": "pass_left",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0,
+        "elapsed_time": 6.099999999999994,
+        "task_seconds": 6.099999999999994,
+        "success": true,
+        "ego_position": [
+          347.3439693192251,
+          0.0
+        ],
+        "anchor_position": [
+          332.26873445206576,
+          4.0
+        ]
+      },
+      {
+        "task_index": 1,
+        "slot": "right",
+        "car_id": 1,
+        "started_at": 6.099999999999994,
+        "deadline": 26.099999999999994,
+        "elapsed_time": 24.900000000000084,
+        "task_seconds": 18.80000000000009,
+        "success": true,
+        "ego_position": [
+          639.9677383801015,
+          7.999999999999995
+        ],
+        "anchor_position": [
+          635.4824283903629,
+          4.0
+        ]
+      },
+      {
+        "task_index": 2,
+        "slot": "pass_right",
+        "car_id": 1,
+        "started_at": 24.900000000000084,
+        "deadline": 44.900000000000084,
+        "elapsed_time": 27.800000000000125,
+        "task_seconds": 2.900000000000041,
+        "success": true,
+        "ego_position": [
+          697.2879964664849,
+          8.0
+        ],
+        "anchor_position": [
+          682.2547535191418,
+          4.0
+        ]
+      },
+      {
+        "task_index": 3,
+        "slot": "pass_right",
+        "car_id": 1,
+        "started_at": 27.800000000000125,
+        "deadline": 47.800000000000125,
+        "elapsed_time": 27.900000000000126,
+        "task_seconds": 0.10000000000000142,
+        "success": true,
+        "ego_position": [
+          699.526286785421,
+          8.0
+        ],
+        "anchor_position": [
+          683.8675923166859,
+          4.0
+        ]
+      }
+    ],
+    "sampled_tasks": [
+      {
+        "task_index": 0,
+        "slot": "pass_left",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0
+      },
+      {
+        "task_index": 1,
+        "slot": "right",
+        "car_id": 1,
+        "started_at": 6.099999999999994,
+        "deadline": 26.099999999999994
+      },
+      {
+        "task_index": 2,
+        "slot": "pass_right",
+        "car_id": 1,
+        "started_at": 24.900000000000084,
+        "deadline": 44.900000000000084
+      },
+      {
+        "task_index": 3,
+        "slot": "pass_right",
+        "car_id": 1,
+        "started_at": 27.800000000000125,
+        "deadline": 47.800000000000125
+      },
+      {
+        "task_index": 4,
+        "slot": "left",
+        "car_id": 1,
+        "started_at": 27.900000000000126,
+        "deadline": 47.90000000000013
+      }
+    ]
+  },
+  {
+    "seed": 10099,
+    "side": "mixed",
+    "events": [
+      {
+        "task_index": 0,
+        "slot": "pass_right",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0,
+        "elapsed_time": 7.599999999999989,
+        "task_seconds": 7.599999999999989,
+        "success": true,
+        "ego_position": [
+          384.31544120513684,
+          7.999999807081138
+        ],
+        "anchor_position": [
+          369.29830181962353,
+          4.0
+        ]
+      },
+      {
+        "task_index": 1,
+        "slot": "pass_right",
+        "car_id": 1,
+        "started_at": 7.599999999999989,
+        "deadline": 27.599999999999987,
+        "elapsed_time": 7.699999999999989,
+        "task_seconds": 0.09999999999999964,
+        "success": true,
+        "ego_position": [
+          386.81544046755084,
+          7.99999985530558
+        ],
+        "anchor_position": [
+          371.0763373545199,
+          4.0
+        ]
+      },
+      {
+        "task_index": 2,
+        "slot": "pass_right",
+        "car_id": 1,
+        "started_at": 7.699999999999989,
+        "deadline": 27.69999999999999,
+        "elapsed_time": 7.799999999999988,
+        "task_seconds": 0.09999999999999964,
+        "success": true,
+        "ego_position": [
+          389.31543985289585,
+          7.99999989147567
+        ],
+        "anchor_position": [
+          372.8543728894163,
+          4.0
+        ]
+      },
+      {
+        "task_index": 3,
+        "slot": "left",
+        "car_id": 1,
+        "started_at": 7.799999999999988,
+        "deadline": 27.79999999999999,
+        "elapsed_time": 14.399999999999965,
+        "task_seconds": 6.5999999999999766,
+        "success": true,
+        "ego_position": [
+          494.05248250717915,
+          0.08353886325253009
+        ],
+        "anchor_position": [
+          490.204718192578,
+          4.0
+        ]
+      }
+    ],
+    "sampled_tasks": [
+      {
+        "task_index": 0,
+        "slot": "pass_right",
+        "car_id": 1,
+        "started_at": 0.0,
+        "deadline": 20.0
+      },
+      {
+        "task_index": 1,
+        "slot": "pass_right",
+        "car_id": 1,
+        "started_at": 7.599999999999989,
+        "deadline": 27.599999999999987
+      },
+      {
+        "task_index": 2,
+        "slot": "pass_right",
+        "car_id": 1,
+        "started_at": 7.699999999999989,
+        "deadline": 27.69999999999999
+      },
+      {
+        "task_index": 3,
+        "slot": "left",
+        "car_id": 1,
+        "started_at": 7.799999999999988,
+        "deadline": 27.79999999999999
+      },
+      {
+        "task_index": 4,
+        "slot": "pass_right",
+        "car_id": 1,
+        "started_at": 14.399999999999965,
+        "deadline": 34.39999999999996
+      }
+    ]
+  }
+]

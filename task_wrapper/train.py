@@ -1,4 +1,4 @@
-"""Train PPO from scratch or fine-tune it on balanced sequential overtaking plans.
+"""Train or resume PPO on sequential, sampled dynamic, or mixed waypoint goals.
 
     python -B -m task_wrapper.train --timesteps 1000000 --num-envs 4 --rollout-steps 250
 """
@@ -46,8 +46,29 @@ def linear_learning_rate(initial, final):
     return lambda remaining: final + (initial - final) * remaining
 
 
-def initialize_policy(vec, params, configuration, *, seed, source_path=None, source_metadata=None):
-    """A scratch run constructs PPO without loading any checkpoint weights."""
+def initialize_policy(vec, params, configuration, *, seed, source_path=None, source_metadata=None, resume=False):
+    """Initialize random weights, transfer policy inputs, or restore the saved optimizer."""
+    if resume:
+        if source_path is None:
+            raise ValueError('Resuming requires a checkpoint.')
+        model = PPO.load(source_path, env=vec, device=params.get('device', 'cpu'))
+        for key in ('n_steps', 'batch_size', 'n_epochs', 'gamma', 'gae_lambda', 'ent_coef',
+                    'vf_coef', 'max_grad_norm', 'target_kl'):
+            if key in params and getattr(model, key) != params[key]:
+                raise ValueError(f'Resume must retain the saved {key}: {getattr(model, key)} != {params[key]}.')
+        if 'clip_range' in params and not np.isclose(model.clip_range(1.0), params['clip_range']):
+            raise ValueError('Resume must retain the saved clip_range.')
+        model.learning_rate = params['learning_rate']
+        model._setup_lr_schedule()
+        features = model.policy.features_extractor.features_dim
+        return model, {
+            'kind': 'checkpoint_resume', 'model': str(source_path),
+            'sha256': hashlib.sha256(source_path.read_bytes()).hexdigest(),
+            'lifetime_timesteps': source_metadata.get('total_lifetime_timesteps', source_metadata['actual_timesteps']),
+            'old_features': features, 'new_features': features, 'pretrained_weights_loaded': True,
+            'optimizer_reset': False, 'optimizer_state_entries': len(model.policy.optimizer.state),
+            'optimizer_updates_restored': model._n_updates, 'checkpoint_spaces_verified': True,
+        }
     model = PPO(DropoutMultiInputPolicy, vec, seed=seed, verbose=0, **params)
     if source_path is None:
         return model, {
@@ -236,6 +257,7 @@ def main():
     parser.add_argument("--seed", type=int, default=7)
     initialization = parser.add_mutually_exclusive_group()
     initialization.add_argument("--init-model", type=Path, help="Warm-start checkpoint (default: previous 2M model).")
+    initialization.add_argument('--resume-model', type=Path, help='Continue a checkpoint with its saved optimizer and unchanged environment/PPO settings.')
     initialization.add_argument("--from-scratch", action="store_true", help="Random actor and critic; load no model weights.")
     parser.add_argument("--config-from", type=Path,
                         help="With --from-scratch, copy environment and PPO settings from this JSON metadata only.")
@@ -271,7 +293,7 @@ def main():
     ignore_console_interrupts()
     torch.set_num_threads(1)
     set_random_seed(args.seed)
-    source_path = None if args.from_scratch else (args.init_model or DEFAULT_MODEL).resolve()
+    source_path = None if args.from_scratch else (args.resume_model or args.init_model or DEFAULT_MODEL).resolve()
     configuration_path = ((args.config_from or DEFAULT_MODEL.with_suffix(".json")) if args.from_scratch
                           else source_path.with_suffix(".json")).resolve()
     source_meta = json.loads(configuration_path.read_text(encoding="utf-8-sig"))
@@ -289,6 +311,8 @@ def main():
     if random_tasks:
         from task_wrapper.task_distribution import sampling_configuration
         configuration = sampling_configuration(configuration)
+    if args.resume_model and configuration != source_meta['environment']:
+        parser.error('Resuming requires the same saved environment, rewards and task distribution.')
     if args.goal_type_eval_episodes and 'static_probability' not in configuration['goal_config'].get('task_distribution', {}):
         parser.error('Goal-type tests require a mixed-goal distribution.')
     factories = [partial(training_env, configuration) for _ in range(args.num_envs)]
@@ -324,7 +348,8 @@ def main():
     logger = None
     try:
         model, initialization = initialize_policy(vec, params, configuration, seed=args.seed,
-                                                 source_path=source_path, source_metadata=source_meta)
+                                                 source_path=source_path, source_metadata=source_meta,
+                                                 resume=bool(args.resume_model))
         directory.mkdir(parents=True)
         model_path.parent.mkdir(parents=True, exist_ok=True)
         metadata = {
@@ -378,6 +403,7 @@ def main():
               f"{model.policy.features_extractor.features_dim} inputs; "
               f"{'independent random tasks' if random_tasks else args.plan + ' plan'}; {args.hyperparameters} settings. "
               + ("Random actor and critic, fresh optimizer; no pretrained weights loaded." if args.from_scratch else
+                 "Checkpoint actor/critic, embeddings and optimizer restored." if args.resume_model else
                  "Source actor/critic preserved, new input columns mapped, optimizer reset."), flush=True)
         if args.eval_episodes:
             baseline = evaluate(model, configuration, directory, episodes=args.eval_episodes, prefix="evaluation_before")

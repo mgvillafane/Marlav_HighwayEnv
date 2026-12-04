@@ -1,0 +1,479 @@
+{
+  "identity": {
+    "run": "ppo_pass_simple_continue_seed7_2m",
+    "model_sha256": "1d9b9cedc3cf7e3da4bcb7d465d091c8093d8d496f0c7538eed978d1fed10b0e",
+    "episodes_per_protocol": 600,
+    "fixed_seed": 20000,
+    "random_seed": 30000,
+    "fixed_configuration": {
+      "env_config": {
+        "lanes_count": 3,
+        "vehicles_count": 1,
+        "controlled_vehicles": 1,
+        "vehicles_density": 0.7,
+        "traffic_speed_range": [
+          12.0,
+          18.0
+        ],
+        "lead_vehicle_gap": 35.0,
+        "ego_spacing": 2.0,
+        "duration": 60.0,
+        "simulation_frequency": 10,
+        "policy_frequency": 10,
+        "offroad_terminal": false,
+        "action": {
+          "type": "DiscreteMetaAction",
+          "target_speeds": [
+            10.0,
+            12.5,
+            15.0,
+            17.5,
+            20.0,
+            22.5,
+            25.0
+          ]
+        },
+        "observation": {
+          "type": "Kinematics",
+          "vehicles_count": 7,
+          "features": [
+            "presence",
+            "x",
+            "y",
+            "vx",
+            "vy"
+          ],
+          "absolute": false,
+          "normalize": true,
+          "clip": true,
+          "see_behind": true,
+          "include_obstacles": false,
+          "order": "sorted",
+          "features_range": {
+            "x": [
+              -200,
+              200
+            ],
+            "y": [
+              -12,
+              12
+            ],
+            "vx": [
+              -30,
+              30
+            ],
+            "vy": [
+              -10,
+              10
+            ]
+          }
+        },
+        "screen_width": 1200,
+        "screen_height": 360,
+        "scaling": 8.0,
+        "centering_position": [
+          0.18,
+          0.55
+        ],
+        "real_time_rendering": false,
+        "initial_lane_id": null,
+        "traffic_behavior": "constant_speed",
+        "randomize_traffic_speed": true,
+        "randomize_traffic_lane": true
+      },
+      "goal_config": {
+        "observation_schema": "legacy",
+        "distance_range": [
+          30.0,
+          40.0
+        ],
+        "slot_offsets": {
+          "front": 20.0,
+          "back": 15.0
+        },
+        "radius": 5.0,
+        "lateral_tolerance": 1.8,
+        "hold_seconds": 0.5,
+        "initial_speed": 20.0,
+        "position_scale": [
+          200.0,
+          12.0
+        ],
+        "slot_error_features": true,
+        "slot_error_scale": [
+          10.0,
+          4.0,
+          10.0
+        ],
+        "shaping_range": 30.0,
+        "pass_margin": 10.0,
+        "default_slot": "random",
+        "speed_tolerance": 2.0,
+        "hold_grace_seconds": 0.3,
+        "maneuver_guidance": {
+          "front_merge_lead": [
+            10.0,
+            20.0
+          ],
+          "speed_gain": 0.25,
+          "max_relative_speed": 5.0,
+          "longitudinal_scale": 60.0,
+          "lateral_scale": 8.0,
+          "speed_scale": 10.0,
+          "lane_width": 4.0,
+          "route_lateral_weight": 2.0,
+          "route_speed_weight": 1.0,
+          "ttc_horizon": 5.0
+        },
+        "pass_task": {
+          "clearance": 15.0,
+          "route_penalty": 50.0,
+          "conditioning": "side"
+        }
+      },
+      "reward_weights": {
+        "goal": 50.0,
+        "collision": 50.0,
+        "progress": 0.1,
+        "time": 0.05,
+        "hold": 0.2,
+        "lane": 0.0,
+        "speed_match": 0.0,
+        "overtake": 0.0,
+        "timeout": 10.0,
+        "route_progress": 0.5,
+        "tracking": 0.05
+      }
+    },
+    "random_configuration": {
+      "env_config": {
+        "lanes_count": 3,
+        "vehicles_count": 1,
+        "controlled_vehicles": 1,
+        "vehicles_density": 0.7,
+        "traffic_speed_range": [
+          12.0,
+          18.0
+        ],
+        "lead_vehicle_gap": 35.0,
+        "ego_spacing": 2.0,
+        "duration": 120.1,
+        "simulation_frequency": 10,
+        "policy_frequency": 10,
+        "offroad_terminal": false,
+        "action": {
+          "type": "DiscreteMetaAction",
+          "target_speeds": [
+            5.0,
+            7.5,
+            10.0,
+            12.5,
+            15.0,
+            17.5,
+            20.0,
+            22.5,
+            25.0
+          ]
+        },
+        "observation": {
+          "type": "Kinematics",
+          "vehicles_count": 7,
+          "features": [
+            "presence",
+            "x",
+            "y",
+            "vx",
+            "vy"
+          ],
+          "absolute": false,
+          "normalize": true,
+          "clip": true,
+          "see_behind": true,
+          "include_obstacles": false,
+          "order": "sorted",
+          "features_range": {
+            "x": [
+              -200,
+              200
+            ],
+            "y": [
+              -12,
+              12
+            ],
+            "vx": [
+              -30,
+              30
+            ],
+            "vy": [
+              -10,
+              10
+            ]
+          }
+        },
+        "screen_width": 1200,
+        "screen_height": 360,
+        "scaling": 8.0,
+        "centering_position": [
+          0.18,
+          0.55
+        ],
+        "real_time_rendering": false,
+        "initial_lane_id": null,
+        "traffic_behavior": "constant_speed",
+        "randomize_traffic_speed": true,
+        "randomize_traffic_lane": false
+      },
+      "goal_config": {
+        "observation_schema": "legacy",
+        "distance_range": [
+          30.0,
+          40.0
+        ],
+        "slot_offsets": {
+          "front": 20.0,
+          "back": 15.0
+        },
+        "radius": 5.0,
+        "lateral_tolerance": 1.8,
+        "hold_seconds": 0.5,
+        "initial_speed": 20.0,
+        "position_scale": [
+          200.0,
+          12.0
+        ],
+        "slot_error_features": true,
+        "slot_error_scale": [
+          10.0,
+          4.0,
+          10.0
+        ],
+        "shaping_range": 30.0,
+        "pass_margin": 10.0,
+        "default_slot": "random",
+        "speed_tolerance": 2.0,
+        "hold_grace_seconds": 0.3,
+        "maneuver_guidance": {
+          "front_merge_lead": [
+            10.0,
+            20.0
+          ],
+          "speed_gain": 0.25,
+          "max_relative_speed": 5.0,
+          "longitudinal_scale": 60.0,
+          "lateral_scale": 8.0,
+          "speed_scale": 10.0,
+          "lane_width": 4.0,
+          "route_lateral_weight": 2.0,
+          "route_speed_weight": 1.0,
+          "ttc_horizon": 5.0
+        },
+        "pass_task": {
+          "clearance": 15.0,
+          "route_penalty": 50.0,
+          "conditioning": "side",
+          "lane_rule": "after_entry",
+          "bounded_success": true
+        },
+        "task_distribution": {
+          "sampling": "uniform_with_replacement",
+          "tasks": [
+            "front",
+            "back",
+            "left",
+            "right",
+            "pass_left",
+            "pass_right"
+          ],
+          "tasks_per_episode": 6,
+          "task_timeout_seconds": 20.0
+        }
+      },
+      "reward_weights": {
+        "goal": 50.0,
+        "collision": 50.0,
+        "progress": 0.1,
+        "time": 0.05,
+        "hold": 0.2,
+        "lane": 0.0,
+        "speed_match": 0.0,
+        "overtake": 0.0,
+        "timeout": 10.0,
+        "route_progress": 0.5,
+        "tracking": 0.05
+      }
+    }
+  },
+  "status": "complete",
+  "started_utc": "2026-12-01T00:03:43.141052+00:00",
+  "policy_adapter": "Filter extra random-task observation keys to the saved policy input space. Current-goal semantic context is supplied by the sampler; policy weights are frozen.",
+  "settings_sha256": "963ec66aca50ec93f002549bb171ed4589a966683f4519e5861d2143fedcf90b",
+  "checkpoint_unchanged_verified": true,
+  "fixed_summary": {
+    "overall": {
+      "episodes": 600,
+      "success_rate": 1.0,
+      "collision_rate": 0.0,
+      "timeout_rate": 0.0,
+      "anchor_lost_rate": 0.0,
+      "route_violation_rate": 0.0,
+      "back_completion_rate": 1.0,
+      "side_completion_rate": 1.0,
+      "pass_completion_rate": 1.0,
+      "front_completion_rate": 1.0,
+      "average_reward": 241.12849809585504,
+      "average_completed_tasks": 4.0,
+      "average_success_seconds": 12.907999999999971
+    },
+    "left": {
+      "episodes": 300,
+      "success_rate": 1.0,
+      "collision_rate": 0.0,
+      "timeout_rate": 0.0,
+      "anchor_lost_rate": 0.0,
+      "route_violation_rate": 0.0,
+      "back_completion_rate": 1.0,
+      "side_completion_rate": 1.0,
+      "pass_completion_rate": 1.0,
+      "front_completion_rate": 1.0,
+      "average_reward": 241.10119117680412,
+      "average_completed_tasks": 4.0,
+      "average_success_seconds": 12.928999999999968
+    },
+    "right": {
+      "episodes": 300,
+      "success_rate": 1.0,
+      "collision_rate": 0.0,
+      "timeout_rate": 0.0,
+      "anchor_lost_rate": 0.0,
+      "route_violation_rate": 0.0,
+      "back_completion_rate": 1.0,
+      "side_completion_rate": 1.0,
+      "pass_completion_rate": 1.0,
+      "front_completion_rate": 1.0,
+      "average_reward": 241.15580501490592,
+      "average_completed_tasks": 4.0,
+      "average_success_seconds": 12.88699999999997
+    }
+  },
+  "random_summary": {
+    "overall": {
+      "episodes": 600,
+      "success_rate": 0.11,
+      "collision_rate": 0.8883333333333333,
+      "timeout_rate": 0.0016666666666666668,
+      "anchor_lost_rate": 0.0,
+      "route_violation_rate": 0.0,
+      "back_completion_rate": 0.18833333333333332,
+      "side_completion_rate": 0.6366666666666667,
+      "pass_completion_rate": 0.52,
+      "front_completion_rate": 0.14833333333333334,
+      "average_reward": 104.90360854402432,
+      "average_completed_tasks": 2.265,
+      "average_success_seconds": 18.092424242424265
+    },
+    "left": {
+      "episodes": 0
+    },
+    "right": {
+      "episodes": 0
+    }
+  },
+  "random_task_summary": {
+    "front": {
+      "attempts": 304,
+      "success_rate": 0.3980263157894737,
+      "timeout_rate": 0.0,
+      "collision_rate": 0.6019736842105263,
+      "route_violation_rate": 0.0,
+      "average_seconds": 2.0299342105263154
+    },
+    "back": {
+      "attempts": 314,
+      "success_rate": 0.4426751592356688,
+      "timeout_rate": 0.0,
+      "collision_rate": 0.5573248407643312,
+      "route_violation_rate": 0.0,
+      "average_seconds": 3.16496815286624
+    },
+    "left": {
+      "attempts": 323,
+      "success_rate": 0.8730650154798761,
+      "timeout_rate": 0.0,
+      "collision_rate": 0.12693498452012383,
+      "route_violation_rate": 0.0,
+      "average_seconds": 4.664086687306499
+    },
+    "right": {
+      "attempts": 277,
+      "success_rate": 0.8483754512635379,
+      "timeout_rate": 0.0036101083032490976,
+      "collision_rate": 0.148014440433213,
+      "route_violation_rate": 0.0,
+      "average_seconds": 5.4303249097472905
+    },
+    "pass_left": {
+      "attempts": 328,
+      "success_rate": 0.8780487804878049,
+      "timeout_rate": 0.0,
+      "collision_rate": 0.12195121951219512,
+      "route_violation_rate": 0.0,
+      "average_seconds": 3.0972560975609724
+    },
+    "pass_right": {
+      "attempts": 347,
+      "success_rate": 0.8472622478386167,
+      "timeout_rate": 0.0,
+      "collision_rate": 0.15273775216138327,
+      "route_violation_rate": 0.0,
+      "average_seconds": 2.611527377521613
+    }
+  },
+  "videos": [
+    {
+      "name": "Fixed LEFT",
+      "path": "C:\\Users\\marco\\CODE\\Capstone\\HighwayEnv-Automaton-\\task_wrapper\\results\\ppo_pass_simple_continue_seed7_2m\\analysis_20261130\\videos\\fixed_left\\sequence.mp4",
+      "seed": 7,
+      "selection": "Declared fixed demonstration, target speed 15 m/s, centered starting lanes",
+      "success": true,
+      "completed_tasks": 4,
+      "task_count": 4,
+      "seconds": 12.99999999999997,
+      "thumbnail": "C:\\Users\\marco\\CODE\\Capstone\\HighwayEnv-Automaton-\\task_wrapper\\results\\ppo_pass_simple_continue_seed7_2m\\analysis_20261130\\videos\\fixed_left\\final.png"
+    },
+    {
+      "name": "Fixed RIGHT",
+      "path": "C:\\Users\\marco\\CODE\\Capstone\\HighwayEnv-Automaton-\\task_wrapper\\results\\ppo_pass_simple_continue_seed7_2m\\analysis_20261130\\videos\\fixed_right\\sequence.mp4",
+      "seed": 7,
+      "selection": "Declared fixed demonstration, target speed 15 m/s, centered starting lanes",
+      "success": true,
+      "completed_tasks": 4,
+      "task_count": 4,
+      "seconds": 12.89999999999997,
+      "thumbnail": "C:\\Users\\marco\\CODE\\Capstone\\HighwayEnv-Automaton-\\task_wrapper\\results\\ppo_pass_simple_continue_seed7_2m\\analysis_20261130\\videos\\fixed_right\\final.png"
+    },
+    {
+      "name": "Random First",
+      "path": "C:\\Users\\marco\\CODE\\Capstone\\HighwayEnv-Automaton-\\task_wrapper\\results\\ppo_pass_simple_continue_seed7_2m\\analysis_20261130\\videos\\random_first\\random_tasks.mp4",
+      "seed": 30000,
+      "selection": "First predeclared evaluation episode",
+      "success": false,
+      "completed_tasks": 0,
+      "task_count": 6,
+      "seconds": 4.200000000000001,
+      "thumbnail": "C:\\Users\\marco\\CODE\\Capstone\\HighwayEnv-Automaton-\\task_wrapper\\results\\ppo_pass_simple_continue_seed7_2m\\analysis_20261130\\videos\\random_first\\final.png"
+    },
+    {
+      "name": "Random Most Completed",
+      "path": "C:\\Users\\marco\\CODE\\Capstone\\HighwayEnv-Automaton-\\task_wrapper\\results\\ppo_pass_simple_continue_seed7_2m\\analysis_20261130\\videos\\random_most_completed\\random_tasks.mp4",
+      "seed": 30014,
+      "selection": "Highest completed-task count among remaining episodes; smallest seed breaks ties",
+      "success": true,
+      "completed_tasks": 6,
+      "task_count": 6,
+      "seconds": 21.70000000000004,
+      "thumbnail": "C:\\Users\\marco\\CODE\\Capstone\\HighwayEnv-Automaton-\\task_wrapper\\results\\ppo_pass_simple_continue_seed7_2m\\analysis_20261130\\videos\\random_most_completed\\final.png"
+    }
+  ],
+  "finished_utc": "2026-12-01T00:07:01.576368+00:00",
+  "report_sha256": "f1f381778e2a8351db3b78a210825e3c468c52a1a8d9cd9409807e39a8543e77"
+}

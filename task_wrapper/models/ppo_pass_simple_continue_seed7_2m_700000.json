@@ -1,0 +1,218 @@
+{
+  "task": "sequential_overtake",
+  "created_utc": "2026-11-30T23:03:02.268930+00:00",
+  "seed": 7,
+  "requested_timesteps": 2000000,
+  "num_envs": 4,
+  "initialization": {
+    "model": "C:\\Users\\marco\\CODE\\Capstone\\HighwayEnv-Automaton-\\task_wrapper\\models\\ppo_pass_simple_scratch_seed7_1m_20261130.zip",
+    "sha256": "11fd2e42772e7a0a484ebdda30c65c4c8cc230fc1e17f0208d0aabc476292c70",
+    "lifetime_timesteps": 1000000,
+    "kind": "semantic_sequence_input_transfer",
+    "old_features": 76,
+    "new_features": 76,
+    "optimizer_reset": true,
+    "stage_mapping": "BACK->BACK; SIDE->SIDE; old FRONT->PASS and FRONT; DONE->DONE",
+    "new_input_connections": "Zero except stage columns copied by semantic mapping",
+    "action_and_value_preservation_verified": true
+  },
+  "configuration_source": {
+    "metadata": "C:\\Users\\marco\\CODE\\Capstone\\HighwayEnv-Automaton-\\task_wrapper\\models\\ppo_pass_simple_scratch_seed7_1m_20261130.json",
+    "sha256": "2e65df162cec2f07ae691f26895ed720338f3926f2e925ae282e84e520383ee1"
+  },
+  "environment": {
+    "env_config": {
+      "lanes_count": 3,
+      "vehicles_count": 1,
+      "controlled_vehicles": 1,
+      "vehicles_density": 0.7,
+      "traffic_speed_range": [
+        12.0,
+        18.0
+      ],
+      "lead_vehicle_gap": 35.0,
+      "ego_spacing": 2.0,
+      "duration": 60.0,
+      "simulation_frequency": 10,
+      "policy_frequency": 10,
+      "offroad_terminal": false,
+      "action": {
+        "type": "DiscreteMetaAction",
+        "target_speeds": [
+          10.0,
+          12.5,
+          15.0,
+          17.5,
+          20.0,
+          22.5,
+          25.0
+        ]
+      },
+      "observation": {
+        "type": "Kinematics",
+        "vehicles_count": 7,
+        "features": [
+          "presence",
+          "x",
+          "y",
+          "vx",
+          "vy"
+        ],
+        "absolute": false,
+        "normalize": true,
+        "clip": true,
+        "see_behind": true,
+        "include_obstacles": false,
+        "order": "sorted",
+        "features_range": {
+          "x": [
+            -200,
+            200
+          ],
+          "y": [
+            -12,
+            12
+          ],
+          "vx": [
+            -30,
+            30
+          ],
+          "vy": [
+            -10,
+            10
+          ]
+        }
+      },
+      "screen_width": 1200,
+      "screen_height": 360,
+      "scaling": 8.0,
+      "centering_position": [
+        0.18,
+        0.55
+      ],
+      "real_time_rendering": false,
+      "initial_lane_id": null,
+      "traffic_behavior": "constant_speed",
+      "randomize_traffic_speed": true,
+      "randomize_traffic_lane": true
+    },
+    "goal_config": {
+      "observation_schema": "legacy",
+      "distance_range": [
+        30.0,
+        40.0
+      ],
+      "slot_offsets": {
+        "front": 20.0,
+        "back": 15.0
+      },
+      "radius": 5.0,
+      "lateral_tolerance": 1.8,
+      "hold_seconds": 0.5,
+      "initial_speed": 20.0,
+      "position_scale": [
+        200.0,
+        12.0
+      ],
+      "slot_error_features": true,
+      "slot_error_scale": [
+        10.0,
+        4.0,
+        10.0
+      ],
+      "shaping_range": 30.0,
+      "pass_margin": 10.0,
+      "default_slot": "random",
+      "speed_tolerance": 2.0,
+      "hold_grace_seconds": 0.3,
+      "maneuver_guidance": {
+        "front_merge_lead": [
+          10.0,
+          20.0
+        ],
+        "speed_gain": 0.25,
+        "max_relative_speed": 5.0,
+        "longitudinal_scale": 60.0,
+        "lateral_scale": 8.0,
+        "speed_scale": 10.0,
+        "lane_width": 4.0,
+        "route_lateral_weight": 2.0,
+        "route_speed_weight": 1.0,
+        "ttc_horizon": 5.0
+      },
+      "pass_task": {
+        "clearance": 15.0,
+        "route_penalty": 50.0,
+        "conditioning": "side"
+      }
+    },
+    "reward_weights": {
+      "goal": 50.0,
+      "collision": 50.0,
+      "progress": 0.1,
+      "time": 0.05,
+      "hold": 0.2,
+      "lane": 0.0,
+      "speed_match": 0.0,
+      "overtake": 0.0,
+      "timeout": 10.0,
+      "route_progress": 0.5,
+      "tracking": 0.05
+    }
+  },
+  "ppo_config": {
+    "learning_rate": 3e-05,
+    "n_steps": 1000,
+    "batch_size": 500,
+    "n_epochs": 3,
+    "gamma": 0.99,
+    "gae_lambda": 0.95,
+    "clip_range": 0.1,
+    "ent_coef": 0.01,
+    "vf_coef": 0.5,
+    "max_grad_norm": 0.5,
+    "policy_kwargs": {
+      "net_arch": {
+        "pi": [
+          256,
+          256
+        ],
+        "vf": [
+          256,
+          256
+        ]
+      },
+      "dropout_rate": 0.0
+    },
+    "device": "cpu",
+    "target_kl": 0.01,
+    "learning_rate_schedule": {
+      "initial": 3e-05,
+      "final": 1e-05,
+      "shape": "linear"
+    }
+  },
+  "hyperparameters": "conservative",
+  "task_distribution": null,
+  "sequence": {
+    "tasks": [
+      "back",
+      "uniform legal left/right",
+      "pass_left/right",
+      "front"
+    ],
+    "car_id": 1,
+    "include_task_context": true,
+    "new_inputs": 0,
+    "total_inputs": 76,
+    "passing_side_sampling": "Uniform left/right, then uniform legal anchor lane; no manual car repositioning"
+  },
+  "monitoring_seeds": [
+    10000,
+    10099
+  ],
+  "evaluation_every": 250000,
+  "status": "checkpoint",
+  "actual_timesteps": 700000,
+  "total_lifetime_timesteps": 1700000
+}

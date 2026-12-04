@@ -1,0 +1,1159 @@
+{
+  "passed": true,
+  "scenarios": 72,
+  "scope": "All 36 dynamic task pairs through a static waypoint, at both traffic speed endpoints; static lanes and distance endpoints rotated across cases. Initial fixtures only are positioned. This establishes feasibility only for the tested states, not every policy-reachable state.",
+  "cases": [
+    {
+      "previous": "front",
+      "static_lane": 0,
+      "static_distance": 60.0,
+      "next": "front",
+      "traffic_speed": 12.0,
+      "success": true,
+      "completed_tasks": 2,
+      "collision": false,
+      "timeout": false,
+      "route_violation": false,
+      "task_seconds": [
+        4.5,
+        0.8999999999999968
+      ]
+    },
+    {
+      "previous": "front",
+      "static_lane": 0,
+      "static_distance": 60.0,
+      "next": "front",
+      "traffic_speed": 18.0,
+      "success": true,
+      "completed_tasks": 2,
+      "collision": false,
+      "timeout": false,
+      "route_violation": false,
+      "task_seconds": [
+        3.2000000000000015,
+        0.9999999999999996
+      ]
+    },
+    {
+      "previous": "front",
+      "static_lane": 1,
+      "static_distance": 90.0,
+      "next": "back",
+      "traffic_speed": 12.0,
+      "success": true,
+      "completed_tasks": 2,
+      "collision": false,
+      "timeout": false,
+      "route_violation": false,
+      "task_seconds": [
+        6.8999999999999915,
+        12.20000000000001
+      ]
+    },
+    {
+      "previous": "front",
+      "static_lane": 1,
+      "static_distance": 90.0,
+      "next": "back",
+      "traffic_speed": 18.0,
+      "success": true,
+      "completed_tasks": 2,
+      "collision": false,
+      "timeout": false,
+      "route_violation": false,
+      "task_seconds": [
+        4.899999999999999,
+        10.199999999999964
+      ]
+    },
+    {
+      "previous": "front",
+      "static_lane": 2,
+      "static_distance": 60.0,
+      "next": "left",
+      "traffic_speed": 12.0,
+      "success": true,
+      "completed_tasks": 2,
+      "collision": false,
+      "timeout": false,
+      "route_violation": false,
+      "task_seconds": [
+        4.5,
+        10.899999999999961
+      ]
+    },
+    {
+      "previous": "front",
+      "static_lane": 2,
+      "static_distance": 60.0,
+      "next": "left",
+      "traffic_speed": 18.0,
+      "success": true,
+      "completed_tasks": 2,
+      "collision": false,
+      "timeout": false,
+      "route_violation": false,
+      "task_seconds": [
+        3.2000000000000015,
+        9.19999999999997
+      ]
+    },
+    {
+      "previous": "front",
+      "static_lane": 0,
+      "static_distance": 90.0,
+      "next": "right",
+      "traffic_speed": 12.0,
+      "success": true,
+      "completed_tasks": 2,
+      "collision": false,
+      "timeout": false,
+      "route_violation": false,
+      "task_seconds": [
+        6.8999999999999915,
+        11.099999999999994
+      ]
+    },
+    {
+      "previous": "front",
+      "static_lane": 0,
+      "static_distance": 90.0,
+      "next": "right",
+      "traffic_speed": 18.0,
+      "success": true,
+      "completed_tasks": 2,
+      "collision": false,
+      "timeout": false,
+      "route_violation": false,
+      "task_seconds": [
+        4.899999999999999,
+        9.199999999999967
+      ]
+    },
+    {
+      "previous": "front",
+      "static_lane": 1,
+      "static_distance": 60.0,
+      "next": "pass_left",
+      "traffic_speed": 12.0,
+      "success": true,
+      "completed_tasks": 2,
+      "collision": false,
+      "timeout": false,
+      "route_violation": false,
+      "task_seconds": [
+        4.5,
+        2.79999999999999
+      ]
+    },
+    {
+      "previous": "front",
+      "static_lane": 1,
+      "static_distance": 60.0,
+      "next": "pass_left",
+      "traffic_speed": 18.0,
+      "success": true,
+      "completed_tasks": 2,
+      "collision": false,
+      "timeout": false,
+      "route_violation": false,
+      "task_seconds": [
+        3.2000000000000015,
+        2.899999999999993
+      ]
+    },
+    {
+      "previous": "front",
+      "static_lane": 2,
+      "static_distance": 90.0,
+      "next": "pass_right",
+      "traffic_speed": 12.0,
+      "success": true,
+      "completed_tasks": 2,
+      "collision": false,
+      "timeout": false,
+      "route_violation": false,
+      "task_seconds": [
+        6.8999999999999915,
+        0.09999999999999964
+      ]
+    },
+    {
+      "previous": "front",
+      "static_lane": 2,
+      "static_distance": 90.0,
+      "next": "pass_right",
+      "traffic_speed": 18.0,
+      "success": true,
+      "completed_tasks": 2,
+      "collision": false,
+      "timeout": false,
+      "route_violation": false,
+      "task_seconds": [
+        4.899999999999999,
+        0.09999999999999964
+      ]
+    },
+    {
+      "previous": "back",
+      "static_lane": 1,
+      "static_distance": 90.0,
+      "next": "front",
+      "traffic_speed": 12.0,
+      "success": true,
+      "completed_tasks": 2,
+      "collision": false,
+      "timeout": false,
+      "route_violation": false,
+      "task_seconds": [
+        6.8999999999999915,
+        9.999999999999979
+      ]
+    },
+    {
+      "previous": "back",
+      "static_lane": 1,
+      "static_distance": 90.0,
+      "next": "front",
+      "traffic_speed": 18.0,
+      "success": true,
+      "completed_tasks": 2,
+      "collision": false,
+      "timeout": false,
+      "route_violation": false,
+      "task_seconds": [
+        4.899999999999999,
+        11.699999999999967
+      ]
+    },
+    {
+      "previous": "back",
+      "static_lane": 2,
+      "static_distance": 60.0,
+      "next": "back",
+      "traffic_speed": 12.0,
+      "success": true,
+      "completed_tasks": 2,
+      "collision": false,
+      "timeout": false,
+      "route_violation": false,
+      "task_seconds": [
+        4.5,
+        0.8999999999999968
+      ]
+    },
+    {
+      "previous": "back",
+      "static_lane": 2,
+      "static_distance": 60.0,
+      "next": "back",
+      "traffic_speed": 18.0,
+      "success": true,
+      "completed_tasks": 2,
+      "collision": false,
+      "timeout": false,
+      "route_violation": false,
+      "task_seconds": [
+        3.2000000000000015,
+        0.9999999999999996
+      ]
+    },
+    {
+      "previous": "back",
+      "static_lane": 0,
+      "static_distance": 90.0,
+      "next": "left",
+      "traffic_speed": 12.0,
+      "success": true,
+      "completed_tasks": 2,
+      "collision": false,
+      "timeout": false,
+      "route_violation": false,
+      "task_seconds": [
+        6.8999999999999915,
+        3.599999999999987
+      ]
+    },
+    {
+      "previous": "back",
+      "static_lane": 0,
+      "static_distance": 90.0,
+      "next": "left",
+      "traffic_speed": 18.0,
+      "success": true,
+      "completed_tasks": 2,
+      "collision": false,
+      "timeout": false,
+      "route_violation": false,
+      "task_seconds": [
+        4.899999999999999,
+        4.599999999999984
+      ]
+    },
+    {
+      "previous": "back",
+      "static_lane": 1,
+      "static_distance": 60.0,
+      "next": "right",
+      "traffic_speed": 12.0,
+      "success": true,
+      "completed_tasks": 2,
+      "collision": false,
+      "timeout": false,
+      "route_violation": false,
+      "task_seconds": [
+        4.5,
+        7.099999999999975
+      ]
+    },
+    {
+      "previous": "back",
+      "static_lane": 1,
+      "static_distance": 60.0,
+      "next": "right",
+      "traffic_speed": 18.0,
+      "success": true,
+      "completed_tasks": 2,
+      "collision": false,
+      "timeout": false,
+      "route_violation": false,
+      "task_seconds": [
+        3.2000000000000015,
+        8.199999999999974
+      ]
+    },
+    {
+      "previous": "back",
+      "static_lane": 2,
+      "static_distance": 90.0,
+      "next": "pass_left",
+      "traffic_speed": 12.0,
+      "success": true,
+      "completed_tasks": 2,
+      "collision": false,
+      "timeout": false,
+      "route_violation": false,
+      "task_seconds": [
+        6.8999999999999915,
+        9.499999999999972
+      ]
+    },
+    {
+      "previous": "back",
+      "static_lane": 2,
+      "static_distance": 90.0,
+      "next": "pass_left",
+      "traffic_speed": 18.0,
+      "success": true,
+      "completed_tasks": 2,
+      "collision": false,
+      "timeout": false,
+      "route_violation": false,
+      "task_seconds": [
+        4.899999999999999,
+        10.799999999999962
+      ]
+    },
+    {
+      "previous": "back",
+      "static_lane": 0,
+      "static_distance": 60.0,
+      "next": "pass_right",
+      "traffic_speed": 12.0,
+      "success": true,
+      "completed_tasks": 2,
+      "collision": false,
+      "timeout": false,
+      "route_violation": false,
+      "task_seconds": [
+        4.5,
+        9.499999999999966
+      ]
+    },
+    {
+      "previous": "back",
+      "static_lane": 0,
+      "static_distance": 60.0,
+      "next": "pass_right",
+      "traffic_speed": 18.0,
+      "success": true,
+      "completed_tasks": 2,
+      "collision": false,
+      "timeout": false,
+      "route_violation": false,
+      "task_seconds": [
+        3.2000000000000015,
+        10.599999999999966
+      ]
+    },
+    {
+      "previous": "left",
+      "static_lane": 2,
+      "static_distance": 60.0,
+      "next": "front",
+      "traffic_speed": 12.0,
+      "success": true,
+      "completed_tasks": 2,
+      "collision": false,
+      "timeout": false,
+      "route_violation": false,
+      "task_seconds": [
+        6.399999999999993,
+        9.499999999999966
+      ]
+    },
+    {
+      "previous": "left",
+      "static_lane": 2,
+      "static_distance": 60.0,
+      "next": "front",
+      "traffic_speed": 18.0,
+      "success": true,
+      "completed_tasks": 2,
+      "collision": false,
+      "timeout": false,
+      "route_violation": false,
+      "task_seconds": [
+        4.699999999999999,
+        10.199999999999964
+      ]
+    },
+    {
+      "previous": "left",
+      "static_lane": 0,
+      "static_distance": 90.0,
+      "next": "back",
+      "traffic_speed": 12.0,
+      "success": true,
+      "completed_tasks": 2,
+      "collision": false,
+      "timeout": false,
+      "route_violation": false,
+      "task_seconds": [
+        6.8999999999999915,
+        5.4999999999999805
+      ]
+    },
+    {
+      "previous": "left",
+      "static_lane": 0,
+      "static_distance": 90.0,
+      "next": "back",
+      "traffic_speed": 18.0,
+      "success": true,
+      "completed_tasks": 2,
+      "collision": false,
+      "timeout": false,
+      "route_violation": false,
+      "task_seconds": [
+        4.899999999999999,
+        4.299999999999985
+      ]
+    },
+    {
+      "previous": "left",
+      "static_lane": 1,
+      "static_distance": 60.0,
+      "next": "left",
+      "traffic_speed": 12.0,
+      "success": true,
+      "completed_tasks": 2,
+      "collision": false,
+      "timeout": false,
+      "route_violation": false,
+      "task_seconds": [
+        6.299999999999994,
+        5.899999999999979
+      ]
+    },
+    {
+      "previous": "left",
+      "static_lane": 1,
+      "static_distance": 60.0,
+      "next": "left",
+      "traffic_speed": 18.0,
+      "success": true,
+      "completed_tasks": 2,
+      "collision": false,
+      "timeout": false,
+      "route_violation": false,
+      "task_seconds": [
+        4.6,
+        6.999999999999975
+      ]
+    },
+    {
+      "previous": "left",
+      "static_lane": 2,
+      "static_distance": 90.0,
+      "next": "right",
+      "traffic_speed": 12.0,
+      "success": true,
+      "completed_tasks": 2,
+      "collision": false,
+      "timeout": false,
+      "route_violation": false,
+      "task_seconds": [
+        8.799999999999985,
+        4.499999999999984
+      ]
+    },
+    {
+      "previous": "left",
+      "static_lane": 2,
+      "static_distance": 90.0,
+      "next": "right",
+      "traffic_speed": 18.0,
+      "success": true,
+      "completed_tasks": 2,
+      "collision": false,
+      "timeout": false,
+      "route_violation": false,
+      "task_seconds": [
+        6.399999999999993,
+        6.399999999999977
+      ]
+    },
+    {
+      "previous": "left",
+      "static_lane": 0,
+      "static_distance": 60.0,
+      "next": "pass_left",
+      "traffic_speed": 12.0,
+      "success": true,
+      "completed_tasks": 2,
+      "collision": false,
+      "timeout": false,
+      "route_violation": false,
+      "task_seconds": [
+        4.5,
+        2.6999999999999904
+      ]
+    },
+    {
+      "previous": "left",
+      "static_lane": 0,
+      "static_distance": 60.0,
+      "next": "pass_left",
+      "traffic_speed": 18.0,
+      "success": true,
+      "completed_tasks": 2,
+      "collision": false,
+      "timeout": false,
+      "route_violation": false,
+      "task_seconds": [
+        3.2000000000000015,
+        3.5999999999999903
+      ]
+    },
+    {
+      "previous": "left",
+      "static_lane": 1,
+      "static_distance": 90.0,
+      "next": "pass_right",
+      "traffic_speed": 12.0,
+      "success": true,
+      "completed_tasks": 2,
+      "collision": false,
+      "timeout": false,
+      "route_violation": false,
+      "task_seconds": [
+        8.799999999999985,
+        5.899999999999979
+      ]
+    },
+    {
+      "previous": "left",
+      "static_lane": 1,
+      "static_distance": 90.0,
+      "next": "pass_right",
+      "traffic_speed": 18.0,
+      "success": true,
+      "completed_tasks": 2,
+      "collision": false,
+      "timeout": false,
+      "route_violation": false,
+      "task_seconds": [
+        6.399999999999993,
+        9.099999999999968
+      ]
+    },
+    {
+      "previous": "right",
+      "static_lane": 0,
+      "static_distance": 90.0,
+      "next": "front",
+      "traffic_speed": 12.0,
+      "success": true,
+      "completed_tasks": 2,
+      "collision": false,
+      "timeout": false,
+      "route_violation": false,
+      "task_seconds": [
+        8.799999999999985,
+        9.300000000000002
+      ]
+    },
+    {
+      "previous": "right",
+      "static_lane": 0,
+      "static_distance": 90.0,
+      "next": "front",
+      "traffic_speed": 18.0,
+      "success": true,
+      "completed_tasks": 2,
+      "collision": false,
+      "timeout": false,
+      "route_violation": false,
+      "task_seconds": [
+        6.399999999999993,
+        9.99999999999997
+      ]
+    },
+    {
+      "previous": "right",
+      "static_lane": 1,
+      "static_distance": 60.0,
+      "next": "back",
+      "traffic_speed": 12.0,
+      "success": true,
+      "completed_tasks": 2,
+      "collision": false,
+      "timeout": false,
+      "route_violation": false,
+      "task_seconds": [
+        6.299999999999994,
+        2.199999999999992
+      ]
+    },
+    {
+      "previous": "right",
+      "static_lane": 1,
+      "static_distance": 60.0,
+      "next": "back",
+      "traffic_speed": 18.0,
+      "success": true,
+      "completed_tasks": 2,
+      "collision": false,
+      "timeout": false,
+      "route_violation": false,
+      "task_seconds": [
+        4.6,
+        4.599999999999984
+      ]
+    },
+    {
+      "previous": "right",
+      "static_lane": 2,
+      "static_distance": 90.0,
+      "next": "left",
+      "traffic_speed": 12.0,
+      "success": true,
+      "completed_tasks": 2,
+      "collision": false,
+      "timeout": false,
+      "route_violation": false,
+      "task_seconds": [
+        6.8999999999999915,
+        10.199999999999982
+      ]
+    },
+    {
+      "previous": "right",
+      "static_lane": 2,
+      "static_distance": 90.0,
+      "next": "left",
+      "traffic_speed": 18.0,
+      "success": true,
+      "completed_tasks": 2,
+      "collision": false,
+      "timeout": false,
+      "route_violation": false,
+      "task_seconds": [
+        4.899999999999999,
+        10.999999999999961
+      ]
+    },
+    {
+      "previous": "right",
+      "static_lane": 0,
+      "static_distance": 60.0,
+      "next": "right",
+      "traffic_speed": 12.0,
+      "success": true,
+      "completed_tasks": 2,
+      "collision": false,
+      "timeout": false,
+      "route_violation": false,
+      "task_seconds": [
+        6.399999999999993,
+        7.299999999999974
+      ]
+    },
+    {
+      "previous": "right",
+      "static_lane": 0,
+      "static_distance": 60.0,
+      "next": "right",
+      "traffic_speed": 18.0,
+      "success": true,
+      "completed_tasks": 2,
+      "collision": false,
+      "timeout": false,
+      "route_violation": false,
+      "task_seconds": [
+        4.699999999999999,
+        9.399999999999967
+      ]
+    },
+    {
+      "previous": "right",
+      "static_lane": 1,
+      "static_distance": 90.0,
+      "next": "pass_left",
+      "traffic_speed": 12.0,
+      "success": true,
+      "completed_tasks": 2,
+      "collision": false,
+      "timeout": false,
+      "route_violation": false,
+      "task_seconds": [
+        8.799999999999985,
+        5.899999999999979
+      ]
+    },
+    {
+      "previous": "right",
+      "static_lane": 1,
+      "static_distance": 90.0,
+      "next": "pass_left",
+      "traffic_speed": 18.0,
+      "success": true,
+      "completed_tasks": 2,
+      "collision": false,
+      "timeout": false,
+      "route_violation": false,
+      "task_seconds": [
+        6.399999999999993,
+        9.099999999999968
+      ]
+    },
+    {
+      "previous": "right",
+      "static_lane": 2,
+      "static_distance": 60.0,
+      "next": "pass_right",
+      "traffic_speed": 12.0,
+      "success": true,
+      "completed_tasks": 2,
+      "collision": false,
+      "timeout": false,
+      "route_violation": false,
+      "task_seconds": [
+        4.5,
+        2.6999999999999904
+      ]
+    },
+    {
+      "previous": "right",
+      "static_lane": 2,
+      "static_distance": 60.0,
+      "next": "pass_right",
+      "traffic_speed": 18.0,
+      "success": true,
+      "completed_tasks": 2,
+      "collision": false,
+      "timeout": false,
+      "route_violation": false,
+      "task_seconds": [
+        3.2000000000000015,
+        3.5999999999999903
+      ]
+    },
+    {
+      "previous": "pass_left",
+      "static_lane": 1,
+      "static_distance": 60.0,
+      "next": "front",
+      "traffic_speed": 12.0,
+      "success": true,
+      "completed_tasks": 2,
+      "collision": false,
+      "timeout": false,
+      "route_violation": false,
+      "task_seconds": [
+        2.800000000000001,
+        5.899999999999984
+      ]
+    },
+    {
+      "previous": "pass_left",
+      "static_lane": 1,
+      "static_distance": 60.0,
+      "next": "front",
+      "traffic_speed": 18.0,
+      "success": true,
+      "completed_tasks": 2,
+      "collision": false,
+      "timeout": false,
+      "route_violation": false,
+      "task_seconds": [
+        2.700000000000001,
+        2.6999999999999957
+      ]
+    },
+    {
+      "previous": "pass_left",
+      "static_lane": 2,
+      "static_distance": 90.0,
+      "next": "back",
+      "traffic_speed": 12.0,
+      "success": true,
+      "completed_tasks": 2,
+      "collision": false,
+      "timeout": false,
+      "route_violation": false,
+      "task_seconds": [
+        5.099999999999998,
+        11.199999999999964
+      ]
+    },
+    {
+      "previous": "pass_left",
+      "static_lane": 2,
+      "static_distance": 90.0,
+      "next": "back",
+      "traffic_speed": 18.0,
+      "success": true,
+      "completed_tasks": 2,
+      "collision": false,
+      "timeout": false,
+      "route_violation": false,
+      "task_seconds": [
+        4.4,
+        9.099999999999968
+      ]
+    },
+    {
+      "previous": "pass_left",
+      "static_lane": 0,
+      "static_distance": 60.0,
+      "next": "left",
+      "traffic_speed": 12.0,
+      "success": true,
+      "completed_tasks": 2,
+      "collision": false,
+      "timeout": false,
+      "route_violation": false,
+      "task_seconds": [
+        2.800000000000001,
+        8.499999999999975
+      ]
+    },
+    {
+      "previous": "pass_left",
+      "static_lane": 0,
+      "static_distance": 60.0,
+      "next": "left",
+      "traffic_speed": 18.0,
+      "success": true,
+      "completed_tasks": 2,
+      "collision": false,
+      "timeout": false,
+      "route_violation": false,
+      "task_seconds": [
+        2.700000000000001,
+        5.099999999999987
+      ]
+    },
+    {
+      "previous": "pass_left",
+      "static_lane": 1,
+      "static_distance": 90.0,
+      "next": "right",
+      "traffic_speed": 12.0,
+      "success": true,
+      "completed_tasks": 2,
+      "collision": false,
+      "timeout": false,
+      "route_violation": false,
+      "task_seconds": [
+        5.099999999999998,
+        9.899999999999965
+      ]
+    },
+    {
+      "previous": "pass_left",
+      "static_lane": 1,
+      "static_distance": 90.0,
+      "next": "right",
+      "traffic_speed": 18.0,
+      "success": true,
+      "completed_tasks": 2,
+      "collision": false,
+      "timeout": false,
+      "route_violation": false,
+      "task_seconds": [
+        4.4,
+        6.199999999999978
+      ]
+    },
+    {
+      "previous": "pass_left",
+      "static_lane": 2,
+      "static_distance": 60.0,
+      "next": "pass_left",
+      "traffic_speed": 12.0,
+      "success": true,
+      "completed_tasks": 2,
+      "collision": false,
+      "timeout": false,
+      "route_violation": false,
+      "task_seconds": [
+        2.800000000000001,
+        6.899999999999981
+      ]
+    },
+    {
+      "previous": "pass_left",
+      "static_lane": 2,
+      "static_distance": 60.0,
+      "next": "pass_left",
+      "traffic_speed": 18.0,
+      "success": true,
+      "completed_tasks": 2,
+      "collision": false,
+      "timeout": false,
+      "route_violation": false,
+      "task_seconds": [
+        2.700000000000001,
+        3.3999999999999932
+      ]
+    },
+    {
+      "previous": "pass_left",
+      "static_lane": 0,
+      "static_distance": 90.0,
+      "next": "pass_right",
+      "traffic_speed": 12.0,
+      "success": true,
+      "completed_tasks": 2,
+      "collision": false,
+      "timeout": false,
+      "route_violation": false,
+      "task_seconds": [
+        5.1999999999999975,
+        6.699999999999976
+      ]
+    },
+    {
+      "previous": "pass_left",
+      "static_lane": 0,
+      "static_distance": 90.0,
+      "next": "pass_right",
+      "traffic_speed": 18.0,
+      "success": true,
+      "completed_tasks": 2,
+      "collision": false,
+      "timeout": false,
+      "route_violation": false,
+      "task_seconds": [
+        4.5,
+        1.7999999999999936
+      ]
+    },
+    {
+      "previous": "pass_right",
+      "static_lane": 2,
+      "static_distance": 90.0,
+      "next": "front",
+      "traffic_speed": 12.0,
+      "success": true,
+      "completed_tasks": 2,
+      "collision": false,
+      "timeout": false,
+      "route_violation": false,
+      "task_seconds": [
+        5.1999999999999975,
+        6.099999999999978
+      ]
+    },
+    {
+      "previous": "pass_right",
+      "static_lane": 2,
+      "static_distance": 90.0,
+      "next": "front",
+      "traffic_speed": 18.0,
+      "success": true,
+      "completed_tasks": 2,
+      "collision": false,
+      "timeout": false,
+      "route_violation": false,
+      "task_seconds": [
+        4.5,
+        2.8999999999999897
+      ]
+    },
+    {
+      "previous": "pass_right",
+      "static_lane": 0,
+      "static_distance": 60.0,
+      "next": "back",
+      "traffic_speed": 12.0,
+      "success": true,
+      "completed_tasks": 2,
+      "collision": false,
+      "timeout": false,
+      "route_violation": false,
+      "task_seconds": [
+        2.800000000000001,
+        11.499999999999964
+      ]
+    },
+    {
+      "previous": "pass_right",
+      "static_lane": 0,
+      "static_distance": 60.0,
+      "next": "back",
+      "traffic_speed": 18.0,
+      "success": true,
+      "completed_tasks": 2,
+      "collision": false,
+      "timeout": false,
+      "route_violation": false,
+      "task_seconds": [
+        2.700000000000001,
+        8.099999999999977
+      ]
+    },
+    {
+      "previous": "pass_right",
+      "static_lane": 1,
+      "static_distance": 90.0,
+      "next": "left",
+      "traffic_speed": 12.0,
+      "success": true,
+      "completed_tasks": 2,
+      "collision": false,
+      "timeout": false,
+      "route_violation": false,
+      "task_seconds": [
+        5.099999999999998,
+        9.899999999999965
+      ]
+    },
+    {
+      "previous": "pass_right",
+      "static_lane": 1,
+      "static_distance": 90.0,
+      "next": "left",
+      "traffic_speed": 18.0,
+      "success": true,
+      "completed_tasks": 2,
+      "collision": false,
+      "timeout": false,
+      "route_violation": false,
+      "task_seconds": [
+        4.4,
+        6.199999999999978
+      ]
+    },
+    {
+      "previous": "pass_right",
+      "static_lane": 2,
+      "static_distance": 60.0,
+      "next": "right",
+      "traffic_speed": 12.0,
+      "success": true,
+      "completed_tasks": 2,
+      "collision": false,
+      "timeout": false,
+      "route_violation": false,
+      "task_seconds": [
+        2.800000000000001,
+        8.499999999999975
+      ]
+    },
+    {
+      "previous": "pass_right",
+      "static_lane": 2,
+      "static_distance": 60.0,
+      "next": "right",
+      "traffic_speed": 18.0,
+      "success": true,
+      "completed_tasks": 2,
+      "collision": false,
+      "timeout": false,
+      "route_violation": false,
+      "task_seconds": [
+        2.700000000000001,
+        5.099999999999987
+      ]
+    },
+    {
+      "previous": "pass_right",
+      "static_lane": 0,
+      "static_distance": 90.0,
+      "next": "pass_left",
+      "traffic_speed": 12.0,
+      "success": true,
+      "completed_tasks": 2,
+      "collision": false,
+      "timeout": false,
+      "route_violation": false,
+      "task_seconds": [
+        5.099999999999998,
+        3.999999999999986
+      ]
+    },
+    {
+      "previous": "pass_right",
+      "static_lane": 0,
+      "static_distance": 90.0,
+      "next": "pass_left",
+      "traffic_speed": 18.0,
+      "success": true,
+      "completed_tasks": 2,
+      "collision": false,
+      "timeout": false,
+      "route_violation": false,
+      "task_seconds": [
+        4.4,
+        0.6999999999999975
+      ]
+    },
+    {
+      "previous": "pass_right",
+      "static_lane": 1,
+      "static_distance": 60.0,
+      "next": "pass_right",
+      "traffic_speed": 12.0,
+      "success": true,
+      "completed_tasks": 2,
+      "collision": false,
+      "timeout": false,
+      "route_violation": false,
+      "task_seconds": [
+        2.800000000000001,
+        5.399999999999986
+      ]
+    },
+    {
+      "previous": "pass_right",
+      "static_lane": 1,
+      "static_distance": 60.0,
+      "next": "pass_right",
+      "traffic_speed": 18.0,
+      "success": true,
+      "completed_tasks": 2,
+      "collision": false,
+      "timeout": false,
+      "route_violation": false,
+      "task_seconds": [
+        2.700000000000001,
+        2.099999999999998
+      ]
+    }
+  ]
+}

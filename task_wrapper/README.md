@@ -1,5 +1,29 @@
 # Goals relative to cars
 
+## Three-million-step mixed-goal continuation
+
+`ppo_mixed_static20_dynamic80_continue_seed7_3m` continues the final checkpoint
+of the completed 4M mixed-goal run for **3,000,000 additional steps**, bringing
+mixed-goal training to 7M steps (10.528M lifetime including earlier dynamic tasks).
+[Run status](results/ppo_mixed_static20_dynamic80_continue_seed7_3m/run.json),
+[live TensorBoard](http://127.0.0.1:6027/live).
+
+The 20% static / 80% dynamic draws, 88 policy features, rewards, six-task episode
+and 20-second deadlines are retained. Native checkpoint loading restores the
+actor, critic, all task embeddings and Adam optimizer state. Learning rate
+continues from 3e-5 and declines to 1e-5 over the additional 3M steps. PPO rollout,
+batch, epochs, gamma and clipping settings must match the saved checkpoint.
+Only the new training budget is counted toward the 3M target.
+
+The source model achieved 49.3% all-six success on 300 mixed held-out episodes;
+static-only and dynamic-only episode success were 31% and 58%. The continuation
+retains periodic monitoring and automatically repeats the final 300 mixed,
+100 static-only and 100 dynamic-only episode evaluations.
+
+```powershell
+& ./task_wrapper/launch_mixed_training.ps1 -RunName ppo_mixed_continue_repeat_seed7_3m -Timesteps 3000000 -Resume -InitModel task_wrapper/models/ppo_mixed_static20_dynamic80_seed7_4m.zip -TensorboardPort 6027
+```
+
 ## Mixed static and dynamic goals (December 3, 2026)
 
 The new run is `ppo_mixed_static20_dynamic80_seed7_4m`: **4M additional steps**

@@ -1,0 +1,158 @@
+{
+  "file": "Technical_Setup_Core_Experiments.pdf",
+  "pages": [
+    {
+      "number": 1,
+      "title": "Technical Setup & Core Experiments",
+      "slide": false
+    },
+    {
+      "number": 2,
+      "title": "Repositories and branch status",
+      "slide": false
+    },
+    {
+      "number": 3,
+      "title": "Technical setup and run commands",
+      "slide": false
+    },
+    {
+      "number": 4,
+      "title": "Environment and task design",
+      "slide": false
+    },
+    {
+      "number": 5,
+      "title": "Exact observation vector",
+      "slide": false
+    },
+    {
+      "number": 6,
+      "title": "Observation geometry and task context",
+      "slide": false
+    },
+    {
+      "number": 7,
+      "title": "Navigation vector: exact 16 features",
+      "slide": false
+    },
+    {
+      "number": 8,
+      "title": "STATIC one-hot and checkpoint decision",
+      "slide": false
+    },
+    {
+      "number": 9,
+      "title": "Experiment map and comparison rules",
+      "slide": false
+    },
+    {
+      "number": 10,
+      "title": "Hold time: frozen-policy sensitivity",
+      "slide": false
+    },
+    {
+      "number": 11,
+      "title": "Hold learning: scratch and fine-tune",
+      "slide": false
+    },
+    {
+      "number": 12,
+      "title": "Scratch vs. fine-tune: final test",
+      "slide": false
+    },
+    {
+      "number": 13,
+      "title": "Mixed-goal learning curves: 7M steps",
+      "slide": false
+    },
+    {
+      "number": 14,
+      "title": "Static/dynamic test outcomes",
+      "slide": false
+    },
+    {
+      "number": 15,
+      "title": "Ablation reasoning and next controls",
+      "slide": false
+    },
+    {
+      "number": 16,
+      "title": "Reproducibility and evidence limits",
+      "slide": false
+    },
+    {
+      "number": 17,
+      "title": "Source index: code and repository",
+      "slide": false
+    },
+    {
+      "number": 18,
+      "title": "Source index: experiments and curves",
+      "slide": false
+    },
+    {
+      "number": 19,
+      "title": "Technical Setup & Core Experiments",
+      "slide": true
+    },
+    {
+      "number": 20,
+      "title": "Repository, runtime and control loop",
+      "slide": true
+    },
+    {
+      "number": 21,
+      "title": "Environment: dynamic slots and fixed goals",
+      "slide": true
+    },
+    {
+      "number": 22,
+      "title": "Observation design: 81 values become 88",
+      "slide": true
+    },
+    {
+      "number": 23,
+      "title": "Hold time exposes fly-through behavior",
+      "slide": true
+    },
+    {
+      "number": 24,
+      "title": "Scratch vs. fine-tune: what is controlled?",
+      "slide": true
+    },
+    {
+      "number": 25,
+      "title": "Learning curves: adaptation takes time",
+      "slide": true
+    },
+    {
+      "number": 26,
+      "title": "Final hold test: both learn; winner unresolved",
+      "slide": true
+    },
+    {
+      "number": 27,
+      "title": "Static goals: implementation and hypothesis",
+      "slide": true
+    },
+    {
+      "number": 28,
+      "title": "Mixed-goal learning: 4M + 3M continuation",
+      "slide": true
+    },
+    {
+      "number": 29,
+      "title": "Final tests after 7M mixed-goal steps",
+      "slide": true
+    },
+    {
+      "number": 30,
+      "title": "What we can claim, and what comes next",
+      "slide": true
+    }
+  ],
+  "builder_sha256": "f9d01daca60c79d2acc00eef3c65f492c6b205bcc3de8d0e9974989410c53d86",
+  "evidence_sha256": "d6785effd77382552e304cbe05ca96e62b016c06172a7311f9e644b726bcc87e",
+  "sha256": "e1d975623bbe26c7ee29fcc7487de8e2edd96722f5c640aa07c16b579a5f114e"
+}

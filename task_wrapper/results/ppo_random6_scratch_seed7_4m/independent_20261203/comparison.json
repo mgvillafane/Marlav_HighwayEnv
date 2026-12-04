@@ -1,0 +1,147 @@
+{
+  "episodes_per_checkpoint": 300,
+  "first_seed": 20000,
+  "selection": "Checkpoints fixed using original monitoring results before independent evaluation",
+  "checkpoints": {
+    "best": {
+      "path": "C:\\Users\\marco\\CODE\\Capstone\\HighwayEnv-Automaton-\\task_wrapper\\models\\ppo_random6_scratch_seed7_4m_best.zip",
+      "sha256": "9557c4ee943b5cfbd1b3765bbe7ce9c3fdfe0bc18ddd97b84aec5ace5cb26b29",
+      "summary": {
+        "episodes": 300,
+        "success_rate": 0.10333333333333333,
+        "collision_rate": 0.21666666666666667,
+        "timeout_rate": 0.68,
+        "anchor_lost_rate": 0.0,
+        "route_violation_rate": 0.0,
+        "back_completion_rate": 0.15333333333333332,
+        "side_completion_rate": 0.43666666666666665,
+        "pass_completion_rate": 0.61,
+        "front_completion_rate": 0.25,
+        "average_reward": 119.92572473782097,
+        "average_completed_tasks": 2.15,
+        "average_success_seconds": 24.635483870967825
+      },
+      "tasks": {
+        "front": {
+          "attempts": 139,
+          "success_rate": 0.7266187050359713,
+          "timeout_rate": 0.2517985611510791,
+          "collision_rate": 0.02158273381294964,
+          "route_violation_rate": 0.0,
+          "average_seconds": 8.881294964028804
+        },
+        "back": {
+          "attempts": 143,
+          "success_rate": 0.3776223776223776,
+          "timeout_rate": 0.46153846153846156,
+          "collision_rate": 0.16083916083916083,
+          "route_violation_rate": 0.0,
+          "average_seconds": 10.795104895104975
+        },
+        "left": {
+          "attempts": 163,
+          "success_rate": 0.9386503067484663,
+          "timeout_rate": 0.0,
+          "collision_rate": 0.06134969325153374,
+          "route_violation_rate": 0.0,
+          "average_seconds": 5.184662576687116
+        },
+        "right": {
+          "attempts": 168,
+          "success_rate": 0.3333333333333333,
+          "timeout_rate": 0.5059523809523809,
+          "collision_rate": 0.16071428571428573,
+          "route_violation_rate": 0.0,
+          "average_seconds": 13.031547619047663
+        },
+        "pass_left": {
+          "attempts": 146,
+          "success_rate": 0.8767123287671232,
+          "timeout_rate": 0.1095890410958904,
+          "collision_rate": 0.0136986301369863,
+          "route_violation_rate": 0.0,
+          "average_seconds": 5.290410958904125
+        },
+        "pass_right": {
+          "attempts": 155,
+          "success_rate": 0.9870967741935484,
+          "timeout_rate": 0.012903225806451613,
+          "collision_rate": 0.0,
+          "route_violation_rate": 0.0,
+          "average_seconds": 3.2954838709677436
+        }
+      },
+      "evaluation_seconds": 212.83900610002456
+    },
+    "final": {
+      "path": "C:\\Users\\marco\\CODE\\Capstone\\HighwayEnv-Automaton-\\task_wrapper\\models\\ppo_random6_scratch_seed7_4m.zip",
+      "sha256": "ecb419aeca77ce7e305b5fa7d0ea797a1fe12f5d6266bf7cf9ae6014a0275334",
+      "summary": {
+        "episodes": 300,
+        "success_rate": 0.14666666666666667,
+        "collision_rate": 0.25,
+        "timeout_rate": 0.6033333333333334,
+        "anchor_lost_rate": 0.0,
+        "route_violation_rate": 0.0,
+        "back_completion_rate": 0.15333333333333332,
+        "side_completion_rate": 0.5033333333333333,
+        "pass_completion_rate": 0.64,
+        "front_completion_rate": 0.26666666666666666,
+        "average_reward": 133.30768592209918,
+        "average_completed_tasks": 2.38,
+        "average_success_seconds": 25.88863636363647
+      },
+      "tasks": {
+        "front": {
+          "attempts": 153,
+          "success_rate": 0.7189542483660131,
+          "timeout_rate": 0.24183006535947713,
+          "collision_rate": 0.0392156862745098,
+          "route_violation_rate": 0.0,
+          "average_seconds": 8.511764705882383
+        },
+        "back": {
+          "attempts": 144,
+          "success_rate": 0.375,
+          "timeout_rate": 0.4652777777777778,
+          "collision_rate": 0.1597222222222222,
+          "route_violation_rate": 0.0,
+          "average_seconds": 10.874305555555635
+        },
+        "left": {
+          "attempts": 177,
+          "success_rate": 0.9265536723163842,
+          "timeout_rate": 0.0,
+          "collision_rate": 0.07344632768361582,
+          "route_violation_rate": 0.0,
+          "average_seconds": 5.272316384180794
+        },
+        "right": {
+          "attempts": 177,
+          "success_rate": 0.5141242937853108,
+          "timeout_rate": 0.327683615819209,
+          "collision_rate": 0.15819209039548024,
+          "route_violation_rate": 0.0,
+          "average_seconds": 10.63672316384184
+        },
+        "pass_left": {
+          "attempts": 156,
+          "success_rate": 0.8653846153846154,
+          "timeout_rate": 0.10256410256410256,
+          "collision_rate": 0.03205128205128205,
+          "route_violation_rate": 0.0,
+          "average_seconds": 5.037820512820528
+        },
+        "pass_right": {
+          "attempts": 163,
+          "success_rate": 0.9815950920245399,
+          "timeout_rate": 0.018404907975460124,
+          "collision_rate": 0.0,
+          "route_violation_rate": 0.0,
+          "average_seconds": 3.3392638036809843
+        }
+      },
+      "evaluation_seconds": 290.720438999997
+    }
+  }
+}

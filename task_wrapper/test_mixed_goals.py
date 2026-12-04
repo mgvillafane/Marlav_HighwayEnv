@@ -219,6 +219,40 @@ class MixedGoalTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             validate_distribution({**settings, 'static_waypoint': {'distance_range': [1, 4], 'completion': 'drive_through'}})
 
+    def test_checkpoint_resume_preserves_optimizer_and_trains_additional_steps(self):
+        env = self.environment()
+        params = {'learning_rate': 3e-5, 'n_steps': 32, 'batch_size': 32, 'n_epochs': 2,
+            'gamma': 0.995, 'device': 'cpu',
+            'policy_kwargs': {'features_extractor_class': MixedTaskEmbeddingExtractor,
+                             'net_arch': {'pi': [32], 'vf': [32]}, 'dropout_rate': 0.0}}
+        source, _ = initialize_policy(env, params, env.configuration, seed=7)
+        source.learn(total_timesteps=64)
+        optimizer = deepcopy(source.policy.optimizer.state_dict())
+        weights = deepcopy(source.policy.state_dict())
+        self.assertTrue(optimizer['state'])
+        with tempfile.TemporaryDirectory(dir=ROOT / 'task_wrapper/results') as directory:
+            checkpoint = Path(directory) / 'source.zip'
+            source.save(checkpoint)
+            source_meta = {'environment': env.configuration, 'actual_timesteps': 64, 'total_lifetime_timesteps': 128}
+            resumed, initialization = initialize_policy(env, params, env.configuration, seed=7,
+                source_path=checkpoint, source_metadata=source_meta, resume=True)
+            self.assertFalse(initialization['optimizer_reset'])
+            self.assertEqual(initialization['optimizer_updates_restored'], source._n_updates)
+            self.assertEqual(initialization['lifetime_timesteps'], 128)
+            self.assertEqual(resumed.num_timesteps, 64)
+            for name, tensor in resumed.policy.state_dict().items():
+                torch.testing.assert_close(tensor, weights[name], atol=0, rtol=0)
+            restored = resumed.policy.optimizer.state_dict()
+            self.assertEqual(optimizer['param_groups'], restored['param_groups'])
+            for parameter, state in optimizer['state'].items():
+                for name, value in state.items():
+                    torch.testing.assert_close(value, restored['state'][parameter][name], atol=0, rtol=0)
+            resumed.learn(total_timesteps=32, reset_num_timesteps=True)
+            self.assertEqual(resumed.num_timesteps, 32)
+            self.assertGreater(resumed._n_updates, source._n_updates)
+            for parameter, state in optimizer['state'].items():
+                self.assertGreater(resumed.policy.optimizer.state_dict()['state'][parameter]['step'], state['step'])
+
     def test_cli_mixed_training_and_separate_goal_type_tests(self):
         from task_wrapper import train
         with tempfile.TemporaryDirectory(dir=ROOT / 'task_wrapper/results') as directory:

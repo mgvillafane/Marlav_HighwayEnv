@@ -1,0 +1,46 @@
+[
+  {
+    "name": "Fixed LEFT",
+    "path": "C:\\Users\\marco\\CODE\\Capstone\\HighwayEnv-Automaton-\\task_wrapper\\results\\ppo_pass_simple_continue_seed7_2m\\analysis_20261130\\videos\\fixed_left\\sequence.mp4",
+    "seed": 7,
+    "selection": "Declared fixed demonstration, target speed 15 m/s, centered starting lanes",
+    "success": true,
+    "completed_tasks": 4,
+    "task_count": 4,
+    "seconds": 12.99999999999997,
+    "thumbnail": "C:\\Users\\marco\\CODE\\Capstone\\HighwayEnv-Automaton-\\task_wrapper\\results\\ppo_pass_simple_continue_seed7_2m\\analysis_20261130\\videos\\fixed_left\\final.png"
+  },
+  {
+    "name": "Fixed RIGHT",
+    "path": "C:\\Users\\marco\\CODE\\Capstone\\HighwayEnv-Automaton-\\task_wrapper\\results\\ppo_pass_simple_continue_seed7_2m\\analysis_20261130\\videos\\fixed_right\\sequence.mp4",
+    "seed": 7,
+    "selection": "Declared fixed demonstration, target speed 15 m/s, centered starting lanes",
+    "success": true,
+    "completed_tasks": 4,
+    "task_count": 4,
+    "seconds": 12.89999999999997,
+    "thumbnail": "C:\\Users\\marco\\CODE\\Capstone\\HighwayEnv-Automaton-\\task_wrapper\\results\\ppo_pass_simple_continue_seed7_2m\\analysis_20261130\\videos\\fixed_right\\final.png"
+  },
+  {
+    "name": "Random First",
+    "path": "C:\\Users\\marco\\CODE\\Capstone\\HighwayEnv-Automaton-\\task_wrapper\\results\\ppo_pass_simple_continue_seed7_2m\\analysis_20261130\\videos\\random_first\\random_tasks.mp4",
+    "seed": 30000,
+    "selection": "First predeclared evaluation episode",
+    "success": false,
+    "completed_tasks": 0,
+    "task_count": 6,
+    "seconds": 4.200000000000001,
+    "thumbnail": "C:\\Users\\marco\\CODE\\Capstone\\HighwayEnv-Automaton-\\task_wrapper\\results\\ppo_pass_simple_continue_seed7_2m\\analysis_20261130\\videos\\random_first\\final.png"
+  },
+  {
+    "name": "Random Most Completed",
+    "path": "C:\\Users\\marco\\CODE\\Capstone\\HighwayEnv-Automaton-\\task_wrapper\\results\\ppo_pass_simple_continue_seed7_2m\\analysis_20261130\\videos\\random_most_completed\\random_tasks.mp4",
+    "seed": 30014,
+    "selection": "Highest completed-task count among remaining episodes; smallest seed breaks ties",
+    "success": true,
+    "completed_tasks": 6,
+    "task_count": 6,
+    "seconds": 21.70000000000004,
+    "thumbnail": "C:\\Users\\marco\\CODE\\Capstone\\HighwayEnv-Automaton-\\task_wrapper\\results\\ppo_pass_simple_continue_seed7_2m\\analysis_20261130\\videos\\random_most_completed\\final.png"
+  }
+]

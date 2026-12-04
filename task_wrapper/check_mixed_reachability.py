@@ -100,8 +100,8 @@ def main():
     parser.add_argument('--settings', type=Path, default=Path('task_wrapper/mixed_tasks.json'))
     parser.add_argument('--output', type=Path, default=Path('task_wrapper/results/mixed_reachability.json'))
     args = parser.parse_args()
-    config = json.loads(args.source_metadata.read_text())['environment']
-    config['goal_config']['task_distribution'] = json.loads(args.settings.read_text())
+    config = json.loads(args.source_metadata.read_text(encoding='utf-8-sig'))['environment']
+    config['goal_config']['task_distribution'] = json.loads(args.settings.read_text(encoding='utf-8-sig'))
     result = verify(config)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(result, indent=2) + '\n')

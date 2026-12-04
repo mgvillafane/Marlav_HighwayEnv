@@ -5,10 +5,10 @@ interface. It imports `mainV2.py` for the simulator setup, the unchanged 53 stat
 predicates, geometry, role binding, camera and scrolling. Keep both
 files together. `mainV2.py` and `main.py` are preserved.
 
-Run from the project directory in PowerShell:
+Run from `DFA_research/` in PowerShell (the virtual environment is at the repository root):
 
 ```powershell
-.\.venv\Scripts\python.exe mainV3.py --seed 7
+..\.venv\Scripts\python.exe mainV3.py --seed 7
 ```
 
 The repeated Accelerate entry is one task, giving six unique tasks. The fixed
@@ -147,10 +147,10 @@ automatically play its task sequence. Manual task selection takes control.
 For a command line smoke check and the regression suite:
 
 ```powershell
-.\.venv\Scripts\python.exe mainV3.py --headless-steps 20 --task brake
-.\.venv\Scripts\python.exe mainV3.py --example overtake
-.\.venv\Scripts\python.exe mainV3.py --example brake --headless-steps 40
-.\.venv\Scripts\python.exe -m unittest test_mainV2 test_mainV3 -v
+..\.venv\Scripts\python.exe mainV3.py --headless-steps 20 --task brake
+..\.venv\Scripts\python.exe mainV3.py --example overtake
+..\.venv\Scripts\python.exe mainV3.py --example brake --headless-steps 40
+..\.venv\Scripts\python.exe -m unittest test_mainV2 test_mainV3 -v
 ```
 
 Following is a bounded proportional speed/gap controller using V2's required

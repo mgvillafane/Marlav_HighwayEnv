@@ -1,4 +1,4 @@
-# Highway Simulator
+# Highway Simulator (V1, `main.py`)
 
 A minimal random-action highway driving simulator using Farama Foundation's
 `highway-env`. The environment uses one controlled ego vehicle and the standard
@@ -7,11 +7,12 @@ in the main loop for future controller and symbolic-proposition experiments.
 
 ## Setup (Windows PowerShell)
 
-From this directory, create and activate a virtual environment:
+From `DFA_research/`, create the repository's virtual environment one level up
+(skip this if `..\.venv` already exists) and activate it:
 
 ```powershell
-py -m venv .venv
-.\.venv\Scripts\Activate.ps1
+py -m venv ..\.venv
+..\.venv\Scripts\Activate.ps1
 ```
 
 Install dependencies:

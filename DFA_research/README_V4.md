@@ -1,9 +1,9 @@
 # Fifteen driving scenarios with live DFAs
 
-Run from this project directory:
+Run from `DFA_research/` (the virtual environment is at the repository root):
 
 ```powershell
-.\.venv\Scripts\python.exe mainV4.py
+..\.venv\Scripts\python.exe mainV4.py
 ```
 
 Choose a selector tab (**1–5**, **6–10**, or **11–15**) and click a scene.
@@ -185,8 +185,8 @@ comparison is a distance trace, not another traffic vehicle or vocabulary atom.
 Verify all fifteen real simulations, including the required observed state paths:
 
 ```powershell
-.\.venv\Scripts\python.exe -B mainV4.py --verify
-.\.venv\Scripts\python.exe -B -m unittest test_mainV4
+..\.venv\Scripts\python.exe -B mainV4.py --verify
+..\.venv\Scripts\python.exe -B -m unittest test_mainV4
 ```
 
 The verification command exits unsuccessfully if a scene fails to accept,
@@ -201,7 +201,7 @@ To render the initial scene, every observed transition, and confirmation using
 dummy SDL:
 
 ```powershell
-.\.venv\Scripts\python.exe -B mainV4.py --verify --screenshots "$env:TEMP\highway-v4-previews"
+..\.venv\Scripts\python.exe -B mainV4.py --verify --screenshots "$env:TEMP\highway-v4-previews"
 ```
 
 Other options: `--list` lists all fifteen demos; `--scenario 15 --headless-steps

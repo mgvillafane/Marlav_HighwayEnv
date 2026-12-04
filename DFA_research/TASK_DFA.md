@@ -154,7 +154,7 @@ end its execution. Normal Brake stops the car; the composite's final Brake
 has a positive speed target captured before the first lane change.
 
 ```powershell
-.\.venv\Scripts\python.exe mainV3.py --example overtake
+..\.venv\Scripts\python.exe mainV3.py --example overtake
 ```
 
 Ego starts at 24 m/s behind a 16 m/s lead car, with room on the left. The
@@ -176,7 +176,7 @@ Actual completion is measured; the supervisor does not use these times as gates.
 ## Brake when passing is unavailable
 
 ```powershell
-.\.venv\Scripts\python.exe mainV3.py --example brake
+..\.venv\Scripts\python.exe mainV3.py --example brake
 ```
 
 Ego starts at 18 m/s, 60 m behind a stopped lead car. Cars alongside occupy
@@ -193,8 +193,8 @@ from the example supervisor. Reset restores normal heterogeneous IDM traffic.
 For reproducible console traces:
 
 ```powershell
-.\.venv\Scripts\python.exe mainV3.py --example overtake --headless-steps 80
-.\.venv\Scripts\python.exe mainV3.py --example brake --headless-steps 40
+..\.venv\Scripts\python.exe mainV3.py --example overtake --headless-steps 80
+..\.venv\Scripts\python.exe mainV3.py --example brake --headless-steps 40
 ```
 
 These small scenarios demonstrate task composition; they do not implement a

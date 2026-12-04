@@ -5,14 +5,14 @@
 
 ## Install and run (PowerShell)
 
-From the workspace root:
+From the repository root:
 
 ```powershell
-cd highway_project
-# Only create the environment if .venv does not already exist:
-py -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe mainV2.py --seed 7
+cd DFA_research
+# Only create the environment if ..\.venv does not already exist:
+py -m venv ..\.venv
+..\.venv\Scripts\python.exe -m pip install -r requirements.txt
+..\.venv\Scripts\python.exe mainV2.py --seed 7
 ```
 
 Required packages are already in `requirements.txt`: highway-env, gymnasium,
@@ -23,9 +23,9 @@ is reused; no additional GUI package is required.
 Optional commands:
 
 ```powershell
-.\.venv\Scripts\python.exe mainV2.py --print-labels --playback-interval 0.6
-.\.venv\Scripts\python.exe mainV2.py --headless-steps 20 --print-labels
-.\.venv\Scripts\python.exe -m unittest test_mainV2 -v
+..\.venv\Scripts\python.exe mainV2.py --print-labels --playback-interval 0.6
+..\.venv\Scripts\python.exe mainV2.py --headless-steps 20 --print-labels
+..\.venv\Scripts\python.exe -m unittest test_mainV2 -v
 ```
 
 ## Controls

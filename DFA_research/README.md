@@ -2,7 +2,12 @@
 
 This folder holds the four simulator versions that came before the reinforcement-learning baselines. They build
 the symbolic side of the project: a state alphabet over `highway-v0`, guarded driving tasks, and task automata
-(DFAs) that later became the task tokens of `task_wrapper/`. No policy is trained here.
+(DFAs) over driving primitives (switch lane, accelerate, follow, brake, cruise). No policy is trained here.
+What carried into the RL work is the idea of a task sequence and the vocabulary of regions around a car; the
+RL tasks themselves are slot goals (FRONT, BACK, LEFT, RIGHT, PASS, STATIC).
+
+**Result:** `mainV4.py --verify` accepts all 15 scenarios, and the V2–V4 test suites (63 tests) pass from this
+folder.
 
 The scripts import one another by file name (`import mainV2 as v2`, `from task_dfa import TaskDFA`), so they must
 stay together in this folder and be run from it.
@@ -36,10 +41,12 @@ stay together in this folder and be run from it.
 
 ## Run
 
-From the repository root, using the shared virtual environment at `.venv`:
+From the repository root, using the virtual environment at `.venv` (create it once if it does not exist):
 
 ```powershell
 cd DFA_research
+py -m venv ..\.venv
+..\.venv\Scripts\python.exe -m pip install -r requirements.txt
 ..\.venv\Scripts\python.exe mainV4.py
 ```
 
@@ -51,7 +58,8 @@ Tests:
 
 ## Where it led
 
-The task vocabulary and DFA idea carried into the RL work: `baseline_dynamic_waypoint/` (goal = a slot of a
-moving car), then `task_wrapper/`, which feeds the current task of a sequence to one policy. See the
+The region vocabulary and the task-sequence idea carried into the RL work: `baseline_dynamic_waypoint/`
+(goal = a slot of a moving car), then `task_wrapper/`, which feeds the current task of a sequence to one
+policy. The automaton itself is not yet an input to that policy. See the
 [repository README](../README.md) for the full progress table and
 [docs/REPO_DOCUMENTATION.md](../docs/REPO_DOCUMENTATION.md) for the timeline.

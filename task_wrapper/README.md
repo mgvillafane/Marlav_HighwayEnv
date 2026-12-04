@@ -39,7 +39,7 @@ car in the middle of a three-lane road. No car or simulator reset occurs between
 
 A static waypoint is sampled 60-90 m ahead of ego, in a uniformly sampled road
 lane. Its world position stays fixed throughout that task. Driving through the
-5 m longitudinal / 1.8 m lateral box completes it in one decision; there is no
+box within ±5 m longitudinally and ±1.8 m laterally of it completes it in one decision; there is no
 speed matching, stopping, or hold. The moving traffic car remains an obstacle.
 Dynamic goals retain their existing holds and passing constraints. Progress
 potentials are rebased at every handoff, including static goals.

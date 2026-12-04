@@ -1,47 +1,72 @@
 # Marlav_HighwayEnv
 
-Capstone research on driving policies in [highway-env](https://github.com/Farama-Foundation/HighwayEnv) that
-follow a sequence of tasks given by an automaton (a DFA), without resets between tasks. The work started with
-hand-written DFAs over a symbolic state alphabet, moved to PPO policies that reach a slot next to a moving car,
-and now trains one policy on random sequences of six tasks.
+*Formerly HighwayEnv-Automaton.* Capstone research on driving policies in
+[highway-env](https://github.com/Farama-Foundation/HighwayEnv) that follow a sequence of tasks given by an
+automaton (a DFA), without resets between tasks. The work started with hand-written DFAs over a symbolic state
+alphabet, moved to PPO policies that reach a slot next to a moving car, and now trains one policy on random
+sequences of six tasks. The DFA is not yet an input to the policy; see section 1 of the documentation.
 
 **Start here**
 
-- **This page**: every stage in order, its folder, status and best result.
+- **This page**: every stage in order, its folder, status and best result; where things stand; next steps.
 - [`docs/REPO_DOCUMENTATION.md`](docs/REPO_DOCUMENTATION.md): the commit timeline, how the environment
-  parameters and the reward changed, and results by stage.
-  [`docs/HighwayEnv_Automaton_repo_overview.pptx`](docs/HighwayEnv_Automaton_repo_overview.pptx) is the same
-  material as 15 slides.
-- [`SHARED_BASELINE.md`](SHARED_BASELINE.md): where the project converges. One baseline (`task_wrapper/`),
-  one set of comparison rules, and the seed registry.
+  parameters and the reward changed, results by stage, and a glossary (section 10).
+  [`docs/HighwayEnv_Automaton_repo_overview.pptx`](docs/HighwayEnv_Automaton_repo_overview.pptx) is a
+  15-slide summary of it.
+- [`SHARED_BASELINE.md`](SHARED_BASELINE.md): the proposal for where the project converges (not agreed yet).
+  One baseline (`task_wrapper/`), one set of comparison rules, and the seed registry.
 
 ## Progress by stage
 
 Stages are listed in the order they started. Dates are 2026.
 
-| # | Stage | Folder | Dates | Owner | Status | Best result | Read first |
+| # | Stage | Folder | Dates | Owner | Status | Best result (linked to its source) | Read first |
 |---|---|---|---|---|---|---|---|
-| 1 | Symbolic layer: state alphabet, guarded tasks, task DFAs (V1–V4) | [`DFA_research/`](DFA_research/) | Sep 30 – Oct 26 | Marcos | Finished | All 15 V4 scenes accept (scripted controllers, no learning) | [README](DFA_research/README.md) |
-| 2 | DQN on native `highway-fast-v0` | [`baseline_DQN/`](baseline_DQN/) | Nov 2 – 15 | Marcos | Finished | 62.8% survive 30 s (random actions 8%) | [README](baseline_DQN/README.md) |
-| 3 | PPO to a fixed waypoint | [`baseline_waypoint/`](baseline_waypoint/) | Nov 2 – 22 | Marcos | Finished | 94% success (random 34%) | [README](baseline_waypoint/README.md) |
-| 4 | PPO to a slot of a moving car (FRONT, BACK, LEFT, RIGHT): multi-car, then single-car | [`baseline_dynamic_waypoint/`](baseline_dynamic_waypoint/) | Nov 2 – Dec 3 | Henry, then Marcos | **Base environment of every later stage** | Multi-car 52–56%; single-car (`single_car.py`) 95–96% | [README](baseline_dynamic_waypoint/README.md) |
-| 5 | Reach study: one change per arm, 8 paired seeds | [`baseline_dynamic_reach/`](baseline_dynamic_reach/) | Nov 8 – Dec 3 | Henry | **Frozen** (PR #4) | 89.5% reached (adopted recipe); 89.3% with a 1 s hold | [REPORT](baseline_dynamic_reach/REPORT.md), [notes](baseline_dynamic_reach/EXPERIMENT_NOTES.md) |
-| 6 | One traffic car, four slots | [`baseline_simple_waypoint/`](baseline_simple_waypoint/) | Nov 15 – 22 | Marcos | Finished; continued as `single_car.py` in stage 4 | 27% (strict 1 s hold, 15 s episodes) | [README](baseline_simple_waypoint/README.md) |
-| 7 | Task sequences: fixed plans, then 6 random tasks, then mixed static/dynamic goals | [`task_wrapper/`](task_wrapper/) | Nov 22 – Dec 4 | Marcos | **Active; proposed shared baseline** | 54.7% of episodes complete all 6 tasks (mixed, 3M continuation) | [README](task_wrapper/README.md) |
-| 8 | Shared baseline proposal | [`SHARED_BASELINE.md`](SHARED_BASELINE.md) | Dec 3 | Henry | Proposed; decisions not agreed yet | — | — |
+| 1 | Symbolic layer: state alphabet, guarded tasks, task DFAs (V1–V4) | [`DFA_research/`](DFA_research/) | Sep 30 – Oct 26 | Marcos | Finished | All 15 V4 scenes accept under `mainV4.py --verify` (scripted controllers, no learning) | [README](DFA_research/README.md) |
+| 2 | DQN on native `highway-fast-v0` | [`baseline_DQN/`](baseline_DQN/) | Nov 2 – 15 | Marcos | Finished | [62.8% survive 30 s](baseline_DQN/results/quickstart_comparison/REPORT.md), 5 seeds (random actions 8%) | [README](baseline_DQN/README.md) |
+| 3 | PPO to a fixed waypoint | [`baseline_waypoint/`](baseline_waypoint/) | Nov 2 – 22 | Marcos | Finished | [94% success](baseline_waypoint/README.md) (random 34%) | [README](baseline_waypoint/README.md) |
+| 4 | PPO to a slot of a moving car (FRONT, BACK, LEFT, RIGHT) in 8-car traffic | [`baseline_dynamic_waypoint/`](baseline_dynamic_waypoint/) | Nov 2 – 4 | Henry | Finished; its environment is the base of every later stage | [52–56% success](baseline_dynamic_waypoint/RESULTS.md); FRONT 0 of 15 | [RESULTS](baseline_dynamic_waypoint/RESULTS.md) |
+| 5 | Reach study: one change per arm, 8 paired seeds | [`baseline_dynamic_reach/`](baseline_dynamic_reach/) | Nov 8 – Dec 3 | Henry | **Frozen** (PR #4) | [89.5% reached, score +0.791](baseline_dynamic_reach/EXPERIMENT_NOTES.md), level with the scripted driver; 89.3% with a 1 s hold (Step 10c) | [Notes](baseline_dynamic_reach/EXPERIMENT_NOTES.md) (current); [REPORT](baseline_dynamic_reach/REPORT.md) (through Step 9) |
+| 6 | Single-car line: one traffic car, four slots | [`baseline_simple_waypoint/`](baseline_simple_waypoint/), then `single_car.py` in [`baseline_dynamic_waypoint/`](baseline_dynamic_waypoint/) | Nov 15 – 22 | Marcos | Finished | 27% on a strict test, then [95–96% with route guidance](baseline_dynamic_waypoint/RESULTS.md); FRONT 14 of 18 | [RESULTS](baseline_dynamic_waypoint/RESULTS.md) |
+| 7 | Task sequences: fixed plans, then 6 random tasks, then mixed static/dynamic goals | [`task_wrapper/`](task_wrapper/) | Nov 22 – Dec 4 | Marcos | **Active; proposed shared baseline** | [54.7% of 300 held-out episodes finish all 6 tasks](task_wrapper/results/ppo_mixed_static20_dynamic80_continue_seed7_3m/holdout_mixed.json) (1 training seed; test seeds reused) | [README](task_wrapper/README.md) |
+| 8 | Shared baseline proposal | [`SHARED_BASELINE.md`](SHARED_BASELINE.md) | Dec 3 | Henry | Proposed; Marcos to mark each decision | — | — |
 
-Results are copied from each folder's README and saved evaluation files; section 7 of
-[`docs/REPO_DOCUMENTATION.md`](docs/REPO_DOCUMENTATION.md) gives them with their test seeds.
+The best results use different tasks, success tests, test sets and numbers of training seeds, so compare them
+within a stage, not across stages. Section 7 of [`docs/REPO_DOCUMENTATION.md`](docs/REPO_DOCUMENTATION.md)
+gives each by stage; section 8 lists the `task_wrapper` test seeds.
 
 ## Where things stand (2026-12-04)
 
-- **Baseline in use:** `task_wrapper/` on top of `baseline_dynamic_waypoint/`, 88 inputs, one traffic car, six
-  tasks per episode with STATIC goals in 20% of draws.
+- **Working baseline (proposed, not agreed):** `task_wrapper/` on top of `baseline_dynamic_waypoint/`. One
+  traffic car, six tasks per episode with STATIC goals (fixed points) in 20% of draws, 88 inputs (80 numbers
+  plus an 8-number embedding of the current task).
 - **Latest model:** `task_wrapper/results/ppo_mixed_static20_dynamic80_continue_seed7_3m`, 10.5M lifetime
-  steps. 54.7% all-six on 300 held-out mixed episodes; 40% static-only, 58% dynamic-only.
-- **Waiting on:** agreement on the decisions in `SHARED_BASELINE.md` (5 paired seeds, one change per
-  comparison, fresh test seeds), then 8-car traffic as one change on the agreed baseline.
+  steps. 54.7% of 300 held-out mixed episodes finish all six tasks; 40% when all six tasks are STATIC, 58% when
+  none are. This is one training seed, and the test seeds had already been used for the 4M run it continued,
+  so it is not a fresh test under the proposed rule 1.7.
+- **Where it fails:** collisions end 41% of episodes, timeouts 4.3%. LEFT is the weakest task (69.5% per
+  attempt; 30.5% of its attempts crash).
+- **Decision pending:** Marcos marks each decision in `SHARED_BASELINE.md` (1.1–3.4) *agree* or *change*.
 - **Open issues:** section 9 of [`docs/REPO_DOCUMENTATION.md`](docs/REPO_DOCUMENTATION.md).
+
+## Next steps
+
+Owners and dates are not set yet; add them here when they are agreed.
+
+1. **Decide:** mark each `SHARED_BASELINE.md` decision agree or change; decision 3.4 defines Track B's
+   progress-conditioning ablation.
+2. **Register** the `task_wrapper` test ranges as spent in the seed registry: 20,000–20,599, 30,000–30,599
+   and 31,000–31,099 (section 8 of the documentation lists which run used each). The next final test needs a
+   fresh range.
+3. **Replicate** the mixed baseline on 5 training seeds, as the control for every later comparison.
+4. **Collisions:** the main open problem; start with LEFT.
+5. **Storage:** `main` now holds 276 model files (about 301 MB); decide on Git LFS or a size rule for future
+   runs.
+6. **Fix or retire** the two old failing tests in `baseline_dynamic_waypoint/test_environment.py`.
+
+Later: 8-car traffic as one change on the agreed baseline (after the mid-point check-in); MetaDrive rewards
+(Step 10d) and conditioning on progress or a DFA state (Step 10f) as Track B, both described in
+[`baseline_dynamic_reach/STEP10_PLAN.md`](baseline_dynamic_reach/STEP10_PLAN.md).
 
 ## Other folders and files
 
@@ -55,7 +80,7 @@ Results are copied from each folder's README and saved evaluation files; section
 
 **Python environments:** each stage's README names the one it uses. `.venv` at the root runs
 `DFA_research/`; most baseline folders use `baseline_waypoint/.venv`; `task_wrapper/.venv` (from
-`task_wrapper/requirements-training.txt`) is the one the shared baseline adopts (decision 1.3).
+`task_wrapper/requirements-training.txt`) is the one the shared baseline proposes (decision 1.3).
 
 **Why the stage folders keep their names:** the Python packages import each other by folder name
 (`baseline_dynamic_waypoint.environment`, `task_wrapper.mixed_goals`), and saved PPO checkpoints store those
@@ -64,8 +89,10 @@ table above instead of in folder names.
 
 ## Keeping this page current
 
-1. **New stage:** create a folder with a `README.md` that states the question, the environment and reward,
-   how to run it, and the results; then add a row to the table above.
-2. **Status or best result changes:** update that row in the same PR.
-3. **New test seed range:** add it to the seed registry in `SHARED_BASELINE.md` before using it.
-4. **Timeline:** add a line to section 4 of `docs/REPO_DOCUMENTATION.md` for each merged PR.
+1. **One copy of each result:** a stage's best result lives in the table above, linked to the file it comes
+   from. Other documents link here instead of restating it.
+2. **New stage:** create a folder with a `README.md` that states the question, the environment and reward,
+   how to run it, and the results; then add a row.
+3. **Status, result or next step changes:** update this page in the same commit.
+4. **New test seed range:** add it to the seed registry in `SHARED_BASELINE.md` before using it.
+5. **Timeline:** add a line to section 4 of `docs/REPO_DOCUMENTATION.md` for each change merged into `main`.

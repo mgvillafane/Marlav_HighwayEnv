@@ -2,7 +2,7 @@
 
 *Written 2026-12-04 from the git history (34 commits, 2026-09-30 to 2026-12-03), each folder's README,
 `config.py` files and saved `run.json` / evaluation files. Numbers are copied from those files; where a
-number comes from work that is not committed yet, it says so.*
+number comes from work that was not committed when this was written, it says so.*
 
 **Contents**
 
@@ -28,7 +28,7 @@ on the left", "get in front of car A") or as fixed points on the road.
 The repository got there in three movements:
 
 1. **Symbolic layer (Sep 30 to Oct 26).** A `highway-env` simulator with a vocabulary of state predicates,
-   a task DFA and 15 scripted scenarios with live DFAs. No learning.
+   a task DFA and 15 scripted scenarios with live DFAs. No learning. Now in [`DFA_research/`](../DFA_research/).
 2. **Learning single goals (Nov 2 to Nov 22).** RL baselines: DQN on the native task, PPO to a fixed
    waypoint, then PPO to a *dynamic waypoint* (a slot that moves with a traffic car). Two lines ran in
    parallel: Henry's multi-car **reach study** and Marcos's **single-car** line.
@@ -39,7 +39,8 @@ The repository got there in three movements:
 
 Contributors: **Marcos Gómez Villafañe** (repository owner; simulator, DFA, baselines, single-car line,
 `task_wrapper/`) and **Henry He** (GitHub `fyatto` / `Fyatto-He`; dynamic waypoint, reach study, shared
-baseline proposal).
+baseline proposal). The root [`README.md`](../README.md) lists every stage with its folder, status and best
+result.
 
 ## 2. Where we will converge: the shared baseline
 
@@ -95,10 +96,7 @@ The document that states the end point is [`SHARED_BASELINE.md`](../SHARED_BASEL
 
 | Folder / file | Stage | Owner | Status |
 |---|---|---|---|
-| `main.py` | V1: random-action simulator | Marcos | Kept, not developed |
-| `mainV2.py`, `README_V2.md` | V2: interactive viewer, 53 state predicates | Marcos | Kept |
-| `mainV3.py`, `task_dfa.py`, `live_dfa.py`, `overtake.py`, `TASK_DFA.md/.dot`, `README_V3.md` | V3: guarded tasks and an 11-state task DFA | Marcos | Kept |
-| `mainV4.py`, `simulator_dashboard.py`, `README_V4.md` | V4: 15 scenarios with live DFAs | Marcos | Kept |
+| `DFA_research/` | V1–V4: `main.py` (random actions), `mainV2.py` (53 state predicates), `mainV3.py` with `task_dfa.py`, `live_dfa.py`, `overtake.py` (guarded tasks, 11-state task DFA), `mainV4.py` with `simulator_dashboard.py` (15 scenarios with live DFAs); their READMEs, `TASK_DFA.md/.dot` and tests | Marcos | Finished; moved here from the root on 2026-12-04 |
 | `baseline_DQN/` | DQN on native `highway-fast-v0` | Marcos | Finished |
 | `baseline_waypoint/` | PPO to a fixed waypoint (`GoalHighwayEnv`) | Marcos | Finished; its `.venv` is shared by older folders |
 | `baseline_simple_waypoint/` | One traffic car, four slots | Marcos | Finished; superseded by `single_car.py` |
@@ -106,9 +104,10 @@ The document that states the end point is [`SHARED_BASELINE.md`](../SHARED_BASEL
 | `baseline_dynamic_reach/` | Reach study, Steps 1–10c | Henry | **Frozen** since PR #4 |
 | `task_wrapper/` | Task sequences, random tasks, mixed static/dynamic goals | Marcos | **Proposed shared baseline** |
 | `SHARED_BASELINE.md` | The convergence proposal | Henry | Merged, decisions pending |
-| `TENSORBOARD.md`, `monitor_training.py` | Live TensorBoard for all runs | Marcos | In use |
+| `TENSORBOARD.md`, `monitor_training.py` | Live TensorBoard for all runs (kept at the root; several folders call them) | Marcos | In use |
+| `record_experiment_episodes.py`, `NEW_EXPERIMENT_EPISODES.md` | Episode videos of the DQN and dynamic-waypoint runs (kept at the root; video scripts import it) | Marcos | Kept |
 | `archive/` | Unused checkpoints moved out on 2026-11-22, with manifest and restore script | Marcos | Kept |
-| `reports/` | MetaDrive reward analysis and a technical-setup PDF | — | **Not in git** (untracked) |
+| `reports/` | `technical_setup_core_experiments/`: technical-setup PDF and its build script. `marlav_reward_analysis/` (MetaDrive reward analysis, a nested clone) | Marcos | PDF in git; reward analysis **not in git** |
 
 ## 4. Timeline
 
@@ -138,7 +137,8 @@ The document that states the end point is [`SHARED_BASELINE.md`](../SHARED_BASEL
 | 2026-12-03 | `932ff0a2` | Marcos | **Random task sampling** (6 per episode) and **mixed static/dynamic goals** |
 | 2026-12-03 | `94c2f89b`, `80d30889`, PR #4 | Henry | Step 10a–10c: fair sampling, feasibility checker, 1 s hold from scratch vs fine-tune |
 | 2026-12-03 | `9199e525`, PR #5 | Henry → Marcos | **`SHARED_BASELINE.md`**: convergence proposal; reach study frozen |
-| 2026-12-04 | uncommitted | Marcos | 3M continuation of the mixed run; launcher gains `-Resume` |
+| 2026-12-04 | `98fbd1cd` | Marcos | 3M continuation of the mixed run; launcher gains `-Resume`; this documentation |
+| 2026-12-04 | this branch | Marcos | V1–V4 moved into `DFA_research/`; root `README.md` becomes the progress index |
 
 ```text
 Sep 30 ─ V1 simulator
@@ -385,17 +385,16 @@ work-zone detours, two-waypoint routes. These are scripted controllers with live
 | `ppo_pass_simple_continue_seed7_2m` | Continue 2M | 100%; 600/600 on the original plan; **66/600** on random tasks (frozen) |
 | `ppo_random6_scratch_seed7_4m` | 6 random tasks, from scratch | **14.7%** all-six (300 eps, 20,000–20,299); per task FRONT 72%, BACK 38%, LEFT 93%, RIGHT 51%, PASS L 87%, PASS R 98% |
 | `ppo_mixed_static20_dynamic80_seed7_4m` | 20/80 mixed, fine-tune 4M | **49.3%** all-six (mixed), 31% static-only, 58% dynamic-only |
-| `ppo_mixed_static20_dynamic80_continue_seed7_3m` *(uncommitted)* | Continue 3M | **54.7%** mixed, 40% static-only, 58% dynamic-only |
+| `ppo_mixed_static20_dynamic80_continue_seed7_3m` | Continue 3M | **54.7%** mixed, 40% static-only, 58% dynamic-only |
 
 Per drawn task in the latest mixed held-out run: STATIC 94.2%, dynamic 89.9%. Episodes fail mostly by
 collision (41%), not timeout (4.3%).
 
 ## 8. Current state (2026-12-04)
 
-- **Branch:** `main` at `4d3dc175` (PR #5). This documentation is on `docs/repo-timeline`.
-- **Uncommitted on `main`:** `-Resume` support in `launch_mixed_training.ps1` and `train.py`, README and test
-  updates, and the 3M continuation's models and results. 276 model files (`*.zip`, `*.json`) from four runs
-  are untracked; they are too large to commit as is.
+- **Branch:** `main` at `4d3dc175` (PR #5). This documentation, `-Resume` support in
+  `launch_mixed_training.ps1` and `train.py`, and the models and results of the last four `task_wrapper` runs
+  (276 checkpoint files, about 321 MB) are on `docs/repo-timeline`, waiting for a PR into `main`.
 - **Lifetime of the latest model:** 10.528M steps (3.528M random-task + 4M mixed + 3M continuation).
 - **Seed ranges used by the mixed runs** (for the registry in `SHARED_BASELINE.md`):
 

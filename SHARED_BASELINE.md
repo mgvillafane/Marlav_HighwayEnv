@@ -128,6 +128,7 @@ Add a row before using a new range.
 | `task_wrapper` | 30,000–30,599 | Random-task test of the fixed-plan model; mixed runs' 300-episode tests | Spent |
 | `task_wrapper` | 31,000–31,099 | Mixed runs' static-only and dynamic-only tests | Spent |
 | `task_wrapper` | 40,000–40,299 | Track B B1 final test, 300 episodes per policy | Spent 2026-12-05 |
+| `task_wrapper` | 41,000–41,299 | Track B B2 final test: B2's 5 final models and B1's 10, 300 episodes per policy | Reserved 2026-12-05 |
 | reach | 10,000–11,999 | Fixed evaluation set and Step 10 diagnostics | Spent |
 | reach | 50,000–50,499; 60,000–60,499; 80,000–80,499 | Final tests (Steps 8d, 8f, 10c) | Spent |
 | reach | 70,000–70,499; 81,000–81,499 | Chain tests (Steps 9, 10c) | Spent |

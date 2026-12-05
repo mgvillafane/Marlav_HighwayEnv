@@ -6,7 +6,9 @@ prediction before it runs. Every decision gets a line in the [decision log](#dec
 **Status (2026-12-05, 02:40).** B1 is finished, and our reward function lost clearly.
 - All six tasks: 0.6% against 16.5% for Marcos's reward. Paired difference −15.9 points, 95% interval [−23.1, −8.8], 0 of 5 seeds ahead.
 - It reproduced the reach study's B1 collapse: it learned to avoid crashes before it learned to finish tasks, and then mostly timed out.
-- Not adopted. Proposed next (B2, not run): our reward with the reach study's training order (success only first, then the crash and time costs).
+- Not adopted.
+
+**B2 (approved 2026-12-05, being set up):** our reward with the reach study's training order. Round 1 pays only for completed tasks (2M steps); round 2 adds the crash and time costs (2M steps, from round 1's policy). Design, predictions and bar below, written before any B2 run.
 
 ## Rules (from `SHARED_BASELINE.md`, plus the reach study's habits)
 
@@ -121,13 +123,51 @@ Per seed, all six tasks (his / ours): 7: 18.3 / 0.3; 107: 23.7 / 0.3; 207: 17.3 
 
 **What this does and does not show.** It shows that our reward *alone, from scratch* cannot learn this scenario in 4M steps, while his can. It does not show that shaping is needed in the final reward. In the reach study the same collapse was fixed by training order (B0 success-only, then B2 with the crash cost added: 53% against B1's 1%), and the adopted recipe also trains success-only first.
 
-**Proposed next (B2, one IV, not run):** our reward with the reach study's training order.
+**Proposed next (B2, one IV; approved by the user 2026-12-05, design in the next section):** our reward with the reach study's training order.
 - Round 1: 2M steps of success only (+1 per task, every cost 0).
 - Round 2: 2M steps of `c1w0t4`, starting from round 1's policy.
 - Same 4M total, same 5 seeds, test on a new fresh range.
 - **Against B1's `ours`**, this changes one thing, the reward schedule, and tests whether order fixes the collapse.
 - **Against `his`**, it tests our whole recipe against his.
 - **Why this and not adding shaping:** the final reward stays task-agnostic (no route guidance), which is what a DFA-conditioned policy needs. It is also the fix that worked in the reach study; potential-based progress (B3) did not fix give-up there.
+
+## B2: our reward, success first
+
+**Why.** B1's `ours` collapsed into waiting by 300k steps: it learned that crashing costs as much as a task before it learned to finish tasks. In the reach study the same collapse was fixed by training order, not by changing the final reward (success only first, then the crash cost: 53% against 1%). The order says nothing about which task is being learned, so it carries over to any DFA unchanged, and the reward left at the end is the one we would keep. The user approved B2 on 2026-12-05 ("Yes, run B2").
+
+**Design.**
+
+| | |
+|---|---|
+| IV | Training order. B1 `ours`: `c1w0t4` from scratch for 4M steps. B2: success only for 2M steps, then `c1w0t4` for 2M steps from that policy. |
+| Controls | B1's final models, reused unchanged: `ours` (the order question) and `his` (our whole recipe against his) |
+| Round 1 | `trackb_b2_r1_seed{N}`: [`configs/success_only.json`](configs/success_only.json) (+1 per completed task; crash, time and route costs all 0). A crash or route violation still ends the episode, so it forfeits the remaining tasks. From scratch, 2M steps, learning rate 3e-5 → 2e-5. |
+| Round 2 | `trackb_b2_r2_seed{N}`: [`configs/ours.json`](configs/ours.json) (B1's `ours`). Actor, critic and task embedding from round 1's final model; fresh optimizer; 2M steps, learning rate 2e-5 → 1e-5. |
+| Everything else | As B1: Marcos's from-scratch PPO settings (`--hyperparameters conservative`), the mixed 20/80 scenario, 4 envs × 1000 steps, monitoring every 250k on 10,000–10,099, his environment code including the timeout bug (4.2). |
+| Seeds | 7, 107, 207, 307, 407, paired with B1's runs of the same seed |
+| Primary measure | All-six success on 300 fresh test episodes, seeds **41,000–41,299**, final checkpoint, deterministic. B2's 5 final models and B1's 10 final models are all tested on these same episodes, so each comparison is paired by seed and by episode. |
+| Secondary measures | Collision and timeout rates, per-task success, static against dynamic, tasks completed, learning curves across both rounds, `train/approx_kl` |
+
+**Why the learning rate is split at 2e-5.** Marcos's conservative schedule falls linearly from 3e-5 to 1e-5 over the run, so B1's 4M runs were at 2e-5 at 2M steps. Splitting the schedule there gives B2 exactly B1's learning rate at every step, so the order is the only change. The optimizer's running averages (Adam) restart at round 2. Marcos's continuation runs restart them too, and a changed reward cannot be resumed with the saved optimizer (`--resume-model` refuses it).
+
+**Why B1's models are tested again.** B1's test range (40,000+) is spent. Comparing B2 on new episodes against B1 on the old ones would add episode-to-episode noise to a comparison paired by seed. Testing all 15 final models once on 41,000–41,299 keeps one fresh set for one decision.
+
+**Code change.** `task_wrapper/train.py` now accepts `--config-from` together with `--init-model`: environment and PPO settings come from the JSON, weights from the model. `run.json` records both, and the lifetime step count comes from the model's own metadata. Before, `--config-from` worked only with `--from-scratch`, and a warm start always kept its source model's reward. Every earlier command line behaves as before.
+
+**Predictions** (written before the run):
+1. **Round 1 does not collapse.** At 2M steps, fewer than half of its training episodes end in a timeout (B1 `ours`: about 90%), because waiting earns nothing. It crashes far more than B1 `ours`: over half of its training episodes end in a crash.
+2. **Round 2 lowers the crash rate** within its first 500k steps. Its risk is the reach study's FRONT give-up: a crash cost added to a policy that still crashes often on one task can make it stop trying that task.
+3. **B2 beats B1 `ours`** on all-six, with the whole interval above 0, and completes more tasks per episode. **Against `his` it stays below**, at about 5–15% all-six, with FRONT its weakest dynamic task.
+4. **Risk:** the timeout bug (4.2) treats a task timeout as if the episode went on. With no time cost in round 1, timing out then looks no worse than continuing, so round 1 may time out more than prediction 1 says.
+
+**Bar.**
+- **Order question (B2 − B1 `ours`):** success first fixes the collapse if the 95% interval has its lower bound above 0.
+- **Whole recipe (B2 − `his`):** adopt our recipe (reward plus order) as Track B's reward if the lower bound is above −5 points, B1's bar.
+- **If the order helps but B2 stays clearly below `his`:** the next change is chosen from what fails, per task. The leading candidate is a task curriculum (easier tasks first, the reach study's practice round), not shaping.
+
+**No early stop.** The comparison is fixed at 4M steps. Round 1's state at 2M is reported when round 2 starts.
+
+**Cost.** 5 runs at a time, two rounds of 2M steps: about 1.3 h, plus about 25 min to test 15 models.
 
 ## Decision log
 
@@ -139,3 +179,8 @@ Per seed, all six tasks (his / ours): 7: 18.3 / 0.3; 107: 23.7 / 0.3; 207: 17.3 
 | 2026-12-05 | The route-violation penalty follows the reward: `reward_weights.route_violation` (default 50, `ours` 1). | It was hard-coded at 50 in `sampling_configuration()`; −50 against a +1 goal would make PASS far riskier than any crash. |
 | 2026-12-05 | The timeout bug (4.2) stays unchanged in both arms. | It is not part of either reward function; it goes in a separate fix. |
 | 2026-12-05 | Test seeds 40,000–40,299 reserved for B1. | Fresh in `task_wrapper` (registry checked; spent ranges are 20,000–20,599, 30,000–30,599, 31,000–31,099). |
+| 2026-12-05 | B2 approved: our reward with success-first order (2M success only, then 2M `c1w0t4`). | The user: "Yes, run B2". Order fixed the same collapse in the reach study and does not depend on the task. |
+| 2026-12-05 | Round 1 sets every cost to 0, including the route penalty. | It is the reach study's success-only round; a route violation still ends the episode, as a crash does. |
+| 2026-12-05 | The learning rate is split at its 2M value: 3e-5 → 2e-5, then 2e-5 → 1e-5. | B2 then has B1's learning rate at every step, so order is the only change. |
+| 2026-12-05 | `train.py` accepts `--config-from` with `--init-model`. | Round 2 needs round 1's weights with `ours`'s reward; a warm start could only keep its source's reward. Earlier command lines are unchanged. |
+| 2026-12-05 | Test seeds 41,000–41,299 reserved for B2, and B1's 10 final models are tested on them too. | Fresh in `task_wrapper` (registry and code checked). One fresh set for one decision, paired by episode as well as by seed. |

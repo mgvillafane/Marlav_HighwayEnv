@@ -3,10 +3,10 @@
 A running record of Track B on the shared baseline. Every comparison states its one change, its bar and its
 prediction before it runs. Every decision gets a line in the [decision log](#decision-log).
 
-**Status (2026-12-05, 01:06).** B1 is running: our reward against Marcos's, from scratch, 5 paired seeds.
-- Launched 00:57 local, all 10 runs at once (`results/b1/launch.json`, git commit `a1dbceff`).
-- Speed: about 800 steps/s per run (Marcos's PC managed 227/s with one run), so about 1.5–2 h with monitoring.
-- No errors.
+**Status (2026-12-05, 02:40).** B1 is finished, and our reward function lost clearly.
+- All six tasks: 0.6% against 16.5% for Marcos's reward. Paired difference −15.9 points, 95% interval [−23.1, −8.8], 0 of 5 seeds ahead.
+- It reproduced the reach study's B1 collapse: it learned to avoid crashes before it learned to finish tasks, and then mostly timed out.
+- Not adopted. Proposed next (B2, not run): our reward with the reach study's training order (success only first, then the crash and time costs).
 
 ## Rules (from `SHARED_BASELINE.md`, plus the reach study's habits)
 
@@ -84,7 +84,50 @@ Monitoring is 100 deterministic episodes on 10,000–10,099. Each cell reads *ta
 - **`his` already completes about 1 task per episode in monitoring** and about 2 per training episode, crashing in 55–62% of training episodes. No seed of either arm completes all six yet.
 - Each run has about 3M steps left, roughly 1 h.
 
-**Results.** Pending.
+**Results (2026-12-05).** Every final model was tested once on 300 deterministic episodes, seeds 40,000–40,299.
+- Full table: [`results/b1/comparison.md`](results/b1/comparison.md).
+- Curves: [`results/b1/learning_curves.png`](results/b1/learning_curves.png).
+
+| Measure | his | ours | ours − his (95% interval) | ours ahead |
+|---|---:|---:|---|---:|
+| **All six tasks completed** | **16.5%** | **0.6%** | **−15.9 points [−23.1, −8.8], p = 0.003** | 0/5 |
+| Tasks completed per episode | 2.9 | 0.8 | −2.10 [−3.05, −1.15] | 0/5 |
+| Collision | 31.3% | 13.7% | −17.6 [−30.8, −4.4] | |
+| Timeout | 52.2% | 80.8% | +28.6 [+8.4, +48.8] | |
+| PASS route violation | 0.0% | 4.9% | +4.9 [+3.3, +6.6] | |
+| FRONT, per attempt | 73.1% | 4.8% | −68.3 [−85.2, −51.4] | 0/5 |
+| STATIC, per attempt | 88.1% | 92.1% | +4.0 [−6.2, +14.2] | 3/5 |
+| Dynamic goals, per attempt | 74.4% | 30.9% | −43.5 [−64.9, −22.0] | 0/5 |
+
+Per seed, all six tasks (his / ours): 7: 18.3 / 0.3; 107: 23.7 / 0.3; 207: 17.3 / 0.0; 307: 9.0 / 1.0; 407: 14.3 / 1.3.
+
+**Bar: not met.** The whole interval is below 0, so `ours` is not adopted. Something in Marcos's reward is doing real work.
+
+**What happened.**
+- **The predicted risk came true.** By 300k steps every `ours` run timed out in 90–92% of its training episodes and crashed in 0–1%. That is the reach study's B1 collapse.
+  - With a crash costing as much as a task and no reward for approaching, a near-random policy finds waiting cheaper than trying.
+  - Seeds 7, 107 and 207 stayed there to 4M (90–91% timeouts in the last 100k steps).
+  - Seed 307 moved a little from about 2M (77% timeouts, 15% crashes).
+  - Only seed 407 broke out, after about 3M steps (36% timeouts, 55% crashes in the last 100k).
+- **Per task:**
+  - `ours` does well on STATIC goals (92%), which need no car-relative manoeuvre, and is level on BACK.
+  - It fails on FRONT (5% against 73%).
+  - On LEFT, RIGHT and PASS each seed learns some sides and not others (per-seed differences range from −96 to +73 points).
+- **Throttling is real but was not the bottleneck here.** Mean update KL was about 3.5e-5 for `his` against 2.5e-4 for `ours` (7×), yet `his` learned far more. Early in training, the dense shaping signal matters more than the step size.
+- **Predictions:**
+  1. Right: `his` reached 16.5% (predicted 15–25%).
+  2. Wrong: `ours` did not learn faster early, and its weakest task was FRONT, not PASS.
+  3. Came true: the collapse.
+
+**What this does and does not show.** It shows that our reward *alone, from scratch* cannot learn this scenario in 4M steps, while his can. It does not show that shaping is needed in the final reward. In the reach study the same collapse was fixed by training order (B0 success-only, then B2 with the crash cost added: 53% against B1's 1%), and the adopted recipe also trains success-only first.
+
+**Proposed next (B2, one IV, not run):** our reward with the reach study's training order.
+- Round 1: 2M steps of success only (+1 per task, every cost 0).
+- Round 2: 2M steps of `c1w0t4`, starting from round 1's policy.
+- Same 4M total, same 5 seeds, test on a new fresh range.
+- **Against B1's `ours`**, this changes one thing, the reward schedule, and tests whether order fixes the collapse.
+- **Against `his`**, it tests our whole recipe against his.
+- **Why this and not adding shaping:** the final reward stays task-agnostic (no route guidance), which is what a DFA-conditioned policy needs. It is also the fix that worked in the reach study; potential-based progress (B3) did not fix give-up there.
 
 ## Decision log
 

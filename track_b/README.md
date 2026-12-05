@@ -51,4 +51,11 @@ layout); launch records and logs in `results/b1/`.
 
 ## Results
 
-B1 is running (launched 2026-12-05); see [`EXPERIMENT_NOTES.md`](EXPERIMENT_NOTES.md).
+**B1 (2026-12-05):** our reward function lost to Marcos's.
+- All six tasks: 0.6% against 16.5% of 300 fresh test episodes (seeds 40,000–40,299).
+- Paired difference −15.9 points, 95% interval [−23.1, −8.8], over 5 seeds.
+- From scratch it collapsed into waiting (over 90% timeouts in training), as the reach study's B1 did.
+
+Proposed next: our reward with the reach study's success-first training order. Details:
+[`EXPERIMENT_NOTES.md`](EXPERIMENT_NOTES.md); table: [`results/b1/comparison.md`](results/b1/comparison.md);
+curves: [`results/b1/learning_curves.png`](results/b1/learning_curves.png).

@@ -1,0 +1,33 @@
+{
+  "step": 252000,
+  "model": "E:\\Multi_Agent_Auto_Drive\\third_party\\HighwayEnv-Automaton\\task_wrapper\\models\\trackb_b1_ours_seed207_best.zip",
+  "score": [
+    0.0,
+    -0.0,
+    -0.5594000000000006
+  ],
+  "summary": {
+    "overall": {
+      "episodes": 100,
+      "success_rate": 0.0,
+      "collision_rate": 0.0,
+      "timeout_rate": 0.96,
+      "anchor_lost_rate": 0.0,
+      "route_violation_rate": 0.04,
+      "back_completion_rate": 0.0,
+      "side_completion_rate": 0.01,
+      "pass_completion_rate": 0.19,
+      "front_completion_rate": 0.0,
+      "average_reward": -0.5594000000000006,
+      "average_completed_tasks": 0.35,
+      "average_success_seconds": null
+    },
+    "left": {
+      "episodes": 0
+    },
+    "right": {
+      "episodes": 0
+    }
+  },
+  "selection": "Fixed monitoring seeds; selected checkpoint is not an independent test."
+}

@@ -7,3 +7,10 @@ baseline_dynamic_reach/results/**/checkpoints/
 
 # Track B: intermediate checkpoints and best-checkpoint copies stay local; final models are committed.
 task_wrapper/models/trackb_*_seed*_*
+# Track B run folders: keep run.json, progress/training CSVs, evaluation summaries and the final test; the
+# large per-event logs and TensorBoard files stay local.
+task_wrapper/results/trackb_*/task_events.jsonl
+task_wrapper/results/trackb_*/events.out.tfevents.*
+task_wrapper/results/trackb_*/*_events.json
+task_wrapper/results/trackb_*/evaluation*_episodes.csv
+task_wrapper/results/trackb_*/evaluation*_task_attempts.json

@@ -190,6 +190,7 @@ def main():
     parser.add_argument("--stage", choices=sorted(STAGES), required=True)
     parser.add_argument("--curves", action="store_true", help="Learning curves only.")
     args = parser.parse_args()
+    sys.stdout.reconfigure(encoding="utf-8")  # The tables use the minus sign; Windows consoles default to cp1252.
     curves(args.stage)
     if not args.curves:
         table(args.stage)

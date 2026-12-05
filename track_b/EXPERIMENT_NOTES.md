@@ -8,7 +8,7 @@ prediction before it runs. Every decision gets a line in the [decision log](#dec
 - It reproduced the reach study's B1 collapse: it learned to avoid crashes before it learned to finish tasks, and then mostly timed out.
 - Not adopted.
 
-**B2 (approved 2026-12-05, being set up):** our reward with the reach study's training order. Round 1 pays only for completed tasks (2M steps); round 2 adds the crash and time costs (2M steps, from round 1's policy). Design, predictions and bar below, written before any B2 run.
+**B2 (approved 2026-12-05; launched 10:24, round 1 at about 1,080 steps/s per run; round 1 ends about 11:05, round 2 about 11:45, then tests):** our reward with the reach study's training order. Round 1 pays only for completed tasks (2M steps); round 2 adds the crash and time costs (2M steps, from round 1's policy). Design, predictions and bar below, written before any B2 run.
 
 ## Rules (from `SHARED_BASELINE.md`, plus the reach study's habits)
 

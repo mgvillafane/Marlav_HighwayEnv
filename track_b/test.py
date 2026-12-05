@@ -1,6 +1,7 @@
 """Final test of a Track B stage: every final model once on the stage's fresh seed range, deterministic.
 
     python -B track_b/test.py --stage b1
+    python -B track_b/test.py --stage b2   # B2's final models and B1's, all on B2's range (stages.py `test.runs`)
 
 Uses task_wrapper.evaluate.evaluate unchanged; writes test_<first seed>*.json/csv into each run's results folder.
 A test set is used once: a run that already has its test file is refused.
@@ -14,7 +15,7 @@ import sys
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from track_b.stages import STAGES, model_path, run_dir, runs
+from track_b.stages import STAGES, model_path, run_dir, run_name, test_runs
 
 
 def test_one(job):
@@ -37,7 +38,8 @@ def main():
     args = parser.parse_args()
     test = STAGES[args.stage]["test"]
     jobs = []
-    for _, _, name in runs(args.stage):
+    names = [run_name(stage, arm, seed) for stage, arm in test_runs(args.stage) for seed in STAGES[stage]["seeds"]]
+    for name in names:
         meta = json.loads((run_dir(name) / "run.json").read_text())
         if meta["status"] != "trained" or not model_path(name).exists():
             sys.exit(f"{name} has not finished training ({meta['status']}).")

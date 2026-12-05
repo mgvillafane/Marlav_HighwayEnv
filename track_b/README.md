@@ -13,6 +13,13 @@ Does **our reward function** — the reach study's adopted `c1w0t4`: +1 per task
 decision, nothing else — learn Marcos's mixed 6-task scenario as well as **his reward** (±50 plus six shaping
 terms), when everything else is his from-scratch setting?
 
+## Question of the second comparison (B2)
+
+Does **training order** fix B1's collapse? B2 trains our reward success first: round 1 pays only for
+completed tasks for 2M steps ([`configs/success_only.json`](configs/success_only.json)), round 2 continues from that
+policy with our full reward for 2M steps. It is compared, seed by seed, with B1's `ours` (the order alone) and
+B1's `his` (our whole recipe against his), all tested on the same fresh episodes (41,000–41,299).
+
 ## Environment and reward
 
 - **Scenario:** `task_wrapper.mixed_goals.MixedGoalSampledTaskEnv` with
@@ -40,6 +47,9 @@ python track_b/run_arms.py --stage b1 --status   # progress of each run
 python track_b/test.py --stage b1                # 300 fresh test episodes per final model (seeds 40,000-40,299)
 python track_b/compare.py --stage b1             # paired table and learning curves
 ```
+
+B2 uses the same commands with `--stage b2`. The launcher starts each round-2 run as soon as its own seed's
+round 1 has trained (stages.py `rounds`), and `test.py --stage b2` tests B2's final models together with B1's.
 
 Training runs land in `task_wrapper/results/trackb_b1_*` and `task_wrapper/models/trackb_b1_*` (Marcos's
 layout); launch records and logs in `results/b1/`.

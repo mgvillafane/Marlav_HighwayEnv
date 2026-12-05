@@ -5,6 +5,8 @@
     python -B track_b/run_arms.py --stage b1 --only ours --seeds 7   # a subset (e.g. a restart)
 
 Each run's stdout/stderr go to track_b/results/<stage>/<run>.log/.err; launch.json records the command lines.
+An arm with `init_from` (stages.py `rounds`) starts from that arm's final model of the same seed, as soon as
+that run has finished training; if it failed, the dependent run is not started.
 """
 import argparse
 from datetime import datetime, timezone
@@ -18,18 +20,43 @@ import time
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from track_b.stages import RESULTS, ROOT, STAGES, model_path, run_dir, runs
+from track_b.stages import RESULTS, ROOT, STAGES, model_path, round_settings, run_dir, run_name, runs
+
+
+def parent_run(stage, arm, seed):
+    """The run whose final model this run starts from, or None for a run from scratch."""
+    parent = round_settings(stage, arm).get("init_from")
+    return run_name(stage, parent, seed) if parent else None
+
+
+def control_run(stage, arm, seed):
+    settings, spec = round_settings(stage, arm), STAGES[stage]
+    if "control" in settings:
+        return run_name(*settings["control"], seed)
+    if "control" in spec and arm != spec["control"]:
+        return run_name(stage, spec["control"], seed)
+    return None
 
 
 def command(stage, arm, seed, name):
-    spec = STAGES[stage]
-    control = None if arm == spec["control"] else f"trackb_{stage}_{spec['control']}_seed{seed}"
+    spec, settings = STAGES[stage], round_settings(stage, arm)
+    parent = parent_run(stage, arm, seed)
+    start = (["--init-model", model_path(parent).relative_to(ROOT).as_posix()] if parent else ["--from-scratch"])
     args = [sys.executable, "-B", "-u", "-m", "task_wrapper.train", "--run-name", name,
-            "--from-scratch", "--config-from", spec["arms"][arm],
+            *start, "--config-from", spec["arms"][arm],
             "--task-distribution", spec["task_distribution"],
-            "--timesteps", str(spec["timesteps"]), "--seed", str(seed), *spec["train_args"],
-            "--iv", spec["iv"], "--iv-value", arm]
+            "--timesteps", str(spec["timesteps"]), "--seed", str(seed), *spec["train_args"]]
+    if "learning_rate" in settings:
+        initial, final = settings["learning_rate"]
+        args += ["--learning-rate", repr(initial), "--final-learning-rate", repr(final)]
+    args += ["--iv", spec["iv"], "--iv-value", settings.get("iv_value", arm)]
+    control = control_run(stage, arm, seed)
     return args + (["--control-run", control] if control else [])
+
+
+def trained(name):
+    meta = run_dir(name) / "run.json"
+    return model_path(name).exists() and meta.exists() and json.loads(meta.read_text())["status"] == "trained"
 
 
 def git_commit():
@@ -56,22 +83,47 @@ def launch(stage, selected):
         if run_dir(name).exists() or model_path(name).exists():
             sys.exit(f"{name} already exists; results are never overwritten.")
     environment = dict(os.environ, PYTHONPATH=str(ROOT))
-    processes, record = {}, []
-    for arm, seed, name in selected:
-        args = command(stage, arm, seed, name)
-        with (out / f"{name}.log").open("w") as stdout, (out / f"{name}.err").open("w") as stderr:
-            processes[name] = subprocess.Popen(args, cwd=ROOT, env=environment, stdout=stdout, stderr=stderr)
-        record.append({"run": name, "arm": arm, "seed": seed, "pid": processes[name].pid, "command": args[1:]})
-        time.sleep(2)  # Stagger the SubprocVecEnv spawns.
     launch_file = out / "launch.json"
-    previous = json.loads(launch_file.read_text()) if launch_file.exists() else []
-    previous.append({"launched_utc": datetime.now(timezone.utc).isoformat(), "git_commit": git_commit(),
-                     "python": sys.executable, "stage": stage, "question": STAGES[stage]["question"],
-                     "runs": record})
-    launch_file.write_text(json.dumps(previous, indent=2) + "\n")
-    print(f"Launched {len(processes)} runs of stage {stage}; logs in {out}", flush=True)
-    failed = []
-    while processes:
+    launches = json.loads(launch_file.read_text()) if launch_file.exists() else []
+    entry = {"launched_utc": datetime.now(timezone.utc).isoformat(), "git_commit": git_commit(),
+             "python": sys.executable, "stage": stage, "question": STAGES[stage]["question"], "runs": []}
+    launches.append(entry)
+    processes, pending, failed = {}, list(selected), []
+
+    def start_ready():
+        started = 0
+        for arm, seed, name in list(pending):
+            parent = parent_run(stage, arm, seed)
+            if parent in failed:
+                print(f"{datetime.now():%H:%M} {name} not started: {parent} failed", flush=True)
+                failed.append(name)
+                pending.remove((arm, seed, name))
+                continue
+            if parent and (parent in processes or not trained(parent)):
+                continue
+            args = command(stage, arm, seed, name)
+            with (out / f"{name}.log").open("w") as stdout, (out / f"{name}.err").open("w") as stderr:
+                processes[name] = subprocess.Popen(args, cwd=ROOT, env=environment, stdout=stdout, stderr=stderr)
+            entry["runs"].append({"run": name, "arm": arm, "seed": seed, "pid": processes[name].pid,
+                                  "started_utc": datetime.now(timezone.utc).isoformat(), "command": args[1:]})
+            launch_file.write_text(json.dumps(launches, indent=2) + "\n")
+            pending.remove((arm, seed, name))
+            started += 1
+            print(f"{datetime.now():%H:%M} started {name}", flush=True)
+            time.sleep(2)  # Stagger the SubprocVecEnv spawns.
+        return started
+
+    start_ready()
+    print(f"Launched {len(processes)} runs of stage {stage} ({len(pending)} waiting for their first round); "
+          f"logs in {out}", flush=True)
+    while processes or pending:
+        if not processes:
+            start_ready()
+            if not processes:  # Nothing running and nothing startable: report what is left and stop.
+                if pending:
+                    print(f"Not started, first round not trained: {[name for _, _, name in pending]}", flush=True)
+                    failed.extend(name for _, _, name in pending)
+                break
         time.sleep(30)
         for name, process in list(processes.items()):
             code = process.poll()
@@ -80,6 +132,7 @@ def launch(stage, selected):
                 if code:
                     failed.append(name)
                 del processes[name]
+        start_ready()
     print("All runs finished." + (f" FAILED: {failed}" if failed else ""), flush=True)
     return 1 if failed else 0
 

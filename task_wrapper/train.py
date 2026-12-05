@@ -260,7 +260,8 @@ def main():
     initialization.add_argument('--resume-model', type=Path, help='Continue a checkpoint with its saved optimizer and unchanged environment/PPO settings.')
     initialization.add_argument("--from-scratch", action="store_true", help="Random actor and critic; load no model weights.")
     parser.add_argument("--config-from", type=Path,
-                        help="With --from-scratch, copy environment and PPO settings from this JSON metadata only.")
+                        help="With --from-scratch or --init-model, take environment and PPO settings from this JSON "
+                             "metadata instead of the model's own (weights still come from --init-model).")
     parser.add_argument("--eval-episodes", type=int, default=100)
     parser.add_argument("--eval-every", type=int, default=250000)
     parser.add_argument("--plan", choices=("visit", "pass"), default="visit")
@@ -275,8 +276,8 @@ def main():
     parser.add_argument('--iv-value', help='The value of that setting in this run (recorded in run.json).')
     parser.add_argument('--control-run', help='Run name of the control this run is compared with (recorded in run.json).')
     args = parser.parse_args()
-    if args.config_from and not args.from_scratch:
-        parser.error("--config-from requires --from-scratch; use --init-model to transfer learned weights.")
+    if args.config_from and not (args.from_scratch or args.init_model):
+        parser.error("--config-from requires --from-scratch or --init-model; --resume-model keeps its own settings.")
     for rate in (args.learning_rate, args.final_learning_rate):
         if rate is not None and (not np.isfinite(rate) or rate <= 0):
             parser.error('Learning rates must be finite and positive.')
@@ -297,9 +298,12 @@ def main():
     torch.set_num_threads(1)
     set_random_seed(args.seed)
     source_path = None if args.from_scratch else (args.resume_model or args.init_model or DEFAULT_MODEL).resolve()
-    configuration_path = ((args.config_from or DEFAULT_MODEL.with_suffix(".json")) if args.from_scratch
-                          else source_path.with_suffix(".json")).resolve()
+    configuration_path = (args.config_from or (DEFAULT_MODEL.with_suffix(".json") if args.from_scratch
+                                               else source_path.with_suffix(".json"))).resolve()
     source_meta = json.loads(configuration_path.read_text(encoding="utf-8-sig"))
+    # With --init-model and --config-from, the weights' training history still comes from the model's own metadata.
+    weights_meta = (json.loads(source_path.with_suffix(".json").read_text(encoding="utf-8-sig"))
+                    if source_path is not None and args.config_from else source_meta)
     configuration = environment_configuration(source_meta)
     if args.plan == "pass":
         configuration["goal_config"]["pass_task"] = {"clearance": 15.0, "route_penalty": 50.0, "conditioning": "side"}
@@ -351,7 +355,7 @@ def main():
     logger = None
     try:
         model, initialization = initialize_policy(vec, params, configuration, seed=args.seed,
-                                                 source_path=source_path, source_metadata=source_meta,
+                                                 source_path=source_path, source_metadata=weights_meta,
                                                  resume=bool(args.resume_model))
         directory.mkdir(parents=True)
         model_path.parent.mkdir(parents=True, exist_ok=True)

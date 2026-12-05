@@ -2,6 +2,7 @@
 
     python -B track_b/compare.py --stage b1            # needs every run's test file (track_b/test.py)
     python -B track_b/compare.py --stage b1 --curves   # learning curves only (works while runs are training)
+    python -B track_b/compare.py --stage b2            # B2 against B1's ours and his (stages.py `comparisons`)
 
 Writes track_b/results/<stage>/comparison.md, comparison.json and learning_curves.png.
 The replicate is the training seed: arms are compared by their per-seed differences (paired by seed), with a
@@ -18,11 +19,12 @@ if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from baseline_dynamic_reach.grid import paired
-from track_b.stages import RESULTS, STAGES, run_dir, run_name
+from track_b.stages import RESULTS, STAGES, comparisons, curve_groups, label, run_dir, run_name, test_runs
 
 # Validated with the dataviz skill's validator (categorical slots 1-2; orange is below 3:1, so the figure keeps a
 # legend, direct labels and a line-style difference, and the notes carry the numbers as a table).
-COLORS = {0: "#257de0", 1: "#f47230"}
+COLORS = {0: "#257de0", 1: "#f47230", 2: "#00b894"}  # Slots 1-3; aqua also needs labels (contrast WARN).
+STYLES = ("-", "--", "-.")
 INK, INK_2, GRID, AXIS = "#191919", "#666666", "#e7e7e7", "#c2c2c2"
 TASKS = ("front", "back", "left", "right", "pass_left", "pass_right", "static")
 
@@ -57,40 +59,54 @@ def fmt(value, percent=True):
 
 def table(stage):
     spec = STAGES[stage]
-    control = spec["control"]
-    treatment = next(arm for arm in spec["arms"] if arm != control)
+    seeds = spec["seeds"]
     first_seed = spec["test"]["first_seed"]
-    per_run = {(arm, seed): test_metrics(run_name(stage, arm, seed), first_seed)
-               for arm in spec["arms"] for seed in spec["seeds"]}
+    per_run = {(key, s): test_metrics(run_name(*key, s), first_seed) for key in test_runs(stage) for s in seeds}
     keys = list(next(iter(per_run.values())))
-    rows, out = [], {}
-    for key in keys:
-        differences = [per_run[(treatment, s)][key] - per_run[(control, s)][key] for s in spec["seeds"]
-                       if per_run[(treatment, s)][key] is not None and per_run[(control, s)][key] is not None]
-        stats = paired(differences) if differences else None
-        means = {arm: statistics.fmean(v for s in spec["seeds"] if (v := per_run[(arm, s)][key]) is not None)
-                 for arm in spec["arms"]}
-        out[key] = {"means": means, "per_seed": {f"{arm}_{s}": per_run[(arm, s)][key] for arm in spec["arms"]
-                                                 for s in spec["seeds"]}, "paired": stats}
-        percent = key != "tasks_completed"
-        scale = 100 if percent else 1
-        unit = "%" if percent else ""
-        rows.append(f"| {key} | {means[control] * scale:.1f}{unit} | {means[treatment] * scale:.1f}{unit} | "
-                    + " ".join(fmt(d, percent) for d in differences) + " | "
-                    + (f"{fmt(stats['mean'], percent)} | [{fmt(stats['ci95'][0], percent)}, {fmt(stats['ci95'][1], percent)}]"
-                       f" | {stats['p']:.3f} | {stats['ahead']}/{stats['n']} |" if stats else "– | – | – | – |"))
-    kl = {arm: [mean_kl(run_name(stage, arm, s)) for s in spec["seeds"]] for arm in spec["arms"]}
+    pairs = comparisons(stage)
+    single = len(pairs) == 1
+    sections, out = [], {}
+    for treatment, control in pairs:
+        t_label, c_label = label(stage, treatment), label(stage, control)
+        rows, metrics = [], {}
+        for key in keys:
+            differences = [per_run[(treatment, s)][key] - per_run[(control, s)][key] for s in seeds
+                           if per_run[(treatment, s)][key] is not None and per_run[(control, s)][key] is not None]
+            stats = paired(differences) if differences else None
+            means = {name: statistics.fmean(v for s in seeds if (v := per_run[(arm, s)][key]) is not None)
+                     for name, arm in ((c_label, control), (t_label, treatment))}
+            metrics[key] = {"means": means, "per_seed": {f"{name}_{s}": per_run[(arm, s)][key]
+                                                          for name, arm in ((c_label, control), (t_label, treatment))
+                                                          for s in seeds}, "paired": stats}
+            percent = key != "tasks_completed"
+            scale = 100 if percent else 1
+            unit = "%" if percent else ""
+            rows.append(f"| {key} | {means[c_label] * scale:.1f}{unit} | {means[t_label] * scale:.1f}{unit} | "
+                        + " ".join(fmt(d, percent) for d in differences) + " | "
+                        + (f"{fmt(stats['mean'], percent)} | [{fmt(stats['ci95'][0], percent)}, {fmt(stats['ci95'][1], percent)}]"
+                           f" | {stats['p']:.3f} | {stats['ahead']}/{stats['n']} |" if stats else "– | – | – | – |"))
+        out[f"{t_label} - {c_label}"] = metrics
+        sections += ([] if single else [f"## `{t_label}` − `{c_label}`", ""]) + [
+            f"| Measure | {c_label} (mean) | {t_label} (mean) | Per-seed differences | Mean difference | 95% interval | p (paired t) | {t_label} ahead |",
+            "|---|---:|---:|---|---:|---|---:|---:|", *rows, ""]
+    kl = {}
+    for group, members in curve_groups(stage):
+        for index, (run_stage, arm, _) in enumerate(members):
+            name = group if len(members) == 1 else f"{group} round {index + 1}"
+            kl[name] = [mean_kl(run_name(run_stage, arm, s)) for s in seeds]
+    difference_text = (f"`{label(stage, pairs[0][0])} − {label(stage, pairs[0][1])}`" if single
+                       else "`treatment − control`")
     lines = [f"# {stage.upper()}: {spec['question']}", "",
              f"Final checkpoint of each run, {spec['test']['episodes']} deterministic test episodes on seeds "
-             f"{first_seed:,}–{first_seed + spec['test']['episodes'] - 1:,}. Differences are `{treatment} − {control}` "
-             f"per seed ({', '.join(map(str, spec['seeds']))}); percentage points except tasks completed.", "",
-             f"| Measure | {control} (mean) | {treatment} (mean) | Per-seed differences | Mean difference | 95% interval | p (paired t) | {treatment} ahead |",
-             "|---|---:|---:|---|---:|---|---:|---:|", *rows, "",
+             f"{first_seed:,}–{first_seed + spec['test']['episodes'] - 1:,}. Differences are {difference_text} "
+             f"per seed ({', '.join(map(str, seeds))}); percentage points except tasks completed.", "",
+             *sections,
              "Mean `train/approx_kl` per update (the throttling check): "
-             + "; ".join(f"{arm} " + ", ".join(f"{v:.1e}" if v is not None else "–" for v in values)
-                         for arm, values in kl.items()), ""]
+             + "; ".join(f"{name} " + ", ".join(f"{v:.1e}" if v is not None else "–" for v in values)
+                         for name, values in kl.items()), ""]
     (RESULTS / stage / "comparison.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
-    (RESULTS / stage / "comparison.json").write_text(json.dumps({"metrics": out, "approx_kl": kl}, indent=2) + "\n")
+    payload = {"metrics": out[next(iter(out))]} if single else {"comparisons": out}
+    (RESULTS / stage / "comparison.json").write_text(json.dumps({**payload, "approx_kl": kl}, indent=2) + "\n")
     print("\n".join(lines))
 
 
@@ -141,11 +157,15 @@ def curves(stage):
     for row, (source_title, loader) in enumerate(sources):
         for col, (key, title, percent) in enumerate(panels):
             ax = axes[row, col]
-            for index, arm in enumerate(spec["arms"]):
-                color, style = COLORS[index], ("-", "--")[index]
+            if spec.get("round_switch"):
+                ax.axvline(spec["round_switch"] / 1e6, color=AXIS, linewidth=1, linestyle=":")
+            for index, (group, members) in enumerate(curve_groups(stage)):
+                color, style = COLORS[index], STYLES[index]
                 series = []
                 for seed in spec["seeds"]:
-                    points = loader(run_name(stage, arm, seed))
+                    points = []
+                    for run_stage, arm, offset in members:
+                        points += [(step + offset, values) for step, values in loader(run_name(run_stage, arm, seed))]
                     if not points:
                         continue
                     xs = [p[0] / 1e6 for p in points]
@@ -156,9 +176,9 @@ def curves(stage):
                 if common:
                     mean = [statistics.fmean(s[x] for s in series) for x in common]
                     ax.plot(common, mean, color=color, linewidth=2, linestyle=style,
-                            label=f"{arm} (mean of {len(series)} seeds)")
-                    ax.annotate(arm, (common[-1], mean[-1]), xytext=(4, 0), textcoords="offset points",
-                                color=INK, fontsize=9, va="center")
+                            label=f"{group} (mean of {len(series)} seeds)")
+                    ax.annotate(spec.get("short_labels", {}).get(group, group), (common[-1], mean[-1]),
+                                xytext=(4, 0), textcoords="offset points", color=INK, fontsize=9, va="center")
             ax.set_title(title if row == 0 else "", fontsize=11, color=INK, loc="left")
             ax.grid(True, color=GRID, linewidth=0.6)
             for side in ("top", "right"):
@@ -176,7 +196,8 @@ def curves(stage):
     handles, labels = axes[0, 0].get_legend_handles_labels()
     if handles:
         fig.legend(handles, labels, loc="upper right", frameon=False, fontsize=10, labelcolor=INK)
-    fig.suptitle(f"{stage.upper()}: {spec['question']}  Thin lines: single seeds.", x=0.01, ha="left",
+    note = (f"  Dotted line: round 2 starts at {spec['round_switch'] / 1e6:g}M." if spec.get("round_switch") else "")
+    fig.suptitle(f"{stage.upper()}: {spec['question']}  Thin lines: single seeds.{note}", x=0.01, ha="left",
                  fontsize=12, color=INK)
     fig.tight_layout(rect=(0, 0, 1, 0.93))
     out = RESULTS / stage / "learning_curves.png"

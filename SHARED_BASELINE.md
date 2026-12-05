@@ -83,6 +83,21 @@ run comparisons. The fifth is the main thing the chosen environment lacks.
 | 3.3 | Loading pretrained weights | Match inputs by name: copy matching columns, start new columns at zero, keep the old embedding rows. Before training, check that action probabilities and values are unchanged (`task_wrapper/transfer.py` does this). | The reach study used the same rule when it went from 53 to 55 inputs. |
 | 3.4 | What Track B's "progress conditioning" means | `task_budget` (fraction of tasks completed, time left on the current task) is already an input. Proposal: Track B's ablation trains with this input as it is against with it zeroed from the start, on 5 seeds, with nothing else changed. | **Marcos to confirm** that this matches the plan's meaning. |
 
+## Checks of the current recipe (2026-12-04)
+
+These are read-only checks of Marcos's latest model, `ppo_mixed_static20_dynamic80_continue_seed7_3m` (seed 7, 10.5M
+steps), on the monitoring seeds. Nothing was retrained. Scripts and raw numbers are in
+[`track_b/checks/`](track_b/checks/). Items 4.1–4.3 are about the reward, which Track B's first comparison
+(B1, [`track_b/`](track_b/)) tests as a whole: our reward function against this one, on this setting.
+
+| # | Finding | Evidence | Proposed handling |
+|---|---|---|---|
+| 4.1 | **The reward scale throttles learning** | Rewards are ±50, with no normalization and one gradient clip (0.5) over the policy and value networks together. In a probe rollout the value-loss gradient is 527 against 0.37 for the policy, so every minibatch is scaled by about 0.001. The shared task embedding gets 74 (value) against 0.03 (policy). His logged update KL is 1e-5 to 6e-4, and the 3M continuation moved monitoring success from 54% to 54.7%. With every reward ×0.02, the clip factor would be 0.49. | B1 tests our whole reward function (±1 scale, no shaping) against this one. |
+| 4.2 | **Task timeouts are bootstrapped** | A task timeout ends the episode but returns `truncated=True`, so SB3 adds γ·V(s_T) to the −10 penalty. The resulting training targets were about −155 to −190. This affects 0–1% of recent training episodes. | Return `terminated=True` on a task deadline and keep `truncated` for the native time limit. This goes in a separate bug-fix PR; B1 leaves it unchanged in both arms. |
+| 4.3 | **Shaping is about a third of the return** | Over 50 monitoring episodes, `route_progress` adds about +99 per episode. Crash episodes still net +181. `progress` and `route_progress` are undiscounted differences whose potential is not zeroed when an episode ends, so they can change which policy is best. | B1's `ours` arm drops them, together with every other shaping term. |
+| 4.4 | **The observation is mostly redundant** | Over 200 rollouts (43,398 states, seeds 10,000–10,199), about 32 of the 88 inputs are independent (rank 34; 22 directions hold 99% of the variance). **27 never change:** 25 padding numbers for absent cars 2–6, two presence flags, and the unused "done" flag. **About 29 are linear copies:** `anchor` equals the traffic car's row in `vehicles`; with the car fixed in the centre lane, ego's and the car's lateral inputs mirror each other; `achieved_goal` = `desired_goal` − `goal_delta`; and the task is written four ways (`slot`, `task_progress`, `passing_route` and the embedding, 21 numbers for 7 tasks). The actor relies mostly on `slot_error`, `navigation` and the task token: shuffling each changes 50%, 50% and 31% of actions. Shuffling the padding changes 0%. | **Keep** the padding: traffic will use it. **Leave** the copies. **For Track A:** test dropping the episode-origin inputs (`desired_goal`, `achieved_goal`, ego x in `vehicles`) while keeping `goal_delta`. They measure distance driven since the episode began, which means nothing for a task defined relative to a car. They already reach 3.8, and ego x is clipped at 200 m in 55% of states, so longer task sequences will push them outside the trained range. |
+| 4.5 | **`task_budget` drives the critic, not the actor** | Shuffling it changes 1.3% of actions but moves the value by 42 (value sd 50). | For decision 3.4: zeroing it would mostly change the critic. |
+
 ## What happens to the reach study
 
 - **Frozen** since it reached `main` in PR #4: no more training in its environment.
@@ -108,8 +123,11 @@ Add a row before using a new range.
 | Environment | Seeds | Use | Status |
 |---|---|---|---|
 | `task_wrapper` | 10,000–10,099 | Monitoring during training | Reused by design |
-| `task_wrapper` | 20,000–20,299 | Random-task run, final against monitoring-selected | Spent 2026-12-03 |
-| `task_wrapper` | *Marcos to fill in* | Mixed run's 300 / 100 / 100 automatic tests | |
+| `task_wrapper` | 10,100–10,199 | Read-only observation check (2026-12-04, section 4.4) | Diagnostic only, never a test |
+| `task_wrapper` | 20,000–20,599 | Sequence-run held-out sets, fixed-plan test, random-task final test (documentation section 8) | Spent |
+| `task_wrapper` | 30,000–30,599 | Random-task test of the fixed-plan model; mixed runs' 300-episode tests | Spent |
+| `task_wrapper` | 31,000–31,099 | Mixed runs' static-only and dynamic-only tests | Spent |
+| `task_wrapper` | 40,000–40,299 | Track B B1 final test, 300 episodes per policy | Reserved 2026-12-05 |
 | reach | 10,000–11,999 | Fixed evaluation set and Step 10 diagnostics | Spent |
 | reach | 50,000–50,499; 60,000–60,499; 80,000–80,499 | Final tests (Steps 8d, 8f, 10c) | Spent |
 | reach | 70,000–70,499; 81,000–81,499 | Chain tests (Steps 9, 10c) | Spent |

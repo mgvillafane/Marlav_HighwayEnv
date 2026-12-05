@@ -1,0 +1,73 @@
+# Track B experiment notes
+
+A running record of Track B on the shared baseline. Every comparison states its one change, its bar and its
+prediction before it runs. Every decision gets a line in the [decision log](#decision-log).
+
+**Status (2026-12-05).** B1 designed (our reward against Marcos's reward, from scratch, 5 paired seeds).
+Not launched yet.
+
+## Rules (from `SHARED_BASELINE.md`, plus the reach study's habits)
+
+- One changed setting per comparison, recorded in `run.json` as `iv`, `iv_value` and `control_run`.
+- 5 training seeds per arm, the same 5 in every arm: 7, 107, 207, 307, 407.
+  - Spaced by 100 because each run's 4 workers use seed … seed+3.
+  - Results are reported as paired differences with a 95% interval (`baseline_dynamic_reach.grid.paired`).
+- Monitoring every 250k steps on 10,000–10,099. It is used for curves only, never as the result.
+- Final test: 300 deterministic episodes on a fresh range, final checkpoint, used once and entered in the seed registry.
+- Stop for review after each comparison, with one proposed next change.
+
+## B1: our reward function on Marcos's setting
+
+**Why.** The read-only checks of 2026-12-04 found three problems with the current reward (`SHARED_BASELINE.md`, 4.1–4.3):
+- At ±50 the gradient clip cuts updates about 1000×.
+- Shaping is a third of the return.
+- Crash episodes net +181.
+
+The user asked to test our reward function **as a whole, directly on Marcos's setting and scenario**, rather than rescaling and editing his reward piece by piece.
+
+**Our reward function** is the reach study's adopted `c1w0t4`. It is read from the recorded `F3_c1w0t4_n256_h10` runs: goal 50, collision 50, time 0.2, all other terms 0, scale 0.02. That gives:
+- +1 per completed task;
+- −1 for a crash;
+- −0.004 per decision.
+
+Our function has no route term. A PASS route violation ends the episode as a failure, so it gets the crash value, −1. This is Marcos's −50 under the same ×0.02 rule.
+
+**Design.**
+
+| | |
+|---|---|
+| IV | `environment.reward_weights`: `his` → `ours` (the table in [`README.md`](README.md)) |
+| Control | `his`: Marcos's reward exactly, plus his route penalty of 50 |
+| Everything else | Marcos's from-scratch setting (`task_wrapper/launch_random_scratch_training.ps1`), with the mixed scenario of decision 2.1 (`task_wrapper/mixed_tasks.json`):<br>- environment from `models/ppo_pass_simple_continue_seed7_2m.json`;<br>- `--hyperparameters conservative`: lr 3e-5 → 1e-5, n_steps 1000 × 4 envs, batch 500, 3 epochs, clip 0.1, target_kl 0.01, gamma 0.99, ent 0.01, 256×256, dropout 0;<br>- 4M steps, from scratch;<br>- his environment code, including task timeouts returned as `truncated` (4.2 is a separate fix). |
+| Seeds | 7, 107, 207, 307, 407, paired |
+| Primary measure | All-six success on 300 test episodes, seeds 40,000–40,299, final checkpoint, deterministic. Paired difference `ours − his`. |
+| Secondary measures | Collision and timeout rates; per-task success (PASS especially); static against dynamic; mean tasks completed; learning curves; `train/approx_kl` (does `his` stay throttled?) |
+| Runs | `trackb_b1_his_seed{N}`, `trackb_b1_ours_seed{N}` |
+
+**Why from scratch.** It tests the reward function itself. A fine-tune would start from a policy and a ±50 critic that were shaped by his reward.
+
+**Predictions** (written before the run):
+1. **`his`** reaches roughly 15–25% all-six at 4M steps. His random-task scratch run reached 14.7%, and 20% of mixed draws are STATIC goals, which are easier (85–94% per attempt in his runs).
+2. **`ours`** learns faster early, because its updates are not throttled. Its weakest tasks are PASS LEFT/RIGHT, which have lost their route guidance.
+3. **Risk:** the reach study's B1 collapse. In that study, a crash cost equal to the goal, trained from scratch, taught the policy to give up (100% timeouts). The one-car scene makes crashes rarer than in 8-car traffic, so this is a risk, not the expectation.
+
+**Bar.**
+- **Adopt `ours` as Track B's reward** if the 95% interval of `ours − his` has its lower bound above −5 points. Reason: it has three terms instead of eight, no hand-made route guidance, and nothing task-specific, which is what a DFA-conditioned policy needs.
+- **If `ours` is clearly worse** (the whole interval below 0): the guidance is doing real work. The next change is chosen from what fails, per task.
+
+**Early stop.** At the 1M monitoring point, if every `ours` seed completes almost no tasks (mean below 0.5 tasks per episode) while `his` does, stop the `ours` runs and report. That is the B1 collapse, and its fix in the reach study was training order (success first, then the crash cost), not the reward.
+
+**Cost.** 10 runs in parallel on 32 threads, estimated at 5–7 h, plus about 20 min of tests.
+
+**Results.** Pending.
+
+## Decision log
+
+| Date | Decision | Why |
+|---|---|---|
+| 2026-12-04 | Track B's first comparison is a reward comparison on the shared baseline. | The reward checks (4.1–4.3) found throttling and heavy shaping. |
+| 2026-12-05 | Test our whole reward function against Marcos's as one IV, not rescale-then-edit. | The user's instruction: "directly test our reward function on Marcos's setting and scenario". |
+| 2026-12-05 | From scratch, 4M steps, Marcos's scratch PPO settings, mixed 20/80 scenario. | It tests the reward itself and matches his only from-scratch setting; decision 2.1 fixes the task mix. |
+| 2026-12-05 | The route-violation penalty follows the reward: `reward_weights.route_violation` (default 50, `ours` 1). | It was hard-coded at 50 in `sampling_configuration()`; −50 against a +1 goal would make PASS far riskier than any crash. |
+| 2026-12-05 | The timeout bug (4.2) stays unchanged in both arms. | It is not part of either reward function; it goes in a separate fix. |
+| 2026-12-05 | Test seeds 40,000–40,299 reserved for B1. | Fresh in `task_wrapper` (registry checked; spent ranges are 20,000–20,599, 30,000–30,599, 31,000–31,099). |

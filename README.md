@@ -29,7 +29,8 @@ Stages are listed in the order they started. Dates are 2026.
 | 5 | Reach study: one change per arm, 8 paired seeds | [`baseline_dynamic_reach/`](baseline_dynamic_reach/) | Nov 8 – Dec 3 | Henry | **Frozen** (PR #4) | [89.5% reached, score +0.791](baseline_dynamic_reach/EXPERIMENT_NOTES.md), level with the scripted driver; 89.3% with a 1 s hold (Step 10c) | [Notes](baseline_dynamic_reach/EXPERIMENT_NOTES.md) (current); [REPORT](baseline_dynamic_reach/REPORT.md) (through Step 9) |
 | 6 | Single-car line: one traffic car, four slots | [`baseline_simple_waypoint/`](baseline_simple_waypoint/), then `single_car.py` in [`baseline_dynamic_waypoint/`](baseline_dynamic_waypoint/) | Nov 15 – 22 | Marcos | Finished | 27% on a strict test, then [95–96% with route guidance](baseline_dynamic_waypoint/RESULTS.md); FRONT 14 of 18 | [RESULTS](baseline_dynamic_waypoint/RESULTS.md) |
 | 7 | Task sequences: fixed plans, then 6 random tasks, then mixed static/dynamic goals | [`task_wrapper/`](task_wrapper/) | Nov 22 – Dec 4 | Marcos | **Active; proposed shared baseline** | [54.7% of 300 held-out episodes finish all 6 tasks](task_wrapper/results/ppo_mixed_static20_dynamic80_continue_seed7_3m/holdout_mixed.json) (1 training seed; test seeds reused) | [README](task_wrapper/README.md) |
-| 8 | Shared baseline proposal | [`SHARED_BASELINE.md`](SHARED_BASELINE.md) | Dec 3 | Henry | Proposed; Marcos to mark each decision | — | — |
+| 8 | Shared baseline proposal | [`SHARED_BASELINE.md`](SHARED_BASELINE.md) | Dec 3 – 4 | Henry | Proposed; Marcos to mark each decision. Checks of the current recipe added Dec 4 (section 4) | — | — |
+| 9 | Track B: rewards and conditioning on the shared baseline; B1 = our reward function vs Marcos's, from scratch, 5 paired seeds | [`track_b/`](track_b/) | Dec 5 – | Henry | **Active** (B1 set up) | — | [Notes](track_b/EXPERIMENT_NOTES.md) |
 
 The best results use different tasks, success tests, test sets and numbers of training seeds, so compare them
 within a stage, not across stages. Section 7 of [`docs/REPO_DOCUMENTATION.md`](docs/REPO_DOCUMENTATION.md)
@@ -55,14 +56,17 @@ Owners and dates are not set yet; add them here when they are agreed.
 
 1. **Decide:** mark each `SHARED_BASELINE.md` decision agree or change; decision 3.4 defines Track B's
    progress-conditioning ablation.
-2. **Register** the `task_wrapper` test ranges as spent in the seed registry: 20,000–20,599, 30,000–30,599
-   and 31,000–31,099 (section 8 of the documentation lists which run used each). The next final test needs a
-   fresh range.
-3. **Replicate** the mixed baseline on 5 training seeds, as the control for every later comparison.
+2. ~~**Register** the `task_wrapper` test ranges as spent~~: done 2026-12-04 in the seed registry of
+   `SHARED_BASELINE.md` (20,000–20,599, 30,000–30,599, 31,000–31,099); 40,000–40,299 is reserved for B1.
+3. **Replicate** the mixed baseline on 5 training seeds, as the control for every later comparison. B1's `his` arm does this
+   from scratch (5 seeds, 4M steps).
 4. **Collisions:** the main open problem; start with LEFT.
 5. **Storage:** `main` now holds 276 model files (about 301 MB); decide on Git LFS or a size rule for future
    runs.
 6. **Fix or retire** the two old failing tests in `baseline_dynamic_waypoint/test_environment.py`.
+7. **Track B, B1:** our reward function (+1 task, −1 crash, −0.004 per decision) against Marcos's, on his
+   from-scratch setting and the 20/80 mix, 5 paired seeds, test seeds 40,000–40,299 ([`track_b/`](track_b/)).
+8. **Bug fix:** report a task timeout as `terminated`, not `truncated` (`SHARED_BASELINE.md`, 4.2).
 
 Later: 8-car traffic as one change on the agreed baseline (after the mid-point check-in); MetaDrive rewards
 (Step 10d) and conditioning on progress or a DFA state (Step 10f) as Track B, both described in

@@ -1,0 +1,931 @@
+{
+  "states": 43398,
+  "episodes": 200,
+  "inputs": 88,
+  "constant": {
+    "car0_presence": 1.0,
+    "car1_presence": 1.0,
+    "car2_presence": 0.0,
+    "car2_x": 0.0,
+    "car2_y": 0.0,
+    "car2_vx": 0.0,
+    "car2_vy": 0.0,
+    "car3_presence": 0.0,
+    "car3_x": 0.0,
+    "car3_y": 0.0,
+    "car3_vx": 0.0,
+    "car3_vy": 0.0,
+    "car4_presence": 0.0,
+    "car4_x": 0.0,
+    "car4_y": 0.0,
+    "car4_vx": 0.0,
+    "car4_vy": 0.0,
+    "car5_presence": 0.0,
+    "car5_x": 0.0,
+    "car5_y": 0.0,
+    "car5_vx": 0.0,
+    "car5_vy": 0.0,
+    "car6_presence": 0.0,
+    "car6_x": 0.0,
+    "car6_y": 0.0,
+    "car6_vx": 0.0,
+    "car6_vy": 0.0,
+    "task_progress_4": 0.0
+  },
+  "ranges": {
+    "car0_presence": [
+      1.0,
+      1.0
+    ],
+    "car0_x": [
+      0.0,
+      1.0
+    ],
+    "car0_y": [
+      0.0,
+      0.6666666865348816
+    ],
+    "car0_vx": [
+      0.13941213488578796,
+      0.8333325982093811
+    ],
+    "car0_vy": [
+      -0.9922579526901245,
+      0.9986580014228821
+    ],
+    "car1_presence": [
+      1.0,
+      1.0
+    ],
+    "car1_x": [
+      -0.3168063759803772,
+      0.47651398181915283
+    ],
+    "car1_y": [
+      -0.3333333432674408,
+      0.3333333432674408
+    ],
+    "car1_vx": [
+      -0.4148196578025818,
+      0.3928220868110657
+    ],
+    "car1_vy": [
+      -0.9986580014228821,
+      0.9922579526901245
+    ],
+    "car2_presence": [
+      0.0,
+      0.0
+    ],
+    "car2_x": [
+      0.0,
+      0.0
+    ],
+    "car2_y": [
+      0.0,
+      0.0
+    ],
+    "car2_vx": [
+      0.0,
+      0.0
+    ],
+    "car2_vy": [
+      0.0,
+      0.0
+    ],
+    "car3_presence": [
+      0.0,
+      0.0
+    ],
+    "car3_x": [
+      0.0,
+      0.0
+    ],
+    "car3_y": [
+      0.0,
+      0.0
+    ],
+    "car3_vx": [
+      0.0,
+      0.0
+    ],
+    "car3_vy": [
+      0.0,
+      0.0
+    ],
+    "car4_presence": [
+      0.0,
+      0.0
+    ],
+    "car4_x": [
+      0.0,
+      0.0
+    ],
+    "car4_y": [
+      0.0,
+      0.0
+    ],
+    "car4_vx": [
+      0.0,
+      0.0
+    ],
+    "car4_vy": [
+      0.0,
+      0.0
+    ],
+    "car5_presence": [
+      0.0,
+      0.0
+    ],
+    "car5_x": [
+      0.0,
+      0.0
+    ],
+    "car5_y": [
+      0.0,
+      0.0
+    ],
+    "car5_vx": [
+      0.0,
+      0.0
+    ],
+    "car5_vy": [
+      0.0,
+      0.0
+    ],
+    "car6_presence": [
+      0.0,
+      0.0
+    ],
+    "car6_x": [
+      0.0,
+      0.0
+    ],
+    "car6_y": [
+      0.0,
+      0.0
+    ],
+    "car6_vx": [
+      0.0,
+      0.0
+    ],
+    "car6_vy": [
+      0.0,
+      0.0
+    ],
+    "anchor_x": [
+      -0.3168063759803772,
+      0.47651398181915283
+    ],
+    "anchor_y": [
+      -0.3333333432674408,
+      0.3333333432674408
+    ],
+    "anchor_vx": [
+      -0.4148196578025818,
+      0.3928220868110657
+    ],
+    "anchor_vy": [
+      -0.9986580014228821,
+      0.9922579526901245
+    ],
+    "slot_front": [
+      0.0,
+      1.0
+    ],
+    "slot_back": [
+      0.0,
+      1.0
+    ],
+    "slot_left": [
+      0.0,
+      1.0
+    ],
+    "slot_right": [
+      0.0,
+      1.0
+    ],
+    "slot_static": [
+      0.0,
+      1.0
+    ],
+    "hold_progress": [
+      0.0,
+      0.800000011920929
+    ],
+    "slot_err_long": [
+      -1.0,
+      1.0
+    ],
+    "slot_err_lat": [
+      -1.0,
+      1.0
+    ],
+    "slot_err_speed": [
+      -1.0,
+      1.0
+    ],
+    "desired_x": [
+      0.10000000149011612,
+      3.7977240085601807
+    ],
+    "desired_y": [
+      0.0,
+      0.6666666865348816
+    ],
+    "achieved_x": [
+      0.0,
+      3.7730767726898193
+    ],
+    "achieved_y": [
+      -9.459986555374922e-18,
+      0.6666666865348816
+    ],
+    "goal_delta_x": [
+      -0.7583445906639099,
+      0.44983598589897156
+    ],
+    "goal_delta_y": [
+      -0.6666666865348816,
+      0.6666666865348816
+    ],
+    "nav_anchor_lane_minus_ego_lane": [
+      -0.5,
+      0.5
+    ],
+    "nav_goal_lane_minus_ego_lane": [
+      -1.0,
+      1.0
+    ],
+    "nav_requested_lane_minus_ego_lane": [
+      -1.0,
+      1.0
+    ],
+    "nav_requested_lane_lateral_error": [
+      -1.0,
+      1.0
+    ],
+    "nav_anchor_gap": [
+      -1.0,
+      1.0
+    ],
+    "nav_anchor_minus_ego_speed": [
+      -1.0,
+      1.0
+    ],
+    "nav_slot_longitudinal_error": [
+      -1.0,
+      1.0
+    ],
+    "nav_navigation_lateral_error": [
+      -1.0,
+      1.0
+    ],
+    "nav_preferred_minus_ego_speed": [
+      -1.0,
+      1.0
+    ],
+    "nav_preferred_speed": [
+      0.28417566418647766,
+      0.9198666214942932
+    ],
+    "nav_front_merge_fraction": [
+      0.0,
+      1.0
+    ],
+    "nav_front_pass_fraction": [
+      0.0,
+      1.0
+    ],
+    "nav_front_merge_clearance": [
+      -0.75,
+      0.6984193921089172
+    ],
+    "nav_left_lane_available": [
+      0.0,
+      1.0
+    ],
+    "nav_right_lane_available": [
+      0.0,
+      1.0
+    ],
+    "nav_collision_risk": [
+      0.0,
+      1.0
+    ],
+    "task_progress_0": [
+      0.0,
+      1.0
+    ],
+    "task_progress_1": [
+      0.0,
+      1.0
+    ],
+    "task_progress_2": [
+      0.0,
+      1.0
+    ],
+    "task_progress_3": [
+      0.0,
+      1.0
+    ],
+    "task_progress_4": [
+      0.0,
+      0.0
+    ],
+    "task_progress_5": [
+      0.0,
+      1.0
+    ],
+    "route_left": [
+      0.0,
+      1.0
+    ],
+    "route_right": [
+      0.0,
+      1.0
+    ],
+    "budget_tasks_done": [
+      0.0,
+      0.8333333134651184
+    ],
+    "budget_time_left": [
+      0.004999999888241291,
+      1.0
+    ],
+    "embed_0": [
+      -1.491080641746521,
+      0.8982145190238953
+    ],
+    "embed_1": [
+      -1.1528433561325073,
+      -0.013983667828142643
+    ],
+    "embed_2": [
+      -1.8704886436462402,
+      1.9789226055145264
+    ],
+    "embed_3": [
+      -0.482275128364563,
+      2.367687702178955
+    ],
+    "embed_4": [
+      -2.028811454772949,
+      0.9803470373153687
+    ],
+    "embed_5": [
+      -1.275137186050415,
+      1.016562819480896
+    ],
+    "embed_6": [
+      -1.4277056455612183,
+      1.0571197271347046
+    ],
+    "embed_7": [
+      -1.4705814123153687,
+      1.0979739427566528
+    ]
+  },
+  "saturated_share": {
+    "car0_x": 0.5539656205355086,
+    "slot_left": 0.25411309276925204,
+    "slot_err_long": 0.6774044886861146,
+    "desired_x": 0.5552560025807641,
+    "achieved_x": 0.5539656205355086,
+    "nav_left_lane_available": 0.6330936909535002,
+    "nav_right_lane_available": 0.5626296142679386,
+    "task_progress_1": 0.3054749066777271,
+    "route_left": 0.25411309276925204,
+    "embed_0": 0.3673902023134707,
+    "embed_2": 0.7463708004977188,
+    "embed_6": 0.4414258721600074,
+    "embed_7": 0.2828932208857551
+  },
+  "near_duplicate_pairs": [
+    [
+      "car0_y",
+      "car1_y",
+      -1.0
+    ],
+    [
+      "car0_y",
+      "anchor_y",
+      -1.0
+    ],
+    [
+      "car0_y",
+      "achieved_y",
+      1.0
+    ],
+    [
+      "car0_vy",
+      "car1_vy",
+      -1.0
+    ],
+    [
+      "car0_vy",
+      "anchor_vy",
+      -1.0
+    ],
+    [
+      "car1_x",
+      "anchor_x",
+      1.0
+    ],
+    [
+      "car1_x",
+      "nav_anchor_gap",
+      0.9993
+    ],
+    [
+      "car1_y",
+      "anchor_y",
+      1.0
+    ],
+    [
+      "car1_y",
+      "achieved_y",
+      -1.0
+    ],
+    [
+      "car1_vx",
+      "anchor_vx",
+      1.0
+    ],
+    [
+      "car1_vy",
+      "anchor_vy",
+      1.0
+    ],
+    [
+      "anchor_x",
+      "nav_anchor_gap",
+      0.9993
+    ],
+    [
+      "anchor_y",
+      "achieved_y",
+      -1.0
+    ],
+    [
+      "slot_front",
+      "task_progress_3",
+      1.0
+    ],
+    [
+      "slot_back",
+      "task_progress_0",
+      1.0
+    ],
+    [
+      "slot_left",
+      "route_left",
+      1.0
+    ],
+    [
+      "slot_right",
+      "route_right",
+      1.0
+    ],
+    [
+      "slot_static",
+      "task_progress_5",
+      1.0
+    ]
+  ],
+  "greedy_removed_r2_gt_0.999": [
+    {
+      "input": "car0_y",
+      "r2": 1.0,
+      "explained_by": [
+        "achieved_y"
+      ]
+    },
+    {
+      "input": "car0_vy",
+      "r2": 1.0,
+      "explained_by": [
+        "car1_vy",
+        "anchor_vy"
+      ]
+    },
+    {
+      "input": "car1_x",
+      "r2": 1.0,
+      "explained_by": [
+        "anchor_x"
+      ]
+    },
+    {
+      "input": "car1_y",
+      "r2": 1.0,
+      "explained_by": [
+        "anchor_y"
+      ]
+    },
+    {
+      "input": "car1_vx",
+      "r2": 1.0,
+      "explained_by": [
+        "anchor_vx"
+      ]
+    },
+    {
+      "input": "car1_vy",
+      "r2": 1.0,
+      "explained_by": [
+        "anchor_vy"
+      ]
+    },
+    {
+      "input": "slot_front",
+      "r2": 1.0,
+      "explained_by": [
+        "task_progress_3",
+        "embed_7",
+        "embed_0"
+      ]
+    },
+    {
+      "input": "slot_back",
+      "r2": 1.0,
+      "explained_by": [
+        "task_progress_0",
+        "embed_6",
+        "embed_0"
+      ]
+    },
+    {
+      "input": "slot_left",
+      "r2": 1.0,
+      "explained_by": [
+        "route_left",
+        "embed_6",
+        "embed_1"
+      ]
+    },
+    {
+      "input": "slot_right",
+      "r2": 1.0,
+      "explained_by": [
+        "route_right",
+        "embed_3",
+        "embed_5"
+      ]
+    },
+    {
+      "input": "slot_static",
+      "r2": 1.0,
+      "explained_by": [
+        "task_progress_5",
+        "embed_5",
+        "task_progress_0"
+      ]
+    },
+    {
+      "input": "desired_y",
+      "r2": 1.0,
+      "explained_by": [
+        "nav_goal_lane_minus_ego_lane",
+        "nav_anchor_lane_minus_ego_lane",
+        "nav_right_lane_available"
+      ]
+    },
+    {
+      "input": "nav_anchor_lane_minus_ego_lane",
+      "r2": 1.0,
+      "explained_by": [
+        "nav_right_lane_available",
+        "nav_left_lane_available"
+      ]
+    },
+    {
+      "input": "task_progress_0",
+      "r2": 1.0,
+      "explained_by": [
+        "embed_6",
+        "task_progress_5",
+        "embed_5"
+      ]
+    },
+    {
+      "input": "task_progress_1",
+      "r2": 1.0,
+      "explained_by": [
+        "embed_6",
+        "embed_2",
+        "task_progress_2"
+      ]
+    },
+    {
+      "input": "task_progress_2",
+      "r2": 1.0,
+      "explained_by": [
+        "embed_1",
+        "embed_2",
+        "embed_7"
+      ]
+    },
+    {
+      "input": "task_progress_3",
+      "r2": 1.0,
+      "explained_by": [
+        "embed_2",
+        "embed_7",
+        "embed_0"
+      ]
+    },
+    {
+      "input": "task_progress_5",
+      "r2": 1.0,
+      "explained_by": [
+        "embed_5",
+        "route_right",
+        "route_left"
+      ]
+    },
+    {
+      "input": "route_left",
+      "r2": 1.0,
+      "explained_by": [
+        "embed_6",
+        "embed_5",
+        "embed_4"
+      ]
+    },
+    {
+      "input": "route_right",
+      "r2": 1.0,
+      "explained_by": [
+        "embed_3",
+        "embed_2",
+        "embed_0"
+      ]
+    },
+    {
+      "input": "embed_0",
+      "r2": 1.0,
+      "explained_by": [
+        "embed_7",
+        "embed_6",
+        "embed_3"
+      ]
+    },
+    {
+      "input": "embed_1",
+      "r2": 1.0,
+      "explained_by": [
+        "embed_3",
+        "embed_6",
+        "embed_2"
+      ]
+    },
+    {
+      "input": "embed_2",
+      "r2": 1.0,
+      "explained_by": [
+        "nav_front_pass_fraction",
+        "nav_front_merge_fraction",
+        "embed_6"
+      ]
+    },
+    {
+      "input": "anchor_y",
+      "r2": 1.0,
+      "explained_by": [
+        "nav_goal_lane_minus_ego_lane",
+        "goal_delta_y",
+        "nav_right_lane_available"
+      ]
+    },
+    {
+      "input": "achieved_y",
+      "r2": 1.0,
+      "explained_by": [
+        "nav_goal_lane_minus_ego_lane",
+        "goal_delta_y",
+        "nav_right_lane_available"
+      ]
+    },
+    {
+      "input": "achieved_x",
+      "r2": 1.0,
+      "explained_by": [
+        "desired_x",
+        "goal_delta_x"
+      ]
+    },
+    {
+      "input": "nav_anchor_gap",
+      "r2": 0.999251,
+      "explained_by": [
+        "anchor_x",
+        "nav_slot_longitudinal_error",
+        "goal_delta_x"
+      ]
+    },
+    {
+      "input": "car0_vx",
+      "r2": 0.999138,
+      "explained_by": [
+        "anchor_vx",
+        "nav_anchor_minus_ego_speed",
+        "nav_preferred_speed"
+      ]
+    }
+  ],
+  "left_after_removal": 32,
+  "effective_rank_1e-6": 34,
+  "dims_for_99pct_variance": 22,
+  "by_block": {
+    "vehicles": {
+      "inputs": 35,
+      "constant": 27,
+      "linearly_redundant": 7
+    },
+    "anchor": {
+      "inputs": 4,
+      "constant": 0,
+      "linearly_redundant": 1
+    },
+    "slot": {
+      "inputs": 5,
+      "constant": 0,
+      "linearly_redundant": 5
+    },
+    "hold_progress": {
+      "inputs": 1,
+      "constant": 0,
+      "linearly_redundant": 0
+    },
+    "slot_error": {
+      "inputs": 3,
+      "constant": 0,
+      "linearly_redundant": 0
+    },
+    "desired_goal": {
+      "inputs": 2,
+      "constant": 0,
+      "linearly_redundant": 1
+    },
+    "achieved_goal": {
+      "inputs": 2,
+      "constant": 0,
+      "linearly_redundant": 2
+    },
+    "goal_delta": {
+      "inputs": 2,
+      "constant": 0,
+      "linearly_redundant": 0
+    },
+    "navigation": {
+      "inputs": 16,
+      "constant": 0,
+      "linearly_redundant": 2
+    },
+    "task_progress": {
+      "inputs": 6,
+      "constant": 1,
+      "linearly_redundant": 5
+    },
+    "passing_route": {
+      "inputs": 2,
+      "constant": 0,
+      "linearly_redundant": 2
+    },
+    "task_budget": {
+      "inputs": 2,
+      "constant": 0,
+      "linearly_redundant": 0
+    },
+    "token_embedding": {
+      "inputs": 8,
+      "constant": 0,
+      "linearly_redundant": 3
+    }
+  },
+  "function_of_token": {
+    "slot": true,
+    "task_progress": true,
+    "passing_route": true
+  },
+  "tokens_seen": {
+    "1": 5638,
+    "2": 8129,
+    "3": 6639,
+    "4": 6618,
+    "5": 4389,
+    "6": 4170,
+    "7": 7815
+  },
+  "reliance_shuffle_one_block": {
+    "slot_error": {
+      "action_changed": 0.5048,
+      "total_variation": 0.4141,
+      "value_change_abs": 18.39
+    },
+    "navigation": {
+      "action_changed": 0.4981,
+      "total_variation": 0.3793,
+      "value_change_abs": 14.9
+    },
+    "active_task_token": {
+      "action_changed": 0.311,
+      "total_variation": 0.2318,
+      "value_change_abs": 17.14
+    },
+    "task_identity_except_token": {
+      "action_changed": 0.1406,
+      "total_variation": 0.0933,
+      "value_change_abs": 18.78
+    },
+    "vehicles": {
+      "action_changed": 0.134,
+      "total_variation": 0.0855,
+      "value_change_abs": 2.68
+    },
+    "vehicles_ego_row": {
+      "action_changed": 0.0895,
+      "total_variation": 0.0559,
+      "value_change_abs": 3.37
+    },
+    "goal_positions": {
+      "action_changed": 0.0826,
+      "total_variation": 0.054,
+      "value_change_abs": 5.83
+    },
+    "achieved_goal": {
+      "action_changed": 0.0897,
+      "total_variation": 0.053,
+      "value_change_abs": 4.01
+    },
+    "task_progress": {
+      "action_changed": 0.0748,
+      "total_variation": 0.0454,
+      "value_change_abs": 6.81
+    },
+    "slot": {
+      "action_changed": 0.072,
+      "total_variation": 0.0435,
+      "value_change_abs": 6.88
+    },
+    "passing_route": {
+      "action_changed": 0.0619,
+      "total_variation": 0.0378,
+      "value_change_abs": 5.71
+    },
+    "anchor": {
+      "action_changed": 0.0619,
+      "total_variation": 0.0368,
+      "value_change_abs": 2.81
+    },
+    "vehicles_traffic_row": {
+      "action_changed": 0.0597,
+      "total_variation": 0.0353,
+      "value_change_abs": 3.26
+    },
+    "desired_goal": {
+      "action_changed": 0.0564,
+      "total_variation": 0.0351,
+      "value_change_abs": 3.22
+    },
+    "goal_delta": {
+      "action_changed": 0.0397,
+      "total_variation": 0.0243,
+      "value_change_abs": 3.36
+    },
+    "task_budget": {
+      "action_changed": 0.013,
+      "total_variation": 0.0077,
+      "value_change_abs": 41.83
+    },
+    "hold_progress": {
+      "action_changed": 0.0069,
+      "total_variation": 0.0032,
+      "value_change_abs": 0.26
+    },
+    "vehicles_padding_rows": {
+      "action_changed": 0.0,
+      "total_variation": 0.0,
+      "value_change_abs": 0.0
+    }
+  },
+  "value_sd": 49.69106674194336,
+  "goal_positions_by_time": {
+    "0-10s": {
+      "desired_goal": 1.5508413314819336,
+      "achieved_goal": 1.1985739469528198,
+      "goal_delta": 0.6666666865348816
+    },
+    "10-30s": {
+      "desired_goal": 2.9098124504089355,
+      "achieved_goal": 2.8752593994140625,
+      "goal_delta": 0.7583445906639099
+    },
+    "30-60s": {
+      "desired_goal": 3.7977240085601807,
+      "achieved_goal": 3.7730767726898193,
+      "goal_delta": 0.666666567325592
+    }
+  }
+}

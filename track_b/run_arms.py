@@ -44,7 +44,7 @@ def command(stage, arm, seed, name):
     start = (["--init-model", model_path(parent).relative_to(ROOT).as_posix()] if parent else ["--from-scratch"])
     args = [sys.executable, "-B", "-u", "-m", "task_wrapper.train", "--run-name", name,
             *start, "--config-from", spec["arms"][arm],
-            "--task-distribution", spec["task_distribution"],
+            "--task-distribution", settings.get("task_distribution", spec["task_distribution"]),
             "--timesteps", str(spec["timesteps"]), "--seed", str(seed), *spec["train_args"]]
     if "learning_rate" in settings:
         initial, final = settings["learning_rate"]

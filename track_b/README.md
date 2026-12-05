@@ -20,6 +20,14 @@ completed tasks for 2M steps ([`configs/success_only.json`](configs/success_only
 policy with our full reward for 2M steps. It is compared, seed by seed, with B1's `ours` (the order alone) and
 B1's `his` (our whole recipe against his), all tested on the same fresh episodes (41,000–41,299).
 
+## Question of the third comparison (B3; designed, not run)
+
+Does **practising from next to the car** teach B2's missing skill, dropping back behind a car? B3 is B2 with one
+change: half of round 1's episodes start with ego moved to a uniform spot −40..+40 m from its car, in any lane, at
+the car's speed ([`configs/mixed_tasks_practice.json`](configs/mixed_tasks_practice.json)). The rule ignores
+the task. Monitoring and tests always use the natural start. Compared seed by seed with B2 (and B1's `his` for
+reference) on fresh episodes 42,000–42,299.
+
 ## Environment and reward
 
 - **Scenario:** `task_wrapper.mixed_goals.MixedGoalSampledTaskEnv` with
@@ -50,6 +58,7 @@ python track_b/compare.py --stage b1             # paired table and learning cur
 
 B2 uses the same commands with `--stage b2`. The launcher starts each round-2 run as soon as its own seed's
 round 1 has trained (stages.py `rounds`), and `test.py --stage b2` tests B2's final models together with B1's.
+B3 likewise uses `--stage b3`; its round 1 takes the practice task file from stages.py (`rounds.r1.task_distribution`).
 
 Training runs land in `task_wrapper/results/trackb_b1_*` and `task_wrapper/models/trackb_b1_*` (Marcos's
 layout); launch records and logs in `results/b1/`.

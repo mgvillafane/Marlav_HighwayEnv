@@ -1,4 +1,4 @@
-"""Contracts for Track B (B1, B2): the reward configurations, the route penalty setting and the launcher."""
+"""Contracts for Track B (B1-B3): reward configurations, route penalty, practice starts and the launcher."""
 from copy import deepcopy
 import json
 import unittest
@@ -6,7 +6,7 @@ import unittest
 import numpy as np
 
 from task_wrapper.experiment import environment_configuration, make_sequence_env
-from task_wrapper.task_distribution import sampling_configuration
+from task_wrapper.task_distribution import sampling_configuration, validate_distribution
 from track_b.run_arms import command
 from track_b.stages import ROOT, STAGES
 
@@ -164,6 +164,151 @@ class LauncherTests(unittest.TestCase):
             index = min(step // b2_round, 1)
             within = step - index * b2_round
             self.assertAlmostEqual(rounds[index](1 - within / b2_round), b1(1 - step / b1_total), places=12)
+
+
+    def test_b3_round_one_adds_only_practice_starts(self):
+        joined = " ".join(command("b3", "r1", 7, "trackb_b3_r1_seed7"))
+        for part in ("--from-scratch", "--config-from track_b/configs/success_only.json", "--seed 7",
+                     "--task-distribution track_b/configs/mixed_tasks_practice.json", "--timesteps 2000000",
+                     "--learning-rate 3e-05", "--final-learning-rate 2e-05", "--iv round_1_start_states",
+                     "--control-run trackb_b2_r1_seed7"):
+            self.assertIn(part, joined)
+        b2 = command("b2", "r1", 7, "trackb_b2_r1_seed7")
+        b3 = command("b3", "r1", 7, "trackb_b3_r1_seed7")
+        differing = {a for a, b in zip(b2, b3) if a != b}
+        self.assertEqual(len(b2) + 2, len(b3))  # B3 names its control run; B2's round 1 had none.
+        self.assertTrue(differing <= {"trackb_b2_r1_seed7", "task_wrapper/mixed_tasks.json", "training_order",
+                                      "success_first: round 1 of 2 (success only)"}, differing)
+
+    def test_b3_round_two_is_b2_round_two_from_b3_round_one(self):
+        joined = " ".join(command("b3", "r2", 7, "trackb_b3_r2_seed7"))
+        for part in ("--init-model task_wrapper/models/trackb_b3_r1_seed7.zip", "--config-from track_b/configs/ours.json",
+                     "--task-distribution task_wrapper/mixed_tasks.json", "--learning-rate 2e-05",
+                     "--final-learning-rate 1e-05", "--control-run trackb_b2_r2_seed7"):
+            self.assertIn(part, joined)
+
+
+def practice_configuration(probability=1.0):
+    config, _ = configuration("ours")
+    settings = json.loads((ROOT / "track_b/configs/mixed_tasks_practice.json").read_text(encoding="utf-8-sig"))
+    settings["practice_starts"]["probability"] = probability
+    config["goal_config"]["task_distribution"] = settings
+    return sampling_configuration(config)
+
+
+class PracticeStartTests(unittest.TestCase):
+    def test_task_files_differ_only_in_practice_starts(self):
+        natural = json.loads((ROOT / "task_wrapper/mixed_tasks.json").read_text(encoding="utf-8-sig"))
+        practice = json.loads((ROOT / "track_b/configs/mixed_tasks_practice.json").read_text(encoding="utf-8-sig"))
+        self.assertEqual(practice.pop("practice_starts"),
+                         {"probability": 0.5, "offset_range": [-40.0, 40.0], "min_same_lane_gap": 10.0,
+                          "speed": "match_car"})
+        practice.pop("track_b_note")
+        self.assertEqual(practice, natural)
+
+    def test_without_practice_episodes_are_unchanged(self):
+        natural, _ = configuration("ours")
+        for config in (natural, practice_configuration(0.0)):
+            env = make_sequence_env(deepcopy(config))
+            rng, trace = np.random.default_rng(3), []
+            try:
+                for seed in (10_000, 10_001, 10_002):
+                    obs, info = env.reset(seed=seed)
+                    trace.append(np.concatenate([np.ravel(v) for v in obs.values()]))
+                    for _ in range(60):
+                        obs, reward, terminated, truncated, info = env.step(int(rng.integers(5)))
+                        trace.append(np.concatenate([np.ravel(v) for v in obs.values()] + [[reward]]))
+                        if terminated or truncated:
+                            break
+            finally:
+                env.close()
+            if config is natural:
+                reference = trace
+            else:
+                self.assertEqual(len(trace), len(reference))
+                for a, b in zip(trace, reference):
+                    np.testing.assert_array_equal(a, b)
+
+    def test_practice_start_places_ego_next_to_its_car(self):
+        env = make_sequence_env(deepcopy(practice_configuration(1.0)))
+        offsets, lanes = [], set()
+        try:
+            for seed in range(20_000, 20_150):
+                _, info = env.reset(seed=seed)
+                start = info["practice_start"]
+                ego, car = env.base.highway.vehicle, env.base.anchor
+                lane = env.base.highway.road.network.get_lane(car.lane_index)
+                offset = lane.local_coordinates(ego.position)[0] - lane.local_coordinates(car.position)[0]
+                self.assertAlmostEqual(offset, start["offset"], places=6)
+                self.assertTrue(-40 <= offset <= 40)
+                self.assertEqual(int(ego.lane_index[2]), start["lane"])
+                if ego.lane_index == car.lane_index:
+                    self.assertGreaterEqual(abs(offset), 10)
+                self.assertAlmostEqual(ego.speed, car.speed)
+                self.assertTrue(ego.on_road)
+                self.assertEqual(env.base.episode_origin[0], ego.position[0])
+                offsets.append(offset)
+                lanes.add(start["lane"])
+                for _ in range(10):  # Holding lane and speed never crashes from a practice start.
+                    _, _, terminated, _, info = env.step(1)
+                    self.assertFalse(info["is_collision"])
+                    if terminated:
+                        break
+        finally:
+            env.close()
+        self.assertEqual(lanes, {0, 1, 2})
+        self.assertLess(min(offsets), -30)
+        self.assertGreater(max(offsets), 30)
+
+    def test_practice_starts_keep_the_natural_task_draws(self):
+        tasks = {}
+        for probability in (0.0, 1.0):
+            env = make_sequence_env(deepcopy(practice_configuration(probability)))
+            try:
+                tasks[probability] = [env.reset(seed=seed)[1]["sampled_tasks"][0]["slot"] for seed in range(20_000, 20_040)]
+            finally:
+                env.close()
+        self.assertEqual(tasks[0.0], tasks[1.0])
+
+    def test_half_of_the_episodes_start_as_practice(self):
+        env = make_sequence_env(deepcopy(practice_configuration(0.5)))
+        try:
+            env.reset(seed=30)
+            started = [env.reset()[1]["practice_start"] is not None for _ in range(400)]
+        finally:
+            env.close()
+        self.assertTrue(0.42 < np.mean(started) < 0.58, np.mean(started))
+
+    def test_evaluation_uses_the_natural_start(self):
+        import csv
+        import tempfile
+        from task_wrapper.evaluate import evaluate
+
+        class Idle:
+            def predict(self, observation, deterministic=True):
+                return np.array(1), None
+
+        config = practice_configuration(1.0)
+        with tempfile.TemporaryDirectory() as directory:
+            evaluate(Idle(), config, directory, episodes=3, seed=20_000, prefix="practice_check")
+            with open(f"{directory}/practice_check_episodes.csv", newline="") as handle:
+                gaps = {float(row["anchor_gap"]) for row in csv.DictReader(handle)}
+        self.assertEqual(gaps, {35.0})
+        self.assertIn("practice_starts", config["goal_config"]["task_distribution"])  # The caller's copy is untouched.
+
+    def test_invalid_practice_settings_are_rejected(self):
+        settings = json.loads((ROOT / "track_b/configs/mixed_tasks_practice.json").read_text(encoding="utf-8-sig"))
+        validate_distribution(settings)
+        for key, value in (("probability", 1.5), ("offset_range", [10.0, -10.0]), ("offset_range", [-80.0, 40.0]),
+                           ("min_same_lane_gap", 4.0), ("speed", 20.0)):
+            broken = deepcopy(settings)
+            broken["practice_starts"][key] = value
+            with self.assertRaises(ValueError, msg=key):
+                validate_distribution(broken)
+        broken = deepcopy(settings)
+        broken["practice_starts"]["extra"] = 1
+        with self.assertRaises(ValueError):
+            validate_distribution(broken)
 
 
 if __name__ == "__main__":

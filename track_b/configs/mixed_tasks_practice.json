@@ -1,0 +1,31 @@
+{
+  "sampling": "uniform_with_replacement",
+  "tasks": [
+    "front",
+    "back",
+    "left",
+    "right",
+    "pass_left",
+    "pass_right"
+  ],
+  "tasks_per_episode": 6,
+  "task_timeout_seconds": 20.0,
+  "static_probability": 0.2,
+  "static_waypoint": {
+    "distance_range": [
+      60.0,
+      90.0
+    ],
+    "completion": "drive_through"
+  },
+  "practice_starts": {
+    "probability": 0.5,
+    "offset_range": [
+      -40.0,
+      40.0
+    ],
+    "min_same_lane_gap": 10.0,
+    "speed": "match_car"
+  },
+  "track_b_note": "Track B, B3 round 1 only: task_wrapper/mixed_tasks.json plus practice starts. Half of the training episodes start with ego moved next to its car (uniform -40..+40 m along the road, any lane, at the car's speed; never within 10 m in the car's lane) before the first task is drawn. Monitoring and tests use the natural start."
+}

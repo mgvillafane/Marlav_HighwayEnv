@@ -48,6 +48,30 @@ def validate_distribution(settings):
     if 'static_probability' in settings:
         from task_wrapper.mixed_goals import validate_static_settings
         validate_static_settings(settings)
+    if 'practice_starts' in settings:
+        validate_practice_starts(settings['practice_starts'])
+
+
+def validate_practice_starts(practice):
+    """Training-only starts: ego placed near its car instead of 35 m behind it (Track B, B3)."""
+    if not isinstance(practice, dict) or set(practice) != {'probability', 'offset_range', 'min_same_lane_gap', 'speed'}:
+        raise ValueError('practice_starts needs exactly probability, offset_range, min_same_lane_gap and speed.')
+    probability = practice['probability']
+    if (isinstance(probability, bool) or not isinstance(probability, (int, float))
+            or not math.isfinite(probability) or not 0 <= probability <= 1):
+        raise ValueError('practice_starts.probability must be a finite number in [0, 1].')
+    offsets = practice['offset_range']
+    if (not isinstance(offsets, (list, tuple)) or len(offsets) != 2
+            or not all(isinstance(x, (int, float)) and not isinstance(x, bool) and math.isfinite(x) for x in offsets)
+            or not -60 <= offsets[0] < offsets[1] <= 60):
+        raise ValueError('practice_starts.offset_range must be ordered within -60..60 m of the car.')
+    gap = practice['min_same_lane_gap']
+    if isinstance(gap, bool) or not isinstance(gap, (int, float)) or not math.isfinite(gap) or gap < 8:
+        raise ValueError('practice_starts.min_same_lane_gap must be at least 8 m (a car is 5 m long).')
+    if max(abs(offsets[0]), abs(offsets[1])) < gap:
+        raise ValueError('practice_starts.offset_range leaves no room outside min_same_lane_gap.')
+    if practice['speed'] != 'match_car':
+        raise ValueError("practice_starts.speed must be 'match_car'.")
 
 
 def sampling_configuration(configuration):
@@ -137,6 +161,8 @@ class SampledTaskEnv(gym.Wrapper):
         self.history, self.draws = [], []
         self.task_index, self.task_started_at = 0, 0.0
         self._finished = True
+        self.practice = self.settings.get('practice_starts')
+        self.practice_start = None
         base = self.maneuver_env_class(render_mode=render_mode, **self.configuration)
         if fast_observation:
             from baseline_DQN.fast_observation import enable_fast_observation
@@ -206,6 +232,8 @@ class SampledTaskEnv(gym.Wrapper):
             task_timeout_seconds=self.timeout,
             task_time_remaining=max(0, self.timeout - elapsed) if self.current_task else 0.0,
             is_task_timeout=bool(task_timeout))
+        if self.practice:
+            info['practice_start'] = deepcopy(self.practice_start)
         return info
 
     def reset(self, *, seed=None, options=None):
@@ -218,6 +246,13 @@ class SampledTaskEnv(gym.Wrapper):
             self.task_rng = np.random.default_rng(None if seed is None else np.random.SeedSequence([seed, 917]))
         self.base.goal_config['hold_seconds'] = self.default_hold_seconds
         _, info = self.env.reset(seed=seed, options={'slot': 'back'})
+        self.practice_start = None
+        if self.practice:
+            # Its own generator: traffic, task draws and static waypoints keep their natural-start values.
+            if seed is not None or not hasattr(self, 'practice_rng'):
+                self.practice_rng = np.random.default_rng(None if seed is None else np.random.SeedSequence([seed, 7351]))
+            if self.practice_rng.random() < self.practice['probability']:
+                self.practice_start = self._place_for_practice()
         self.vehicle_registry = dict(enumerate(self.base.highway.road.vehicles))
         self._draw()
         self._finished = False
@@ -225,6 +260,30 @@ class SampledTaskEnv(gym.Wrapper):
         info['vehicle_registry'] = [{'car_id': i, 'is_ego': car is self.base.highway.vehicle,
                                     'lane': int(car.lane_index[2])} for i, car in self.vehicle_registry.items()]
         return self._observation(), self._info(info, sampled=True)
+
+    def _place_for_practice(self):
+        """Move ego next to its car before the first task is drawn: a uniform offset along the road, any lane,
+        at the car's speed. The rule does not look at the task, so every task starts from these states alike."""
+        base, practice, rng = self.base, self.practice, self.practice_rng
+        ego, car = base.highway.vehicle, base.anchor
+        network = base.highway.road.network
+        car_s, _ = network.get_lane(car.lane_index).local_coordinates(car.position)
+        low, high = practice['offset_range']
+        while True:
+            offset = float(rng.uniform(low, high))
+            lane_id = int(rng.integers(base.env_config['lanes_count']))
+            if lane_id != car.lane_index[2] or abs(offset) >= practice['min_same_lane_gap']:
+                break
+        lane = network.get_lane((*car.lane_index[:2], lane_id))
+        ego.position = lane.position(car_s + offset, 0).astype(np.float64)
+        ego.heading = lane.heading_at(car_s + offset)
+        ego.speed = float(car.speed)
+        ego.speed_index = int(ego.speed_to_index(ego.speed))
+        ego.target_speed = float(ego.index_to_speed(ego.speed_index))
+        ego.on_state_update()
+        ego.target_lane_index = ego.lane_index
+        base.episode_origin = np.array([ego.position[0], 0.0])
+        return {'offset': offset, 'lane': lane_id, 'speed': float(ego.speed)}
 
     def step(self, action):
         if self._finished:

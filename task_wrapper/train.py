@@ -130,6 +130,10 @@ class SequenceMetrics(BaseCallback):
     def _on_training_start(self):
         fields = ["timesteps", "side", "reward", "length", "success", "collision", "timeout", "anchor_lost", "route_violation",
                   "completed_tasks", "elapsed_seconds", "task_timeout", "failed_task"]
+        # Runs with practice starts (Track B, B3) also log which training episodes started off the natural start.
+        self.practice = bool(self.metadata["environment"]["goal_config"].get("task_distribution", {}).get("practice_starts"))
+        if self.practice:
+            fields.append("practice_start")
         handle = (self.directory / "training_episodes.csv").open("w", newline="", encoding="utf-8")
         self.handles.append(handle)
         self.writer = csv.DictWriter(handle, fieldnames=fields)
@@ -177,6 +181,8 @@ class SequenceMetrics(BaseCallback):
                    "route_violation": int(info.get("is_route_violation", False)),
                    "elapsed_seconds": info["elapsed_time"], 'task_timeout': int(info.get('is_task_timeout', False)),
                    'failed_task': info.get('task_kind') if not info['is_success'] else ''}
+            if self.practice:
+                row["practice_start"] = int(info.get("practice_start") is not None)
             self.writer.writerow(row)
             self.recent.append(row)
             self.episode_count[side] = self.episode_count.get(side, 0) + 1

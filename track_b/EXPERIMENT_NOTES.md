@@ -7,7 +7,7 @@ prediction before it runs. Every decision gets a line in the [decision log](#dec
 - All six tasks on 300 fresh episodes: 36.7% against 15.8% for Marcos's reward (+20.9 points [+3.6, +38.3], 5 of 5 seeds ahead) and 0.3% for B1's `ours`.
 - Training order fixed B1's collapse. Our reward is unchanged.
 - It crashes more than his (53% of episodes against 30%) because it attempts every task instead of waiting. Most of the extra crashes are one manoeuvre: dropping back behind a car for BACK, which 3 of 5 seeds never learned.
-- Proposed next (B3, not run, needs approval): practice starts in round 1, so that every task is also practised from ahead of, beside and behind its car.
+- **B3 is designed, not run** (design approved 2026-12-05: "Yes, design B3"). Practice starts in round 1, so that every task is also practised from ahead of, beside and behind its car. Code and tests are in place. Launching it needs the user's go-ahead.
 
 B1 (02:40): our reward from scratch lost, 0.6% against 16.5%; it collapsed into waiting. Not adopted.
 
@@ -262,6 +262,66 @@ Per seed, all six tasks (his / ours B1 / B2): 7: 19.0 / 0.0 / 34.0; 107: 19.3 / 
   - A larger entropy bonus: it is already 0.01.
 - **Needs:** a start-placement option in Marcos's environment (default unchanged), designed and tested before any run.
 
+## B3: practice starts in round 1
+
+**Why.** B2's main remaining failure is not dropping back behind a car. In every task episode starts with ego 35 m behind its car at 20 m/s, so a slot is never behind ego at the start of an episode. A policy meets a slot it must fall back to only after finishing an earlier task.
+- Seeds 7, 107 and 407 never learned to drop back in 4M steps: 0% BACK success after FRONT, LEFT, RIGHT and both PASS tasks. Their monitoring BACK score was flat at 17–25% from 1.3M steps to the end.
+- With no success on those starts, PPO has nothing to reinforce there, and the crash cost in round 2 did not change it.
+- In the reach study, passing was learned in the same situation only once practice started next to success (P4, under the success-only reward), and the adopted recipe kept that round.
+- The user approved the design on 2026-12-05 ("Yes, design B3"). Launching it is a separate go-ahead.
+
+**The practice-start rule.** At reset, with probability 0.5, ego is moved next to its car before the first task is drawn:
+- **Where:** a uniform offset from −40 to +40 m along the road from the car, in a uniform lane (any of the 3). It is never within 10 m of the car in the car's lane.
+- **Speed:** the car's own speed, like the state a finished slot task leaves.
+- Everything else stays as drawn: traffic, the car's speed and lane, the task sequence and static waypoints. The rule uses its own random generator, so those match the natural episode of the same seed (tested). A static first task is placed 60–90 m ahead of ego's new position, so it stays reachable.
+- **Why this rule:**
+  - It does not look at the task, so it carries over to any task set or DFA unchanged. It practises each subgoal from wherever a previous subgoal could have left the car.
+  - Offsets form a continuum from easy (just behind a slot) to hard (well ahead of it), which is what a skill learned from near success needs.
+  - Measured on 4,000 practice starts, ego begins ahead of its first task's slot (so it must drop back) in 28% of them: BACK 56%, LEFT 44%, RIGHT 46%, FRONT 20%, both PASS tasks 21–22%, STATIC 0%. In natural starts this never happens.
+- **Why these numbers:**
+  - ±40 m covers every slot's position (FRONT +20 m, BACK −15 m, LEFT and RIGHT 0 m, PASS +20 m) with margin.
+  - 0.5 keeps half of round 1 on natural starts, the reach study's mixed starts.
+  - 10 m in the car's lane leaves 5 m between bumpers.
+  - None of these was tuned; they are fixed before the run.
+
+**Design.**
+
+| | |
+|---|---|
+| IV | Round 1's start states: B2 starts every episode naturally; B3 starts half of round 1's episodes with the practice rule. |
+| Control | B2 (`trackb_b2_r1_seed{N}` for round 1, `trackb_b2_r2_seed{N}` for round 2), same seeds |
+| Round 1 | `trackb_b3_r1_seed{N}`: success only, from scratch, 2M steps, learning rate 3e-5 → 2e-5, task file [`configs/mixed_tasks_practice.json`](configs/mixed_tasks_practice.json) (Marcos's `mixed_tasks.json` plus `practice_starts`) |
+| Round 2 | `trackb_b3_r2_seed{N}`: `c1w0t4` from round 1's final model, 2M steps, 2e-5 → 1e-5, natural starts (`task_wrapper/mixed_tasks.json`), exactly as B2's round 2 |
+| Monitoring and tests | Natural starts only: `evaluate()` removes `practice_starts` from a copy of the configuration (tested) |
+| Seeds | 7, 107, 207, 307, 407 |
+| Primary measure | All-six success on 300 fresh test episodes, seeds **42,000–42,299**, final checkpoint, deterministic. B3's 5 final models, B2's 5 and B1 `his`'s 5 are all tested on them. |
+| Mechanism measure | Per seed, BACK success after a FRONT, LEFT, RIGHT or PASS task ("drop-back"); B2 on 41,000+: 2 of 5 seeds at or above 50% |
+| Secondary measures | Collision and timeout rates, per-task success, BACK after RIGHT, round-1 training episodes split by start type (new `practice_start` column), learning curves |
+
+**Code change** (defaults unchanged; Marcos's 50 `task_wrapper` tests and Track B's 20 pass):
+- `task_wrapper/task_distribution.py`: an optional `practice_starts` block in the task file is validated (exactly probability, offset_range, min_same_lane_gap and speed `match_car`) and applied at reset, before the first draw. `info["practice_start"]` records the placement. Without the block nothing runs; with probability 0 episodes are identical to natural ones (tested).
+- `task_wrapper/evaluate.py`: drops `practice_starts`, so monitoring and tests always start naturally.
+- `task_wrapper/train.py`: when a run has practice starts, `training_episodes.csv` gets a `practice_start` column. Other runs' logs are unchanged.
+- `track_b/stages.py` and `run_arms.py`: a round can name its own task file (`rounds.r1.task_distribution`).
+- Smoke runs (2,000 and 1,000 steps, deleted afterwards): round 1 recorded the block in `run.json` and logged 7 of 18 episodes as practice starts. Every monitoring episode started 35 m behind the car. Round 2 had no block and the usual columns.
+
+**Predictions** (written before any B3 run):
+1. **Drop-back is learned on at least 4 of 5 seeds:** BACK success after FRONT, LEFT, RIGHT or PASS tasks at or above 50% (B2: 2 of 5). BACK right after RIGHT is above 0% on at least 3 seeds (B2: 0% on every seed).
+2. **B3 beats B2 on all six,** at about 45–55% against B2's level, with fewer crashes (about −10 points). BACK crashes ended 22.5% of B2's test episodes.
+3. **Round 1's natural-start monitoring starts slower than B2's,** because only half of its episodes start naturally, and catches up to within a few points by 2M.
+4. **Risk:** with less practice of the natural approach (35 m behind at 20 m/s), FRONT and other first tasks could lose a few points.
+5. **Risk:** if dropping back needs more than reachable starts (for example many seconds of braking before any success), seeds may still not find it. Prediction 1 would then fail while the start rule worked as designed.
+
+**Bar.**
+- **Adopt practice starts** into Track B's recipe if the 95% interval of B3 − B2 on all six has its lower bound above 0. It adds a moving part to training, so it has to show a clear gain.
+- **If all six does not clear the bar but drop-back is learned on more seeds** (prediction 1 holds), the rule did its job and something else limits all six; the next change is chosen from what fails.
+- **If neither moves,** drop-back needs more than start states; the next candidates are a longer practice round or a braking-specific diagnosis.
+- Collisions are reported alongside. A gain in all six that comes with more crashes is flagged, not adopted silently.
+
+**No early stop.** Fixed at 4M steps (2M + 2M), as B2.
+
+**Cost.** As B2: about 1.1 h for both rounds (5 runs at a time), plus about 10 min to test 15 models.
+
 ## Decision log
 
 | Date | Decision | Why |
@@ -280,3 +340,6 @@ Per seed, all six tasks (his / ours B1 / B2): 7: 19.0 / 0.0 / 34.0; 107: 19.3 / 
 | 2026-12-05 | B2 result: our reward with success-first order is adopted as Track B's reward. | Bar met: B2 − his +20.9 [+3.6, +38.3] (lower bound above −5), B2 − B1 `ours` +36.5 [+24.2, +48.7]. |
 | 2026-12-05 | The BACK-after-RIGHT crashes are a policy failure (drop-back), not a task-sequence issue; nothing goes to Track A. | Replays to the switch: the policy steers into the car beside it; braking or holding course avoids the crash every time. (Corrects the first reading, which blamed the task sequence.) |
 | 2026-12-05 | Proposed B3: practice starts in round 1 (not run, awaiting approval). | B2's failure is a skill 3 of 5 seeds never found (dropping back); practice starts were the reach study's fix for such a skill, and the start rule does not depend on the task. |
+| 2026-12-05 | B3 designed (the user: "Yes, design B3"): practice starts in round 1, probability 0.5, offset −40..+40 m from the car, any lane, at the car's speed, never within 10 m in its lane. | It is the one change against B2. The rule does not depend on the task, covers every slot's position, and puts ego ahead of its slot in 28% of practice starts (0% naturally). Values fixed before the run, not tuned. |
+| 2026-12-05 | Practice starts are training-only: `evaluate()` removes them, so monitoring and tests start naturally. | Monitoring curves and test results stay comparable with B1 and B2. |
+| 2026-12-05 | Test seeds 42,000–42,299 reserved for B3, with B2's and B1 `his`'s final models retested on them. | Fresh in `task_wrapper` (registry checked; 42,000 appears only in reach-study files, a different environment). |

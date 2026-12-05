@@ -1,4 +1,5 @@
 """Deterministic paired sequence evaluation; raw episodes and full stage events are retained."""
+from copy import deepcopy
 import csv
 import json
 from pathlib import Path
@@ -35,6 +36,10 @@ def evaluate(model, configuration, directory, *, episodes=100, seed=10000, prefi
     directory.mkdir(parents=True, exist_ok=True)
     rows, events, attempts = [], [], []
     random_tasks = bool(configuration['goal_config'].get('task_distribution'))
+    if configuration['goal_config'].get('task_distribution', {}).get('practice_starts'):
+        # Practice starts are a training device: monitoring and tests always use the natural start.
+        configuration = deepcopy(configuration)
+        del configuration['goal_config']['task_distribution']['practice_starts']
     env = make_sequence_env(configuration)
     try:
         for index in range(episodes):

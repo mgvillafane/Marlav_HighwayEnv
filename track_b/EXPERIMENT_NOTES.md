@@ -228,9 +228,12 @@ Per seed, all six tasks (his / ours B1 / B2): 7: 19.0 / 0.0 / 34.0; 107: 19.3 / 
   - **B2 learned it on 2 of 5 seeds.** Seeds 207 and 307 drop back every time (100% after every task but RIGHT). Seeds 7, 107 and 407 never did: 0% after FRONT, LEFT, RIGHT and both PASS tasks, crashing 66–100% of those attempts.
   - BACK ends 22.5% of all B2 episodes. Seed 307 learned to drop back in round 1, seed 207 late in round 2 (monitoring BACK 52% → 82% at 3.3–3.5M). The other three stayed flat at 17–25% from 1.3M to 4M, through all of round 2.
   - This is the reach study's open failure again: its adopted recipe "could not drop back to a slot behind" the same car (Step 9), and rammed cars at full speed rather than brake (8g).
-- **BACK straight after RIGHT, on the same car, crashes in every arm and every seed.**
-  - B2: 83 of 83 such attempts, his 47 of 58, B1 `ours` 10 of 17. The crash comes about 0.5 s after the switch (medians 0.3–0.6 s; at most 1.9 s), too soon for any manoeuvre. The mirror case (BACK after LEFT) is solved 100% by B2's seeds 207 and 307.
-  - This looks like a task-sequence problem in the environment rather than the policy's. It ends 5.5% of B2's episodes. It is for Track A's sampling fix, to check with Marcos, and is not a Track B change.
+- **BACK straight after RIGHT, on the same car, crashes in every arm and every seed, and it is the policy's doing.**
+  - B2: 83 of 83 such attempts, his 47 of 58, B1 `ours` 10 of 17, about 0.5 s after the switch (medians 0.3–0.6 s; at most 1.9 s). It ends 5.5% of B2's episodes.
+  - At the switch ego is beside the car in the right lane (−1 to +5 m from it, at its speed).
+  - Replaying test episodes to the switch ([`checks/right_back_replay.py`](checks/right_back_replay.py); 6 episodes each of B2 seeds 7, 207 and 307) shows the cause. The policy steers left into the car at once, or within 1 s. Braking (SLOWER) or holding course (IDLE) instead avoids the crash in every case.
+  - So it is the drop-back skill failing at its first step: move in behind the car only after falling back. Even seeds 207 and 307, which drop back after LEFT every time, do not do it after RIGHT. His policy mostly brakes here and then times out.
+  - *Corrected 2026-12-05:* the first version of this note called it a task-sequence problem for Track A. The replay showed otherwise.
 - **FRONT give-up did not happen.** FRONT is B2's best dynamic task (92%). Seed 407 timed out in 30% of its test episodes: 41 of its 89 timeouts are BACK after LEFT or PASS left, and 24 are FRONT after STATIC or PASS left. The next highest is seed 307 at 18%.
 - **Update sizes:** mean `train/approx_kl` per update was 2.6–3.3e-4 in round 1 and 2.3–2.9e-4 in round 2, against 3.4–3.8e-5 for his, as in B1.
 
@@ -275,5 +278,5 @@ Per seed, all six tasks (his / ours B1 / B2): 7: 19.0 / 0.0 / 34.0; 107: 19.3 / 
 | 2026-12-05 | `train.py` accepts `--config-from` with `--init-model`. | Round 2 needs round 1's weights with `ours`'s reward; a warm start could only keep its source's reward. Earlier command lines are unchanged. |
 | 2026-12-05 | Test seeds 41,000–41,299 reserved for B2, and B1's 10 final models are tested on them too. | Fresh in `task_wrapper` (registry and code checked). One fresh set for one decision, paired by episode as well as by seed. |
 | 2026-12-05 | B2 result: our reward with success-first order is adopted as Track B's reward. | Bar met: B2 − his +20.9 [+3.6, +38.3] (lower bound above −5), B2 − B1 `ours` +36.5 [+24.2, +48.7]. |
-| 2026-12-05 | The BACK-after-RIGHT crashes are reported to Track A, not fixed in Track B. | They happen in every arm within about 0.5 s of the switch, so they are a task-sequence issue, which is Track A's sampling fix. |
+| 2026-12-05 | The BACK-after-RIGHT crashes are a policy failure (drop-back), not a task-sequence issue; nothing goes to Track A. | Replays to the switch: the policy steers into the car beside it; braking or holding course avoids the crash every time. (Corrects the first reading, which blamed the task sequence.) |
 | 2026-12-05 | Proposed B3: practice starts in round 1 (not run, awaiting approval). | B2's failure is a skill 3 of 5 seeds never found (dropping back); practice starts were the reach study's fix for such a skill, and the start rule does not depend on the task. |

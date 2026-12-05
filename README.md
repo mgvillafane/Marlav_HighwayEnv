@@ -66,8 +66,7 @@ Owners and dates are not set yet; add them here when they are agreed.
 6. **Fix or retire** the two old failing tests in `baseline_dynamic_waypoint/test_environment.py`.
 7. **Track B:** B2 done: our reward trained success first beat Marcos's (36.7% against 15.8% all-six) and is
    adopted as Track B's reward. Proposed next, awaiting approval: B3, practice starts in round 1, aimed at
-   dropping back behind a car for BACK ([`track_b/`](track_b/)). For Track A: BACK right after RIGHT on the same
-   car crashes within about 0.5 s in every arm ([notes](track_b/EXPERIMENT_NOTES.md)).
+   dropping back behind a car for BACK ([`track_b/`](track_b/)).
 8. **Bug fix:** report a task timeout as `terminated`, not `truncated` (`SHARED_BASELINE.md`, 4.2).
 
 Later: 8-car traffic as one change on the agreed baseline (after the mid-point check-in); MetaDrive rewards

@@ -61,6 +61,29 @@ Our function has no route term. A PASS route violation ends the episode as a fai
 
 **Cost.** 10 runs in parallel on 32 threads, estimated at 5–7 h, plus about 20 min of tests. Measured after launch: about 800 steps/s per run, so 4M steps take about 1.4 h plus monitoring.
 
+**Check at 1M steps (01:18, rule not triggered, runs continue).**
+
+Monitoring is 100 deterministic episodes on 10,000–10,099. Each cell reads *tasks completed per episode / all-six success / collision rate*. Training is the stochastic training episodes of the last 100k steps.
+
+| Arm | Seed | Before | 252k | 504k | 756k | 1.008M | Training: tasks, success, collision, timeout |
+|---|---:|---|---|---|---|---|---|
+| his | 7 | 0.18/0%/3% | 0.56/0%/10% | 0.55/0%/6% | 0.72/0%/9% | 0.87/0%/8% | 1.75, 4.5%, 56%, 37% |
+| his | 107 | 0.13/0%/20% | 0.39/0%/24% | 0.50/0%/4% | 0.91/0%/4% | 1.26/1%/7% | 1.91, 5.6%, 55%, 32% |
+| his | 207 | 0.17/0%/29% | 0.37/0%/19% | 0.40/0%/3% | 0.72/0%/2% | 1.13/2%/7% | 2.06, 7.1%, 60%, 30% |
+| his | 307 | 0.21/0%/1% | 0.54/0%/18% | 0.48/0%/3% | 0.83/0%/18% | 1.01/1%/17% | 1.72, 4.9%, 62%, 19% |
+| his | 407 | 0.36/0%/15% | 0.31/0%/14% | 0.67/0%/0% | 0.78/0%/1% | 0.91/1%/6% | 2.04, 8.6%, 59%, 31% |
+| ours | 7 | 0.18/0%/3% | 0.18/0%/0% | 0.25/0%/0% | 0.36/0%/1% | 0.44/0%/4% | 0.19, 0%, 1%, 94% |
+| ours | 107 | 0.13/0%/20% | 0.34/0%/0% | 0.32/0%/1% | 0.29/0%/0% | 0.51/0%/2% | 0.19, 0%, 2%, 92% |
+| ours | 207 | 0.17/0%/29% | 0.35/0%/0% | 0.34/0%/4% | 0.59/0%/5% | 0.54/0%/8% | 0.20, 0%, 1%, 94% |
+| ours | 307 | 0.21/0%/1% | 0.05/0%/0% | 0.29/0%/2% | 0.43/0%/3% | 0.43/0%/4% | 0.29, 0%, 2%, 92% |
+| ours | 407 | 0.36/0%/15% | 0.32/0%/0% | 0.52/0%/3% | 0.52/0%/2% | 0.52/0%/7% | 0.20, 0%, 2%, 93% |
+
+- **The early-stop rule was not met, so the runs continue.** The rule was "every `ours` seed below 0.5 tasks per episode at the 1M monitoring point". Two seeds are below 0.5 (0.44, 0.43); three are just above (0.51, 0.54, 0.52).
+- **`ours` shows the collapse signature in training.** It crashes in 1–2% of episodes, times out in 92–94%, and completes 0.2 tasks per episode, about the random-start level. It has learned to avoid crashes before learning to complete tasks, which is what the reach study's B1 did.
+- **Its deterministic monitoring score is still rising** (0.2 → 0.5 tasks). Whether it escapes by 4M is the open question.
+- **`his` already completes about 1 task per episode in monitoring** and about 2 per training episode, crashing in 55–62% of training episodes. No seed of either arm completes all six yet.
+- Each run has about 3M steps left, roughly 1 h.
+
 **Results.** Pending.
 
 ## Decision log

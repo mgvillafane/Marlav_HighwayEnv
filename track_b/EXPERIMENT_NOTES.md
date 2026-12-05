@@ -3,12 +3,13 @@
 A running record of Track B on the shared baseline. Every comparison states its one change, its bar and its
 prediction before it runs. Every decision gets a line in the [decision log](#decision-log).
 
-**Status (2026-12-05, 02:40).** B1 is finished, and our reward function lost clearly.
-- All six tasks: 0.6% against 16.5% for Marcos's reward. Paired difference −15.9 points, 95% interval [−23.1, −8.8], 0 of 5 seeds ahead.
-- It reproduced the reach study's B1 collapse: it learned to avoid crashes before it learned to finish tasks, and then mostly timed out.
-- Not adopted.
+**Status (2026-12-05, 12:30).** B2 is finished: our reward trained success first beat Marcos's reward, and is adopted as Track B's reward.
+- All six tasks on 300 fresh episodes: 36.7% against 15.8% for Marcos's reward (+20.9 points [+3.6, +38.3], 5 of 5 seeds ahead) and 0.3% for B1's `ours`.
+- Training order fixed B1's collapse. Our reward is unchanged.
+- It crashes more than his (53% of episodes against 30%) because it attempts every task instead of waiting. Most of the extra crashes are one manoeuvre: dropping back behind a car for BACK, which 3 of 5 seeds never learned.
+- Proposed next (B3, not run, needs approval): practice starts in round 1, so that every task is also practised from ahead of, beside and behind its car.
 
-**B2 (approved 2026-12-05; trained 10:24–11:28, final test running):** our reward with the reach study's training order. Round 1 pays only for completed tasks (2M steps); round 2 adds the crash and time costs (2M steps, from round 1's policy). Design, predictions and bar below, written before any B2 run.
+B1 (02:40): our reward from scratch lost, 0.6% against 16.5%; it collapsed into waiting. Not adopted.
 
 ## Rules (from `SHARED_BASELINE.md`, plus the reach study's habits)
 
@@ -195,6 +196,69 @@ Each cell reads *tasks completed / all six / collision / timeout*. Monitoring is
 - **Possible give-up on seed 407.** Its deterministic timeouts rose from 0% to 38% in round 2 while its crashes fell from 79% to 40%: the trade the crash cost can buy. Its stochastic training episodes did not show it (1% timeouts). The per-task test results will tell which tasks it stopped attempting.
 - **Deterministic `his` times out; deterministic B2 crashes.** B1 `his` scores 33% all six in its stochastic training episodes but 13% in deterministic monitoring, with 60% timeouts. B2's deterministic and stochastic scores are close (34% and 37% means at 4M). The final test is deterministic, so this gap will count.
 
+**Results (2026-12-05, 12:00).** Every final model was tested once on 300 deterministic episodes, seeds 41,000–41,299: B2's 5 and B1's 10.
+- Full tables: [`results/b2/comparison.md`](results/b2/comparison.md).
+- Curves: [`results/b2/learning_curves.png`](results/b2/learning_curves.png).
+- Where each arm fails, per task and by the task before BACK: [`results/b2/task_outcomes.json`](results/b2/task_outcomes.json), from [`checks/task_outcomes.py`](checks/task_outcomes.py).
+
+| Measure | his (B1) | ours (B1) | **B2** | B2 − ours (B1) | B2 − his | B2 ahead of his |
+|---|---:|---:|---:|---|---|---:|
+| **All six tasks completed** | 15.8% | 0.3% | **36.7%** | **+36.5 [+24.2, +48.7], p 0.001** | **+20.9 [+3.6, +38.3], p 0.029** | 5/5 |
+| Tasks completed per episode | 2.9 | 0.8 | 3.8 | +3.07 [+2.55, +3.59] | +0.89 [−0.01, +1.79] | 5/5 |
+| Collision | 29.8% | 15.8% | 52.6% | +36.8 [+12.6, +61.0] | +22.8 [+8.7, +36.9] | |
+| Timeout | 54.4% | 79.1% | 10.7% | −68.5 [−96.2, −40.7] | −43.7 [−58.1, −29.4] | |
+| FRONT, per attempt | 74.4% | 4.0% | 92.0% | +88.0 [+78.5, +97.5] | +17.6 [−5.9, +41.1] | 5/5 |
+| BACK, per attempt | 32.0% | 45.3% | 52.6% | +7.3 [−28.7, +43.3] | +20.6 [−19.1, +60.3] | 2/5 |
+| Dynamic goals, per attempt | 74.6% | 29.4% | 84.3% | +54.9 [+36.5, +73.2] | +9.7 [−2.0, +21.5] | 5/5 |
+| STATIC goals, per attempt | 88.2% | 90.6% | 91.7% | +1.1 [−7.8, +10.0] | +3.5 [−3.4, +10.4] | 4/5 |
+
+Per seed, all six tasks (his / ours B1 / B2): 7: 19.0 / 0.0 / 34.0; 107: 19.3 / 0.3 / 31.7; 207: 17.7 / 0.0 / 42.3; 307: 7.3 / 1.0 / 51.0; 407: 15.7 / 0.0 / 24.7. B1's models score as they did on B1's own test range (his 15.8% here against 16.5%, ours 0.3% against 0.6%).
+
+**Bar: met on both questions.**
+- **Order (B2 − B1 `ours`):** the whole interval is above 0, so success first fixes the collapse.
+- **Whole recipe (B2 − `his`):** the lower bound (+3.6) is above −5, so our recipe (our reward plus success-first order) is adopted as Track B's reward. It is in fact ahead of his on every seed.
+
+**What happened.**
+- **B2 tries every task; his waits.** B2's episodes end in a timeout 10.7% of the time against 54.4% for his. It completes more tasks (3.8 against 2.9 per episode) and crashes more (52.6% against 29.8%).
+  - Per attempt, B2's crash rate is close to his on every task except BACK: FRONT 6% against 4%, LEFT 13 / 11, RIGHT 9 / 9, PASS left 8 / 3, PASS right 4 / 8, STATIC 8 / 8, **BACK 41 / 13**.
+  - The extra crashes come mostly from attempting more tasks per episode and from BACK.
+- **BACK is the bottleneck for every arm, in two different ways.**
+  - BACK as an episode's first task succeeds 100% for B2 and his: every episode starts with ego 35 m behind its car. After another task ego is usually beside or ahead of the car, and has to drop back (slow below the car's speed, let it pass, then move in behind).
+  - **His reward never learned to drop back.** After any dynamic task its BACK success is 0% on all 5 seeds. It mostly times out (62–100% after FRONT, LEFT and both PASS tasks); after RIGHT it crashes. Its monitoring BACK score peaked at 1–1.5M steps (42–82%) and decayed to about 20% by 4M on every seed.
+  - **B2 learned it on 2 of 5 seeds.** Seeds 207 and 307 drop back every time (100% after every task but RIGHT). Seeds 7, 107 and 407 never did: 0% after FRONT, LEFT, RIGHT and both PASS tasks, crashing 66–100% of those attempts.
+  - BACK ends 22.5% of all B2 episodes. Seed 307 learned to drop back in round 1, seed 207 late in round 2 (monitoring BACK 52% → 82% at 3.3–3.5M). The other three stayed flat at 17–25% from 1.3M to 4M, through all of round 2.
+  - This is the reach study's open failure again: its adopted recipe "could not drop back to a slot behind" the same car (Step 9), and rammed cars at full speed rather than brake (8g).
+- **BACK straight after RIGHT, on the same car, crashes in every arm and every seed.**
+  - B2: 83 of 83 such attempts, his 47 of 58, B1 `ours` 10 of 17. The crash comes about 0.5 s after the switch (medians 0.3–0.6 s; at most 1.9 s), too soon for any manoeuvre. The mirror case (BACK after LEFT) is solved 100% by B2's seeds 207 and 307.
+  - This looks like a task-sequence problem in the environment rather than the policy's. It ends 5.5% of B2's episodes. It is for Track A's sampling fix, to check with Marcos, and is not a Track B change.
+- **FRONT give-up did not happen.** FRONT is B2's best dynamic task (92%). Seed 407 timed out in 30% of its test episodes: 41 of its 89 timeouts are BACK after LEFT or PASS left, and 24 are FRONT after STATIC or PASS left. The next highest is seed 307 at 18%.
+- **Update sizes:** mean `train/approx_kl` per update was 2.6–3.3e-4 in round 1 and 2.3–2.9e-4 in round 2, against 3.4–3.8e-5 for his, as in B1.
+
+**Predictions:**
+1. **Right.** Round 1 did not collapse: 0–3% training timeouts and 63–84% crashes at 2M.
+2. **Partly right.** Round 2 lowered crashes on every seed within 500k steps, but by only 1–15 points. The FRONT give-up did not appear; a smaller give-up on BACK did, on seed 407.
+3. **First half right, second half wrong.** B2 beat B1 `ours` (whole interval above 0). It did not stay below his at 5–15%: it reached 36.7% and beat his. FRONT was its best dynamic task, not its weakest; BACK was the weakest.
+4. **Briefly right.** Round 1 still timed out in 16–53% of its training episodes at 1M, and in 0–3% by 2M.
+
+**What this does and does not show.**
+- It shows that, on Marcos's scenario and from scratch, our three-term reward with success-first order learns more than his eight-term reward in the same 4M steps. The two rounds together use the same budget as his single round.
+- It does not show which part of his reward holds his runs back. For example, his shaping might pull them toward waiting, or the reward scale might throttle updates. B2 changed the whole recipe at once by design.
+- It does not settle safety. Its crash rate is higher, so for a driving policy the next step has to lower crashes without bringing back the waiting.
+
+**Proposed next (B3, one IV, not run; it needs the user's approval).** Practice starts in round 1.
+- **The change:** round 1 starts some episodes with ego placed ahead of, beside or behind the first task's car, near at first. B2 starts every episode the natural way, with ego behind its car.
+- **Everything else as B2:** success-only round 1, round 2 `c1w0t4` with natural starts, 2M + 2M steps, the same 5 seeds. The test is on a new fresh range, with B2's models retested on it.
+- **Why this:**
+  - B2's remaining failure is a skill that 3 of 5 seeds never found in 4M steps: dropping back behind a car. A policy that never succeeds at it gets no success signal from it, so more of the same training does not help. Those three seeds stayed flat through all of round 2.
+  - In the reach study the same kind of skill (passing) was learned only from practice starts near success (P4), under success-only reward first. The adopted recipe (O) kept that practice round.
+  - The start rule says nothing about which task is active. It means each subgoal is practised from wherever a previous subgoal could have left the car, which is what a DFA chain needs.
+- **Not chosen:**
+  - A longer round 2: the three stuck seeds were flat for 2.7M steps.
+  - Weighting the task draw toward failing tasks: it gives more of the same attempts with 0% success.
+  - BACK-specific shaping: it is task-specific, and his shaped reward never learned to drop back either.
+  - A larger entropy bonus: it is already 0.01.
+- **Needs:** a start-placement option in Marcos's environment (default unchanged), designed and tested before any run.
+
 ## Decision log
 
 | Date | Decision | Why |
@@ -210,3 +274,6 @@ Each cell reads *tasks completed / all six / collision / timeout*. Monitoring is
 | 2026-12-05 | The learning rate is split at its 2M value: 3e-5 → 2e-5, then 2e-5 → 1e-5. | B2 then has B1's learning rate at every step, so order is the only change. |
 | 2026-12-05 | `train.py` accepts `--config-from` with `--init-model`. | Round 2 needs round 1's weights with `ours`'s reward; a warm start could only keep its source's reward. Earlier command lines are unchanged. |
 | 2026-12-05 | Test seeds 41,000–41,299 reserved for B2, and B1's 10 final models are tested on them too. | Fresh in `task_wrapper` (registry and code checked). One fresh set for one decision, paired by episode as well as by seed. |
+| 2026-12-05 | B2 result: our reward with success-first order is adopted as Track B's reward. | Bar met: B2 − his +20.9 [+3.6, +38.3] (lower bound above −5), B2 − B1 `ours` +36.5 [+24.2, +48.7]. |
+| 2026-12-05 | The BACK-after-RIGHT crashes are reported to Track A, not fixed in Track B. | They happen in every arm within about 0.5 s of the switch, so they are a task-sequence issue, which is Track A's sampling fix. |
+| 2026-12-05 | Proposed B3: practice starts in round 1 (not run, awaiting approval). | B2's failure is a skill 3 of 5 seeds never found (dropping back); practice starts were the reach study's fix for such a skill, and the start rule does not depend on the task. |

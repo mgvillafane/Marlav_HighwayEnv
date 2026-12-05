@@ -159,6 +159,7 @@ def curves(stage):
             ax = axes[row, col]
             if spec.get("round_switch"):
                 ax.axvline(spec["round_switch"] / 1e6, color=AXIS, linewidth=1, linestyle=":")
+            end_labels = []
             for index, (group, members) in enumerate(curve_groups(stage)):
                 color, style = COLORS[index], STYLES[index]
                 series = []
@@ -177,8 +178,15 @@ def curves(stage):
                     mean = [statistics.fmean(s[x] for s in series) for x in common]
                     ax.plot(common, mean, color=color, linewidth=2, linestyle=style,
                             label=f"{group} (mean of {len(series)} seeds)")
-                    ax.annotate(spec.get("short_labels", {}).get(group, group), (common[-1], mean[-1]),
-                                xytext=(4, 0), textcoords="offset points", color=INK, fontsize=9, va="center")
+                    end_labels.append([mean[-1], common[-1], spec.get("short_labels", {}).get(group, group)])
+            # Direct labels at the line ends, pushed apart so that close lines keep readable labels.
+            gap = 0.07 * (100 if percent else max((y for y, _, _ in end_labels), default=1) * 1.15)
+            end_labels.sort()
+            for previous, current in zip(end_labels, end_labels[1:]):
+                current[0] = max(current[0], previous[0] + gap)
+            for y, x, text in end_labels:
+                ax.annotate(text, (x, y), xytext=(4, 0), textcoords="offset points", color=INK, fontsize=9,
+                            va="center", annotation_clip=False)
             ax.set_title(title if row == 0 else "", fontsize=11, color=INK, loc="left")
             ax.grid(True, color=GRID, linewidth=0.6)
             for side in ("top", "right"):
@@ -190,7 +198,7 @@ def curves(stage):
                 ax.set_ylim(0, 100)
                 ax.set_ylabel("% of episodes" if col == 0 else "", color=INK_2)
             if row == 1:
-                ax.set_xlabel("Environment steps of this run (millions)", color=INK_2)
+                ax.set_xlabel("Environment steps (millions)", color=INK_2)
         axes[row, 0].annotate(source_title, (0, 1.12 if row == 0 else 1.04), xycoords="axes fraction",
                               fontsize=10, color=INK_2)
     handles, labels = axes[0, 0].get_legend_handles_labels()

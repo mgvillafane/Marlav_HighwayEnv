@@ -61,11 +61,22 @@ layout); launch records and logs in `results/b1/`.
 
 ## Results
 
+**B2 (2026-12-05):** our reward trained success first beat Marcos's, and is adopted as Track B's reward.
+- All six tasks: 36.7% against 15.8% for his and 0.3% for B1's `ours`, on 300 fresh test episodes (seeds 41,000–41,299).
+- Against his: +20.9 points [+3.6, +38.3], ahead on 5 of 5 seeds. Against B1's `ours`: +36.5 [+24.2, +48.7].
+- It attempts every task (10.7% timeouts against 54.4%) and crashes more (52.6% against 29.8%). Most of the extra
+  crashes are BACK after another task, where ego must drop back behind its car: 2 of 5 seeds learned it, 3 did not.
+
+Proposed next (B3, needs approval): practice starts in round 1. Details:
+[`EXPERIMENT_NOTES.md`](EXPERIMENT_NOTES.md); table: [`results/b2/comparison.md`](results/b2/comparison.md);
+curves: [`results/b2/learning_curves.png`](results/b2/learning_curves.png); failures per task:
+`python -B track_b/checks/task_outcomes.py --stage b2` ([`results/b2/task_outcomes.json`](results/b2/task_outcomes.json)).
+
 **B1 (2026-12-05):** our reward function lost to Marcos's.
 - All six tasks: 0.6% against 16.5% of 300 fresh test episodes (seeds 40,000–40,299).
 - Paired difference −15.9 points, 95% interval [−23.1, −8.8], over 5 seeds.
 - From scratch it collapsed into waiting (over 90% timeouts in training), as the reach study's B1 did.
 
-Proposed next: our reward with the reach study's success-first training order. Details:
+Next was B2 (above): our reward with the reach study's success-first training order. Details:
 [`EXPERIMENT_NOTES.md`](EXPERIMENT_NOTES.md); table: [`results/b1/comparison.md`](results/b1/comparison.md);
 curves: [`results/b1/learning_curves.png`](results/b1/learning_curves.png).

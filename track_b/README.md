@@ -51,4 +51,4 @@ layout); launch records and logs in `results/b1/`.
 
 ## Results
 
-B1 is designed and being set up; see [`EXPERIMENT_NOTES.md`](EXPERIMENT_NOTES.md).
+B1 is running (launched 2026-12-05); see [`EXPERIMENT_NOTES.md`](EXPERIMENT_NOTES.md).

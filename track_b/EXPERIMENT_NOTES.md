@@ -3,8 +3,10 @@
 A running record of Track B on the shared baseline. Every comparison states its one change, its bar and its
 prediction before it runs. Every decision gets a line in the [decision log](#decision-log).
 
-**Status (2026-12-05).** B1 designed (our reward against Marcos's reward, from scratch, 5 paired seeds).
-Not launched yet.
+**Status (2026-12-05, 01:06).** B1 is running: our reward against Marcos's, from scratch, 5 paired seeds.
+- Launched 00:57 local, all 10 runs at once (`results/b1/launch.json`, git commit `a1dbceff`).
+- Speed: about 800 steps/s per run (Marcos's PC managed 227/s with one run), so about 1.5–2 h with monitoring.
+- No errors.
 
 ## Rules (from `SHARED_BASELINE.md`, plus the reach study's habits)
 
@@ -57,7 +59,7 @@ Our function has no route term. A PASS route violation ends the episode as a fai
 
 **Early stop.** At the 1M monitoring point, if every `ours` seed completes almost no tasks (mean below 0.5 tasks per episode) while `his` does, stop the `ours` runs and report. That is the B1 collapse, and its fix in the reach study was training order (success first, then the crash cost), not the reward.
 
-**Cost.** 10 runs in parallel on 32 threads, estimated at 5–7 h, plus about 20 min of tests.
+**Cost.** 10 runs in parallel on 32 threads, estimated at 5–7 h, plus about 20 min of tests. Measured after launch: about 800 steps/s per run, so 4M steps take about 1.4 h plus monitoring.
 
 **Results.** Pending.
 

@@ -8,7 +8,7 @@ prediction before it runs. Every decision gets a line in the [decision log](#dec
 - It reproduced the reach study's B1 collapse: it learned to avoid crashes before it learned to finish tasks, and then mostly timed out.
 - Not adopted.
 
-**B2 (approved 2026-12-05; launched 10:24, round 1 at about 1,080 steps/s per run; round 1 ends about 11:05, round 2 about 11:45, then tests):** our reward with the reach study's training order. Round 1 pays only for completed tasks (2M steps); round 2 adds the crash and time costs (2M steps, from round 1's policy). Design, predictions and bar below, written before any B2 run.
+**B2 (approved 2026-12-05; trained 10:24–11:28, final test running):** our reward with the reach study's training order. Round 1 pays only for completed tasks (2M steps); round 2 adds the crash and time costs (2M steps, from round 1's policy). Design, predictions and bar below, written before any B2 run.
 
 ## Rules (from `SHARED_BASELINE.md`, plus the reach study's habits)
 
@@ -168,6 +168,32 @@ Per seed, all six tasks (his / ours): 7: 18.3 / 0.3; 107: 23.7 / 0.3; 207: 17.3 
 **No early stop.** The comparison is fixed at 4M steps. Round 1's state at 2M is reported when round 2 starts.
 
 **Cost.** 5 runs at a time, two rounds of 2M steps: about 1.3 h, plus about 25 min to test 15 models.
+
+**Training checks (written 11:35, before the final test).** All 10 runs finished with exit code 0. Round 1 ran 10:24–10:57 and round 2 10:56–11:28, about 1,050 steps/s per run.
+
+Each cell reads *tasks completed / all six / collision / timeout*. Monitoring is 100 deterministic episodes on 10,000–10,099; it is used for curves only. Training is the stochastic training episodes of the last 100k steps. B2's 1M and 3M points are its 1.008M monitoring points in each round; B1's are 1.008M and 3.024M.
+
+| Run | Seed | 1M | 2M (round switch) | 3M | 4M |
+|---|---:|---|---|---|---|
+| B2, monitoring | 7 | 0.46/0%/31%/49% | 3.17/22%/78%/0% | 3.30/22%/77%/1% | 3.46/29%/71%/0% |
+| B2, monitoring | 107 | 1.87/2%/36%/62% | 3.33/24%/76%/0% | 3.30/24%/76%/0% | 3.27/22%/77%/1% |
+| B2, monitoring | 207 | 0.88/0%/30%/70% | 2.44/10%/75%/15% | 2.96/14%/43%/43% | 4.33/43%/53%/4% |
+| B2, monitoring | 307 | 1.66/5%/27%/48% | 3.64/30%/45%/25% | 4.08/46%/46%/8% | 4.53/56%/29%/15% |
+| B2, monitoring | 407 | 1.36/1%/58%/41% | 3.21/21%/79%/0% | 3.63/29%/68%/3% | 3.17/22%/40%/38% |
+| B2, training | 7 | 0.52/0%/48%/35% | 3.02/19%/80%/0% | 3.30/26%/74%/0% | 3.45/30%/69%/0% |
+| B2, training | 107 | 1.10/1%/63%/16% | 3.29/23%/77%/0% | 3.47/29%/71%/0% | 3.55/29%/71%/0% |
+| B2, training | 207 | 0.83/0%/44%/53% | 2.30/12%/84%/3% | 3.30/24%/74%/2% | 3.89/38%/61%/0% |
+| B2, training | 307 | 0.97/1%/56%/28% | 3.78/36%/63%/1% | 4.06/44%/55%/1% | 4.41/55%/44%/1% |
+| B2, training | 407 | 1.14/0%/67%/31% | 3.13/21%/78%/0% | 3.50/29%/70%/0% | 3.69/36%/64%/1% |
+| B1 `ours`, monitoring, mean | | 0.49/0%/5%/90% | 0.48/0%/7%/87% | 0.67/0%/10%/85% | 0.84/0%/14%/80% |
+| B1 `his`, monitoring, mean | | 1.04/1%/9%/90% | 1.82/5%/18%/77% | 2.46/10%/26%/64% | 2.78/13%/26%/60% |
+| B1 `his`, training, mean | | 1.78/5%/58%/32% | 3.00/20%/71%/5% | 3.54/30%/66%/2% | 3.71/33%/63%/2% |
+
+- **Round 1 did not collapse (prediction 1 right).** At 2M its training episodes timed out in 0–3% (B1 `ours`: 81–93%) and crashed in 63–84%. With nothing to lose by crashing, it drives at the goals. At 2M it already matched B1 `his` at the same step in training (12–36% all six against 16–23%), and its monitoring score was higher (21% against 5%).
+- **Prediction 4's risk showed early, then passed.** At 1M round 1 still timed out in 16–53% of training episodes; by 2M almost never.
+- **Round 2 lowered crashes, slowly (prediction 2 partly right).** Training crashes fell on every seed in round 2's first 500k steps, but only by 1–15 points (2M → 2.5M: 80→77, 77→68, 84→69, 63→62, 78→76). By 4M they were 44–71%, and all six rose on every seed (to 29–55%).
+- **Possible give-up on seed 407.** Its deterministic timeouts rose from 0% to 38% in round 2 while its crashes fell from 79% to 40%: the trade the crash cost can buy. Its stochastic training episodes did not show it (1% timeouts). The per-task test results will tell which tasks it stopped attempting.
+- **Deterministic `his` times out; deterministic B2 crashes.** B1 `his` scores 33% all six in its stochastic training episodes but 13% in deterministic monitoring, with 60% timeouts. B2's deterministic and stochastic scores are close (34% and 37% means at 4M). The final test is deterministic, so this gap will count.
 
 ## Decision log
 

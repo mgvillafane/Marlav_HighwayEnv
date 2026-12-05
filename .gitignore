@@ -4,3 +4,6 @@
 __pycache__/
 baseline_dynamic_reach/results/**/checkpoints/
 .DS_Store
+
+# Track B: intermediate checkpoints and best-checkpoint copies stay local; final models are committed.
+task_wrapper/models/trackb_*_seed*_*

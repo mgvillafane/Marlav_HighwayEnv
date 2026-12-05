@@ -74,8 +74,13 @@ def sampling_configuration(configuration):
         raise ValueError('Ego must be able to drive both slower and faster than all traffic.')
     if not set(('front', 'back', 'left', 'right')).issubset(configuration['goal_config'].get('enabled_slots', TASKS)):
         raise ValueError('All four slot tasks must be enabled.')
+    # The PASS route penalty follows reward_weights.route_violation when a run sets it (Track B's
+    # rescaled rewards); without it, every earlier run's 50 is kept.
+    route_penalty = float(configuration['reward_weights'].get('route_violation', 50.0))
+    if not math.isfinite(route_penalty) or route_penalty < 0:
+        raise ValueError('reward_weights.route_violation must be finite and nonnegative.')
     configuration['goal_config']['pass_task'] = {
-        'clearance': 15.0, 'route_penalty': 50.0, 'conditioning': 'side',
+        'clearance': 15.0, 'route_penalty': route_penalty, 'conditioning': 'side',
         'lane_rule': 'after_entry', 'bounded_success': True}
     return configuration
 

@@ -271,6 +271,9 @@ def main():
     parser.add_argument('--holdout-episodes', type=int, default=0, help='Independent final mixed-task test episodes.')
     parser.add_argument('--goal-type-eval-episodes', type=int, default=0, help='Final static-only and dynamic-only test episodes.')
     parser.add_argument('--task-distribution', type=Path, help='JSON settings for online random tasks, embeddings and per-task deadlines.')
+    parser.add_argument('--iv', help='The one setting this run changes against its control (recorded in run.json).')
+    parser.add_argument('--iv-value', help='The value of that setting in this run (recorded in run.json).')
+    parser.add_argument('--control-run', help='Run name of the control this run is compared with (recorded in run.json).')
     args = parser.parse_args()
     if args.config_from and not args.from_scratch:
         parser.error("--config-from requires --from-scratch; use --init-model to transfer learned weights.")
@@ -371,6 +374,9 @@ def main():
             "monitoring_seeds": [10000, 10000 + args.eval_episodes - 1],
             "evaluation_every": args.eval_every, "status": "initial_evaluation",
         }
+        # One change per comparison (SHARED_BASELINE.md, decision 1.5).
+        metadata.update({key: value for key, value in (('iv', args.iv), ('iv_value', args.iv_value),
+                                                       ('control_run', args.control_run)) if value is not None})
         if random_tasks:
             metadata.pop('sequence')
             metadata['random_tasks'] = {**configuration['goal_config']['task_distribution'],

@@ -322,6 +322,18 @@ Per seed, all six tasks (his / ours B1 / B2): 7: 19.0 / 0.0 / 34.0; 107: 19.3 / 
 
 **Cost.** As B2: about 1.1 h for both rounds (5 runs at a time), plus about 10 min to test 15 models.
 
+**Training check at 1M (23:22, round 1, before any test).** All 5 runs at about 1,000 steps/s, no errors. Monitoring (100 deterministic natural-start episodes on 10,000–10,099, curves only), mean of 5 seeds, *tasks completed / all six / collision / timeout / BACK success*:
+
+| Run | 0.5M | 1M |
+|---|---|---|
+| B3 round 1 | 0.96 / 0% / 36% / 63% / 18% | 2.68 / 12% / 73% / 15% / 22% |
+| B2 round 1 | 0.53 / 0% / 17% / 78% / 5% | 1.25 / 2% / 36% / 54% / 28% |
+
+- B3 is ahead early, the opposite of prediction 3 (it said B3 would start slower). All five seeds complete 1.9–3.0 tasks against B2's 0.5–1.9.
+- Natural and practice training episodes score alike (all six 14–19% against 12–16% at 1M), so the practice half is not starving the natural approach.
+- BACK in monitoring is not yet ahead (22% against 28%), but it is even across seeds (19–27%) where B2's is spread (0–65%). This is a curve, not the test; prediction 1 is judged on the test set.
+- Round 1 has no crash cost, so its high crash rate is expected (B2 round 1 ended at 45–79%).
+
 ## Decision log
 
 | Date | Decision | Why |

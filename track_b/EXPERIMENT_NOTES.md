@@ -7,7 +7,7 @@ prediction before it runs. Every decision gets a line in the [decision log](#dec
 - All six tasks on 300 fresh episodes: 36.7% against 15.8% for Marcos's reward (+20.9 points [+3.6, +38.3], 5 of 5 seeds ahead) and 0.3% for B1's `ours`.
 - Training order fixed B1's collapse. Our reward is unchanged.
 - It crashes more than his (53% of episodes against 30%) because it attempts every task instead of waiting. Most of the extra crashes are one manoeuvre: dropping back behind a car for BACK, which 3 of 5 seeds never learned.
-- **B3 is designed, not run** (design approved 2026-12-05: "Yes, design B3"). Practice starts in round 1, so that every task is also practised from ahead of, beside and behind its car. Code and tests are in place. Launching it needs the user's go-ahead.
+- **B3 is running** (design approved 2026-12-05: "Yes, design B3"; launch approved: "Yes, run B3"; launched 23:04, commit 54755573). Practice starts in round 1, so that every task is also practised from ahead of, beside and behind its car. In the first few hundred training episodes, 45–55% per seed started as practice, as designed.
 
 B1 (02:40): our reward from scratch lost, 0.6% against 16.5%; it collapsed into waiting. Not adopted.
 

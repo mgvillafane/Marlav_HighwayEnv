@@ -136,7 +136,9 @@ def training_curve(name, window=100_000):
     bins = {}
     with path.open(newline="") as handle:
         for row in csv.DictReader(handle):
-            bins.setdefault(int(row["timesteps"]) // window, []).append(row)
+            # Windows are (k * window, (k + 1) * window], so an episode ending exactly at the last step joins the
+            # last full window instead of making a one-episode window of its own.
+            bins.setdefault((int(row["timesteps"]) - 1) // window, []).append(row)
     return [((b + 1) * window, {"success_rate": statistics.fmean(int(r["success"]) for r in rows),
                                 "collision_rate": statistics.fmean(int(r["collision"]) for r in rows),
                                 "timeout_rate": statistics.fmean(int(r["timeout"]) for r in rows),

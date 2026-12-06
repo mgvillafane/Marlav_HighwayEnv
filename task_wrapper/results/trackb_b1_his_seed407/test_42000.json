@@ -1,0 +1,125 @@
+{
+  "first_seed": 42000,
+  "episodes": 300,
+  "balanced_explicit_sides": false,
+  "deterministic": true,
+  "summary": {
+    "overall": {
+      "episodes": 300,
+      "success_rate": 0.17333333333333334,
+      "collision_rate": 0.2866666666666667,
+      "timeout_rate": 0.54,
+      "anchor_lost_rate": 0.0,
+      "route_violation_rate": 0.0,
+      "back_completion_rate": 0.16,
+      "side_completion_rate": 0.5966666666666667,
+      "pass_completion_rate": 0.58,
+      "front_completion_rate": 0.36,
+      "average_reward": 188.49905314316123,
+      "average_completed_tasks": 3.0533333333333332,
+      "average_success_seconds": 25.075000000000088
+    },
+    "left": {
+      "episodes": 0
+    },
+    "right": {
+      "episodes": 0
+    }
+  },
+  "task_sampling": {
+    "sampling": "uniform_with_replacement",
+    "tasks": [
+      "front",
+      "back",
+      "left",
+      "right",
+      "pass_left",
+      "pass_right"
+    ],
+    "tasks_per_episode": 6,
+    "task_timeout_seconds": 20.0,
+    "static_probability": 0.2,
+    "static_waypoint": {
+      "distance_range": [
+        60.0,
+        90.0
+      ],
+      "completion": "drive_through"
+    }
+  },
+  "task_summary": {
+    "front": {
+      "attempts": 163,
+      "success_rate": 0.8466257668711656,
+      "timeout_rate": 0.10429447852760736,
+      "collision_rate": 0.049079754601226995,
+      "route_violation_rate": 0.0,
+      "average_seconds": 6.711042944785296
+    },
+    "back": {
+      "attempts": 161,
+      "success_rate": 0.3416149068322981,
+      "timeout_rate": 0.577639751552795,
+      "collision_rate": 0.08074534161490683,
+      "route_violation_rate": 0.0,
+      "average_seconds": 12.868322981366573
+    },
+    "left": {
+      "attempts": 140,
+      "success_rate": 0.9285714285714286,
+      "timeout_rate": 0.007142857142857143,
+      "collision_rate": 0.06428571428571428,
+      "route_violation_rate": 0.0,
+      "average_seconds": 7.299285714285732
+    },
+    "right": {
+      "attempts": 134,
+      "success_rate": 0.8805970149253731,
+      "timeout_rate": 0.0,
+      "collision_rate": 0.11940298507462686,
+      "route_violation_rate": 0.0,
+      "average_seconds": 5.43880597014926
+    },
+    "pass_left": {
+      "attempts": 158,
+      "success_rate": 0.9240506329113924,
+      "timeout_rate": 0.0379746835443038,
+      "collision_rate": 0.0379746835443038,
+      "route_violation_rate": 0.0,
+      "average_seconds": 3.7202531645569747
+    },
+    "pass_right": {
+      "attempts": 163,
+      "success_rate": 0.9141104294478528,
+      "timeout_rate": 0.0,
+      "collision_rate": 0.08588957055214724,
+      "route_violation_rate": 0.0,
+      "average_seconds": 3.7539877300613496
+    },
+    "static": {
+      "attempts": 245,
+      "success_rate": 0.7346938775510204,
+      "timeout_rate": 0.1836734693877551,
+      "collision_rate": 0.08163265306122448,
+      "route_violation_rate": 0.0,
+      "average_seconds": 6.471836734693914
+    }
+  },
+  "goal_type_summary": {
+    "static": {
+      "attempts": 245,
+      "success_rate": 0.7346938775510204,
+      "timeout_rate": 0.1836734693877551,
+      "collision_rate": 0.08163265306122448,
+      "route_violation_rate": 0.0
+    },
+    "dynamic": {
+      "attempts": 919,
+      "success_rate": 0.8008705114254625,
+      "timeout_rate": 0.12731229597388466,
+      "collision_rate": 0.07181719260065289,
+      "route_violation_rate": 0.0
+    }
+  },
+  "observed_static_fraction": 0.2104810996563574
+}

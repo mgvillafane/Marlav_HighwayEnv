@@ -344,6 +344,22 @@ Per seed, all six tasks (his / ours B1 / B2): 7: 19.0 / 0.0 / 34.0; 107: 19.3 / 
 - BACK in monitoring is at 82–88% on three seeds (7, 207, 307) against one in B2 (307). Seeds 107 and 407 are still at 20–24%, as in B2.
 - Training episodes from practice starts and natural starts still score alike (all six 15–35% against 16–42%).
 
+**Training finished (written 00:20, before the final test).** All 10 runs finished with exit code 0. Round 1 ran 23:04–23:41 and round 2 23:40–00:17, about 1,000 steps/s per run. Monitoring cells read *tasks completed / all six / collision / timeout / BACK success*; the 2M and 4M points are each round's final monitoring.
+
+| Run | Seed | 1M | 2M (round switch) | 3M | 4M |
+|---|---:|---|---|---|---|
+| B3, monitoring | 7 | 2.89/15%/77%/8%/19% | 4.11/49%/40%/11%/82% | 3.15/28%/30%/42%/84% | 4.47/56%/36%/8%/86% |
+| B3, monitoring | 107 | 3.00/15%/81%/4%/27% | 3.05/18%/82%/0%/24% | 4.48/51%/49%/0%/89% | 4.52/59%/39%/2%/86% |
+| B3, monitoring | 207 | 2.88/13%/79%/8%/19% | 4.66/58%/41%/1%/88% | 4.50/54%/35%/11%/89% | 4.71/62%/36%/2%/89% |
+| B3, monitoring | 307 | 2.74/11%/77%/12%/22% | 4.53/50%/46%/4%/85% | 3.19/30%/42%/28%/88% | 4.47/53%/46%/1%/90% |
+| B3, monitoring | 407 | 1.91/4%/53%/43%/23% | 3.44/28%/72%/0%/20% | 4.21/50%/36%/14%/87% | 4.55/58%/34%/8%/89% |
+| B3, monitoring, mean | | 2.68/12%/73%/15%/22% | 3.96/41%/56%/3%/60% | 3.91/43%/38%/19%/87% | 4.54/58%/38%/4%/88% |
+| B2, monitoring, mean | | 1.25/2%/36%/54%/28% | 3.16/21%/71%/8%/34% | 3.45/27%/62%/11%/35% | 3.75/34%/54%/12%/46% |
+
+- Seeds 107 and 407, still at 20–24% BACK when round 1 ended, reached 86–89% in round 2. Every B3 seed ends at 86–90% BACK in monitoring, against 2 of 5 B2 seeds.
+- Round 2's last 100k training steps (stochastic): all six 45–58% and collision 41–53% per seed (B2: 29–55% and 44–71%).
+- Monitoring is 100 episodes on the curve seeds; the verdict comes from the test on 42,000–42,299.
+
 ## Decision log
 
 | Date | Decision | Why |

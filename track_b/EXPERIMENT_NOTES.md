@@ -3,13 +3,15 @@
 A running record of Track B on the shared baseline. Every comparison states its one change, its bar and its
 prediction before it runs. Every decision gets a line in the [decision log](#decision-log).
 
-**Status (2026-12-05, 12:30).** B2 is finished: our reward trained success first beat Marcos's reward, and is adopted as Track B's reward.
-- All six tasks on 300 fresh episodes: 36.7% against 15.8% for Marcos's reward (+20.9 points [+3.6, +38.3], 5 of 5 seeds ahead) and 0.3% for B1's `ours`.
-- Training order fixed B1's collapse. Our reward is unchanged.
-- It crashes more than his (53% of episodes against 30%) because it attempts every task instead of waiting. Most of the extra crashes are one manoeuvre: dropping back behind a car for BACK, which 3 of 5 seeds never learned.
-- **B3 is running** (design approved 2026-12-05: "Yes, design B3"; launch approved: "Yes, run B3"; launched 23:04, commit 54755573). Practice starts in round 1, so that every task is also practised from ahead of, beside and behind its car. In the first few hundred training episodes, 45–55% per seed started as practice, as designed.
+**Status (2026-12-06, 00:45).** B3 is finished. Practice starts in round 1 beat B2 and are adopted into Track B's recipe.
+- All six tasks on 300 fresh episodes (42,000–42,299): 60.0% against 40.1% for B2 (+19.9 points [+4.6, +35.2], 4 of 5 seeds ahead) and 18.4% for Marcos's reward.
+- Every seed now drops back for BACK after FRONT and PASS tasks (B2: 2 of 5). BACK per attempt rose from 55% to 89%.
+- The largest remaining failure is the hand-over from beside the car. When LEFT or RIGHT finishes and the next target lies across the car's lane, every policy we have trained steers into the car, Marcos's included. Crossing to the other side failed on all 433 test attempts. In B3, BACK from beside works on one side per seed. Both are feasible (scripted driver), so they are policy failures.
+- **Proposed next: B4, practice starts where a task ends** (not designed; needs the user's approval).
 
-B1 (02:40): our reward from scratch lost, 0.6% against 16.5%; it collapsed into waiting. Not adopted.
+B2 (2026-12-05, 12:30): our reward trained success first beat Marcos's (36.7% against 15.8%) and was adopted as Track B's reward.
+
+B1 (2026-12-05, 02:40): our reward from scratch lost, 0.6% against 16.5%; it collapsed into waiting. Not adopted.
 
 ## Rules (from `SHARED_BASELINE.md`, plus the reach study's habits)
 
@@ -360,6 +362,78 @@ Per seed, all six tasks (his / ours B1 / B2): 7: 19.0 / 0.0 / 34.0; 107: 19.3 / 
 - Round 2's last 100k training steps (stochastic): all six 45–58% and collision 41–53% per seed (B2: 29–55% and 44–71%).
 - Monitoring is 100 episodes on the curve seeds; the verdict comes from the test on 42,000–42,299.
 
+**Results (2026-12-06, 00:40).** Every final model was tested once on 300 deterministic episodes, seeds 42,000–42,299: B3's 5, B2's 5 and B1 `his`'s 5.
+- Full tables: [`results/b3/comparison.md`](results/b3/comparison.md).
+- Curves: [`results/b3/learning_curves.png`](results/b3/learning_curves.png).
+- Per task and by the task before BACK: [`results/b3/task_outcomes.json`](results/b3/task_outcomes.json).
+- Hand-overs from beside the car: [`results/b3/handover.json`](results/b3/handover.json), [`handover_placed.out`](results/b3/handover_placed.out) and [`handover_feasible.out`](results/b3/handover_feasible.out), from [`checks/handover.py`](checks/handover.py).
+
+| Measure | his (B1) | B2 | **B3** | B3 − B2 | B3 − his | B3 ahead of B2 |
+|---|---:|---:|---:|---|---|---:|
+| **All six tasks completed** | 18.4% | 40.1% | **60.0%** | **+19.9 [+4.6, +35.2], p 0.023** | +41.6 [+37.3, +45.9], p < 0.001 | 4/5 |
+| Tasks completed per episode | 3.0 | 3.9 | 4.7 | +0.72 [+0.27, +1.17] | +1.67 [+1.19, +2.15] | 5/5 |
+| Collision | 27.9% | 51.2% | 35.3% | −15.9 [−39.8, +7.9], p 0.14 | +7.3 [−3.2, +17.9] | fewer on 4/5 |
+| Timeout | 53.7% | 8.7% | 4.7% | −3.9 [−15.5, +7.7] | −48.9 [−61.2, −36.7] | |
+| FRONT, per attempt | 73.9% | 92.9% | 94.8% | +1.9 [−3.6, +7.4] | +20.9 [−2.6, +44.5] | 3/5 |
+| BACK, per attempt | 36.7% | 54.9% | 89.5% | +34.6 [−4.0, +73.3] | +52.8 [+48.2, +57.4] | 5/5 |
+| LEFT / RIGHT, per attempt | 89.3 / 72.3% | 87.4 / 89.1% | 90.7 / 88.1% | +3.2 / −1.0 | +1.4 / +15.8 | |
+| PASS left / right, per attempt | 92.9 / 90.5% | 91.8 / 96.0% | 92.2 / 95.1% | +0.4 / −0.9 | −0.7 / +4.6 | |
+| Dynamic goals, per attempt | 75.9% | 85.3% | 91.8% | +6.5 [+1.6, +11.4] | +15.9 [+9.8, +22.0] | 5/5 |
+| STATIC goals, per attempt | 86.9% | 91.8% | 93.1% | +1.3 [−1.5, +4.2] | +6.3 [−2.5, +15.0] | 3/5 |
+
+Per seed, all six tasks (his / B2 / B3): 7: 23.3 / 36.0 / 64.0; 107: 23.0 / 33.0 / 61.3; 207: 17.0 / 43.7 / 63.7; 307: 11.3 / 56.0 / 54.7; 407: 17.3 / 32.0 / 56.3. B2 and his score close to their B2-test values (40.1% against 36.7%, 18.4% against 15.8%).
+
+**Bar: met.** The lower bound of B3 − B2 on all six is +4.6, above 0. **Practice starts in round 1 are adopted into Track B's recipe**, and B3 is the new reference. Crashes fell on 4 of 5 seeds (−15.9 points), but that interval includes 0, so no safety gain is claimed.
+
+**What happened.**
+- **Practice starts taught dropping back, the skill they were aimed at.**
+  - BACK after FRONT or either PASS task is 100% on all 5 B3 seeds. In B2 it was 100% on seeds 207 and 307 and 0% on the other three.
+  - BACK per attempt rose from 54.9% to 89.5%. BACK crashes now end 7.0% of episodes, against 24.3% in B2.
+  - The other tasks moved by 3 points or less per attempt, so the gain is BACK. Seed 307, which B2 had already taught to drop back, is level (−1.3).
+- **Round 1 learned faster, not slower.** At 1M steps B3 completed 2.68 tasks per monitoring episode against B2's 1.25. Training episodes from practice and natural starts scored alike throughout, so the practice half did not starve the natural approach.
+- **The largest remaining failure is the hand-over from beside the car.** When LEFT or RIGHT finishes, ego is beside its car at the car's speed (−0.3 to +4.9 m along the road). If the next target lies across the car's lane, the policy steers toward it at once and hits the car. Crashes within 1 s of a task switch are 23.9% of B3's test episodes, out of 35.3% in all; 19.5 points come right after LEFT or RIGHT. It has two parts.
+  - **BACK after a side task works from one side only.** Seeds 7 and 107 succeed after RIGHT (19/19) and fail after LEFT (0/20); seeds 207, 307 and 407 the reverse (15–17 of 15–17 against 0 of 19–20).
+    - On the failing side the first action is a lane change toward the car's lane, and the crash follows in 0.3–0.5 s. On the working side the policy brakes for about 1.7 s, then moves over.
+    - Placed beside its car by the practice rule, with BACK as the first task, each model splits the same way: 10/10 on its working side, 1–3/10 on the other. So the side, not having just finished a task, decides it.
+    - No monitoring point of any B2 or B3 run had a single BACK success after both LEFT and RIGHT. Once a side is learned, the other stays at 0% for the rest of training.
+  - **Crossing to the other side of the car (LEFT → RIGHT or RIGHT → LEFT) failed on all 433 attempts in this test, in every arm.** That is B3 168, B2 144 and his 121, every one a crash (median 0.3 s, at most 0.9 s). It ends 11.2% of B3's episodes.
+    - It is possible. From each of the first 12 such switches of B3 seed 7, a scripted driver completed the task in 9–10 of 10 plans: gain or lose 6–15 m on the car first, then change two lanes and match the slot. It took 11–19 s (crude speed control), inside the 20 s limit.
+    - So, like BACK after RIGHT in B2, it is a policy failure, not a sampling one; nothing goes to Track A.
+- **Other crash sources are small and spread:** STATIC 7.3% of episodes (mostly after BACK or another STATIC), FRONT 3.6% (mostly after BACK) and PASS left 2.9%.
+- **Update sizes:** mean `train/approx_kl` per update was 2.7–3.3e-4 in round 1 and 2.4–2.8e-4 in round 2, as in B2.
+
+**Predictions:**
+1. **Main part right, sub-part wrong.** BACK after FRONT, LEFT, RIGHT or PASS is 79–80% on all 5 seeds (bar: at least 50% on 4 of 5; B2: 2 of 5). BACK right after RIGHT is above 0% on 2 seeds (7, 107), not 3: the failure became one-sided per seed rather than disappearing.
+2. **Direction right, size larger.** All six is 60.0% (predicted 45–55%) against B2's 40.1%. Crashes are −15.9 points (predicted about −10), but with an interval that includes 0.
+3. **Wrong.** Round 1 started faster than B2, not slower.
+4. **Did not happen.** FRONT is +1.9 points, not lower.
+5. **Not triggered** for BACK after FRONT and PASS tasks. It describes the hand-overs from beside the car: practice starts covered those positions, but the policies learned them on one side at most.
+
+**What this does and does not show.**
+- It shows that half of round 1 on practice starts raises all six by about 20 points over B2 at the same cost (4M steps), mostly by teaching every seed to drop back.
+- It does not show that 0.5 and ±40 m are good values; they were fixed beforehand and not tuned.
+- It does not show a safety gain: crashes fell on 4 of 5 seeds, but not significantly, and 35% of B3's test episodes still end in a crash.
+- Practice starts as designed do not teach hand-overs from beside the car. Every policy we have trained, Marcos's included, turns into the car there.
+
+**Proposed next (B4, one IV, not designed; it needs the user's approval).** Practice starts where a task ends.
+- **The change:** B3's practice placement is uniform, −40 to +40 m from the car in any lane. B4 would place ego where a randomly drawn dynamic task ends (FRONT, BACK, LEFT, RIGHT or either PASS), with some jitter, at the car's speed. The episode's own tasks are then drawn as usual.
+- **Everything else as B3:** practice in half of round 1, success-only round 1, round 2 `c1w0t4` with natural starts, 2M + 2M steps, the same 5 seeds. The test is on a new fresh range, with B3's models retested on it.
+- **Why this:**
+  - Hand-overs from beside the car end about 19.5% of B3's episodes and are its largest failure.
+  - B3's rule puts ego beside its car (adjacent lane, within 5 m) in about 8% of practice starts. A task-end rule would do so in about a third, roughly 4 times as many hand-over practice starts with BACK or the other side next.
+  - B3 shows the policy can learn to brake first from beside its car (each seed did, on one side) at B3's density.
+  - The rule still ignores the active task. For a DFA it means practising each subgoal from where another subgoal is satisfied, which is exactly where the automaton switches.
+- **Not chosen:**
+  - **Left–right mirroring:** it would fix only BACK after the unlearned side, not crossing (0% both ways), and it builds in road symmetry.
+  - **An action shield against lane changes into an occupied lane:** it would likely cut these crashes, but it changes the agent, a bigger decision for the shared baseline. Kept for later.
+  - **Longer training:** no run gained its second side in more than 2.5M further steps.
+- **Expected (rough, to be fixed in the design):**
+  - BACK after both side tasks on at least 3 seeds.
+  - Crossing above 0% on at least 3 seeds. This is less certain, because crossing needs a longer plan.
+  - All six about +5 to +15 points over B3.
+- **Cost:** about 1.2 h, as B3, plus a small placement option in `task_distribution.py` (defaults unchanged), designed and tested before any run.
+
+
 ## Decision log
 
 | Date | Decision | Why |
@@ -381,3 +455,9 @@ Per seed, all six tasks (his / ours B1 / B2): 7: 19.0 / 0.0 / 34.0; 107: 19.3 / 
 | 2026-12-05 | B3 designed (the user: "Yes, design B3"): practice starts in round 1, probability 0.5, offset −40..+40 m from the car, any lane, at the car's speed, never within 10 m in its lane. | It is the one change against B2. The rule does not depend on the task, covers every slot's position, and puts ego ahead of its slot in 28% of practice starts (0% naturally). Values fixed before the run, not tuned. |
 | 2026-12-05 | Practice starts are training-only: `evaluate()` removes them, so monitoring and tests start naturally. | Monitoring curves and test results stay comparable with B1 and B2. |
 | 2026-12-05 | Test seeds 42,000–42,299 reserved for B3, with B2's and B1 `his`'s final models retested on them. | Fresh in `task_wrapper` (registry checked; 42,000 appears only in reach-study files, a different environment). |
+| 2026-12-05 | B3 launched (the user: "Yes, run B3"). | Design and tests committed first (54755573). |
+| 2026-12-06 | B3 result: practice starts in round 1 are adopted into Track B's recipe; B3 is the new reference. | Bar met: B3 − B2 +19.9 [+4.6, +35.2], lower bound above 0, 4 of 5 seeds. Crashes −15.9 points but not significant, so no safety gain is claimed. |
+| 2026-12-06 | Crossing to the other side of the car and BACK from beside it are policy failures; nothing goes to Track A. | 433 of 433 crossing attempts crash in every arm, yet a scripted driver completes the task from all 12 switch states tried. The placement probe shows the one-sided BACK failure depends on the side, not on the previous task. |
+| 2026-12-06 | Training-curve windows are (k·w, (k+1)·w] in `compare.py`. | An episode ending exactly at the last step made a one-episode window and a false spike at 4M. Only the figures change (B1 and B2 redrawn; tables identical). |
+| 2026-12-06 | Test seeds 42,000–42,299 spent. | Used once, for B3's decision. |
+| 2026-12-06 | Proposed B4: practice starts where a task ends (not designed, awaiting approval). | The largest remaining failure is the hand-over from beside the car; a task-end placement gives about 4 times B3's hand-over practice and still ignores the active task. |

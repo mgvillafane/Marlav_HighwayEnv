@@ -20,7 +20,7 @@ completed tasks for 2M steps ([`configs/success_only.json`](configs/success_only
 policy with our full reward for 2M steps. It is compared, seed by seed, with B1's `ours` (the order alone) and
 B1's `his` (our whole recipe against his), all tested on the same fresh episodes (41,000–41,299).
 
-## Question of the third comparison (B3; designed, not run)
+## Question of the third comparison (B3)
 
 Does **practising from next to the car** teach B2's missing skill, dropping back behind a car? B3 is B2 with one
 change: half of round 1's episodes start with ego moved to a uniform spot −40..+40 m from its car, in any lane, at
@@ -67,8 +67,24 @@ layout); launch records and logs in `results/b1/`.
 `SHARED_BASELINE.md`): [`checks/`](checks/).
 - `reward_check.py probe|breakdown <out.json>`: gradient norms and clip factor; return by reward term.
 - `obs_check.py collect <obs.npz>` then `obs_check.py analyse <obs.npz> <out.json>`: redundancy and reliance.
+- `task_outcomes.py --stage <stage>`: per-task outcomes on a stage's test, and BACK by the task before it.
+- `handover.py table|placed|feasible`: what happens when a task ends beside the car and the next target lies across
+  or behind it (per-side tables, a placement probe, and scripted plans that test feasibility).
 
 ## Results
+
+**B3 (2026-12-06):** practice starts in round 1 beat B2, and are adopted into Track B's recipe.
+- All six tasks: 60.0% against 40.1% for B2 and 18.4% for Marcos's reward, on 300 fresh test episodes (seeds 42,000–42,299).
+- Against B2: +19.9 points [+4.6, +35.2], ahead on 4 of 5 seeds. Tasks completed 4.7 against 3.9 per episode.
+- Every seed now drops back for BACK after FRONT and PASS tasks; BACK per attempt 89% against 55%.
+- Crashes fell from 51% to 35% of episodes (4 of 5 seeds), but not significantly. Most remaining crashes follow
+  LEFT or RIGHT: ego is beside its car and steers into it toward the next target. Crossing to the other side failed
+  on all 433 test attempts in every arm (Marcos's too), though a scripted driver shows it is possible.
+
+Proposed next (B4, needs approval): practice starts where a task ends. Details:
+[`EXPERIMENT_NOTES.md`](EXPERIMENT_NOTES.md); table: [`results/b3/comparison.md`](results/b3/comparison.md);
+curves: [`results/b3/learning_curves.png`](results/b3/learning_curves.png); hand-overs:
+`python -B track_b/checks/handover.py table --stage b3` ([`results/b3/handover.json`](results/b3/handover.json)).
 
 **B2 (2026-12-05):** our reward trained success first beat Marcos's, and is adopted as Track B's reward.
 - All six tasks: 36.7% against 15.8% for his and 0.3% for B1's `ours`, on 300 fresh test episodes (seeds 41,000–41,299).
@@ -76,7 +92,7 @@ layout); launch records and logs in `results/b1/`.
 - It attempts every task (10.7% timeouts against 54.4%) and crashes more (52.6% against 29.8%). Most of the extra
   crashes are BACK after another task, where ego must drop back behind its car: 2 of 5 seeds learned it, 3 did not.
 
-Proposed next (B3, needs approval): practice starts in round 1. Details:
+Next was B3 (above): practice starts in round 1. Details:
 [`EXPERIMENT_NOTES.md`](EXPERIMENT_NOTES.md); table: [`results/b2/comparison.md`](results/b2/comparison.md);
 curves: [`results/b2/learning_curves.png`](results/b2/learning_curves.png); failures per task:
 `python -B track_b/checks/task_outcomes.py --stage b2` ([`results/b2/task_outcomes.json`](results/b2/task_outcomes.json)).

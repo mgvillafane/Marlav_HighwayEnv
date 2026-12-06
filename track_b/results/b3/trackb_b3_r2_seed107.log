@@ -1,0 +1,18 @@
+Run trackb_b3_r2_seed107: 2,000,000 training decisions; 4 envs; 88 inputs; independent random tasks; conservative settings. Source actor/critic preserved, new input columns mapped, optimizer reset.
+Before training: {"overall": {"episodes": 100, "success_rate": 0.18, "collision_rate": 0.82, "timeout_rate": 0.0, "anchor_lost_rate": 0.0, "route_violation_rate": 0.0, "back_completion_rate": 0.14, "side_completion_rate": 0.67, "pass_completion_rate": 0.6, "front_completion_rate": 0.32, "average_reward": 1.6341600000000027, "average_completed_tasks": 3.05, "average_success_seconds": 22.255555555555603}, "left": {"episodes": 0}, "right": {"episodes": 0}}
+10,000/2,000,000 steps; last 100 training episodes: 15.3% success
+20,000/2,000,000 steps; last 100 training episodes: 12.0% success
+30,000/2,000,000 steps; last 100 training episodes: 16.0% success
+40,000/2,000,000 steps; last 100 training episodes: 20.0% success
+50,000/2,000,000 steps; last 100 training episodes: 21.0% success
+60,000/2,000,000 steps; last 100 training episodes: 22.0% success
+70,000/2,000,000 steps; last 100 training episodes: 25.0% success
+80,000/2,000,000 steps; last 100 training episodes: 21.0% success
+90,000/2,000,000 steps; last 100 training episodes: 28.0% success
+100,000/2,000,000 steps; last 100 training episodes: 19.0% success
+110,000/2,000,000 steps; last 100 training episodes: 23.0% success
+120,000/2,000,000 steps; last 100 training episodes: 23.0% success
+130,000/2,000,000 steps; last 100 training episodes: 18.0% success
+140,000/2,000,000 steps; last 100 training episodes: 20.0% success
+150,000/2,000,000 steps; last 100 training episodes: 25.0% success
+160,000/2,000,000 steps; last 100 training episodes: 33.0% success

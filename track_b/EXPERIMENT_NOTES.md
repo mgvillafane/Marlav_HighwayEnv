@@ -334,6 +334,16 @@ Per seed, all six tasks (his / ours B1 / B2): 7: 19.0 / 0.0 / 34.0; 107: 19.3 / 
 - BACK in monitoring is not yet ahead (22% against 28%), but it is even across seeds (19–27%) where B2's is spread (0–65%). This is a curve, not the test; prediction 1 is judged on the test set.
 - Round 1 has no crash cost, so its high crash rate is expected (B2 round 1 ended at 45–79%).
 
+**Round switch (23:42).** Round 1 finished on all 5 seeds (23:04–23:40, exit code 0). Each round-2 run loaded its seed's round-1 model (`run.json` `initialization`), has no `practice_starts` block and no `practice_start` column. Round 1's last monitoring point (2M), same format:
+
+| Run | Seed 7 | 107 | 207 | 307 | 407 | Mean |
+|---|---|---|---|---|---|---|
+| B3 round 1 | 4.11 / 49% / 40% / 11% / 82% | 3.05 / 18% / 82% / 0% / 24% | 4.66 / 58% / 41% / 1% / 88% | 4.53 / 50% / 46% / 4% / 85% | 3.44 / 28% / 72% / 0% / 20% | 3.96 / 41% / 56% / 3% / 60% |
+| B2 round 1 | 3.17 / 22% / 78% / 0% / 17% | 3.33 / 24% / 76% / 0% / 24% | 2.44 / 10% / 75% / 15% / 30% | 3.64 / 30% / 45% / 25% / 81% | 3.21 / 21% / 79% / 0% / 19% | 3.16 / 21% / 71% / 8% / 34% |
+
+- BACK in monitoring is at 82–88% on three seeds (7, 207, 307) against one in B2 (307). Seeds 107 and 407 are still at 20–24%, as in B2.
+- Training episodes from practice starts and natural starts still score alike (all six 15–35% against 16–42%).
+
 ## Decision log
 
 | Date | Decision | Why |

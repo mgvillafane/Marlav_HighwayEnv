@@ -1,4 +1,4 @@
-"""Contracts for Track B (B1-B3): reward configurations, route penalty, practice starts and the launcher."""
+"""Contracts for Track B (B1-B4): reward configurations, route penalty, practice starts and the launcher."""
 from copy import deepcopy
 import json
 import unittest
@@ -6,7 +6,7 @@ import unittest
 import numpy as np
 
 from task_wrapper.experiment import environment_configuration, make_sequence_env
-from task_wrapper.task_distribution import sampling_configuration, validate_distribution
+from task_wrapper.task_distribution import TASKS, sampling_configuration, validate_distribution
 from track_b.run_arms import command
 from track_b.stages import ROOT, STAGES
 
@@ -187,10 +187,35 @@ class LauncherTests(unittest.TestCase):
                      "--final-learning-rate 1e-05", "--control-run trackb_b2_r2_seed7"):
             self.assertIn(part, joined)
 
+    def test_b4_round_one_changes_only_the_practice_task_file(self):
+        b3 = command("b3", "r1", 7, "trackb_b3_r1_seed7")
+        b4 = command("b4", "r1", 7, "trackb_b4_r1_seed7")
+        self.assertEqual(len(b3), len(b4))
+        differing = {(a, b) for a, b in zip(b3, b4) if a != b}
+        self.assertEqual(differing, {
+            ("trackb_b3_r1_seed7", "trackb_b4_r1_seed7"),
+            ("track_b/configs/mixed_tasks_practice.json", "track_b/configs/mixed_tasks_task_end.json"),
+            ("round_1_start_states", "practice_start_placement"),
+            ("practice_starts: round 1 of 2 (success only, 50% practice starts)",
+             "practice_start_placement: task_end, round 1 of 2 (success only, 50% practice starts)"),
+            ("trackb_b2_r1_seed7", "trackb_b3_r1_seed7")})
 
-def practice_configuration(probability=1.0):
+    def test_b4_round_two_is_b3_round_two_from_b4_round_one(self):
+        b3 = command("b3", "r2", 107, "trackb_b3_r2_seed107")
+        b4 = command("b4", "r2", 107, "trackb_b4_r2_seed107")
+        differing = {(a, b) for a, b in zip(b3, b4) if a != b}
+        self.assertEqual(differing, {
+            ("trackb_b3_r2_seed107", "trackb_b4_r2_seed107"),
+            ("task_wrapper/models/trackb_b3_r1_seed107.zip", "task_wrapper/models/trackb_b4_r1_seed107.zip"),
+            ("round_1_start_states", "practice_start_placement"),
+            ("practice_starts: round 2 of 2 (c1w0t4, natural starts)",
+             "practice_start_placement: task_end, round 2 of 2 (c1w0t4, natural starts)"),
+            ("trackb_b2_r2_seed107", "trackb_b3_r2_seed107")})
+
+
+def practice_configuration(probability=1.0, task_file="mixed_tasks_practice.json"):
     config, _ = configuration("ours")
-    settings = json.loads((ROOT / "track_b/configs/mixed_tasks_practice.json").read_text(encoding="utf-8-sig"))
+    settings = json.loads((ROOT / "track_b/configs" / task_file).read_text(encoding="utf-8-sig"))
     settings["practice_starts"]["probability"] = probability
     config["goal_config"]["task_distribution"] = settings
     return sampling_configuration(config)
@@ -307,6 +332,88 @@ class PracticeStartTests(unittest.TestCase):
                 validate_distribution(broken)
         broken = deepcopy(settings)
         broken["practice_starts"]["extra"] = 1
+        with self.assertRaises(ValueError):
+            validate_distribution(broken)
+
+
+class TaskEndStartTests(unittest.TestCase):
+    """B4: practice starts where a dynamic task ends, instead of B3's uniform placement."""
+
+    def test_task_files_differ_only_in_practice_starts(self):
+        uniform = json.loads((ROOT / "track_b/configs/mixed_tasks_practice.json").read_text(encoding="utf-8-sig"))
+        task_end = json.loads((ROOT / "track_b/configs/mixed_tasks_task_end.json").read_text(encoding="utf-8-sig"))
+        self.assertEqual(task_end.pop("practice_starts"),
+                         {"probability": 0.5, "placement": "task_end", "jitter": 5.0, "speed": "match_car"})
+        for settings in (uniform, task_end):
+            settings.pop("practice_starts", None)
+            settings.pop("track_b_note")
+        self.assertEqual(task_end, uniform)
+        validate_distribution(json.loads((ROOT / "track_b/configs/mixed_tasks_task_end.json").read_text()))
+
+    def test_task_end_poses_match_the_success_regions(self):
+        from task_wrapper.task_distribution import task_end_pose
+        goal = practice_configuration(1.0, "mixed_tasks_task_end.json")["goal_config"]
+        self.assertEqual({task: task_end_pose(task, goal) for task in TASKS},
+                         {"front": (0, 20.0), "back": (0, -15.0), "left": (-1, 0.0), "right": (1, 0.0),
+                          "pass_left": (-1, 20.0), "pass_right": (1, 20.0)})
+
+    def test_task_end_start_places_ego_where_a_task_ends(self):
+        from task_wrapper.task_distribution import task_end_pose
+        config = practice_configuration(1.0, "mixed_tasks_task_end.json")
+        env = make_sequence_env(deepcopy(config))
+        ends, beside = [], 0
+        try:
+            for seed in range(20_000, 20_180):
+                _, info = env.reset(seed=seed)
+                start = info["practice_start"]
+                ego, car = env.base.highway.vehicle, env.base.anchor
+                lane = env.base.highway.road.network.get_lane(car.lane_index)
+                offset = lane.local_coordinates(ego.position)[0] - lane.local_coordinates(car.position)[0]
+                step, nominal = task_end_pose(start["task_end"], config["goal_config"])
+                self.assertAlmostEqual(offset, start["offset"], places=6)
+                self.assertLessEqual(abs(offset - nominal), 5.0 + 1e-9)
+                self.assertEqual(int(ego.lane_index[2]), int(car.lane_index[2]) + step)
+                self.assertEqual(int(ego.lane_index[2]), start["lane"])
+                if ego.lane_index == car.lane_index:
+                    self.assertGreaterEqual(abs(offset), 10)
+                self.assertAlmostEqual(ego.speed, car.speed)
+                self.assertTrue(ego.on_road)
+                ends.append(start["task_end"])
+                beside += int(step != 0 and abs(offset) <= 5)
+                for _ in range(10):  # Holding lane and speed never crashes from a task-end start.
+                    _, _, terminated, _, info = env.step(1)
+                    self.assertFalse(info["is_collision"])
+                    if terminated:
+                        break
+        finally:
+            env.close()
+        self.assertEqual(set(ends), set(TASKS))
+        self.assertTrue(0.25 < beside / len(ends) < 0.42, beside / len(ends))  # LEFT and RIGHT ends: a third.
+
+    def test_task_end_starts_keep_b3s_practice_episodes_and_the_task_draws(self):
+        chosen, tasks = {}, {}
+        for task_file in ("mixed_tasks_practice.json", "mixed_tasks_task_end.json"):
+            env = make_sequence_env(deepcopy(practice_configuration(0.5, task_file)))
+            try:
+                infos = [env.reset(seed=seed)[1] for seed in range(20_000, 20_060)]
+            finally:
+                env.close()
+            chosen[task_file] = [info["practice_start"] is not None for info in infos]
+            tasks[task_file] = [info["sampled_tasks"][0]["slot"] for info in infos]
+        self.assertEqual(chosen["mixed_tasks_practice.json"], chosen["mixed_tasks_task_end.json"])
+        self.assertEqual(tasks["mixed_tasks_practice.json"], tasks["mixed_tasks_task_end.json"])
+        self.assertTrue(any(chosen["mixed_tasks_task_end.json"]) and not all(chosen["mixed_tasks_task_end.json"]))
+
+    def test_invalid_task_end_settings_are_rejected(self):
+        settings = json.loads((ROOT / "track_b/configs/mixed_tasks_task_end.json").read_text(encoding="utf-8-sig"))
+        for key, value in (("jitter", 6.0), ("jitter", -1.0), ("placement", "uniform"), ("probability", -0.1),
+                           ("speed", 20.0)):
+            broken = deepcopy(settings)
+            broken["practice_starts"][key] = value
+            with self.assertRaises(ValueError, msg=(key, value)):
+                validate_distribution(broken)
+        broken = deepcopy(settings)
+        broken["practice_starts"]["offset_range"] = [-40.0, 40.0]
         with self.assertRaises(ValueError):
             validate_distribution(broken)
 

@@ -53,13 +53,27 @@ def validate_distribution(settings):
 
 
 def validate_practice_starts(practice):
-    """Training-only starts: ego placed near its car instead of 35 m behind it (Track B, B3)."""
-    if not isinstance(practice, dict) or set(practice) != {'probability', 'offset_range', 'min_same_lane_gap', 'speed'}:
+    """Training-only starts: ego placed near its car instead of 35 m behind it.
+
+    Two placements (Track B): without a `placement` key, B3's uniform offset in any lane; with
+    `placement: task_end` (B4), where a randomly drawn dynamic task ends, jittered along the road."""
+    if isinstance(practice, dict) and 'placement' in practice:
+        if practice['placement'] != 'task_end' or set(practice) != {'probability', 'placement', 'jitter', 'speed'}:
+            raise ValueError("practice_starts with a placement needs placement 'task_end', probability, jitter and speed.")
+        jitter = practice['jitter']
+        if (isinstance(jitter, bool) or not isinstance(jitter, (int, float)) or not math.isfinite(jitter)
+                or not 0 <= jitter <= 5):
+            raise ValueError('practice_starts.jitter must be within 0..5 m (BACK then stays 10 m or more behind the car).')
+    elif not isinstance(practice, dict) or set(practice) != {'probability', 'offset_range', 'min_same_lane_gap', 'speed'}:
         raise ValueError('practice_starts needs exactly probability, offset_range, min_same_lane_gap and speed.')
     probability = practice['probability']
     if (isinstance(probability, bool) or not isinstance(probability, (int, float))
             or not math.isfinite(probability) or not 0 <= probability <= 1):
         raise ValueError('practice_starts.probability must be a finite number in [0, 1].')
+    if practice['speed'] != 'match_car':
+        raise ValueError("practice_starts.speed must be 'match_car'.")
+    if 'placement' in practice:
+        return
     offsets = practice['offset_range']
     if (not isinstance(offsets, (list, tuple)) or len(offsets) != 2
             or not all(isinstance(x, (int, float)) and not isinstance(x, bool) and math.isfinite(x) for x in offsets)
@@ -70,8 +84,22 @@ def validate_practice_starts(practice):
         raise ValueError('practice_starts.min_same_lane_gap must be at least 8 m (a car is 5 m long).')
     if max(abs(offsets[0]), abs(offsets[1])) < gap:
         raise ValueError('practice_starts.offset_range leaves no room outside min_same_lane_gap.')
-    if practice['speed'] != 'match_car':
-        raise ValueError("practice_starts.speed must be 'match_car'.")
+
+
+def task_end_pose(task, goal_config):
+    """Where a finished dynamic task leaves ego, relative to its car: (lane step, offset along the road in m).
+
+    FRONT and BACK end at their slots in the car's lane, LEFT and RIGHT level with the car one lane over (LANE_LEFT
+    lowers the lane ID), and a PASS in its passing lane at the middle of its success band (clearance to
+    clearance + 2 radius ahead). The same poses as task_wrapper/check_task_reachability.py."""
+    step = -1 if task in ('left', 'pass_left') else 1 if task in ('right', 'pass_right') else 0
+    if task == 'front':
+        return step, float(goal_config['slot_offsets']['front'])
+    if task == 'back':
+        return step, -float(goal_config['slot_offsets']['back'])
+    if task.startswith('pass_'):
+        return step, float(goal_config['pass_task'].get('clearance', 15.0)) + float(goal_config['radius'])
+    return step, 0.0
 
 
 def sampling_configuration(configuration):
@@ -268,12 +296,21 @@ class SampledTaskEnv(gym.Wrapper):
         ego, car = base.highway.vehicle, base.anchor
         network = base.highway.road.network
         car_s, _ = network.get_lane(car.lane_index).local_coordinates(car.position)
-        low, high = practice['offset_range']
-        while True:
-            offset = float(rng.uniform(low, high))
-            lane_id = int(rng.integers(base.env_config['lanes_count']))
-            if lane_id != car.lane_index[2] or abs(offset) >= practice['min_same_lane_gap']:
-                break
+        task_end = None
+        if practice.get('placement') == 'task_end':
+            task_end = TASKS[int(rng.integers(len(TASKS)))]
+            step, nominal = task_end_pose(task_end, base.goal_config)
+            lane_id = int(car.lane_index[2]) + step
+            if not 0 <= lane_id < base.env_config['lanes_count']:
+                raise RuntimeError(f'No lane for a {task_end} end beside a car in lane {car.lane_index[2]}.')
+            offset = nominal + float(rng.uniform(-practice['jitter'], practice['jitter']))
+        else:
+            low, high = practice['offset_range']
+            while True:
+                offset = float(rng.uniform(low, high))
+                lane_id = int(rng.integers(base.env_config['lanes_count']))
+                if lane_id != car.lane_index[2] or abs(offset) >= practice['min_same_lane_gap']:
+                    break
         lane = network.get_lane((*car.lane_index[:2], lane_id))
         ego.position = lane.position(car_s + offset, 0).astype(np.float64)
         ego.heading = lane.heading_at(car_s + offset)
@@ -283,7 +320,10 @@ class SampledTaskEnv(gym.Wrapper):
         ego.on_state_update()
         ego.target_lane_index = ego.lane_index
         base.episode_origin = np.array([ego.position[0], 0.0])
-        return {'offset': offset, 'lane': lane_id, 'speed': float(ego.speed)}
+        start = {'offset': offset, 'lane': lane_id, 'speed': float(ego.speed)}
+        if task_end is not None:
+            start['task_end'] = task_end
+        return start
 
     def step(self, action):
         if self._finished:

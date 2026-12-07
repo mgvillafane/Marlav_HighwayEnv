@@ -74,6 +74,30 @@ STAGES = {
         "short_labels": {"his (B1)": "his", "natural starts (B2)": "B2", "practice starts (B3)": "B3"},
         "round_switch": 2_000_000,
     },
+    "b4": {
+        "question": "B3 with its practice starts placed where a task ends, instead of uniformly near the car.",
+        "iv": "practice_start_placement",
+        "arms": {"r1": "track_b/configs/success_only.json", "r2": "track_b/configs/ours.json"},
+        "seeds": SEEDS,
+        "timesteps": 2_000_000,  # Per round, as B2 and B3.
+        "task_distribution": "task_wrapper/mixed_tasks.json",
+        "train_args": SCRATCH_ARGS,
+        "rounds": {
+            "r1": {"learning_rate": (3e-5, 2e-5), "task_distribution": "track_b/configs/mixed_tasks_task_end.json",
+                   "control": ("b3", "r1"),
+                   "iv_value": "practice_start_placement: task_end, round 1 of 2 (success only, 50% practice starts)"},
+            "r2": {"learning_rate": (2e-5, 1e-5), "init_from": "r1", "control": ("b3", "r2"),
+                   "iv_value": "practice_start_placement: task_end, round 2 of 2 (c1w0t4, natural starts)"},
+        },
+        "test": {"first_seed": 43_000, "episodes": 300, "runs": (("b4", "r2"), ("b3", "r2"), ("b1", "his"))},
+        "comparisons": ((("b4", "r2"), ("b3", "r2")), (("b4", "r2"), ("b1", "his"))),
+        "labels": {("b4", "r2"): "task-end starts (B4)", ("b3", "r2"): "uniform starts (B3)", ("b1", "his"): "his (B1)"},
+        "curves": (("his (B1)", (("b1", "his", 0),)),
+                   ("uniform starts (B3)", (("b3", "r1", 0), ("b3", "r2", 2_000_000))),
+                   ("task-end starts (B4)", (("b4", "r1", 0), ("b4", "r2", 2_000_000)))),
+        "short_labels": {"his (B1)": "his", "uniform starts (B3)": "B3", "task-end starts (B4)": "B4"},
+        "round_switch": 2_000_000,
+    },
 }
 
 

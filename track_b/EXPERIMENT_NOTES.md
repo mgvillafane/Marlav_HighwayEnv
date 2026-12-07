@@ -7,7 +7,7 @@ prediction before it runs. Every decision gets a line in the [decision log](#dec
 - All six tasks on 300 fresh episodes (42,000–42,299): 60.0% against 40.1% for B2 (+19.9 points [+4.6, +35.2], 4 of 5 seeds ahead) and 18.4% for Marcos's reward.
 - Every seed now drops back for BACK after FRONT and PASS tasks (B2: 2 of 5). BACK per attempt rose from 55% to 89%.
 - The largest remaining failure is the hand-over from beside the car. When LEFT or RIGHT finishes and the next target lies across the car's lane, every policy we have trained steers into the car, Marcos's included. Crossing to the other side failed on all 433 test attempts. In B3, BACK from beside works on one side per seed. Both are feasible (scripted driver), so they are policy failures.
-- **Proposed next: B4, practice starts where a task ends** (not designed; needs the user's approval).
+- **B4 approved and designed (2026-12-07): practice starts where a task ends** ([section below](#b4-practice-starts-where-a-task-ends)).
 
 B2 (2026-12-05, 12:30): our reward trained success first beat Marcos's (36.7% against 15.8%) and was adopted as Track B's reward.
 
@@ -439,6 +439,62 @@ Per seed, all six tasks (his / B2 / B3): 7: 23.3 / 36.0 / 64.0; 107: 23.0 / 33.0
 - **Cost:** about 1.2 h, as B3, plus a small placement option in `task_distribution.py` (defaults unchanged), designed and tested before any run.
 
 
+## B4: practice starts where a task ends
+
+**Why.** B3's largest remaining failure is the hand-over from beside the car. When LEFT or RIGHT finishes and the next target is across the car's lane, or behind it, the policy steers into the car.
+- Every episode starts with ego 35.0 m behind its car (300 of 300 test episodes; `lead_vehicle_gap` in `baseline_dynamic_waypoint/config.py`). The car is always in the centre lane. A state beside the car is reached only by finishing LEFT or RIGHT first, so it is rare early in training and depends on the policy's own success.
+- Per transition on B3's test (42,000–42,299, 5 seeds pooled): from the natural start, every task succeeds 95–100%. LEFT→RIGHT and RIGHT→LEFT succeed 0% (168 attempts, all crashes); BACK after LEFT 54.5% and after RIGHT 39.2%, one side per seed.
+- Marcos's latest model has the same failure on its own test (30,000–30,299): 0 of 41 crossings, all crashes, ending 13.7% of its episodes. So it is not specific to our reward or training.
+- B3's uniform rule puts ego beside the car (next lane, within 5 m) in 9.6% of practice starts (measured on 2,000). The scripted driver completes the crossing from all 12 such states tried, so it is learnable but under-practised.
+- A teammate (Narelle) raised the same point independently on 2026-12-07: a fixed start teaches only transitions out of "behind the car".
+- The user approved B4 on 2026-12-07 ("yes", to "Should I design and run B4?").
+
+**The task-end rule.** At reset, with probability 0.5 (as B3), ego is placed where a randomly drawn dynamic task would leave it, before the first task is drawn:
+- **Which end:** FRONT, BACK, LEFT, RIGHT, PASS LEFT or PASS RIGHT, uniform (the six dynamic tasks, as drawn). STATIC is left out: it ends at a point, not at a pose relative to the car.
+- **Where** (`task_end_pose` in `task_distribution.py`, the same poses as `task_wrapper/check_task_reachability.py`): FRONT 20 m ahead and BACK 15 m behind in the car's lane; LEFT and RIGHT level with the car one lane over; a PASS 20 m ahead in its passing lane (the middle of its 15–25 m success band). Then a uniform jitter of up to ±5 m along the road (the goal radius), at the lane centre.
+- **Speed:** the car's own speed, as in B3.
+- Everything else as B3: same generator, so the same episodes become practice starts as in B3 (tested), and traffic, the car and the task draws are unchanged.
+- **Effect:** ego starts beside the car in 33.3% of practice starts, against 9.6% for B3's rule (2,000 starts each): about 3.5 times the hand-over practice. Each of the six ends is drawn about 1/6 of the time.
+- **Why this rule for the DFA goal:** it practises each subgoal from where another subgoal was satisfied, which is exactly where an automaton switches tasks. It still ignores the active task.
+- The values (0.5, ±5 m, uniform over six ends) are fixed before the run and not tuned.
+
+**Design.**
+
+| | |
+|---|---|
+| IV | Where round 1's practice starts are placed: B3 uniform (−40..+40 m, any lane), B4 at a task's end pose (±5 m). |
+| Control | B3 (`trackb_b3_r1_seed{N}` for round 1, `trackb_b3_r2_seed{N}` for round 2), same seeds |
+| Round 1 | `trackb_b4_r1_seed{N}`: success only, from scratch, 2M steps, learning rate 3e-5 → 2e-5, task file [`configs/mixed_tasks_task_end.json`](configs/mixed_tasks_task_end.json) (B3's task file with only `practice_starts` changed) |
+| Round 2 | `trackb_b4_r2_seed{N}`: `c1w0t4` from round 1's final model, 2M steps, 2e-5 → 1e-5, natural starts, exactly as B3's round 2 |
+| Monitoring and tests | Natural starts only, as in B3 |
+| Seeds | 7, 107, 207, 307, 407 |
+| Primary measure | All-six success on 300 fresh test episodes, seeds **43,000–43,299**, final checkpoint, deterministic. B4's 5 final models, B3's 5 and B1 `his`'s 5 are all tested on them. |
+| Mechanism measures | Per seed, from the test's task attempts ([`checks/transitions.py`](checks/transitions.py)): crossing success (LEFT→RIGHT and RIGHT→LEFT), and BACK success after LEFT and after RIGHT |
+| Secondary measures | Collision and timeout rates, per-task success, the full transition table, drop-back after FRONT and PASS, STATIC→BACK, round-1 training episodes split by start type, learning curves |
+
+**Code change** (defaults unchanged; Marcos's 50 `task_wrapper` tests and Track B's 27 pass):
+- `task_wrapper/task_distribution.py`: `practice_starts` may now carry `placement: task_end` with `jitter` (0–5 m) instead of B3's `offset_range` and `min_same_lane_gap`. B3's block is validated and placed exactly as before (same random draws). `info["practice_start"]` also records `task_end`.
+- `track_b/stages.py`: stage `b4`. Its commands differ from B3's only in the run names, the task file, the iv fields and the control run (tested).
+- `track_b/checks/transitions.py`: success, crash and attempts per (previous task → next task), per seed and pooled, from saved test records. Read-only.
+- Smoke run (2,000 steps, deleted afterwards): `run.json` recorded the block; 12 of 30 training episodes were practice starts; every monitoring episode started 35 m behind the car.
+
+**Predictions** (written before any B4 run):
+1. **Crossing is learned on at least 3 of 5 seeds:** LEFT→RIGHT or RIGHT→LEFT success above 0% (B3: 0% on every seed). This is the least certain: a crossing needs gaining or losing 6–15 m on the car before two lane changes.
+2. **BACK from both sides:** BACK after LEFT and after RIGHT both at or above 50% on at least 3 seeds (B3: one side per seed).
+3. **All six:** B4 beats B3 by about +5 to +15 points, with fewer crashes (hand-overs ended about 19.5% of B3's test episodes).
+4. **Risk:** B4 drops B3's spread placements (far ahead, far behind, other lanes). Drop-back after FRONT and PASS should hold (those ends are practised), but STATIC→BACK (B3 97%) could fall, since STATIC ends far from the car.
+5. Round 1's natural-start monitoring looks like B3's.
+
+**Bar.**
+- **Adopt the task-end placement in place of B3's uniform one** if the 95% interval of B4 − B3 on all six has its lower bound above −5 points *and* prediction 1 or 2 holds. The rule is a swap of equal complexity, not an added part, and it matches how a DFA hands over tasks, so no loss on all six plus a learned hand-over is enough.
+- **If all six is clearly worse** (the whole interval below 0): B3's spread of starts mattered; keep B3, and the next candidate is a mix of both placements.
+- **If neither mechanism moves:** start states alone do not teach the hand-over; the next step is a diagnosis of why the policy turns into the car (candidates: a longer practice round, or an action shield, which changes the agent and is a bigger decision).
+- Collisions are reported alongside; a gain with more crashes is flagged.
+
+**No early stop.** Fixed at 4M steps (2M + 2M), as B3.
+
+**Cost.** As B3: about 1.2 h for both rounds (5 runs at a time), plus about 10 min to test 15 models.
+
 ## Decision log
 
 | Date | Decision | Why |
@@ -466,3 +522,5 @@ Per seed, all six tasks (his / B2 / B3): 7: 23.3 / 36.0 / 64.0; 107: 23.0 / 33.0
 | 2026-12-06 | Training-curve windows are (k·w, (k+1)·w] in `compare.py`. | An episode ending exactly at the last step made a one-episode window and a false spike at 4M. Only the figures change (B1 and B2 redrawn; tables identical). |
 | 2026-12-06 | Test seeds 42,000–42,299 spent. | Used once, for B3's decision. |
 | 2026-12-06 | Proposed B4: practice starts where a task ends (not designed, awaiting approval). | The largest remaining failure is the hand-over from beside the car; a task-end placement gives about 4 times B3's hand-over practice and still ignores the active task. |
+| 2026-12-07 | B4 approved and designed (the user: "yes" to designing and running it): round 1's practice starts at a dynamic task's end pose (uniform over six, ±5 m, car's speed, probability 0.5). | One change against B3. Beside-the-car starts 33.3% against 9.6%. Matches a DFA's switch points. Values fixed before the run. |
+| 2026-12-07 | Test seeds 43,000–43,299 reserved for B4, with B3's and B1 `his`'s final models retested on them. | Fresh in `task_wrapper` (registry checked). |

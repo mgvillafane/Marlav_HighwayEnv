@@ -415,6 +415,11 @@ Per seed, all six tasks (his / B2 / B3): 7: 23.3 / 36.0 / 64.0; 107: 23.0 / 33.0
 - It does not show a safety gain: crashes fell on 4 of 5 seeds, but not significantly, and 35% of B3's test episodes still end in a crash.
 - Practice starts as designed do not teach hand-overs from beside the car. Every policy we have trained, Marcos's included, turns into the car there.
 
+**Demo videos (2026-12-07).** [`results/b3/demos/`](results/b3/demos/README.md), made by `track_b/demo.py` (read-only; nothing trained, no new test seeds). Three replays of B3's test episodes by the training-seed-7 models, picked by fixed rules from the test records, each checked against its record:
+1. B3's first all-six success with a PASS and BACK right after FRONT or a PASS (seed 42,008).
+2. B3's first episode ending in a LEFT↔RIGHT crossing crash (seed 42,002).
+3. Marcos's reward (B1 `his`, same training) on episode 1: it finishes FRONT, then stays a lane over from the BACK box until the task times out.
+
 **Proposed next (B4, one IV, not designed; it needs the user's approval).** Practice starts where a task ends.
 - **The change:** B3's practice placement is uniform, −40 to +40 m from the car in any lane. B4 would place ego where a randomly drawn dynamic task ends (FRONT, BACK, LEFT, RIGHT or either PASS), with some jitter, at the car's speed. The episode's own tasks are then drawn as usual.
 - **Everything else as B3:** practice in half of round 1, success-only round 1, round 2 `c1w0t4` with natural starts, 2M + 2M steps, the same 5 seeds. The test is on a new fresh range, with B3's models retested on it.

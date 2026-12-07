@@ -84,7 +84,8 @@ layout); launch records and logs in `results/b1/`.
 Proposed next (B4, needs approval): practice starts where a task ends. Details:
 [`EXPERIMENT_NOTES.md`](EXPERIMENT_NOTES.md); table: [`results/b3/comparison.md`](results/b3/comparison.md);
 curves: [`results/b3/learning_curves.png`](results/b3/learning_curves.png); hand-overs:
-`python -B track_b/checks/handover.py table --stage b3` ([`results/b3/handover.json`](results/b3/handover.json)).
+`python -B track_b/checks/handover.py table --stage b3` ([`results/b3/handover.json`](results/b3/handover.json));
+demo videos (B3 all six, B3's hand-over crash, Marcos's reward on the same episode): [`results/b3/demos/`](results/b3/demos/README.md), made by `python -B track_b/demo.py`.
 
 **B2 (2026-12-05):** our reward trained success first beat Marcos's, and is adopted as Track B's reward.
 - All six tasks: 36.7% against 15.8% for his and 0.3% for B1's `ours`, on 300 fresh test episodes (seeds 41,000–41,299).

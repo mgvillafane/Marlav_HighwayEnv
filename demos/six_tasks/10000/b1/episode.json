@@ -1,0 +1,3598 @@
+{
+  "seed": 10000,
+  "controller": "Frozen final PPO; deterministic actions; no scripted driving or retraining",
+  "configuration": {
+    "env_config": {
+      "lanes_count": 3,
+      "vehicles_count": 1,
+      "controlled_vehicles": 1,
+      "vehicles_density": 0.7,
+      "traffic_speed_range": [
+        12.0,
+        18.0
+      ],
+      "lead_vehicle_gap": 35.0,
+      "ego_spacing": 2.0,
+      "duration": 120.1,
+      "simulation_frequency": 10,
+      "policy_frequency": 10,
+      "offroad_terminal": false,
+      "action": {
+        "type": "DiscreteMetaAction",
+        "target_speeds": [
+          5.0,
+          7.5,
+          10.0,
+          12.5,
+          15.0,
+          17.5,
+          20.0,
+          22.5,
+          25.0
+        ]
+      },
+      "observation": {
+        "type": "Kinematics",
+        "vehicles_count": 7,
+        "features": [
+          "presence",
+          "x",
+          "y",
+          "vx",
+          "vy"
+        ],
+        "absolute": false,
+        "normalize": true,
+        "clip": true,
+        "see_behind": true,
+        "include_obstacles": false,
+        "order": "sorted",
+        "features_range": {
+          "x": [
+            -200,
+            200
+          ],
+          "y": [
+            -12,
+            12
+          ],
+          "vx": [
+            -30,
+            30
+          ],
+          "vy": [
+            -10,
+            10
+          ]
+        }
+      },
+      "screen_width": 1200,
+      "screen_height": 360,
+      "scaling": 8.0,
+      "centering_position": [
+        0.18,
+        0.55
+      ],
+      "real_time_rendering": false,
+      "initial_lane_id": null,
+      "traffic_behavior": "constant_speed",
+      "randomize_traffic_speed": true,
+      "randomize_traffic_lane": false
+    },
+    "goal_config": {
+      "observation_schema": "legacy",
+      "distance_range": [
+        30.0,
+        40.0
+      ],
+      "slot_offsets": {
+        "front": 20.0,
+        "back": 15.0
+      },
+      "radius": 5.0,
+      "lateral_tolerance": 1.8,
+      "hold_seconds": 0.5,
+      "initial_speed": 20.0,
+      "position_scale": [
+        200.0,
+        12.0
+      ],
+      "slot_error_features": true,
+      "slot_error_scale": [
+        10.0,
+        4.0,
+        10.0
+      ],
+      "shaping_range": 30.0,
+      "pass_margin": 10.0,
+      "default_slot": "random",
+      "speed_tolerance": 2.0,
+      "hold_grace_seconds": 0.3,
+      "maneuver_guidance": {
+        "front_merge_lead": [
+          10.0,
+          20.0
+        ],
+        "speed_gain": 0.25,
+        "max_relative_speed": 5.0,
+        "longitudinal_scale": 60.0,
+        "lateral_scale": 8.0,
+        "speed_scale": 10.0,
+        "lane_width": 4.0,
+        "route_lateral_weight": 2.0,
+        "route_speed_weight": 1.0,
+        "ttc_horizon": 5.0
+      },
+      "task_distribution": {
+        "sampling": "uniform_with_replacement",
+        "tasks": [
+          "front",
+          "back",
+          "left",
+          "right",
+          "pass_left",
+          "pass_right"
+        ],
+        "tasks_per_episode": 6,
+        "task_timeout_seconds": 20.0,
+        "static_probability": 0.2,
+        "static_waypoint": {
+          "distance_range": [
+            60.0,
+            90.0
+          ],
+          "completion": "drive_through"
+        }
+      },
+      "pass_task": {
+        "clearance": 15.0,
+        "route_penalty": 1.0,
+        "conditioning": "side",
+        "lane_rule": "after_entry",
+        "bounded_success": true
+      }
+    },
+    "reward_weights": {
+      "goal": 1.0,
+      "collision": 1.0,
+      "progress": 0.0,
+      "time": 0.004,
+      "hold": 0.0,
+      "lane": 0.0,
+      "speed_match": 0.0,
+      "overtake": 0.0,
+      "timeout": 0.0,
+      "route_progress": 0.0,
+      "tracking": 0.0,
+      "route_violation": 1.0
+    }
+  },
+  "success": false,
+  "collision": false,
+  "timeout": true,
+  "route_violation": false,
+  "completed_tasks": 0,
+  "sampled_tasks": [
+    {
+      "task_index": 0,
+      "slot": "front",
+      "car_id": 1,
+      "started_at": 0.0,
+      "deadline": 20.0,
+      "goal_type": "dynamic",
+      "goal_position_at_activation": [
+        257.6615033564436,
+        4.0
+      ]
+    }
+  ],
+  "events": [],
+  "elapsed_seconds": 20.000000000000014,
+  "reward": -0.8000000000000006,
+  "video_frames": 221,
+  "video_seconds": 22.1,
+  "continuous_episode_verified": true,
+  "evaluation_replay_matches": true,
+  "trace": [
+    {
+      "time": 0.1,
+      "task": "front",
+      "action": 3,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 19.9,
+      "ego_position": [
+        204.66150335644357,
+        0.0
+      ],
+      "anchor_position": [
+        239.10564381134708,
+        4.0
+      ]
+    },
+    {
+      "time": 0.2,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 19.8,
+      "ego_position": [
+        206.6603837568503,
+        0.4157883147078324
+      ],
+      "anchor_position": [
+        240.54978426625058,
+        4.0
+      ]
+    },
+    {
+      "time": 0.30000000000000004,
+      "task": "front",
+      "action": 3,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 19.7,
+      "ego_position": [
+        208.6762967566305,
+        0.9132675557003305
+      ],
+      "anchor_position": [
+        241.9939247211541,
+        4.0
+      ]
+    },
+    {
+      "time": 0.4,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 19.6,
+      "ego_position": [
+        210.57344352734103,
+        1.826078372495648
+      ],
+      "anchor_position": [
+        243.4380651760576,
+        4.0
+      ]
+    },
+    {
+      "time": 0.5,
+      "task": "front",
+      "action": 3,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 19.5,
+      "ego_position": [
+        212.4754747248894,
+        2.7835636746233092
+      ],
+      "anchor_position": [
+        244.8822056309611,
+        4.0
+      ]
+    },
+    {
+      "time": 0.6,
+      "task": "front",
+      "action": 4,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 19.4,
+      "ego_position": [
+        214.46754919840347,
+        3.6962436755435872
+      ],
+      "anchor_position": [
+        246.3263460858646,
+        4.0
+      ]
+    },
+    {
+      "time": 0.7,
+      "task": "front",
+      "action": 4,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 19.3,
+      "ego_position": [
+        216.47411783277815,
+        4.4939860827200935
+      ],
+      "anchor_position": [
+        247.7704865407681,
+        4.0
+      ]
+    },
+    {
+      "time": 0.7999999999999999,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 19.2,
+      "ego_position": [
+        218.49705025467242,
+        5.169617187615412
+      ],
+      "anchor_position": [
+        249.2146269956716,
+        4.0
+      ]
+    },
+    {
+      "time": 0.8999999999999999,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 19.1,
+      "ego_position": [
+        220.53195442431775,
+        5.729968832146844
+      ],
+      "anchor_position": [
+        250.6587674505751,
+        4.0
+      ]
+    },
+    {
+      "time": 0.9999999999999999,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 19.0,
+      "ego_position": [
+        222.57339566269712,
+        6.188053345399379
+      ],
+      "anchor_position": [
+        252.10290790547862,
+        4.0
+      ]
+    },
+    {
+      "time": 1.0999999999999999,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 18.9,
+      "ego_position": [
+        224.61688226686093,
+        6.558752880528984
+      ],
+      "anchor_position": [
+        253.54704836038212,
+        4.0
+      ]
+    },
+    {
+      "time": 1.2,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 18.8,
+      "ego_position": [
+        226.65931467252526,
+        6.856572006723771
+      ],
+      "anchor_position": [
+        254.99118881528562,
+        4.0
+      ]
+    },
+    {
+      "time": 1.3,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 18.7,
+      "ego_position": [
+        228.6988323845775,
+        7.094591658860145
+      ],
+      "anchor_position": [
+        256.43532927018913,
+        4.0
+      ]
+    },
+    {
+      "time": 1.4000000000000001,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 18.6,
+      "ego_position": [
+        230.7344971542608,
+        7.284095495891623
+      ],
+      "anchor_position": [
+        257.87946972509263,
+        4.0
+      ]
+    },
+    {
+      "time": 1.5000000000000002,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 18.5,
+      "ego_position": [
+        232.76598867423664,
+        7.434549976310098
+      ],
+      "anchor_position": [
+        259.32361017999614,
+        4.0
+      ]
+    },
+    {
+      "time": 1.6000000000000003,
+      "task": "front",
+      "action": 4,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 18.4,
+      "ego_position": [
+        234.79336675182705,
+        7.553753072095835
+      ],
+      "anchor_position": [
+        260.76775063489964,
+        4.0
+      ]
+    },
+    {
+      "time": 1.7000000000000004,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 18.3,
+      "ego_position": [
+        236.7752680770875,
+        7.646412558142713
+      ],
+      "anchor_position": [
+        262.21189108980315,
+        4.0
+      ]
+    },
+    {
+      "time": 1.8000000000000005,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 18.2,
+      "ego_position": [
+        238.7189683512427,
+        7.718999133054534
+      ],
+      "anchor_position": [
+        263.65603154470665,
+        4.0
+      ]
+    },
+    {
+      "time": 1.9000000000000006,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 18.099999999999998,
+      "ego_position": [
+        240.63065897705366,
+        7.776191952189336
+      ],
+      "anchor_position": [
+        265.10017199961015,
+        4.0
+      ]
+    },
+    {
+      "time": 2.0000000000000004,
+      "task": "front",
+      "action": 3,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 18.0,
+      "ego_position": [
+        242.51557066679194,
+        7.821450854280921
+      ],
+      "anchor_position": [
+        266.54431245451366,
+        4.0
+      ]
+    },
+    {
+      "time": 2.1000000000000005,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 17.9,
+      "ego_position": [
+        244.46142670512504,
+        7.858697035575473
+      ],
+      "anchor_position": [
+        267.98845290941716,
+        4.0
+      ]
+    },
+    {
+      "time": 2.2000000000000006,
+      "task": "front",
+      "action": 4,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 17.8,
+      "ego_position": [
+        246.45804237931694,
+        7.888875340246097
+      ],
+      "anchor_position": [
+        269.43259336432067,
+        4.0
+      ]
+    },
+    {
+      "time": 2.3000000000000007,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 17.7,
+      "ego_position": [
+        248.4136067799448,
+        7.912167435164923
+      ],
+      "anchor_position": [
+        270.87673381922417,
+        4.0
+      ]
+    },
+    {
+      "time": 2.400000000000001,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 17.599999999999998,
+      "ego_position": [
+        250.33494029543135,
+        7.930319079632907
+      ],
+      "anchor_position": [
+        272.3208742741277,
+        4.0
+      ]
+    },
+    {
+      "time": 2.500000000000001,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 17.5,
+      "ego_position": [
+        252.22773604541604,
+        7.944567810864297
+      ],
+      "anchor_position": [
+        273.7650147290312,
+        4.0
+      ]
+    },
+    {
+      "time": 2.600000000000001,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 17.4,
+      "ego_position": [
+        254.0967433638554,
+        7.955813510954932
+      ],
+      "anchor_position": [
+        275.2091551839347,
+        4.0
+      ]
+    },
+    {
+      "time": 2.700000000000001,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 17.299999999999997,
+      "ego_position": [
+        255.94592285063143,
+        7.964724820419043
+      ],
+      "anchor_position": [
+        276.6532956388382,
+        4.0
+      ]
+    },
+    {
+      "time": 2.800000000000001,
+      "task": "front",
+      "action": 3,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 17.2,
+      "ego_position": [
+        257.77857663044125,
+        7.971807392897098
+      ],
+      "anchor_position": [
+        278.0974360937417,
+        4.0
+      ]
+    },
+    {
+      "time": 2.9000000000000012,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 17.099999999999998,
+      "ego_position": [
+        259.63912397905585,
+        7.977553375706006
+      ],
+      "anchor_position": [
+        279.5415765486452,
+        4.0
+      ]
+    },
+    {
+      "time": 3.0000000000000013,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 17.0,
+      "ego_position": [
+        261.5229151487196,
+        7.9821799688255375
+      ],
+      "anchor_position": [
+        280.9857170035487,
+        4.0
+      ]
+    },
+    {
+      "time": 3.1000000000000014,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 16.9,
+      "ego_position": [
+        263.4260755866552,
+        7.98588408863067
+      ],
+      "anchor_position": [
+        282.4298574584522,
+        4.0
+      ]
+    },
+    {
+      "time": 3.2000000000000015,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 16.799999999999997,
+      "ego_position": [
+        265.3453766840065,
+        7.9888369355957565
+      ],
+      "anchor_position": [
+        283.8739979133557,
+        4.0
+      ]
+    },
+    {
+      "time": 3.3000000000000016,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 16.7,
+      "ego_position": [
+        267.27812806718083,
+        7.991183249000143
+      ],
+      "anchor_position": [
+        285.3181383682592,
+        4.0
+      ]
+    },
+    {
+      "time": 3.4000000000000017,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 16.599999999999998,
+      "ego_position": [
+        269.2220878503394,
+        7.993043046705928
+      ],
+      "anchor_position": [
+        286.7622788231627,
+        4.0
+      ]
+    },
+    {
+      "time": 3.5000000000000018,
+      "task": "front",
+      "action": 4,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 16.5,
+      "ego_position": [
+        271.1753878567822,
+        7.994514483042556
+      ],
+      "anchor_position": [
+        288.2064192780662,
+        4.0
+      ]
+    },
+    {
+      "time": 3.600000000000002,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 16.4,
+      "ego_position": [
+        273.09480465140115,
+        7.9956557086343265
+      ],
+      "anchor_position": [
+        289.6505597329697,
+        4.0
+      ]
+    },
+    {
+      "time": 3.700000000000002,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 16.299999999999997,
+      "ego_position": [
+        274.98598538562743,
+        7.9965483831956305
+      ],
+      "anchor_position": [
+        291.09470018787323,
+        4.0
+      ]
+    },
+    {
+      "time": 3.800000000000002,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 16.2,
+      "ego_position": [
+        276.8536360408501,
+        7.99725109501929
+      ],
+      "anchor_position": [
+        292.53884064277673,
+        4.0
+      ]
+    },
+    {
+      "time": 3.900000000000002,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 16.099999999999998,
+      "ego_position": [
+        278.70167828012455,
+        7.99780689016041
+      ],
+      "anchor_position": [
+        293.98298109768024,
+        4.0
+      ]
+    },
+    {
+      "time": 4.000000000000002,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 15.999999999999998,
+      "ego_position": [
+        280.5333801627135,
+        7.99824802789735
+      ],
+      "anchor_position": [
+        295.42712155258374,
+        4.0
+      ]
+    },
+    {
+      "time": 4.100000000000001,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 15.899999999999999,
+      "ego_position": [
+        282.35146507524763,
+        7.998599072058358
+      ],
+      "anchor_position": [
+        296.87126200748725,
+        4.0
+      ]
+    },
+    {
+      "time": 4.200000000000001,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 15.799999999999999,
+      "ego_position": [
+        284.15820250892205,
+        7.998878961879012
+      ],
+      "anchor_position": [
+        298.31540246239075,
+        4.0
+      ]
+    },
+    {
+      "time": 4.300000000000001,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 15.7,
+      "ego_position": [
+        285.95548370782296,
+        7.999102440935709
+      ],
+      "anchor_position": [
+        299.75954291729425,
+        4.0
+      ]
+    },
+    {
+      "time": 4.4,
+      "task": "front",
+      "action": 3,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 15.6,
+      "ego_position": [
+        287.7448847095694,
+        7.999281070744962
+      ],
+      "anchor_position": [
+        301.20368337219776,
+        4.0
+      ]
+    },
+    {
+      "time": 4.5,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 15.5,
+      "ego_position": [
+        289.56938554597986,
+        7.999426653828147
+      ],
+      "anchor_position": [
+        302.64782382710126,
+        4.0
+      ]
+    },
+    {
+      "time": 4.6,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 15.4,
+      "ego_position": [
+        291.4231362440971,
+        7.999544276260917
+      ],
+      "anchor_position": [
+        304.09196428200477,
+        4.0
+      ]
+    },
+    {
+      "time": 4.699999999999999,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 15.3,
+      "ego_position": [
+        293.3012618265984,
+        7.999638684541004
+      ],
+      "anchor_position": [
+        305.53610473690827,
+        4.0
+      ]
+    },
+    {
+      "time": 4.799999999999999,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 15.200000000000001,
+      "ego_position": [
+        295.1996998124962,
+        7.999714084327522
+      ],
+      "anchor_position": [
+        306.9802451918118,
+        4.0
+      ]
+    },
+    {
+      "time": 4.899999999999999,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 15.100000000000001,
+      "ego_position": [
+        297.11506480105254,
+        7.999774077303014
+      ],
+      "anchor_position": [
+        308.4243856467153,
+        4.0
+      ]
+    },
+    {
+      "time": 4.999999999999998,
+      "task": "front",
+      "action": 4,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 15.000000000000002,
+      "ego_position": [
+        299.04453562504534,
+        7.999821676789022
+      ],
+      "anchor_position": [
+        309.8685261016188,
+        4.0
+      ]
+    },
+    {
+      "time": 5.099999999999998,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 14.900000000000002,
+      "ego_position": [
+        300.9440946451685,
+        7.999858664445615
+      ],
+      "anchor_position": [
+        311.3126665565223,
+        4.0
+      ]
+    },
+    {
+      "time": 5.1999999999999975,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 14.800000000000002,
+      "ego_position": [
+        302.81872716201394,
+        7.999887638610954
+      ],
+      "anchor_position": [
+        312.7568070114258,
+        4.0
+      ]
+    },
+    {
+      "time": 5.299999999999997,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 14.700000000000003,
+      "ego_position": [
+        304.6725875927645,
+        7.99991047248253
+      ],
+      "anchor_position": [
+        314.2009474663293,
+        4.0
+      ]
+    },
+    {
+      "time": 5.399999999999997,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 14.600000000000003,
+      "ego_position": [
+        306.50913795175154,
+        7.999928547944074
+      ],
+      "anchor_position": [
+        315.6450879212328,
+        4.0
+      ]
+    },
+    {
+      "time": 5.4999999999999964,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 14.500000000000004,
+      "ego_position": [
+        308.33126325092496,
+        7.999942904052543
+      ],
+      "anchor_position": [
+        317.0892283761363,
+        4.0
+      ]
+    },
+    {
+      "time": 5.599999999999996,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 14.400000000000004,
+      "ego_position": [
+        310.1413676669138,
+        7.999954334111972
+      ],
+      "anchor_position": [
+        318.5333688310398,
+        4.0
+      ]
+    },
+    {
+      "time": 5.699999999999996,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 14.300000000000004,
+      "ego_position": [
+        311.9414546802449,
+        7.999963451068028
+      ],
+      "anchor_position": [
+        319.9775092859433,
+        4.0
+      ]
+    },
+    {
+      "time": 5.799999999999995,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 14.200000000000005,
+      "ego_position": [
+        313.7331938580252,
+        7.999970732869742
+      ],
+      "anchor_position": [
+        321.4216497408468,
+        4.0
+      ]
+    },
+    {
+      "time": 5.899999999999995,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 14.100000000000005,
+      "ego_position": [
+        315.5179765061783,
+        7.999976554798952
+      ],
+      "anchor_position": [
+        322.8657901957503,
+        4.0
+      ]
+    },
+    {
+      "time": 5.999999999999995,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 14.000000000000005,
+      "ego_position": [
+        317.29696204630767,
+        7.999981213068855
+      ],
+      "anchor_position": [
+        324.3099306506538,
+        4.0
+      ]
+    },
+    {
+      "time": 6.099999999999994,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 13.900000000000006,
+      "ego_position": [
+        319.07111666308333,
+        7.9999849424017855
+      ],
+      "anchor_position": [
+        325.75407110555733,
+        4.0
+      ]
+    },
+    {
+      "time": 6.199999999999994,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 13.800000000000006,
+      "ego_position": [
+        320.84124551039713,
+        7.999987929341329
+      ],
+      "anchor_position": [
+        327.19821156046083,
+        4.0
+      ]
+    },
+    {
+      "time": 6.299999999999994,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 13.700000000000006,
+      "ego_position": [
+        322.60801954982577,
+        7.99999032246832
+      ],
+      "anchor_position": [
+        328.64235201536434,
+        4.0
+      ]
+    },
+    {
+      "time": 6.399999999999993,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 13.600000000000007,
+      "ego_position": [
+        324.3719979160166,
+        7.9999922403225066
+      ],
+      "anchor_position": [
+        330.08649247026784,
+        4.0
+      ]
+    },
+    {
+      "time": 6.499999999999993,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 13.500000000000007,
+      "ego_position": [
+        326.13364655450914,
+        7.9999937775945185
+      ],
+      "anchor_position": [
+        331.53063292517135,
+        4.0
+      ]
+    },
+    {
+      "time": 6.5999999999999925,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 13.400000000000007,
+      "ego_position": [
+        327.89335375325305,
+        7.999995009995538
+      ],
+      "anchor_position": [
+        332.97477338007485,
+        4.0
+      ]
+    },
+    {
+      "time": 6.699999999999992,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 13.300000000000008,
+      "ego_position": [
+        329.65144308553977,
+        7.999995998104934
+      ],
+      "anchor_position": [
+        334.41891383497835,
+        4.0
+      ]
+    },
+    {
+      "time": 6.799999999999992,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 13.200000000000008,
+      "ego_position": [
+        331.40818419577874,
+        7.999996790421123
+      ],
+      "anchor_position": [
+        335.86305428988186,
+        4.0
+      ]
+    },
+    {
+      "time": 6.8999999999999915,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 13.100000000000009,
+      "ego_position": [
+        333.16380178764456,
+        7.999997425787138
+      ],
+      "anchor_position": [
+        337.30719474478536,
+        4.0
+      ]
+    },
+    {
+      "time": 6.999999999999991,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 13.000000000000009,
+      "ego_position": [
+        334.91848311419943,
+        7.999997935322996
+      ],
+      "anchor_position": [
+        338.75133519968887,
+        4.0
+      ]
+    },
+    {
+      "time": 7.099999999999991,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 12.90000000000001,
+      "ego_position": [
+        336.67238421966186,
+        7.99999834396752
+      ],
+      "anchor_position": [
+        340.19547565459237,
+        4.0
+      ]
+    },
+    {
+      "time": 7.19999999999999,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 12.80000000000001,
+      "ego_position": [
+        338.42563514088056,
+        7.999998671709997
+      ],
+      "anchor_position": [
+        341.6396161094959,
+        4.0
+      ]
+    },
+    {
+      "time": 7.29999999999999,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 12.70000000000001,
+      "ego_position": [
+        340.1783442418961,
+        7.999998934574972
+      ],
+      "anchor_position": [
+        343.0837565643994,
+        4.0
+      ]
+    },
+    {
+      "time": 7.39999999999999,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 12.60000000000001,
+      "ego_position": [
+        341.93060182607576,
+        7.999999145410185
+      ],
+      "anchor_position": [
+        344.5278970193029,
+        4.0
+      ]
+    },
+    {
+      "time": 7.499999999999989,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 12.50000000000001,
+      "ego_position": [
+        343.6824831462255,
+        7.999999314517352
+      ],
+      "anchor_position": [
+        345.9720374742064,
+        4.0
+      ]
+    },
+    {
+      "time": 7.599999999999989,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 12.400000000000011,
+      "ego_position": [
+        345.4340509130169,
+        7.9999994501573335
+      ],
+      "anchor_position": [
+        347.4161779291099,
+        4.0
+      ]
+    },
+    {
+      "time": 7.699999999999989,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 12.300000000000011,
+      "ego_position": [
+        347.1853573853431,
+        7.9999995589548565
+      ],
+      "anchor_position": [
+        348.8603183840134,
+        4.0
+      ]
+    },
+    {
+      "time": 7.799999999999988,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 12.200000000000012,
+      "ego_position": [
+        348.9364461122816,
+        7.99999964622282
+      ],
+      "anchor_position": [
+        350.3044588389169,
+        4.0
+      ]
+    },
+    {
+      "time": 7.899999999999988,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 12.100000000000012,
+      "ego_position": [
+        350.68735338473033,
+        7.999999716222233
+      ],
+      "anchor_position": [
+        351.7485992938204,
+        4.0
+      ]
+    },
+    {
+      "time": 7.999999999999988,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 12.000000000000012,
+      "ego_position": [
+        352.43810944510426,
+        7.999999772370584
+      ],
+      "anchor_position": [
+        353.1927397487239,
+        4.0
+      ]
+    },
+    {
+      "time": 8.099999999999987,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 11.900000000000013,
+      "ego_position": [
+        354.1887394954159,
+        7.999999817408898
+      ],
+      "anchor_position": [
+        354.6368802036274,
+        4.0
+      ]
+    },
+    {
+      "time": 8.199999999999987,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 11.800000000000013,
+      "ego_position": [
+        355.9392645373423,
+        7.999999853535681
+      ],
+      "anchor_position": [
+        356.0810206585309,
+        4.0
+      ]
+    },
+    {
+      "time": 8.299999999999986,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 11.700000000000014,
+      "ego_position": [
+        357.6897020722809,
+        7.999999882514333
+      ],
+      "anchor_position": [
+        357.5251611134344,
+        4.0
+      ]
+    },
+    {
+      "time": 8.399999999999986,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 11.600000000000014,
+      "ego_position": [
+        359.44006668472974,
+        7.999999905759274
+      ],
+      "anchor_position": [
+        358.9693015683379,
+        4.0
+      ]
+    },
+    {
+      "time": 8.499999999999986,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 11.500000000000014,
+      "ego_position": [
+        361.19037052843714,
+        7.999999924405025
+      ],
+      "anchor_position": [
+        360.41344202324143,
+        4.0
+      ]
+    },
+    {
+      "time": 8.599999999999985,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 11.400000000000015,
+      "ego_position": [
+        362.9406237315266,
+        7.999999939361605
+      ],
+      "anchor_position": [
+        361.85758247814493,
+        4.0
+      ]
+    },
+    {
+      "time": 8.699999999999985,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 11.300000000000015,
+      "ego_position": [
+        364.6908347341012,
+        7.9999999513589595
+      ],
+      "anchor_position": [
+        363.30172293304844,
+        4.0
+      ]
+    },
+    {
+      "time": 8.799999999999985,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 11.200000000000015,
+      "ego_position": [
+        366.44101056958,
+        7.999999960982599
+      ],
+      "anchor_position": [
+        364.74586338795194,
+        4.0
+      ]
+    },
+    {
+      "time": 8.899999999999984,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 11.100000000000016,
+      "ego_position": [
+        368.19115709914564,
+        7.9999999687021806
+      ],
+      "anchor_position": [
+        366.19000384285545,
+        4.0
+      ]
+    },
+    {
+      "time": 8.999999999999984,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 11.000000000000016,
+      "ego_position": [
+        369.941279207117,
+        7.999999974894432
+      ],
+      "anchor_position": [
+        367.63414429775895,
+        4.0
+      ]
+    },
+    {
+      "time": 9.099999999999984,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 10.900000000000016,
+      "ego_position": [
+        371.69138096375985,
+        7.999999979861542
+      ],
+      "anchor_position": [
+        369.07828475266246,
+        4.0
+      ]
+    },
+    {
+      "time": 9.199999999999983,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 10.800000000000017,
+      "ego_position": [
+        373.4414657609622,
+        7.999999983845909
+      ],
+      "anchor_position": [
+        370.52242520756596,
+        4.0
+      ]
+    },
+    {
+      "time": 9.299999999999983,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 10.700000000000017,
+      "ego_position": [
+        375.1915364252975,
+        7.99999998704197
+      ],
+      "anchor_position": [
+        371.96656566246946,
+        4.0
+      ]
+    },
+    {
+      "time": 9.399999999999983,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 10.600000000000017,
+      "ego_position": [
+        376.9415953122436,
+        7.999999989605692
+      ],
+      "anchor_position": [
+        373.41070611737297,
+        4.0
+      ]
+    },
+    {
+      "time": 9.499999999999982,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 10.500000000000018,
+      "ego_position": [
+        378.69164438469863,
+        7.999999991662186
+      ],
+      "anchor_position": [
+        374.8548465722765,
+        4.0
+      ]
+    },
+    {
+      "time": 9.599999999999982,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 10.400000000000018,
+      "ego_position": [
+        380.44168527841117,
+        7.999999993311805
+      ],
+      "anchor_position": [
+        376.29898702718,
+        4.0
+      ]
+    },
+    {
+      "time": 9.699999999999982,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 10.300000000000018,
+      "ego_position": [
+        382.19171935650496,
+        7.99999999463505
+      ],
+      "anchor_position": [
+        377.7431274820835,
+        4.0
+      ]
+    },
+    {
+      "time": 9.799999999999981,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 10.200000000000019,
+      "ego_position": [
+        383.94174775491643,
+        7.999999995696493
+      ],
+      "anchor_position": [
+        379.187267936987,
+        4.0
+      ]
+    },
+    {
+      "time": 9.89999999999998,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 10.10000000000002,
+      "ego_position": [
+        385.69177142025933,
+        7.999999996547932
+      ],
+      "anchor_position": [
+        380.6314083918905,
+        4.0
+      ]
+    },
+    {
+      "time": 9.99999999999998,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 10.00000000000002,
+      "ego_position": [
+        387.4417911413784,
+        7.9999999972309155
+      ],
+      "anchor_position": [
+        382.075548846794,
+        4.0
+      ]
+    },
+    {
+      "time": 10.09999999999998,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 9.90000000000002,
+      "ego_position": [
+        389.1918075756443,
+        7.999999997778772
+      ],
+      "anchor_position": [
+        383.5196893016975,
+        4.0
+      ]
+    },
+    {
+      "time": 10.19999999999998,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 9.80000000000002,
+      "ego_position": [
+        390.9418212708659,
+        7.999999998218237
+      ],
+      "anchor_position": [
+        384.963829756601,
+        4.0
+      ]
+    },
+    {
+      "time": 10.29999999999998,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 9.70000000000002,
+      "ego_position": [
+        392.69183268355056,
+        7.999999998570754
+      ],
+      "anchor_position": [
+        386.4079702115045,
+        4.0
+      ]
+    },
+    {
+      "time": 10.399999999999979,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 9.600000000000021,
+      "ego_position": [
+        394.44184219412114,
+        7.999999998853527
+      ],
+      "anchor_position": [
+        387.852110666408,
+        4.0
+      ]
+    },
+    {
+      "time": 10.499999999999979,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 9.500000000000021,
+      "ego_position": [
+        396.1918501195966,
+        7.999999999080353
+      ],
+      "anchor_position": [
+        389.2962511213115,
+        4.0
+      ]
+    },
+    {
+      "time": 10.599999999999978,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 9.400000000000022,
+      "ego_position": [
+        397.9418567241595,
+        7.999999999262303
+      ],
+      "anchor_position": [
+        390.740391576215,
+        4.0
+      ]
+    },
+    {
+      "time": 10.699999999999978,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 9.300000000000022,
+      "ego_position": [
+        399.6918622279619,
+        7.999999999408255
+      ],
+      "anchor_position": [
+        392.1845320311185,
+        4.0
+      ]
+    },
+    {
+      "time": 10.799999999999978,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 9.200000000000022,
+      "ego_position": [
+        401.44186681446394,
+        7.99999999952533
+      ],
+      "anchor_position": [
+        393.628672486022,
+        4.0
+      ]
+    },
+    {
+      "time": 10.899999999999977,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 9.100000000000023,
+      "ego_position": [
+        403.1918706365489,
+        7.999999999619242
+      ],
+      "anchor_position": [
+        395.07281294092553,
+        4.0
+      ]
+    },
+    {
+      "time": 10.999999999999977,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 9.000000000000023,
+      "ego_position": [
+        404.94187382161977,
+        7.999999999694574
+      ],
+      "anchor_position": [
+        396.51695339582903,
+        4.0
+      ]
+    },
+    {
+      "time": 11.099999999999977,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 8.900000000000023,
+      "ego_position": [
+        406.69187647584545,
+        7.999999999755002
+      ],
+      "anchor_position": [
+        397.96109385073254,
+        4.0
+      ]
+    },
+    {
+      "time": 11.199999999999976,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 8.800000000000024,
+      "ego_position": [
+        408.4418786877002,
+        7.9999999998034745
+      ],
+      "anchor_position": [
+        399.40523430563604,
+        4.0
+      ]
+    },
+    {
+      "time": 11.299999999999976,
+      "task": "front",
+      "action": 4,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 8.700000000000024,
+      "ego_position": [
+        410.1918805309125,
+        7.999999999842357
+      ],
+      "anchor_position": [
+        400.84937476053955,
+        4.0
+      ]
+    },
+    {
+      "time": 11.399999999999975,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 8.600000000000025,
+      "ego_position": [
+        411.90021540025606,
+        7.999999999872969
+      ],
+      "anchor_position": [
+        402.29351521544305,
+        4.0
+      ]
+    },
+    {
+      "time": 11.499999999999975,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 8.500000000000025,
+      "ego_position": [
+        413.5738277913757,
+        7.999999999897302
+      ],
+      "anchor_position": [
+        403.73765567034656,
+        4.0
+      ]
+    },
+    {
+      "time": 11.599999999999975,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 8.400000000000025,
+      "ego_position": [
+        415.21850478397545,
+        7.999999999916776
+      ],
+      "anchor_position": [
+        405.18179612525006,
+        4.0
+      ]
+    },
+    {
+      "time": 11.699999999999974,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 8.300000000000026,
+      "ego_position": [
+        416.8390689444752,
+        7.999999999932438
+      ],
+      "anchor_position": [
+        406.62593658015356,
+        4.0
+      ]
+    },
+    {
+      "time": 11.799999999999974,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 8.200000000000026,
+      "ego_position": [
+        418.439539078225,
+        7.9999999999450795
+      ],
+      "anchor_position": [
+        408.07007703505707,
+        4.0
+      ]
+    },
+    {
+      "time": 11.899999999999974,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 8.100000000000026,
+      "ego_position": [
+        420.0232641896831,
+        7.9999999999553095
+      ],
+      "anchor_position": [
+        409.5142174899606,
+        4.0
+      ]
+    },
+    {
+      "time": 11.999999999999973,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 8.000000000000027,
+      "ego_position": [
+        421.59303511589826,
+        7.999999999963605
+      ],
+      "anchor_position": [
+        410.9583579448641,
+        4.0
+      ]
+    },
+    {
+      "time": 12.099999999999973,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 7.900000000000027,
+      "ego_position": [
+        423.1511775544109,
+        7.999999999970341
+      ],
+      "anchor_position": [
+        412.4024983997676,
+        4.0
+      ]
+    },
+    {
+      "time": 12.199999999999973,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 7.800000000000027,
+      "ego_position": [
+        424.6996295865047,
+        7.999999999975818
+      ],
+      "anchor_position": [
+        413.8466388546711,
+        4.0
+      ]
+    },
+    {
+      "time": 12.299999999999972,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 7.700000000000028,
+      "ego_position": [
+        426.24000627991626,
+        7.999999999980275
+      ],
+      "anchor_position": [
+        415.2907793095746,
+        4.0
+      ]
+    },
+    {
+      "time": 12.399999999999972,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 7.600000000000028,
+      "ego_position": [
+        427.77365352442587,
+        7.999999999983905
+      ],
+      "anchor_position": [
+        416.7349197644781,
+        4.0
+      ]
+    },
+    {
+      "time": 12.499999999999972,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 7.500000000000028,
+      "ego_position": [
+        429.30169289485053,
+        7.999999999986864
+      ],
+      "anchor_position": [
+        418.1790602193816,
+        4.0
+      ]
+    },
+    {
+      "time": 12.599999999999971,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 7.400000000000029,
+      "ego_position": [
+        430.8250590368711,
+        7.999999999989276
+      ],
+      "anchor_position": [
+        419.6232006742851,
+        4.0
+      ]
+    },
+    {
+      "time": 12.69999999999997,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 7.300000000000029,
+      "ego_position": [
+        432.3445308218882,
+        7.9999999999912434
+      ],
+      "anchor_position": [
+        421.0673411291886,
+        4.0
+      ]
+    },
+    {
+      "time": 12.79999999999997,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 7.2000000000000295,
+      "ego_position": [
+        433.8607573094025,
+        7.999999999992848
+      ],
+      "anchor_position": [
+        422.5114815840921,
+        4.0
+      ]
+    },
+    {
+      "time": 12.89999999999997,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 7.10000000000003,
+      "ego_position": [
+        435.3742793823311,
+        7.9999999999941585
+      ],
+      "anchor_position": [
+        423.9556220389956,
+        4.0
+      ]
+    },
+    {
+      "time": 12.99999999999997,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 7.00000000000003,
+      "ego_position": [
+        436.8855477764383,
+        7.999999999995228
+      ],
+      "anchor_position": [
+        425.3997624938991,
+        4.0
+      ]
+    },
+    {
+      "time": 13.09999999999997,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 6.9000000000000306,
+      "ego_position": [
+        438.3949381048609,
+        7.999999999996101
+      ],
+      "anchor_position": [
+        426.8439029488026,
+        4.0
+      ]
+    },
+    {
+      "time": 13.199999999999969,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 6.800000000000031,
+      "ego_position": [
+        439.9027633785464,
+        7.999999999996814
+      ],
+      "anchor_position": [
+        428.2880434037061,
+        4.0
+      ]
+    },
+    {
+      "time": 13.299999999999969,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 6.700000000000031,
+      "ego_position": [
+        441.409284439951,
+        7.999999999997397
+      ],
+      "anchor_position": [
+        429.73218385860963,
+        4.0
+      ]
+    },
+    {
+      "time": 13.399999999999968,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 6.600000000000032,
+      "ego_position": [
+        442.91471865778817,
+        7.999999999997873
+      ],
+      "anchor_position": [
+        431.17632431351313,
+        4.0
+      ]
+    },
+    {
+      "time": 13.499999999999968,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 6.500000000000032,
+      "ego_position": [
+        444.4192471726525,
+        7.999999999998262
+      ],
+      "anchor_position": [
+        432.62046476841664,
+        4.0
+      ]
+    },
+    {
+      "time": 13.599999999999968,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 6.400000000000032,
+      "ego_position": [
+        445.9230209350394,
+        7.99999999999858
+      ],
+      "anchor_position": [
+        434.06460522332014,
+        4.0
+      ]
+    },
+    {
+      "time": 13.699999999999967,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 6.300000000000033,
+      "ego_position": [
+        447.4261657370285,
+        7.999999999998839
+      ],
+      "anchor_position": [
+        435.50874567822365,
+        4.0
+      ]
+    },
+    {
+      "time": 13.799999999999967,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 6.200000000000033,
+      "ego_position": [
+        448.92878640535275,
+        7.999999999999051
+      ],
+      "anchor_position": [
+        436.95288613312715,
+        4.0
+      ]
+    },
+    {
+      "time": 13.899999999999967,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 6.100000000000033,
+      "ego_position": [
+        450.43097029562296,
+        7.999999999999225
+      ],
+      "anchor_position": [
+        438.39702658803066,
+        4.0
+      ]
+    },
+    {
+      "time": 13.999999999999966,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 6.000000000000034,
+      "ego_position": [
+        451.93279020418146,
+        7.999999999999367
+      ],
+      "anchor_position": [
+        439.84116704293416,
+        4.0
+      ]
+    },
+    {
+      "time": 14.099999999999966,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 5.900000000000034,
+      "ego_position": [
+        453.4343067946469,
+        7.999999999999483
+      ],
+      "anchor_position": [
+        441.28530749783766,
+        4.0
+      ]
+    },
+    {
+      "time": 14.199999999999966,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 5.8000000000000345,
+      "ego_position": [
+        454.93557062003475,
+        7.999999999999577
+      ],
+      "anchor_position": [
+        442.72944795274117,
+        4.0
+      ]
+    },
+    {
+      "time": 14.299999999999965,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 5.700000000000035,
+      "ego_position": [
+        456.436623807858,
+        7.9999999999996545
+      ],
+      "anchor_position": [
+        444.1735884076447,
+        4.0
+      ]
+    },
+    {
+      "time": 14.399999999999965,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 5.600000000000035,
+      "ego_position": [
+        457.9375014643773,
+        7.999999999999718
+      ],
+      "anchor_position": [
+        445.6177288625482,
+        4.0
+      ]
+    },
+    {
+      "time": 14.499999999999964,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 5.5000000000000355,
+      "ego_position": [
+        459.4382328448101,
+        7.999999999999769
+      ],
+      "anchor_position": [
+        447.0618693174517,
+        4.0
+      ]
+    },
+    {
+      "time": 14.599999999999964,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 5.400000000000036,
+      "ego_position": [
+        460.9388423285041,
+        7.999999999999812
+      ],
+      "anchor_position": [
+        448.5060097723552,
+        4.0
+      ]
+    },
+    {
+      "time": 14.699999999999964,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 5.300000000000036,
+      "ego_position": [
+        462.4393502315824,
+        7.9999999999998455
+      ],
+      "anchor_position": [
+        449.9501502272587,
+        4.0
+      ]
+    },
+    {
+      "time": 14.799999999999963,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 5.200000000000037,
+      "ego_position": [
+        463.9397734841477,
+        7.999999999999874
+      ],
+      "anchor_position": [
+        451.3942906821622,
+        4.0
+      ]
+    },
+    {
+      "time": 14.899999999999963,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 5.100000000000037,
+      "ego_position": [
+        465.44012619461876,
+        7.999999999999897
+      ],
+      "anchor_position": [
+        452.8384311370657,
+        4.0
+      ]
+    },
+    {
+      "time": 14.999999999999963,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 5.000000000000037,
+      "ego_position": [
+        466.9404201200113,
+        7.999999999999916
+      ],
+      "anchor_position": [
+        454.2825715919692,
+        4.0
+      ]
+    },
+    {
+      "time": 15.099999999999962,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 4.900000000000038,
+      "ego_position": [
+        468.44066505783843,
+        7.999999999999931
+      ],
+      "anchor_position": [
+        455.7267120468727,
+        4.0
+      ]
+    },
+    {
+      "time": 15.199999999999962,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 4.800000000000038,
+      "ego_position": [
+        469.94086917269436,
+        7.999999999999943
+      ],
+      "anchor_position": [
+        457.1708525017762,
+        4.0
+      ]
+    },
+    {
+      "time": 15.299999999999962,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 4.700000000000038,
+      "ego_position": [
+        471.4410392684076,
+        7.999999999999954
+      ],
+      "anchor_position": [
+        458.6149929566797,
+        4.0
+      ]
+    },
+    {
+      "time": 15.399999999999961,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 4.600000000000039,
+      "ego_position": [
+        472.94118101483537,
+        7.999999999999962
+      ],
+      "anchor_position": [
+        460.0591334115832,
+        4.0
+      ]
+    },
+    {
+      "time": 15.499999999999961,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 4.500000000000039,
+      "ego_position": [
+        474.4412991368585,
+        7.999999999999969
+      ],
+      "anchor_position": [
+        461.5032738664867,
+        4.0
+      ]
+    },
+    {
+      "time": 15.59999999999996,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 4.400000000000039,
+      "ego_position": [
+        475.94139757187776,
+        7.999999999999975
+      ],
+      "anchor_position": [
+        462.9474143213902,
+        4.0
+      ]
+    },
+    {
+      "time": 15.69999999999996,
+      "task": "front",
+      "action": 4,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 4.30000000000004,
+      "ego_position": [
+        477.44147960106045,
+        7.99999999999998
+      ],
+      "anchor_position": [
+        464.39155477629373,
+        4.0
+      ]
+    },
+    {
+      "time": 15.79999999999996,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 4.20000000000004,
+      "ego_position": [
+        478.8998812920461,
+        7.999999999999983
+      ],
+      "anchor_position": [
+        465.83569523119723,
+        4.0
+      ]
+    },
+    {
+      "time": 15.89999999999996,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 4.1000000000000405,
+      "ego_position": [
+        480.32354936786743,
+        7.999999999999986
+      ],
+      "anchor_position": [
+        467.27983568610074,
+        4.0
+      ]
+    },
+    {
+      "time": 15.99999999999996,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 4.000000000000041,
+      "ego_position": [
+        481.7182727643852,
+        7.9999999999999885
+      ],
+      "anchor_position": [
+        468.72397614100424,
+        4.0
+      ]
+    },
+    {
+      "time": 16.09999999999996,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 3.900000000000041,
+      "ego_position": [
+        483.08887559481667,
+        7.999999999999991
+      ],
+      "anchor_position": [
+        470.16811659590775,
+        4.0
+      ]
+    },
+    {
+      "time": 16.19999999999996,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 3.80000000000004,
+      "ego_position": [
+        484.43937795350956,
+        7.999999999999993
+      ],
+      "anchor_position": [
+        471.61225705081125,
+        4.0
+      ]
+    },
+    {
+      "time": 16.29999999999996,
+      "task": "front",
+      "action": 3,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 3.7000000000000384,
+      "ego_position": [
+        485.77312991908695,
+        7.999999999999994
+      ],
+      "anchor_position": [
+        473.05639750571476,
+        4.0
+      ]
+    },
+    {
+      "time": 16.399999999999963,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 3.600000000000037,
+      "ego_position": [
+        487.13458989040146,
+        7.999999999999995
+      ],
+      "anchor_position": [
+        474.50053796061826,
+        4.0
+      ]
+    },
+    {
+      "time": 16.499999999999964,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 3.5000000000000355,
+      "ego_position": [
+        488.51913986649686,
+        7.999999999999996
+      ],
+      "anchor_position": [
+        475.94467841552176,
+        4.0
+      ]
+    },
+    {
+      "time": 16.599999999999966,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 3.400000000000034,
+      "ego_position": [
+        489.92293151324304,
+        7.9999999999999964
+      ],
+      "anchor_position": [
+        477.38881887042527,
+        4.0
+      ]
+    },
+    {
+      "time": 16.699999999999967,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 3.3000000000000327,
+      "ego_position": [
+        491.3427578855315,
+        7.999999999999997
+      ],
+      "anchor_position": [
+        478.8329593253288,
+        4.0
+      ]
+    },
+    {
+      "time": 16.79999999999997,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 3.2000000000000313,
+      "ego_position": [
+        492.7759465291052,
+        7.999999999999998
+      ],
+      "anchor_position": [
+        480.2770997802323,
+        4.0
+      ]
+    },
+    {
+      "time": 16.89999999999997,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 3.10000000000003,
+      "ego_position": [
+        494.22027039875,
+        7.999999999999998
+      ],
+      "anchor_position": [
+        481.7212402351358,
+        4.0
+      ]
+    },
+    {
+      "time": 16.99999999999997,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 3.0000000000000284,
+      "ego_position": [
+        495.673873623454,
+        7.999999999999998
+      ],
+      "anchor_position": [
+        483.1653806900393,
+        4.0
+      ]
+    },
+    {
+      "time": 17.099999999999973,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 2.900000000000027,
+      "ego_position": [
+        497.1352096440407,
+        7.999999999999998
+      ],
+      "anchor_position": [
+        484.6095211449428,
+        4.0
+      ]
+    },
+    {
+      "time": 17.199999999999974,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 2.8000000000000256,
+      "ego_position": [
+        498.60298966119626,
+        7.999999999999998
+      ],
+      "anchor_position": [
+        486.0536615998463,
+        4.0
+      ]
+    },
+    {
+      "time": 17.299999999999976,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 2.700000000000024,
+      "ego_position": [
+        500.0761396754925,
+        7.999999999999998
+      ],
+      "anchor_position": [
+        487.4978020547498,
+        4.0
+      ]
+    },
+    {
+      "time": 17.399999999999977,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 2.6000000000000227,
+      "ego_position": [
+        501.5537646874061,
+        7.999999999999998
+      ],
+      "anchor_position": [
+        488.9419425096533,
+        4.0
+      ]
+    },
+    {
+      "time": 17.49999999999998,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 2.5000000000000213,
+      "ego_position": [
+        503.03511886400076,
+        7.999999999999998
+      ],
+      "anchor_position": [
+        490.3860829645568,
+        4.0
+      ]
+    },
+    {
+      "time": 17.59999999999998,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 2.40000000000002,
+      "ego_position": [
+        504.51958067782965,
+        7.999999999999998
+      ],
+      "anchor_position": [
+        491.8302234194603,
+        4.0
+      ]
+    },
+    {
+      "time": 17.69999999999998,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 2.3000000000000185,
+      "ego_position": [
+        506.0066321893537,
+        7.999999999999998
+      ],
+      "anchor_position": [
+        493.2743638743638,
+        4.0
+      ]
+    },
+    {
+      "time": 17.799999999999983,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 2.200000000000017,
+      "ego_position": [
+        507.4958417822904,
+        7.999999999999998
+      ],
+      "anchor_position": [
+        494.7185043292673,
+        4.0
+      ]
+    },
+    {
+      "time": 17.899999999999984,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 2.1000000000000156,
+      "ego_position": [
+        508.98684977640437,
+        7.999999999999998
+      ],
+      "anchor_position": [
+        496.1626447841708,
+        4.0
+      ]
+    },
+    {
+      "time": 17.999999999999986,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 2.000000000000014,
+      "ego_position": [
+        510.47935643816595,
+        7.999999999999998
+      ],
+      "anchor_position": [
+        497.6067852390743,
+        4.0
+      ]
+    },
+    {
+      "time": 18.099999999999987,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 1.9000000000000128,
+      "ego_position": [
+        511.97311198963394,
+        7.999999999999998
+      ],
+      "anchor_position": [
+        499.05092569397783,
+        4.0
+      ]
+    },
+    {
+      "time": 18.19999999999999,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 1.8000000000000114,
+      "ego_position": [
+        513.4679082825239,
+        7.999999999999998
+      ],
+      "anchor_position": [
+        500.49506614888134,
+        4.0
+      ]
+    },
+    {
+      "time": 18.29999999999999,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 1.70000000000001,
+      "ego_position": [
+        514.9635718599322,
+        7.999999999999998
+      ],
+      "anchor_position": [
+        501.93920660378484,
+        4.0
+      ]
+    },
+    {
+      "time": 18.39999999999999,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 1.6000000000000085,
+      "ego_position": [
+        516.4599581744392,
+        7.999999999999998
+      ],
+      "anchor_position": [
+        503.38334705868834,
+        4.0
+      ]
+    },
+    {
+      "time": 18.499999999999993,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 1.500000000000007,
+      "ego_position": [
+        517.9569467698616,
+        7.999999999999998
+      ],
+      "anchor_position": [
+        504.82748751359185,
+        4.0
+      ]
+    },
+    {
+      "time": 18.599999999999994,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 1.4000000000000057,
+      "ego_position": [
+        519.454437266047,
+        7.999999999999998
+      ],
+      "anchor_position": [
+        506.27162796849535,
+        4.0
+      ]
+    },
+    {
+      "time": 18.699999999999996,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 1.3000000000000043,
+      "ego_position": [
+        520.9523460128681,
+        7.999999999999998
+      ],
+      "anchor_position": [
+        507.71576842339886,
+        4.0
+      ]
+    },
+    {
+      "time": 18.799999999999997,
+      "task": "front",
+      "action": 4,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 1.2000000000000028,
+      "ego_position": [
+        522.4506033018857,
+        7.999999999999998
+      ],
+      "anchor_position": [
+        509.15990887830236,
+        4.0
+      ]
+    },
+    {
+      "time": 18.9,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 1.1000000000000014,
+      "ego_position": [
+        523.9074843760671,
+        7.999999999999998
+      ],
+      "anchor_position": [
+        510.60404933320586,
+        4.0
+      ]
+    },
+    {
+      "time": 19.0,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 1.0,
+      "ego_position": [
+        525.3298852712182,
+        7.999999999999998
+      ],
+      "anchor_position": [
+        512.0481897881094,
+        4.0
+      ]
+    },
+    {
+      "time": 19.1,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 0.8999999999999986,
+      "ego_position": [
+        526.7235526838442,
+        7.999999999999998
+      ],
+      "anchor_position": [
+        513.4923302430129,
+        4.0
+      ]
+    },
+    {
+      "time": 19.200000000000003,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 0.7999999999999972,
+      "ego_position": [
+        528.0932755276991,
+        7.999999999999998
+      ],
+      "anchor_position": [
+        514.9364706979164,
+        4.0
+      ]
+    },
+    {
+      "time": 19.300000000000004,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 0.6999999999999957,
+      "ego_position": [
+        529.4430445642449,
+        7.999999999999998
+      ],
+      "anchor_position": [
+        516.3806111528199,
+        4.0
+      ]
+    },
+    {
+      "time": 19.400000000000006,
+      "task": "front",
+      "action": 3,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 0.5999999999999943,
+      "ego_position": [
+        530.776185428033,
+        7.999999999999998
+      ],
+      "anchor_position": [
+        517.8247516077234,
+        4.0
+      ]
+    },
+    {
+      "time": 19.500000000000007,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 0.4999999999999929,
+      "ego_position": [
+        532.1371361478565,
+        7.999999999999998
+      ],
+      "anchor_position": [
+        519.268892062627,
+        4.0
+      ]
+    },
+    {
+      "time": 19.60000000000001,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 0.3999999999999915,
+      "ego_position": [
+        533.5212617477093,
+        7.999999999999998
+      ],
+      "anchor_position": [
+        520.7130325175305,
+        4.0
+      ]
+    },
+    {
+      "time": 19.70000000000001,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 0.29999999999999005,
+      "ego_position": [
+        534.9246997475867,
+        7.999999999999998
+      ],
+      "anchor_position": [
+        522.157172972434,
+        4.0
+      ]
+    },
+    {
+      "time": 19.80000000000001,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 0.19999999999998863,
+      "ego_position": [
+        536.3442314141512,
+        7.999999999999998
+      ],
+      "anchor_position": [
+        523.6013134273375,
+        4.0
+      ]
+    },
+    {
+      "time": 19.900000000000013,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 0.09999999999998721,
+      "ego_position": [
+        537.7771744696216,
+        7.999999999999998
+      ],
+      "anchor_position": [
+        525.045453882241,
+        4.0
+      ]
+    },
+    {
+      "time": 20.000000000000014,
+      "task": "front",
+      "action": 2,
+      "reward": -0.004,
+      "task_completed": false,
+      "completed_tasks": 0,
+      "remaining_seconds": 0,
+      "ego_position": [
+        539.2212936825136,
+        7.999999999999998
+      ],
+      "anchor_position": [
+        526.4895943371445,
+        4.0
+      ]
+    }
+  ]
+}

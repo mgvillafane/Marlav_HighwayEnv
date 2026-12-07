@@ -18,7 +18,7 @@ sequences of six tasks. The DFA is not yet an input to the policy; see section 1
 
 ## Progress by stage
 
-Stages are listed in the order they started. Dates are 2026.
+Stages are listed in the order they started. Dates are 2026. Demo videos for every stage, and one watch list of the same six-task episodes driven by each six-task model: [`demos/`](demos/README.md).
 
 | # | Stage | Folder | Dates | Owner | Status | Best result (linked to its source) | Read first |
 |---|---|---|---|---|---|---|---|
@@ -78,6 +78,7 @@ Later: 8-car traffic as one change on the agreed baseline (after the mid-point c
 
 | Path | What it is |
 |---|---|
+| [`demos/`](demos/README.md) | Demo videos by stage, and the six-task watch list (`demos/six_tasks.py`) |
 | [`docs/`](docs/) | Repository documentation and the overview deck |
 | [`reports/`](reports/) | `technical_setup_core_experiments/`: the technical-setup PDF and the script that builds it |
 | [`archive/`](archive/) | Unused dynamic-waypoint checkpoints moved out on 2026-11-22, with a manifest and `restore.ps1` |

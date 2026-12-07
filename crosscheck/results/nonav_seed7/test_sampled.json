@@ -1,0 +1,35 @@
+{
+  "setup": "nonav",
+  "seed": 7,
+  "model": "crosscheck/models/nonav_seed7.zip",
+  "timesteps": 1500000,
+  "first_test_seed": 120000,
+  "episodes": 100,
+  "success": 93,
+  "crash": 7,
+  "timeout": 0,
+  "mean_seconds_to_success": 5.093548387096772,
+  "mean_reward": 65.24128789666533,
+  "by_goal": {
+    "front": {
+      "episodes": 25,
+      "success": 18,
+      "crash": 7
+    },
+    "back": {
+      "episodes": 25,
+      "success": 25,
+      "crash": 0
+    },
+    "left": {
+      "episodes": 25,
+      "success": 25,
+      "crash": 0
+    },
+    "right": {
+      "episodes": 25,
+      "success": 25,
+      "crash": 0
+    }
+  }
+}

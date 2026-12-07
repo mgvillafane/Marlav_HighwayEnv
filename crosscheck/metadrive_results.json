@@ -1,0 +1,141 @@
+{
+  "source": "hanjook's comparison document 'HighwayEnv run vs. our MetaDrive runs' (section 8, test set, final 1.5M checkpoint, training seed 0), copied by hand on 2026-12-06. The code and raw result files are not on GitHub yet.",
+  "missing": "henry_scratch and henry_success_first have no known MetaDrive run. Add them here in the same format when they exist.",
+  "results": {
+    "base": {
+      "episodes": 100,
+      "success": 91,
+      "crash": 0,
+      "off_road": 9,
+      "timeout": 0,
+      "mean_seconds_to_success": 4.82,
+      "sampled_success": 92,
+      "by_goal": {
+        "front": {
+          "episodes": 25,
+          "success": 24
+        },
+        "back": {
+          "episodes": 25,
+          "success": 22
+        },
+        "left": {
+          "episodes": 25,
+          "success": 25
+        },
+        "right": {
+          "episodes": 25,
+          "success": 20
+        }
+      }
+    },
+    "mdreward": {
+      "episodes": 100,
+      "success": 59,
+      "crash": 12,
+      "off_road": 13,
+      "timeout": 16,
+      "mean_seconds_to_success": 5.82,
+      "sampled_success": 61,
+      "by_goal": {
+        "front": {
+          "episodes": 25,
+          "success": 0
+        },
+        "back": {
+          "episodes": 25,
+          "success": 17
+        },
+        "left": {
+          "episodes": 25,
+          "success": 20
+        },
+        "right": {
+          "episodes": 25,
+          "success": 22
+        }
+      }
+    },
+    "mdppo": {
+      "episodes": 100,
+      "success": 100,
+      "crash": 0,
+      "off_road": 0,
+      "timeout": 0,
+      "mean_seconds_to_success": 4.84,
+      "sampled_success": 100,
+      "by_goal": {
+        "front": {
+          "episodes": 25,
+          "success": 25
+        },
+        "back": {
+          "episodes": 25,
+          "success": 25
+        },
+        "left": {
+          "episodes": 25,
+          "success": 25
+        },
+        "right": {
+          "episodes": 25,
+          "success": 25
+        }
+      }
+    },
+    "nonav": {
+      "episodes": 100,
+      "success": 86,
+      "crash": 14,
+      "off_road": 0,
+      "timeout": 0,
+      "mean_seconds_to_success": 4.85,
+      "sampled_success": 64,
+      "by_goal": {
+        "front": {
+          "episodes": 25,
+          "success": 11
+        },
+        "back": {
+          "episodes": 25,
+          "success": 25
+        },
+        "left": {
+          "episodes": 25,
+          "success": 25
+        },
+        "right": {
+          "episodes": 25,
+          "success": 25
+        }
+      }
+    },
+    "nativeobs": {
+      "episodes": 100,
+      "success": 82,
+      "crash": 10,
+      "off_road": 8,
+      "timeout": 0,
+      "mean_seconds_to_success": 5.38,
+      "sampled_success": 80,
+      "by_goal": {
+        "front": {
+          "episodes": 25,
+          "success": 7
+        },
+        "back": {
+          "episodes": 25,
+          "success": 25
+        },
+        "left": {
+          "episodes": 25,
+          "success": 25
+        },
+        "right": {
+          "episodes": 25,
+          "success": 25
+        }
+      }
+    }
+  }
+}

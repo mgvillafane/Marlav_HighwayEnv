@@ -1,0 +1,35 @@
+{
+  "setup": "henry_scratch",
+  "seed": 7,
+  "model": "crosscheck/models/henry_scratch_seed7.zip",
+  "timesteps": 1500000,
+  "first_test_seed": 120000,
+  "episodes": 100,
+  "success": 0,
+  "crash": 0,
+  "timeout": 100,
+  "mean_seconds_to_success": null,
+  "mean_reward": -1.200000000000001,
+  "by_goal": {
+    "front": {
+      "episodes": 25,
+      "success": 0,
+      "crash": 0
+    },
+    "back": {
+      "episodes": 25,
+      "success": 0,
+      "crash": 0
+    },
+    "left": {
+      "episodes": 25,
+      "success": 0,
+      "crash": 0
+    },
+    "right": {
+      "episodes": 25,
+      "success": 0,
+      "crash": 0
+    }
+  }
+}

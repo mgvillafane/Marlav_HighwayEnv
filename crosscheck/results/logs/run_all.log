@@ -1,0 +1,23 @@
+To train: ['mdreward', 'mdppo', 'henry_scratch', 'henry_success_first', 'nonav', 'nativeobs']
+16:15 started mdreward (log: C:\Users\marco\CODE\Capstone\HighwayEnv-Automaton-\crosscheck\results\logs\mdreward_seed7.log)
+16:15 started mdppo (log: C:\Users\marco\CODE\Capstone\HighwayEnv-Automaton-\crosscheck\results\logs\mdppo_seed7.log)
+18:55 finished mdppo
+18:55 started henry_scratch (log: C:\Users\marco\CODE\Capstone\HighwayEnv-Automaton-\crosscheck\results\logs\henry_scratch_seed7.log)
+19:23 finished mdreward
+19:23 started henry_success_first (log: C:\Users\marco\CODE\Capstone\HighwayEnv-Automaton-\crosscheck\results\logs\henry_success_first_seed7.log)
+21:34 finished henry_scratch
+21:34 started nonav (log: C:\Users\marco\CODE\Capstone\HighwayEnv-Automaton-\crosscheck\results\logs\nonav_seed7.log)
+21:46 finished henry_success_first
+21:46 started nativeobs (log: C:\Users\marco\CODE\Capstone\HighwayEnv-Automaton-\crosscheck\results\logs\nativeobs_seed7.log)
+01:56 finished nonav
+02:01 finished nativeobs
+base_seed7: already tested
+mdreward_seed7: already tested
+mdppo_seed7: already tested
+henry_scratch_seed7: already tested
+henry_success_first_seed7: already tested
+nonav_seed7 deterministic: success 91/100, crash 7, timeout 2
+nonav_seed7 sampled: success 93/100, crash 7, timeout 0
+nativeobs_seed7 deterministic: success 93/100, crash 7, timeout 0
+nativeobs_seed7 sampled: success 93/100, crash 7, timeout 0
+Table: C:\Users\marco\CODE\Capstone\HighwayEnv-Automaton-\crosscheck\results\comparison.md

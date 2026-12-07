@@ -1,0 +1,35 @@
+{
+  "setup": "henry_success_first",
+  "seed": 7,
+  "model": "crosscheck/models/henry_success_first_seed7.zip",
+  "timesteps": 1500000,
+  "first_test_seed": 120000,
+  "episodes": 100,
+  "success": 89,
+  "crash": 2,
+  "timeout": 9,
+  "mean_seconds_to_success": 4.984269662921346,
+  "mean_reward": 0.89,
+  "by_goal": {
+    "front": {
+      "episodes": 25,
+      "success": 14,
+      "crash": 2
+    },
+    "back": {
+      "episodes": 25,
+      "success": 25,
+      "crash": 0
+    },
+    "left": {
+      "episodes": 25,
+      "success": 25,
+      "crash": 0
+    },
+    "right": {
+      "episodes": 25,
+      "success": 25,
+      "crash": 0
+    }
+  }
+}

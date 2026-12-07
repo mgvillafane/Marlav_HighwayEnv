@@ -1,0 +1,35 @@
+{
+  "setup": "nativeobs",
+  "seed": 7,
+  "model": "crosscheck/models/nativeobs_seed7.zip",
+  "timesteps": 1500000,
+  "first_test_seed": 120000,
+  "episodes": 100,
+  "success": 93,
+  "crash": 7,
+  "timeout": 0,
+  "mean_seconds_to_success": 5.041935483870966,
+  "mean_reward": 64.88799765743192,
+  "by_goal": {
+    "front": {
+      "episodes": 25,
+      "success": 18,
+      "crash": 7
+    },
+    "back": {
+      "episodes": 25,
+      "success": 25,
+      "crash": 0
+    },
+    "left": {
+      "episodes": 25,
+      "success": 25,
+      "crash": 0
+    },
+    "right": {
+      "episodes": 25,
+      "success": 25,
+      "crash": 0
+    }
+  }
+}

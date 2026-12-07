@@ -1,0 +1,41 @@
+C:\Users\marco\CODE\Capstone\HighwayEnv-Automaton-\baseline_waypoint\.venv\Lib\site-packages\stable_baselines3\ppo\ppo.py:155: UserWarning: You have specified a mini-batch size of 256, but because the `RolloutBuffer` is of size `n_steps * n_envs = 20000`, after every 78 untruncated mini-batches, there will be a truncated mini-batch of size 32
+We recommend using a `batch_size` that is a factor of `n_steps * n_envs`.
+Info: (n_steps=4000 and n_envs=5)
+  warnings.warn(
+mdppo_seed7: 1,500,000 decisions, 5 environments, 69 inputs, RLlibStylePPO; change from base: RLlib default PPO settings
+60,000: last 200 training episodes: success 22%, crash 61%, timeout 17%
+100,000: last 200 training episodes: success 75%, crash 24%, timeout 2%
+160,000: last 200 training episodes: success 95%, crash 5%, timeout 0%
+200,000: last 200 training episodes: success 99%, crash 1%, timeout 0%
+260,000: last 200 training episodes: success 100%, crash 0%, timeout 0%
+monitoring_260000: success 100/100, crash 0, timeout 0, {'front': '18/18', 'back': '27/27', 'left': '33/33', 'right': '22/22'}
+300,000: last 200 training episodes: success 100%, crash 0%, timeout 0%
+360,000: last 200 training episodes: success 100%, crash 0%, timeout 0%
+400,000: last 200 training episodes: success 99%, crash 1%, timeout 0%
+460,000: last 200 training episodes: success 100%, crash 0%, timeout 0%
+500,000: last 200 training episodes: success 100%, crash 0%, timeout 0%
+monitoring_500000: success 100/100, crash 0, timeout 0, {'front': '18/18', 'back': '27/27', 'left': '33/33', 'right': '22/22'}
+560,000: last 200 training episodes: success 100%, crash 0%, timeout 0%
+600,000: last 200 training episodes: success 100%, crash 0%, timeout 0%
+660,000: last 200 training episodes: success 100%, crash 0%, timeout 0%
+700,000: last 200 training episodes: success 100%, crash 0%, timeout 0%
+760,000: last 200 training episodes: success 100%, crash 0%, timeout 0%
+monitoring_760000: success 100/100, crash 0, timeout 0, {'front': '18/18', 'back': '27/27', 'left': '33/33', 'right': '22/22'}
+800,000: last 200 training episodes: success 100%, crash 0%, timeout 0%
+860,000: last 200 training episodes: success 100%, crash 0%, timeout 0%
+900,000: last 200 training episodes: success 100%, crash 0%, timeout 0%
+960,000: last 200 training episodes: success 100%, crash 0%, timeout 0%
+1,000,000: last 200 training episodes: success 100%, crash 0%, timeout 0%
+monitoring_1000000: success 100/100, crash 0, timeout 0, {'front': '18/18', 'back': '27/27', 'left': '33/33', 'right': '22/22'}
+1,060,000: last 200 training episodes: success 100%, crash 0%, timeout 0%
+1,100,000: last 200 training episodes: success 100%, crash 0%, timeout 0%
+1,160,000: last 200 training episodes: success 100%, crash 0%, timeout 0%
+1,200,000: last 200 training episodes: success 100%, crash 0%, timeout 0%
+1,260,000: last 200 training episodes: success 100%, crash 0%, timeout 0%
+monitoring_1260000: success 100/100, crash 0, timeout 0, {'front': '18/18', 'back': '27/27', 'left': '33/33', 'right': '22/22'}
+1,300,000: last 200 training episodes: success 100%, crash 0%, timeout 0%
+1,360,000: last 200 training episodes: success 100%, crash 0%, timeout 0%
+1,400,000: last 200 training episodes: success 100%, crash 0%, timeout 0%
+1,460,000: last 200 training episodes: success 100%, crash 0%, timeout 0%
+1,500,000: last 200 training episodes: success 100%, crash 0%, timeout 0%
+monitoring_1500000: success 100/100, crash 0, timeout 0, {'front': '18/18', 'back': '27/27', 'left': '33/33', 'right': '22/22'}

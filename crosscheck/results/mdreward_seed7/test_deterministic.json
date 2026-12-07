@@ -1,0 +1,35 @@
+{
+  "setup": "mdreward",
+  "seed": 7,
+  "model": "crosscheck/models/mdreward_seed7.zip",
+  "timesteps": 1500000,
+  "first_test_seed": 120000,
+  "episodes": 100,
+  "success": 1,
+  "crash": 2,
+  "timeout": 97,
+  "mean_seconds_to_success": 4.200000000000001,
+  "mean_reward": 466.76674072424817,
+  "by_goal": {
+    "front": {
+      "episodes": 25,
+      "success": 0,
+      "crash": 2
+    },
+    "back": {
+      "episodes": 25,
+      "success": 1,
+      "crash": 0
+    },
+    "left": {
+      "episodes": 25,
+      "success": 0,
+      "crash": 0
+    },
+    "right": {
+      "episodes": 25,
+      "success": 0,
+      "crash": 0
+    }
+  }
+}

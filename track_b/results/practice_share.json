@@ -1,0 +1,714 @@
+{
+ "groups": {
+  "TW1: Marcos, random tasks from scratch (4M)": {
+   "runs": [
+    "ppo_random6_scratch_seed7_4m"
+   ],
+   "static_probability": 0.0,
+   "episodes": 20434,
+   "task_attempts": 71530,
+   "later_attempts": 51096,
+   "first_task_share_per_500k": [
+    0.7809293904646952,
+    0.37399210842340025,
+    0.27120727809195966,
+    0.24578874880813645,
+    0.23711141146939563,
+    0.22956004092642546,
+    0.22490789828376315,
+    0.22154043410568733
+   ],
+   "crossing_share_estimate": 0.05555555555555555,
+   "crossings_per_run_estimate": 2838.6666666666665,
+   "monitoring_crossings": [
+    {
+     "step": 252000,
+     "attempted": 0,
+     "succeeded": 0,
+     "crashed": 0
+    },
+    {
+     "step": 504000,
+     "attempted": 0,
+     "succeeded": 0,
+     "crashed": 0
+    },
+    {
+     "step": 756000,
+     "attempted": 0,
+     "succeeded": 0,
+     "crashed": 0
+    },
+    {
+     "step": 1008000,
+     "attempted": 3,
+     "succeeded": 0,
+     "crashed": 3
+    },
+    {
+     "step": 1260000,
+     "attempted": 3,
+     "succeeded": 0,
+     "crashed": 3
+    },
+    {
+     "step": 1512000,
+     "attempted": 3,
+     "succeeded": 0,
+     "crashed": 3
+    },
+    {
+     "step": 1764000,
+     "attempted": 4,
+     "succeeded": 0,
+     "crashed": 4
+    },
+    {
+     "step": 2016000,
+     "attempted": 6,
+     "succeeded": 0,
+     "crashed": 6
+    },
+    {
+     "step": 2268000,
+     "attempted": 8,
+     "succeeded": 0,
+     "crashed": 8
+    },
+    {
+     "step": 2520000,
+     "attempted": 9,
+     "succeeded": 0,
+     "crashed": 9
+    },
+    {
+     "step": 2772000,
+     "attempted": 9,
+     "succeeded": 0,
+     "crashed": 9
+    },
+    {
+     "step": 3024000,
+     "attempted": 9,
+     "succeeded": 0,
+     "crashed": 9
+    },
+    {
+     "step": 3276000,
+     "attempted": 10,
+     "succeeded": 0,
+     "crashed": 10
+    },
+    {
+     "step": 3528000,
+     "attempted": 11,
+     "succeeded": 0,
+     "crashed": 11
+    },
+    {
+     "step": 3780000,
+     "attempted": 11,
+     "succeeded": 0,
+     "crashed": 11
+    }
+   ]
+  },
+  "TW3: Marcos's latest (TW2 + 3M)": {
+   "runs": [
+    "ppo_mixed_static20_dynamic80_continue_seed7_3m"
+   ],
+   "static_probability": 0.2,
+   "episodes": 14395,
+   "task_attempts": 72704,
+   "later_attempts": 58309,
+   "first_task_share_per_500k": [
+    0.19872379216043756,
+    0.198555657010044,
+    0.19670092838196288,
+    0.19983739837398373,
+    0.19718781386006026,
+    0.1969376119889233
+   ],
+   "crossing_share_estimate": 0.035555555555555556,
+   "crossings_per_run_estimate": 2073.208888888889,
+   "monitoring_crossings": [
+    {
+     "step": 252000,
+     "attempted": 10,
+     "succeeded": 0,
+     "crashed": 10
+    },
+    {
+     "step": 504000,
+     "attempted": 8,
+     "succeeded": 0,
+     "crashed": 8
+    },
+    {
+     "step": 756000,
+     "attempted": 3,
+     "succeeded": 0,
+     "crashed": 3
+    },
+    {
+     "step": 1008000,
+     "attempted": 8,
+     "succeeded": 0,
+     "crashed": 8
+    },
+    {
+     "step": 1260000,
+     "attempted": 7,
+     "succeeded": 0,
+     "crashed": 7
+    },
+    {
+     "step": 1512000,
+     "attempted": 9,
+     "succeeded": 0,
+     "crashed": 9
+    },
+    {
+     "step": 1764000,
+     "attempted": 5,
+     "succeeded": 0,
+     "crashed": 5
+    },
+    {
+     "step": 2016000,
+     "attempted": 11,
+     "succeeded": 0,
+     "crashed": 11
+    },
+    {
+     "step": 2268000,
+     "attempted": 8,
+     "succeeded": 0,
+     "crashed": 8
+    },
+    {
+     "step": 2520000,
+     "attempted": 13,
+     "succeeded": 0,
+     "crashed": 13
+    },
+    {
+     "step": 2772000,
+     "attempted": 11,
+     "succeeded": 0,
+     "crashed": 11
+    }
+   ]
+  },
+  "B1 his": {
+   "runs": [
+    "trackb_b1_his_seed7",
+    "trackb_b1_his_seed107",
+    "trackb_b1_his_seed207",
+    "trackb_b1_his_seed307",
+    "trackb_b1_his_seed407"
+   ],
+   "static_probability": 0.2,
+   "episodes": 109795,
+   "task_attempts": 349792,
+   "later_attempts": 239997,
+   "first_task_share_per_500k": [
+    0.8107499195365304,
+    0.45067817509247843,
+    0.3087232602925103,
+    0.27212681638044917,
+    0.2515200648561005,
+    0.239051484725486,
+    0.23286432728711082,
+    0.23018777260294226
+   ],
+   "crossing_share_estimate": 0.035555555555555556,
+   "crossings_per_run_estimate": 1706.6453333333334,
+   "monitoring_crossings": [
+    {
+     "step": 252000,
+     "attempted": 3,
+     "succeeded": 0,
+     "crashed": 1
+    },
+    {
+     "step": 504000,
+     "attempted": 0,
+     "succeeded": 0,
+     "crashed": 0
+    },
+    {
+     "step": 756000,
+     "attempted": 0,
+     "succeeded": 0,
+     "crashed": 0
+    },
+    {
+     "step": 1008000,
+     "attempted": 3,
+     "succeeded": 0,
+     "crashed": 3
+    },
+    {
+     "step": 1260000,
+     "attempted": 3,
+     "succeeded": 0,
+     "crashed": 3
+    },
+    {
+     "step": 1512000,
+     "attempted": 6,
+     "succeeded": 1,
+     "crashed": 5
+    },
+    {
+     "step": 1764000,
+     "attempted": 9,
+     "succeeded": 0,
+     "crashed": 9
+    },
+    {
+     "step": 2016000,
+     "attempted": 18,
+     "succeeded": 3,
+     "crashed": 14
+    },
+    {
+     "step": 2268000,
+     "attempted": 28,
+     "succeeded": 5,
+     "crashed": 23
+    },
+    {
+     "step": 2520000,
+     "attempted": 28,
+     "succeeded": 0,
+     "crashed": 27
+    },
+    {
+     "step": 2772000,
+     "attempted": 33,
+     "succeeded": 4,
+     "crashed": 27
+    },
+    {
+     "step": 3024000,
+     "attempted": 33,
+     "succeeded": 1,
+     "crashed": 32
+    },
+    {
+     "step": 3276000,
+     "attempted": 39,
+     "succeeded": 1,
+     "crashed": 38
+    },
+    {
+     "step": 3528000,
+     "attempted": 39,
+     "succeeded": 0,
+     "crashed": 39
+    },
+    {
+     "step": 3780000,
+     "attempted": 44,
+     "succeeded": 0,
+     "crashed": 44
+    }
+   ]
+  },
+  "B1 ours": {
+   "runs": [
+    "trackb_b1_ours_seed7",
+    "trackb_b1_ours_seed107",
+    "trackb_b1_ours_seed207",
+    "trackb_b1_ours_seed307",
+    "trackb_b1_ours_seed407"
+   ],
+   "static_probability": 0.2,
+   "episodes": 101679,
+   "task_attempts": 147030,
+   "later_attempts": 45351,
+   "first_task_share_per_500k": [
+    0.8725170653711334,
+    0.8165276226762136,
+    0.8054174633524538,
+    0.763506625891947,
+    0.68539761706844,
+    0.6271446862996158,
+    0.5674325674325674,
+    0.5334294314664858
+   ],
+   "crossing_share_estimate": 0.035555555555555556,
+   "crossings_per_run_estimate": 322.496,
+   "monitoring_crossings": [
+    {
+     "step": 252000,
+     "attempted": 0,
+     "succeeded": 0,
+     "crashed": 0
+    },
+    {
+     "step": 504000,
+     "attempted": 0,
+     "succeeded": 0,
+     "crashed": 0
+    },
+    {
+     "step": 756000,
+     "attempted": 0,
+     "succeeded": 0,
+     "crashed": 0
+    },
+    {
+     "step": 1008000,
+     "attempted": 0,
+     "succeeded": 0,
+     "crashed": 0
+    },
+    {
+     "step": 1260000,
+     "attempted": 0,
+     "succeeded": 0,
+     "crashed": 0
+    },
+    {
+     "step": 1512000,
+     "attempted": 0,
+     "succeeded": 0,
+     "crashed": 0
+    },
+    {
+     "step": 1764000,
+     "attempted": 0,
+     "succeeded": 0,
+     "crashed": 0
+    },
+    {
+     "step": 2016000,
+     "attempted": 0,
+     "succeeded": 0,
+     "crashed": 0
+    },
+    {
+     "step": 2268000,
+     "attempted": 2,
+     "succeeded": 0,
+     "crashed": 0
+    },
+    {
+     "step": 2520000,
+     "attempted": 5,
+     "succeeded": 0,
+     "crashed": 1
+    },
+    {
+     "step": 2772000,
+     "attempted": 6,
+     "succeeded": 0,
+     "crashed": 2
+    },
+    {
+     "step": 3024000,
+     "attempted": 5,
+     "succeeded": 0,
+     "crashed": 2
+    },
+    {
+     "step": 3276000,
+     "attempted": 8,
+     "succeeded": 0,
+     "crashed": 3
+    },
+    {
+     "step": 3528000,
+     "attempted": 10,
+     "succeeded": 0,
+     "crashed": 5
+    },
+    {
+     "step": 3780000,
+     "attempted": 9,
+     "succeeded": 0,
+     "crashed": 4
+    }
+   ]
+  },
+  "B2 r1": {
+   "runs": [
+    "trackb_b2_r1_seed7",
+    "trackb_b2_r1_seed107",
+    "trackb_b2_r1_seed207",
+    "trackb_b2_r1_seed307",
+    "trackb_b2_r1_seed407"
+   ],
+   "static_probability": 0.2,
+   "episodes": 69338,
+   "task_attempts": 156003,
+   "later_attempts": 86665,
+   "first_task_share_per_500k": [
+    0.8427697016067329,
+    0.6197477477477478,
+    0.36381473071581316,
+    0.2663140518141697
+   ],
+   "crossing_share_estimate": 0.035555555555555556,
+   "crossings_per_run_estimate": 616.2844444444445,
+   "monitoring_crossings": [
+    {
+     "step": 252000,
+     "attempted": 1,
+     "succeeded": 0,
+     "crashed": 1
+    },
+    {
+     "step": 504000,
+     "attempted": 2,
+     "succeeded": 0,
+     "crashed": 2
+    },
+    {
+     "step": 756000,
+     "attempted": 3,
+     "succeeded": 1,
+     "crashed": 2
+    },
+    {
+     "step": 1008000,
+     "attempted": 4,
+     "succeeded": 0,
+     "crashed": 4
+    },
+    {
+     "step": 1260000,
+     "attempted": 25,
+     "succeeded": 0,
+     "crashed": 25
+    },
+    {
+     "step": 1512000,
+     "attempted": 39,
+     "succeeded": 4,
+     "crashed": 34
+    },
+    {
+     "step": 1764000,
+     "attempted": 50,
+     "succeeded": 0,
+     "crashed": 50
+    }
+   ]
+  },
+  "B2 r2": {
+   "runs": [
+    "trackb_b2_r2_seed7",
+    "trackb_b2_r2_seed107",
+    "trackb_b2_r2_seed207",
+    "trackb_b2_r2_seed307",
+    "trackb_b2_r2_seed407"
+   ],
+   "static_probability": 0.2,
+   "episodes": 59912,
+   "task_attempts": 250695,
+   "later_attempts": 190783,
+   "first_task_share_per_500k": [
+    0.2546888494190878,
+    0.24413062095041121,
+    0.23049550891163606,
+    0.22734271887373514
+   ],
+   "crossing_share_estimate": 0.035555555555555556,
+   "crossings_per_run_estimate": 1356.679111111111,
+   "monitoring_crossings": [
+    {
+     "step": 252000,
+     "attempted": 51,
+     "succeeded": 0,
+     "crashed": 51
+    },
+    {
+     "step": 504000,
+     "attempted": 52,
+     "succeeded": 0,
+     "crashed": 52
+    },
+    {
+     "step": 756000,
+     "attempted": 50,
+     "succeeded": 0,
+     "crashed": 50
+    },
+    {
+     "step": 1008000,
+     "attempted": 60,
+     "succeeded": 0,
+     "crashed": 60
+    },
+    {
+     "step": 1260000,
+     "attempted": 59,
+     "succeeded": 0,
+     "crashed": 59
+    },
+    {
+     "step": 1512000,
+     "attempted": 59,
+     "succeeded": 2,
+     "crashed": 57
+    },
+    {
+     "step": 1764000,
+     "attempted": 66,
+     "succeeded": 0,
+     "crashed": 66
+    }
+   ]
+  },
+  "B3 r1": {
+   "runs": [
+    "trackb_b3_r1_seed7",
+    "trackb_b3_r1_seed107",
+    "trackb_b3_r1_seed207",
+    "trackb_b3_r1_seed307",
+    "trackb_b3_r1_seed407"
+   ],
+   "static_probability": 0.2,
+   "episodes": 73420,
+   "task_attempts": 203503,
+   "later_attempts": 130083,
+   "first_task_share_per_500k": [
+    0.7772422393744313,
+    0.366390754333906,
+    0.27499221910986615,
+    0.25121615986904083
+   ],
+   "crossing_share_estimate": 0.035555555555555556,
+   "crossings_per_run_estimate": 925.0346666666667,
+   "monitoring_crossings": [
+    {
+     "step": 252000,
+     "attempted": 4,
+     "succeeded": 1,
+     "crashed": 3
+    },
+    {
+     "step": 504000,
+     "attempted": 4,
+     "succeeded": 0,
+     "crashed": 4
+    },
+    {
+     "step": 756000,
+     "attempted": 12,
+     "succeeded": 3,
+     "crashed": 9
+    },
+    {
+     "step": 1008000,
+     "attempted": 43,
+     "succeeded": 0,
+     "crashed": 43
+    },
+    {
+     "step": 1260000,
+     "attempted": 53,
+     "succeeded": 0,
+     "crashed": 53
+    },
+    {
+     "step": 1512000,
+     "attempted": 54,
+     "succeeded": 0,
+     "crashed": 54
+    },
+    {
+     "step": 1764000,
+     "attempted": 58,
+     "succeeded": 0,
+     "crashed": 58
+    }
+   ]
+  },
+  "B3 r2": {
+   "runs": [
+    "trackb_b3_r2_seed7",
+    "trackb_b3_r2_seed107",
+    "trackb_b3_r2_seed207",
+    "trackb_b3_r2_seed307",
+    "trackb_b3_r2_seed407"
+   ],
+   "static_probability": 0.2,
+   "episodes": 52502,
+   "task_attempts": 245399,
+   "later_attempts": 192897,
+   "first_task_share_per_500k": [
+    0.22620940640317372,
+    0.21417421167655323,
+    0.2090860311214452,
+    0.20647969052224371
+   ],
+   "crossing_share_estimate": 0.035555555555555556,
+   "crossings_per_run_estimate": 1371.712,
+   "monitoring_crossings": [
+    {
+     "step": 252000,
+     "attempted": 62,
+     "succeeded": 0,
+     "crashed": 62
+    },
+    {
+     "step": 504000,
+     "attempted": 64,
+     "succeeded": 0,
+     "crashed": 64
+    },
+    {
+     "step": 756000,
+     "attempted": 61,
+     "succeeded": 0,
+     "crashed": 61
+    },
+    {
+     "step": 1008000,
+     "attempted": 53,
+     "succeeded": 0,
+     "crashed": 53
+    },
+    {
+     "step": 1260000,
+     "attempted": 60,
+     "succeeded": 0,
+     "crashed": 60
+    },
+    {
+     "step": 1512000,
+     "attempted": 68,
+     "succeeded": 0,
+     "crashed": 68
+    },
+    {
+     "step": 1764000,
+     "attempted": 61,
+     "succeeded": 0,
+     "crashed": 61
+    }
+   ]
+  }
+ },
+ "skipped_still_training": [
+  "B4 r1",
+  "B4 r2"
+ ],
+ "six_task_lists": {
+  "static_probability_0.2": {
+   "crossing": 0.15395748696846748,
+   "back_after_side": 0.17023754183815584,
+   "either": 0.2949021673525294
+  },
+  "static_probability_0": {
+   "crossing": 0.2293810013717216,
+   "back_after_side": 0.25943072702328845,
+   "either": 0.4284122085047099
+  }
+ }
+}

@@ -1,4 +1,4 @@
-"""Contracts for Track B (B1-B4): reward configurations, route penalty, practice starts and the launcher."""
+"""Contracts for Track B (B1-B4): reward configurations, route penalty, practice starts, the launcher and checks."""
 from copy import deepcopy
 import json
 import unittest
@@ -416,6 +416,35 @@ class TaskEndStartTests(unittest.TestCase):
         broken["practice_starts"]["offset_range"] = [-40.0, 40.0]
         with self.assertRaises(ValueError):
             validate_distribution(broken)
+
+
+
+class PracticeShareTests(unittest.TestCase):
+    """checks/practice_share.py: attempt counting and the exact share of six-task lists."""
+
+    def test_attempts_per_training_episode(self):
+        from track_b.checks.practice_share import attempts
+        self.assertEqual(attempts({"success": "1", "completed_tasks": "6"}), 6)
+        self.assertEqual(attempts({"success": "0", "completed_tasks": "0"}), 1)
+        self.assertEqual(attempts({"success": "0", "completed_tasks": "4"}), 5)
+
+    def test_exact_list_shares_match_the_task_draws(self):
+        # The draw rule of task_wrapper/mixed_goals.py (_draw), with the generator reset() seeds per episode.
+        from track_b.checks.practice_share import TASK_KINDS, crossing_share, list_shares
+        self.assertEqual(TASK_KINDS, TASKS)
+        for p in (0.2, 0.0):
+            exact = list_shares(p)
+            lists = []
+            for seed in range(5_000_000, 5_020_000):
+                rng = np.random.default_rng(np.random.SeedSequence([seed, 917]))
+                lists.append(["static" if p and rng.random() < p else TASKS[int(rng.integers(len(TASKS)))]
+                              for _ in range(6)])
+            cross = np.mean([any({t[i - 1], t[i]} == {"left", "right"} for i in range(1, 6)) for t in lists])
+            back = np.mean([any(t[i] == "back" and t[i - 1] in ("left", "right") for i in range(1, 6)) for t in lists])
+            self.assertAlmostEqual(exact["crossing"], cross, delta=0.01)
+            self.assertAlmostEqual(exact["back_after_side"], back, delta=0.01)
+            pairs = np.mean([{t[i - 1], t[i]} == {"left", "right"} for t in lists for i in range(1, 6)])
+            self.assertAlmostEqual(crossing_share(p), pairs, delta=0.005)
 
 
 if __name__ == "__main__":

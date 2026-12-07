@@ -70,6 +70,9 @@ layout); launch records and logs in `results/b1/`.
 - `task_outcomes.py --stage <stage>`: per-task outcomes on a stage's test, and BACK by the task before it.
 - `handover.py table|placed|feasible`: what happens when a task ends beside the car and the next target lies across
   or behind it (per-side tables, a placement probe, and scripted plans that test feasibility).
+- `practice_share.py`: where training task attempts start (an episode's start, or where the task before ended),
+  crossings in training and at monitoring checkpoints, and how many six-task lists hold a crossing
+  ([`results/practice_share.md`](results/practice_share.md)).
 
 ## Results
 

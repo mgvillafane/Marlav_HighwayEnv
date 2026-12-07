@@ -495,6 +495,32 @@ Per seed, all six tasks (his / B2 / B3): 7: 23.3 / 36.0 / 64.0; 107: 23.0 / 33.0
 
 **Cost.** As B3: about 1.2 h for both rounds (5 runs at a time), plus about 10 min to test 15 models.
 
+**Added after launch, before any B4 result (2026-12-07): how much transition practice training already gives.**
+Read-only, at the user's request ([`checks/practice_share.py`](checks/practice_share.py);
+[`results/practice_share.md`](results/practice_share.md)). B4's predictions and bar above are unchanged.
+- **Transitions are practised, once tasks get finished.** Once a policy finishes tasks (after about 1.5M steps from scratch),
+  70–80% of training task attempts start where the task before them ended (B3 round 2: 79%; Marcos's TW3: 80%). The fixed start dominates only early:
+  about 80% of attempts in the first 500k steps. So "a fixed start teaches only transitions out of behind the car"
+  holds for each episode's first task and for early training, not for training as a whole.
+- **But the practice is gated and uneven.** A task's end is practised from only after that task succeeds, and each
+  ordered pair of tasks is about 1.8% of later attempts; a crossing is 3.6%. Estimated crossings per run: about 900 in
+  B3's round 1 and 1,400 in round 2, against 26,000–39,000 later attempts.
+- **Crossings are learned briefly, then lost** (monitoring checkpoints, natural starts, 5 seeds pooled). B3 round 1:
+  1 of 4 at 0.25M and 3 of 12 at 0.76M, then 0 of 43–58 from 1M on. B1 `his`: up to 5 of 28 at 2.27M, then 0 of 44
+  at 3.78M. B2 round 1: 4 of 39 at 1.51M. So the policy itself has crossed within the 20 s task limit.
+- **What is at stake** (exact, over all task lists): 15.4% of six-task lists hold a crossing, 17.0% hold BACK right
+  after LEFT or RIGHT, and 29.5% one or the other. While crossings always fail, all six cannot pass 84.6%.
+- **What it means for reading B4** (estimates). B4's practice starts give about 100 crossing attempts per seed in
+  round 1's first 500k steps, against about 30 from B3's rule and about 50 from later tasks then. Over the whole run
+  that is only about a tenth more crossings than B3. So B4 tests whether early practice from beside the car is
+  enough. If crossings stay at 0%, the evidence points to the rare case being crowded out by the habit that pays on
+  the other ~96% of later attempts (head for the goal lane at speed). A candidate then is drawing hard transitions
+  more often; it would be proposed only after B4's results, as one change.
+- **The reach study had the same blind spot.** Every episode started behind the target (a random car 30–120 m
+  ahead, any lane) and had one goal, so training never included a switch, and its single-goal test matched that.
+  Its chained-goal evaluation ([`chains/summary.md`](../baseline_dynamic_reach/results/chains/summary.md)) found
+  the same failure: with the same car, LEFT→RIGHT reached 0 of 122 and RIGHT→LEFT 0 of 133, all crashes.
+
 ## Decision log
 
 | Date | Decision | Why |
@@ -524,3 +550,4 @@ Per seed, all six tasks (his / B2 / B3): 7: 23.3 / 36.0 / 64.0; 107: 23.0 / 33.0
 | 2026-12-06 | Proposed B4: practice starts where a task ends (not designed, awaiting approval). | The largest remaining failure is the hand-over from beside the car; a task-end placement gives about 4 times B3's hand-over practice and still ignores the active task. |
 | 2026-12-07 | B4 approved and designed (the user: "yes" to designing and running it): round 1's practice starts at a dynamic task's end pose (uniform over six, ±5 m, car's speed, probability 0.5). | One change against B3. Beside-the-car starts 33.3% against 9.6%. Matches a DFA's switch points. Values fixed before the run. |
 | 2026-12-07 | Test seeds 43,000–43,299 reserved for B4, with B3's and B1 `his`'s final models retested on them. | Fresh in `task_wrapper` (registry checked). |
+| 2026-12-07 | Added `checks/practice_share.py` and a note to B4, after launch and before any result; B4's predictions and bar are unchanged. | The user asked to record it. It shows how much transition practice training already gives, which bears on reading B4's crossing result. Read-only; no test seeds used. |

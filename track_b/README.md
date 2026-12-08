@@ -68,13 +68,28 @@ layout); launch records and logs in `results/b1/`.
 - `reward_check.py probe|breakdown <out.json>`: gradient norms and clip factor; return by reward term.
 - `obs_check.py collect <obs.npz>` then `obs_check.py analyse <obs.npz> <out.json>`: redundancy and reliance.
 - `task_outcomes.py --stage <stage>`: per-task outcomes on a stage's test, and BACK by the task before it.
-- `handover.py table|placed|feasible`: what happens when a task ends beside the car and the next target lies across
-  or behind it (per-side tables, a placement probe, and scripted plans that test feasibility).
+- `handover.py table|placed|feasible|sampled`: what happens when a task ends beside the car and the next target lies across
+  or behind it (per-side tables, a placement probe, scripted plans that test feasibility, and `sampled`: the
+  crossing driven with sampled instead of deterministic actions).
 - `practice_share.py`: where training task attempts start (an episode's start, or where the task before ended),
   crossings in training and at monitoring checkpoints, and how many six-task lists hold a crossing
   ([`results/practice_share.md`](results/practice_share.md)).
 
 ## Results
+
+**B4 (2026-12-07):** placing round 1's practice starts where a task ends did not beat B3; not adopted, B3 stays the
+recipe.
+- All six tasks: 53.4% against 56.3% for B3 and 13.2% for Marcos's reward, on 300 fresh test episodes (seeds
+  43,000–43,299). Against B3: −2.9 points [−9.0, +3.2], ahead on 2 of 5 seeds.
+- Neither hand-over moved: crossing LEFT↔RIGHT 0 of 249 (B3 0 of 261), and BACK from beside the car still works on
+  one side per seed. Round 1 learned faster (monitoring 49% against 41%), but the gap closed in round 2.
+- Diagnosis: crossings fail with sampled actions too (0 of 7,030 tries over 15 models). At the switch the policy puts
+  64–90% on changing lane toward the target, into the car.
+
+Proposed next (B5, needs approval): practise the failing hand-overs directly. Details:
+[`EXPERIMENT_NOTES.md`](EXPERIMENT_NOTES.md#b4-results); table: [`results/b4/comparison.md`](results/b4/comparison.md);
+curves: [`results/b4/learning_curves.png`](results/b4/learning_curves.png); transitions:
+[`results/b4/transitions.md`](results/b4/transitions.md).
 
 **B3 (2026-12-06):** practice starts in round 1 beat B2, and are adopted into Track B's recipe.
 - All six tasks: 60.0% against 40.1% for B2 and 18.4% for Marcos's reward, on 300 fresh test episodes (seeds 42,000–42,299).
@@ -84,7 +99,7 @@ layout); launch records and logs in `results/b1/`.
   LEFT or RIGHT: ego is beside its car and steers into it toward the next target. Crossing to the other side failed
   on all 433 test attempts in every arm (Marcos's too), though a scripted driver shows it is possible.
 
-Proposed next (B4, needs approval): practice starts where a task ends. Details:
+Next was B4 (above): practice starts where a task ends. Details:
 [`EXPERIMENT_NOTES.md`](EXPERIMENT_NOTES.md); table: [`results/b3/comparison.md`](results/b3/comparison.md);
 curves: [`results/b3/learning_curves.png`](results/b3/learning_curves.png); hand-overs:
 `python -B track_b/checks/handover.py table --stage b3` ([`results/b3/handover.json`](results/b3/handover.json));

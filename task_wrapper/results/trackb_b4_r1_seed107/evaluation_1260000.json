@@ -1,0 +1,126 @@
+{
+  "first_seed": 10000,
+  "episodes": 100,
+  "balanced_explicit_sides": false,
+  "deterministic": true,
+  "summary": {
+    "overall": {
+      "episodes": 100,
+      "success_rate": 0.26,
+      "collision_rate": 0.57,
+      "timeout_rate": 0.17,
+      "anchor_lost_rate": 0.0,
+      "route_violation_rate": 0.0,
+      "back_completion_rate": 0.24,
+      "side_completion_rate": 0.56,
+      "pass_completion_rate": 0.6,
+      "front_completion_rate": 0.34,
+      "average_reward": 3.1,
+      "average_completed_tasks": 3.1,
+      "average_success_seconds": 30.596153846154014
+    },
+    "left": {
+      "episodes": 0
+    },
+    "right": {
+      "episodes": 0
+    }
+  },
+  "task_sampling": {
+    "sampling": "uniform_with_replacement",
+    "tasks": [
+      "front",
+      "back",
+      "left",
+      "right",
+      "pass_left",
+      "pass_right"
+    ],
+    "tasks_per_episode": 6,
+    "task_timeout_seconds": 20.0,
+    "static_probability": 0.2,
+    "static_waypoint": {
+      "distance_range": [
+        60.0,
+        90.0
+      ],
+      "completion": "drive_through"
+    },
+    "track_b_note": "Track B, B4 round 1 only: task_wrapper/mixed_tasks.json plus practice starts placed where a task ends. Half of the training episodes start with ego where a randomly drawn dynamic task (FRONT, BACK, LEFT, RIGHT, PASS LEFT or PASS RIGHT, uniform) would leave it: FRONT 20 m ahead and BACK 15 m behind in the car's lane, LEFT and RIGHT level with the car one lane over, a PASS 20 m ahead in its passing lane; jittered uniformly by up to 5 m along the road, at the car's speed. Then the episode's own tasks are drawn as usual. Monitoring and tests use the natural start."
+  },
+  "task_summary": {
+    "front": {
+      "attempts": 47,
+      "success_rate": 0.8936170212765957,
+      "timeout_rate": 0.0,
+      "collision_rate": 0.10638297872340426,
+      "route_violation_rate": 0.0,
+      "average_seconds": 5.136170212765967
+    },
+    "back": {
+      "attempts": 56,
+      "success_rate": 0.4642857142857143,
+      "timeout_rate": 0.0,
+      "collision_rate": 0.5357142857142857,
+      "route_violation_rate": 0.0,
+      "average_seconds": 5.142857142857167
+    },
+    "left": {
+      "attempts": 52,
+      "success_rate": 0.9423076923076923,
+      "timeout_rate": 0.0,
+      "collision_rate": 0.057692307692307696,
+      "route_violation_rate": 0.0,
+      "average_seconds": 5.734615384615401
+    },
+    "right": {
+      "attempts": 49,
+      "success_rate": 0.673469387755102,
+      "timeout_rate": 0.1836734693877551,
+      "collision_rate": 0.14285714285714285,
+      "route_violation_rate": 0.0,
+      "average_seconds": 11.18571428571434
+    },
+    "pass_left": {
+      "attempts": 50,
+      "success_rate": 0.9,
+      "timeout_rate": 0.0,
+      "collision_rate": 0.1,
+      "route_violation_rate": 0.0,
+      "average_seconds": 4.1740000000000075
+    },
+    "pass_right": {
+      "attempts": 45,
+      "success_rate": 0.8222222222222222,
+      "timeout_rate": 0.1111111111111111,
+      "collision_rate": 0.06666666666666667,
+      "route_violation_rate": 0.0,
+      "average_seconds": 5.177777777777804
+    },
+    "static": {
+      "attempts": 85,
+      "success_rate": 0.9176470588235294,
+      "timeout_rate": 0.03529411764705882,
+      "collision_rate": 0.047058823529411764,
+      "route_violation_rate": 0.0,
+      "average_seconds": 3.7917647058823625
+    }
+  },
+  "goal_type_summary": {
+    "static": {
+      "attempts": 85,
+      "success_rate": 0.9176470588235294,
+      "timeout_rate": 0.03529411764705882,
+      "collision_rate": 0.047058823529411764,
+      "route_violation_rate": 0.0
+    },
+    "dynamic": {
+      "attempts": 299,
+      "success_rate": 0.7759197324414716,
+      "timeout_rate": 0.046822742474916385,
+      "collision_rate": 0.17725752508361203,
+      "route_violation_rate": 0.0
+    }
+  },
+  "observed_static_fraction": 0.22135416666666666
+}

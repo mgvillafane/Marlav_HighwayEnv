@@ -3,11 +3,23 @@
 A running record of Track B on the shared baseline. Every comparison states its one change, its bar and its
 prediction before it runs. Every decision gets a line in the [decision log](#decision-log).
 
-**Status (2026-12-06, 00:45).** B3 is finished. Practice starts in round 1 beat B2 and are adopted into Track B's recipe.
+**Status (2026-12-07, 17:15).** B4 is finished and not adopted: placing round 1's practice starts where a task ends
+did not meet its bar, so B3 stays Track B's recipe ([results](#b4-results)).
+- All six tasks on 300 fresh episodes (43,000–43,299): B4 53.4%, B3 56.3% (−2.9 points [−9.0, +3.2], 2 of 5 seeds
+  ahead), Marcos's reward 13.2%.
+- Neither hand-over moved. Crossing LEFT↔RIGHT: 0 of 249 (B3: 0 of 261). BACK from beside the car still works on
+  exactly one side per seed.
+- Sampled actions do not rescue the crossing either (0 of 7,030 tries over all 15 models, all crashes), unlike the
+  MetaDrive runs. At the switch the policy puts 64–90% of its probability on changing lane toward the target, into
+  the car.
+- B4 learns faster in round 1 (monitoring 49% against 41%) but ends level after round 2 (57% against 58%).
+- **Proposed next (B5, needs approval):** practise the failing hand-overs directly ([below](#b4-results)).
+
+B3 (2026-12-06, 00:45): B3 is finished. Practice starts in round 1 beat B2 and are adopted into Track B's recipe.
 - All six tasks on 300 fresh episodes (42,000–42,299): 60.0% against 40.1% for B2 (+19.9 points [+4.6, +35.2], 4 of 5 seeds ahead) and 18.4% for Marcos's reward.
 - Every seed now drops back for BACK after FRONT and PASS tasks (B2: 2 of 5). BACK per attempt rose from 55% to 89%.
 - The largest remaining failure is the hand-over from beside the car. When LEFT or RIGHT finishes and the next target lies across the car's lane, every policy we have trained steers into the car, Marcos's included. Crossing to the other side failed on all 433 test attempts. In B3, BACK from beside works on one side per seed. Both are feasible (scripted driver), so they are policy failures.
-- **B4 approved and designed (2026-12-07): practice starts where a task ends** ([section below](#b4-practice-starts-where-a-task-ends)).
+- B4 approved and designed on 2026-12-07: practice starts where a task ends ([section below](#b4-practice-starts-where-a-task-ends)).
 
 B2 (2026-12-05, 12:30): our reward trained success first beat Marcos's (36.7% against 15.8%) and was adopted as Track B's reward.
 
@@ -521,6 +533,69 @@ Read-only, at the user's request ([`checks/practice_share.py`](checks/practice_s
   Its chained-goal evaluation ([`chains/summary.md`](../baseline_dynamic_reach/results/chains/summary.md)) found
   the same failure: with the same car, LEFT→RIGHT reached 0 of 122 and RIGHT→LEFT 0 of 133, all crashes.
 
+### B4 results
+
+**Training (2026-12-07).** All 10 runs finished with exit code 0. Round 1 ran 15:40–16:11 and round 2 16:10–16:44.
+Final tests ran once, at 16:45, on **43,000–43,299** (now spent): B4's 5 final models, B3's 5 and B1 `his`'s 5.
+Table: [`results/b4/comparison.md`](results/b4/comparison.md); curves:
+[`results/b4/learning_curves.png`](results/b4/learning_curves.png); transitions:
+[`results/b4/transitions.md`](results/b4/transitions.md).
+
+| Measure (300 test episodes, 5 seeds) | B3, uniform starts | B4, task-end starts | B4 − B3 [95% interval] | B4 ahead |
+|---|---:|---:|---|---:|
+| All six tasks | 56.3% | 53.4% | −2.9 [−9.0, +3.2] | 2/5 |
+| Episode ends in a crash | 38.3% | 41.3% | +3.1 [−5.9, +12.0] | – |
+| Timeout | 5.4% | 5.3% | −0.1 [−5.2, +5.0] | – |
+| Tasks completed | 4.4 | 4.3 | −0.16 [−0.36, +0.05] | 0/5 |
+
+Against Marcos's reward (B1 `his`, 13.2% on these episodes): B4 +40.2 [+31.1, +49.3], ahead on 5 of 5.
+
+| Hand-over (seeds pooled) | B3 | B4 | his |
+|---|---|---|---|
+| Crossing LEFT↔RIGHT | 0 of 261 | 0 of 249 | 0 of 193 |
+| BACK after LEFT | 59% (93) | 78% (87) | 0% (80) |
+| BACK after RIGHT | 38% (112) | 18% (115) | 0% (79) |
+| LEFT → FRONT | 100% (86) | 79% (87) | 61% (83) |
+| FRONT → BACK, PASS → BACK | 100%, 100% | 100%, 100% | 0%, 0% |
+| STATIC → BACK | 96% (115) | 90% (108) | 8% (88) |
+
+**Predictions, checked.**
+1. Crossing learned on at least 3 seeds: **no.** 0% on 5 of 5 seeds.
+2. BACK from both sides at 50% or more on at least 3 seeds: **no.** Every seed is still 100% on one side and 0% on
+   the other (B4: 4 seeds left, 1 right; B3: 3 left, 2 right).
+3. All six +5 to +15 over B3, with fewer crashes: **no.** −2.9 points, crashes +3.1 (neither significant).
+4. Risk: drop-back after FRONT and PASS held (100%); STATIC→BACK fell a little (96% → 90%). Not predicted: LEFT →
+   FRONT fell from 100% to 79%, all crashes.
+5. Round 1 like B3's: B4's round 1 was **better and steadier** on the natural-start monitoring episodes (49.4%,
+   seeds 40–56%, against 40.6%, 18–58%), but the gap closed in round 2 (57.0% against 57.6%). Monitoring is not a
+   test set.
+
+**Bar.** Adoption needed the interval's lower bound above −5 points (it is −9.0) *and* prediction 1 or 2 (neither
+holds). **The task-end placement is not adopted; B3 stays Track B's recipe.** B4 is not clearly worse either (the
+interval includes 0). By the rule written before the run, neither mechanism moving means the next step is a
+diagnosis of why the policy turns into the car.
+
+**Diagnosis (read-only, after the test; not a pre-registered measure).**
+- **Sampled actions** ([`checks/handover.py sampled`](checks/handover.py), added after the MetaDrive team found
+  LEFT↔RIGHT fails only under deterministic actions there). Each test episode is replayed to its crossing switch, then
+  the task is driven once deterministically and 10 times with sampled actions. Every crossing fails both ways in all
+  15 models: 0 of 7,030 sampled tries, all crashes ([`results/b4/sampled_crossings_*.json`](results/b4/)).
+- **Action odds at the switch** (B4 seed 7, B3 seed 207, 6 switches each): changing lane toward the target 64–90%,
+  braking 5–27%. A crossing needs several seconds of braking (or speeding up) before any lane change, so sampling
+  practically never finds it.
+- **Practice** ([`results/practice_share.md`](results/practice_share.md)): crossings are about 3.6% of later task
+  attempts in training; B4's starts added only about a tenth. Early in round 1 some crossings succeeded on monitoring
+  (B3: 3 of 12 at 0.76M; B4: 3 of 18 at 0.76M and 1 of 50 at 1.01M), then none after that.
+- So the policy has one habit for "the target is one lane over" (change lanes now) that pays on almost every other
+  attempt, and the few crossing attempts never turn it around.
+
+**Proposed next (B5, needs approval): practise the failing hand-overs.** One change against B4: the first task of a
+practice episode that starts at a LEFT or RIGHT end is the far side or BACK (half each) instead of a uniform draw;
+practice episodes at the other ends, and everything else, stay as B4. This raises crossing practice in round 1 from
+about 2% to about 8% of episodes. It follows the user's preference for guidance through training, and the MetaDrive
+team's insight ("break failures down by case, then train more on the failing case": 65 → 94 of 99 there). Not
+designed or run until approved.
+
 ## Decision log
 
 | Date | Decision | Why |
@@ -551,3 +626,7 @@ Read-only, at the user's request ([`checks/practice_share.py`](checks/practice_s
 | 2026-12-07 | B4 approved and designed (the user: "yes" to designing and running it): round 1's practice starts at a dynamic task's end pose (uniform over six, ±5 m, car's speed, probability 0.5). | One change against B3. Beside-the-car starts 33.3% against 9.6%. Matches a DFA's switch points. Values fixed before the run. |
 | 2026-12-07 | Test seeds 43,000–43,299 reserved for B4, with B3's and B1 `his`'s final models retested on them. | Fresh in `task_wrapper` (registry checked). |
 | 2026-12-07 | Added `checks/practice_share.py` and a note to B4, after launch and before any result; B4's predictions and bar are unchanged. | The user asked to record it. It shows how much transition practice training already gives, which bears on reading B4's crossing result. Read-only; no test seeds used. |
+| 2026-12-07 | Test seeds 43,000–43,299 spent. | Used once, for B4's decision. |
+| 2026-12-07 | B4's task-end placement not adopted; B3 stays Track B's recipe. | All six −2.9 [−9.0, +3.2] against B3 (bar: lower bound above −5) and neither hand-over measure moved (crossing 0 of 249; BACK from beside on one side per seed). |
+| 2026-12-07 | Added `checks/handover.py sampled` and ran it after the test, labelled as a diagnosis. | The MetaDrive runs found LEFT↔RIGHT fails only with deterministic actions; here it fails with sampled actions too (0 of 7,030). |
+| 2026-12-07 | Proposed B5 (not designed, awaiting approval): the first task of a practice episode at a LEFT or RIGHT end is the far side or BACK. | The pre-registered rule asks for a diagnosis when neither mechanism moves; the diagnosis shows a lane-change habit that the rare crossing attempts never correct. |

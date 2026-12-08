@@ -3,6 +3,7 @@
     python -B track_b/checks/handover.py table --stage b3 [--out track_b/results/b3/handover.json]
     python -B track_b/checks/handover.py placed trackb_b3_r2 [--per-side 10]
     python -B track_b/checks/handover.py feasible trackb_b3_r2_seed7 --first-seed 42000 [--limit 12]
+    python -B track_b/checks/handover.py sampled trackb_b4_r2 --first-seed 43000 [--tries 10] [--out <json>]
 
 table     Reads a stage's test files only. Per tested run and seed: BACK after LEFT, BACK after RIGHT, LEFT -> RIGHT and
           RIGHT -> LEFT (successes / attempts), and the share of episodes ending in a crash within 1 s of a task
@@ -13,7 +14,11 @@ placed    Runs the 5 final models of a run prefix with practice placements (|off
 feasible  Replays a run's test episodes up to each LEFT -> RIGHT or RIGHT -> LEFT switch, then tries scripted plans on
           copies: gain (FASTER) or lose (SLOWER) 6-15 m on the car, change lanes one at a time to the target side,
           then match the slot's position and speed. Shows whether the crossing can be done from those states.
-All three are read-only: nothing is trained and no file except --out is written.
+sampled   Replays a run prefix's test episodes (5 seeds) up to each LEFT -> RIGHT or RIGHT -> LEFT switch, as the test
+          drove them (deterministic actions), then drives that task from the switch once more deterministically and
+          --tries times with sampled actions (the policy's own action distribution, as in training). Shows whether
+          the crossing fails only under deterministic actions, as the MetaDrive runs found (added 2026-12-07).
+All four are read-only: nothing is trained and no file except --out is written.
 """
 import argparse
 from collections import Counter
@@ -189,6 +194,67 @@ def feasible(args):
     print(f"Switches where at least one plan completes the task: {done_any}/{len(seeds)}")
 
 
+def drive_task(env, model, obs, deterministic):
+    """Drive the current task to its end; returns success, collision or the termination reason."""
+    for _ in range(400):
+        obs, _, terminated, truncated, info = env.step(int(model.predict(obs, deterministic=deterministic)[0]))
+        if info["is_collision"]:
+            return "collision"
+        if info.get("task_sampled") or info.get("termination_reason") == "ALL TASKS COMPLETE":
+            return "success"
+        if terminated or truncated:
+            return info.get("termination_reason") or "ended"
+    return "not done"
+
+
+def sampled_one(job):
+    name, first_seed, tries = job
+    import torch
+    from task_wrapper.experiment import make_sequence_env
+    configuration, model = load(name)
+    rows = json.loads((run_dir(name) / f"test_{first_seed}_task_attempts.json").read_text())
+    seeds = sorted({a["seed"] for i, a in enumerate(rows)
+                    if (previous(rows, i), task(a)) in (("left", "right"), ("right", "left"))})
+    env = make_sequence_env(configuration)
+    switches = []
+    for seed in seeds:
+        obs, info = env.reset(seed=seed)
+        while True:
+            obs, _, terminated, truncated, info = env.step(int(model.predict(obs, deterministic=True)[0]))
+            if terminated or truncated:
+                break
+            completed = (info.get("completed_task") or {}).get("slot")
+            if info.get("task_sampled") and {completed, info["task_kind"]} == {"left", "right"}:
+                torch.manual_seed(seed)
+                switches.append({"episode": seed, "pair": f"{completed}->{info['task_kind']}",
+                                 "deterministic": drive_task(copy.deepcopy(env), model, obs, True),
+                                 "sampled": [drive_task(copy.deepcopy(env), model, obs, False) for _ in range(tries)]})
+                break
+    return name, switches
+
+
+def sampled(args):
+    from multiprocessing import Pool
+    names = [f"{args.prefix}_seed{seed}" for seed in (7, 107, 207, 307, 407)]
+    with Pool(len(names)) as pool:
+        results = dict(pool.map(sampled_one, [(name, args.first_seed, args.tries) for name in names]))
+    summary = {}
+    for name, switches in results.items():
+        tries = [o for s in switches for o in s["sampled"]]
+        summary[name] = {"switches": len(switches),
+                         "deterministic_success": sum(s["deterministic"] == "success" for s in switches),
+                         "sampled_success": sum(o == "success" for o in tries), "sampled_tries": len(tries),
+                         "sampled_collision": sum(o == "collision" for o in tries),
+                         "switches_with_a_sampled_success": sum("success" in s["sampled"] for s in switches)}
+        m = summary[name]
+        print(f"{name}: {m['switches']} crossings; deterministic {m['deterministic_success']}/{m['switches']}; "
+              f"sampled {m['sampled_success']}/{m['sampled_tries']} succeed, {m['sampled_collision']} crash; "
+              f"switches with at least one sampled success {m['switches_with_a_sampled_success']}/{m['switches']}")
+    if args.out:
+        args.out.write_text(json.dumps({"first_seed": args.first_seed, "tries": args.tries, "summary": summary,
+                                        "switches": results}, indent=1) + "\n")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = parser.add_subparsers(dest="command", required=True)
@@ -202,9 +268,14 @@ def main():
     f.add_argument("run")
     f.add_argument("--first-seed", type=int, required=True)
     f.add_argument("--limit", type=int, default=12)
+    d = sub.add_parser("sampled")
+    d.add_argument("prefix")
+    d.add_argument("--first-seed", type=int, required=True)
+    d.add_argument("--tries", type=int, default=10)
+    d.add_argument("--out", type=Path)
     args = parser.parse_args()
     sys.stdout.reconfigure(encoding="utf-8")
-    {"table": table, "placed": placed, "feasible": feasible}[args.command](args)
+    {"table": table, "placed": placed, "feasible": feasible, "sampled": sampled}[args.command](args)
 
 
 if __name__ == "__main__":

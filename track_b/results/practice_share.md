@@ -16,6 +16,8 @@ A task is drawn only after the previous one succeeds. So an episode's first task
 | B2 r2 | 59,912 | 250,695 | 24% | 76% | 25%, 24%, 23%, 23% |
 | B3 r1 | 73,420 | 203,503 | 36% | 64% | 78%, 37%, 27%, 25% |
 | B3 r2 | 52,502 | 245,399 | 21% | 79% | 23%, 21%, 21%, 21% |
+| B4 r1 | 76,160 | 215,284 | 35% | 65% | 71%, 35%, 28%, 24% |
+| B4 r2 | 52,897 | 247,046 | 21% | 79% | 22%, 22%, 21%, 21% |
 
 ## 2. Crossings in training (estimate)
 
@@ -31,6 +33,8 @@ Training does not record which task came before a failure, so this is an estimat
 | B2 r2 | 38,157 | 3.6% | 1,357 |
 | B3 r1 | 26,017 | 3.6% | 925 |
 | B3 r2 | 38,579 | 3.6% | 1,372 |
+| B4 r1 | 27,825 | 3.6% | 989 |
+| B4 r2 | 38,830 | 3.6% | 1,381 |
 
 ## 3. Crossings at monitoring checkpoints
 
@@ -46,6 +50,8 @@ Natural starts, monitoring episodes 10,000–10,099, deterministic actions, all 
 | B2 r2 | 0.25M 0/51 (51); 0.50M 0/52 (52); 0.76M 0/50 (50); 1.01M 0/60 (60); 1.26M 0/59 (59); 1.51M 2/59 (57); 1.76M 0/66 (66) |
 | B3 r1 | 0.25M 1/4 (3); 0.50M 0/4 (4); 0.76M 3/12 (9); 1.01M 0/43 (43); 1.26M 0/53 (53); 1.51M 0/54 (54); 1.76M 0/58 (58) |
 | B3 r2 | 0.25M 0/62 (62); 0.50M 0/64 (64); 0.76M 0/61 (61); 1.01M 0/53 (53); 1.26M 0/60 (60); 1.51M 0/68 (68); 1.76M 0/61 (61) |
+| B4 r1 | 0.25M 0/2 (2); 0.50M 0/2 (2); 0.76M 3/18 (14); 1.01M 1/50 (49); 1.26M 0/58 (58); 1.51M 0/64 (64); 1.76M 0/59 (59) |
+| B4 r2 | 0.25M 0/65 (65); 0.50M 0/63 (63); 0.76M 0/65 (65); 1.01M 0/59 (59); 1.26M 0/61 (61); 1.51M 0/59 (59); 1.76M 0/64 (64) |
 
 ## 4. Six-task lists that hold the hard transitions (exact)
 
@@ -55,5 +61,3 @@ Every one of the 7⁶ lists weighted by its probability; each draw is STATIC wit
 |---:|---:|---:|---:|---:|
 | 20% | 15.4% | 17.0% | 29.5% | 84.6% |
 | 0% | 22.9% | 25.9% | 42.8% | 77.1% |
-
-Skipped, still training: B4 r1, B4 r2.

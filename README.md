@@ -30,7 +30,7 @@ Stages are listed in the order they started. Dates are 2026. Demo videos for eve
 | 6 | Single-car line: one traffic car, four slots | [`baseline_simple_waypoint/`](baseline_simple_waypoint/), then `single_car.py` in [`baseline_dynamic_waypoint/`](baseline_dynamic_waypoint/) | Nov 15 – 22 | Marcos | Finished | 27% on a strict test, then [95–96% with route guidance](baseline_dynamic_waypoint/RESULTS.md); FRONT 14 of 18 | [RESULTS](baseline_dynamic_waypoint/RESULTS.md) |
 | 7 | Task sequences: fixed plans, then 6 random tasks, then mixed static/dynamic goals | [`task_wrapper/`](task_wrapper/) | Nov 22 – Dec 4 | Marcos | **Active; proposed shared baseline** | [54.7% of 300 held-out episodes finish all 6 tasks](task_wrapper/results/ppo_mixed_static20_dynamic80_continue_seed7_3m/holdout_mixed.json) (1 training seed; test seeds reused) | [README](task_wrapper/README.md) |
 | 8 | Shared baseline proposal | [`SHARED_BASELINE.md`](SHARED_BASELINE.md) | Dec 3 – 4 | Henry | Proposed; Marcos to mark each decision. Checks of the current recipe added Dec 4 (section 4) | — | — |
-| 9 | Track B: rewards and conditioning on the shared baseline; B1 = our reward function vs Marcos's, from scratch; B2 = ours trained success first; B3 = plus practice starts in round 1; 5 paired seeds | [`track_b/`](track_b/) | Dec 5 – | Henry | **Active**; B1–B3 done, B4 proposed | [B3: practice starts 60.0% against B2's 40.1% and Marcos's 18.4% all-six](track_b/results/b3/comparison.md) (300 fresh episodes, 5 paired seeds, from scratch, 4M steps; +19.9 points [+4.6, +35.2] over B2); crashes 35% against 51% (not significant) | [Notes](track_b/EXPERIMENT_NOTES.md) |
+| 9 | Track B: rewards and conditioning on the shared baseline; B1 = our reward function vs Marcos's, from scratch; B2 = ours trained success first; B3 = plus practice starts in round 1; B4 = practice starts where a task ends (not adopted); 5 paired seeds | [`track_b/`](track_b/) | Dec 5 – | Henry | **Active**; B1–B4 done, B5 proposed | [B3: practice starts 60.0% against B2's 40.1% and Marcos's 18.4% all-six](track_b/results/b3/comparison.md) (300 fresh episodes, 5 paired seeds, from scratch, 4M steps; +19.9 points [+4.6, +35.2] over B2); crashes 35% against 51% (not significant) | [Notes](track_b/EXPERIMENT_NOTES.md) |
 
 The best results use different tasks, success tests, test sets and numbers of training seeds, so compare them
 within a stage, not across stages. Section 7 of [`docs/REPO_DOCUMENTATION.md`](docs/REPO_DOCUMENTATION.md)
@@ -66,8 +66,9 @@ Owners and dates are not set yet; add them here when they are agreed.
 6. **Fix or retire** the two old failing tests in `baseline_dynamic_waypoint/test_environment.py`.
 7. **Track B:** B3 done: our reward, trained success first with practice starts in round 1, reaches 60.0% all-six
    against B2's 40.1% and Marcos's 18.4%, and is Track B's recipe. Every policy, his included, still steers into
-   the car when a task ends beside it and the next target lies across its lane; B4 (practice starts where a task
-   ends) is proposed for that ([`track_b/`](track_b/)).
+   the car when a task ends beside it and the next target lies across its lane. B4 (practice starts where a task
+   ends) did not fix it (53.4% against B3's 56.3%; crossings 0 of 249), and sampled actions do not either. B5,
+   practising the failing hand-overs directly, is proposed ([`track_b/`](track_b/)).
 8. **Bug fix:** report a task timeout as `terminated`, not `truncated` (`SHARED_BASELINE.md`, 4.2).
 
 Later: 8-car traffic as one change on the agreed baseline (after the mid-point check-in); MetaDrive rewards

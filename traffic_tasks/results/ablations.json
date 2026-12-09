@@ -1,0 +1,354 @@
+{
+ "pilot_tuned": {
+  "random_start": {
+   "top_choice": {
+    "tasks_done": 0.8574938574938575,
+    "tasks_per_episode": 4.653333333333333,
+    "six_in_a_row": 0.36,
+    "collision": 0.46,
+    "timeout": 0.31333333333333335,
+    "violations_per_episode": 0.4066666666666667
+   },
+   "sampled": {
+    "tasks_done": 0.9201520912547528,
+    "tasks_per_episode": 6.453333333333333,
+    "six_in_a_row": 0.5866666666666667,
+    "collision": 0.56,
+    "timeout": 0.0,
+    "violations_per_episode": 0.7933333333333333
+   }
+  },
+  "fixed_start": {
+   "top_choice": {
+    "tasks_done": 0.915651358950328,
+    "tasks_per_episode": 6.513333333333334,
+    "six_in_a_row": 0.5866666666666667,
+    "collision": 0.37333333333333335,
+    "timeout": 0.22666666666666666,
+    "violations_per_episode": 0.52
+   },
+   "sampled": {
+    "tasks_done": 0.904390243902439,
+    "tasks_per_episode": 6.18,
+    "six_in_a_row": 0.5533333333333333,
+    "collision": 0.6533333333333333,
+    "timeout": 0.0,
+    "violations_per_episode": 0.8933333333333333
+   }
+  },
+  "cars3": {
+   "top_choice": {
+    "tasks_done": 0.8687350835322196,
+    "tasks_per_episode": 4.8533333333333335,
+    "six_in_a_row": 0.41333333333333333,
+    "collision": 0.35333333333333333,
+    "timeout": 0.38,
+    "violations_per_episode": 0.3466666666666667
+   },
+   "sampled": {
+    "tasks_done": 0.9305301645338209,
+    "tasks_per_episode": 6.786666666666667,
+    "six_in_a_row": 0.6133333333333333,
+    "collision": 0.5066666666666667,
+    "timeout": 0.0,
+    "violations_per_episode": 0.52
+   }
+  },
+  "cars5": {
+   "top_choice": {
+    "tasks_done": 0.8720379146919431,
+    "tasks_per_episode": 4.906666666666666,
+    "six_in_a_row": 0.44666666666666666,
+    "collision": 0.54,
+    "timeout": 0.18,
+    "violations_per_episode": 0.2733333333333333
+   },
+   "sampled": {
+    "tasks_done": 0.8807339449541285,
+    "tasks_per_episode": 5.12,
+    "six_in_a_row": 0.41333333333333333,
+    "collision": 0.6933333333333334,
+    "timeout": 0.0,
+    "violations_per_episode": 0.5266666666666666
+   }
+  },
+  "cars8": {
+   "top_choice": {
+    "tasks_done": 0.7747899159663866,
+    "tasks_per_episode": 3.0733333333333333,
+    "six_in_a_row": 0.22666666666666666,
+    "collision": 0.6533333333333333,
+    "timeout": 0.24,
+    "violations_per_episode": 0.25333333333333335
+   },
+   "sampled": {
+    "tasks_done": 0.8255494505494505,
+    "tasks_per_episode": 4.006666666666667,
+    "six_in_a_row": 0.32,
+    "collision": 0.8333333333333334,
+    "timeout": 0.013333333333333334,
+    "violations_per_episode": 0.43333333333333335
+   }
+  }
+ },
+ "ablation_fixed_start": {
+  "random_start": {
+   "top_choice": {
+    "tasks_done": 0.7597173144876325,
+    "tasks_per_episode": 2.8666666666666667,
+    "six_in_a_row": 0.18666666666666668,
+    "collision": 0.5133333333333333,
+    "timeout": 0.3933333333333333,
+    "violations_per_episode": 0.22666666666666666
+   },
+   "sampled": {
+    "tasks_done": 0.7630662020905923,
+    "tasks_per_episode": 2.92,
+    "six_in_a_row": 0.20666666666666667,
+    "collision": 0.48,
+    "timeout": 0.4266666666666667,
+    "violations_per_episode": 0.2866666666666667
+   }
+  },
+  "fixed_start": {
+   "top_choice": {
+    "tasks_done": 0.7378640776699029,
+    "tasks_per_episode": 2.533333333333333,
+    "six_in_a_row": 0.21333333333333335,
+    "collision": 0.25333333333333335,
+    "timeout": 0.6466666666666666,
+    "violations_per_episode": 0.21333333333333335
+   },
+   "sampled": {
+    "tasks_done": 0.8079877112135176,
+    "tasks_per_episode": 3.506666666666667,
+    "six_in_a_row": 0.3,
+    "collision": 0.16666666666666666,
+    "timeout": 0.6666666666666666,
+    "violations_per_episode": 0.32
+   }
+  }
+ },
+ "ablation_cars8": {
+  "random_start": {
+   "top_choice": {
+    "tasks_done": 0.8821548821548821,
+    "tasks_per_episode": 5.24,
+    "six_in_a_row": 0.48,
+    "collision": 0.12,
+    "timeout": 0.58,
+    "violations_per_episode": 1.7933333333333332
+   },
+   "sampled": {
+    "tasks_done": 0.9380530973451328,
+    "tasks_per_episode": 7.066666666666666,
+    "six_in_a_row": 0.66,
+    "collision": 0.3933333333333333,
+    "timeout": 0.07333333333333333,
+    "violations_per_episode": 0.32
+   }
+  },
+  "cars3": {
+   "top_choice": {
+    "tasks_done": 0.7966616084977238,
+    "tasks_per_episode": 3.5,
+    "six_in_a_row": 0.24,
+    "collision": 0.2,
+    "timeout": 0.6933333333333334,
+    "violations_per_episode": 1.5133333333333334
+   },
+   "sampled": {
+    "tasks_done": 0.9272890484739676,
+    "tasks_per_episode": 6.886666666666667,
+    "six_in_a_row": 0.6533333333333333,
+    "collision": 0.43333333333333335,
+    "timeout": 0.10666666666666667,
+    "violations_per_episode": 0.36666666666666664
+   }
+  },
+  "cars5": {
+   "top_choice": {
+    "tasks_done": 0.8365508365508365,
+    "tasks_per_episode": 4.333333333333333,
+    "six_in_a_row": 0.35333333333333333,
+    "collision": 0.24,
+    "timeout": 0.6066666666666667,
+    "violations_per_episode": 1.96
+   },
+   "sampled": {
+    "tasks_done": 0.9194001874414246,
+    "tasks_per_episode": 6.54,
+    "six_in_a_row": 0.6,
+    "collision": 0.5,
+    "timeout": 0.07333333333333333,
+    "violations_per_episode": 0.28
+   }
+  },
+  "cars8": {
+   "top_choice": {
+    "tasks_done": 0.8117647058823529,
+    "tasks_per_episode": 3.68,
+    "six_in_a_row": 0.2866666666666667,
+    "collision": 0.38,
+    "timeout": 0.47333333333333333,
+    "violations_per_episode": 1.6866666666666668
+   },
+   "sampled": {
+    "tasks_done": 0.8885209713024282,
+    "tasks_per_episode": 5.366666666666666,
+    "six_in_a_row": 0.47333333333333333,
+    "collision": 0.6333333333333333,
+    "timeout": 0.04,
+    "violations_per_episode": 0.18666666666666668
+   }
+  }
+ },
+ "ablation_cars3": {
+  "random_start": {
+   "top_choice": {
+    "tasks_done": 0.7819905213270142,
+    "tasks_per_episode": 3.3,
+    "six_in_a_row": 0.22666666666666666,
+    "collision": 0.32666666666666666,
+    "timeout": 0.5933333333333334,
+    "violations_per_episode": 0.13333333333333333
+   },
+   "sampled": {
+    "tasks_done": 0.8433889602053916,
+    "tasks_per_episode": 4.38,
+    "six_in_a_row": 0.32666666666666666,
+    "collision": 0.62,
+    "timeout": 0.19333333333333333,
+    "violations_per_episode": 0.24666666666666667
+   }
+  },
+  "cars3": {
+   "sampled": {
+    "tasks_done": 0.8498759305210918,
+    "tasks_per_episode": 4.566666666666666,
+    "six_in_a_row": 0.37333333333333335,
+    "collision": 0.6266666666666667,
+    "timeout": 0.18,
+    "violations_per_episode": 0.13333333333333333
+   },
+   "top_choice": {
+    "tasks_done": 0.7623089983022071,
+    "tasks_per_episode": 2.993333333333333,
+    "six_in_a_row": 0.22666666666666666,
+    "collision": 0.2866666666666667,
+    "timeout": 0.6466666666666666,
+    "violations_per_episode": 0.21333333333333335
+   }
+  },
+  "cars8": {
+   "sampled": {
+    "tasks_done": 0.7852459016393443,
+    "tasks_per_episode": 3.1933333333333334,
+    "six_in_a_row": 0.24,
+    "collision": 0.76,
+    "timeout": 0.11333333333333333,
+    "violations_per_episode": 0.18666666666666668
+   },
+   "top_choice": {
+    "tasks_done": 0.714859437751004,
+    "tasks_per_episode": 2.3733333333333335,
+    "six_in_a_row": 0.14666666666666667,
+    "collision": 0.5133333333333333,
+    "timeout": 0.43333333333333335,
+    "violations_per_episode": 0.11333333333333333
+   }
+  },
+  "cars5": {
+   "sampled": {
+    "tasks_done": 0.8349120433017592,
+    "tasks_per_episode": 4.113333333333333,
+    "six_in_a_row": 0.29333333333333333,
+    "collision": 0.7,
+    "timeout": 0.11333333333333333,
+    "violations_per_episode": 0.24
+   },
+   "top_choice": {
+    "tasks_done": 0.7641196013289037,
+    "tasks_per_episode": 3.066666666666667,
+    "six_in_a_row": 0.23333333333333334,
+    "collision": 0.32,
+    "timeout": 0.6266666666666667,
+    "violations_per_episode": 0.26666666666666666
+   }
+  }
+ },
+ "ablation_cars5": {
+  "cars3": {
+   "sampled": {
+    "tasks_done": 0.9535655058043118,
+    "tasks_per_episode": 7.666666666666667,
+    "six_in_a_row": 0.74,
+    "collision": 0.36666666666666664,
+    "timeout": 0.006666666666666667,
+    "violations_per_episode": 0.20666666666666667
+   },
+   "top_choice": {
+    "tasks_done": 0.9142581888246628,
+    "tasks_per_episode": 6.326666666666667,
+    "six_in_a_row": 0.6,
+    "collision": 0.23333333333333334,
+    "timeout": 0.36,
+    "violations_per_episode": 0.3333333333333333
+   }
+  },
+  "random_start": {
+   "sampled": {
+    "tasks_done": 0.9361135758651287,
+    "tasks_per_episode": 7.033333333333333,
+    "six_in_a_row": 0.68,
+    "collision": 0.46,
+    "timeout": 0.02,
+    "violations_per_episode": 0.26666666666666666
+   },
+   "top_choice": {
+    "tasks_done": 0.916988416988417,
+    "tasks_per_episode": 6.333333333333333,
+    "six_in_a_row": 0.5933333333333334,
+    "collision": 0.25333333333333335,
+    "timeout": 0.32,
+    "violations_per_episode": 0.36
+   }
+  },
+  "cars5": {
+   "sampled": {
+    "tasks_done": 0.9291553133514986,
+    "tasks_per_episode": 6.82,
+    "six_in_a_row": 0.6533333333333333,
+    "collision": 0.5133333333333333,
+    "timeout": 0.006666666666666667,
+    "violations_per_episode": 0.16
+   },
+   "top_choice": {
+    "tasks_done": 0.8900747065101388,
+    "tasks_per_episode": 5.56,
+    "six_in_a_row": 0.49333333333333335,
+    "collision": 0.31333333333333335,
+    "timeout": 0.37333333333333335,
+    "violations_per_episode": 0.4
+   }
+  },
+  "cars8": {
+   "top_choice": {
+    "tasks_done": 0.8754325259515571,
+    "tasks_per_episode": 5.06,
+    "six_in_a_row": 0.44666666666666666,
+    "collision": 0.38,
+    "timeout": 0.34,
+    "violations_per_episode": 0.28
+   },
+   "sampled": {
+    "tasks_done": 0.888268156424581,
+    "tasks_per_episode": 5.3,
+    "six_in_a_row": 0.4666666666666667,
+    "collision": 0.6333333333333333,
+    "timeout": 0.03333333333333333,
+    "violations_per_episode": 0.25333333333333335
+   }
+  }
+ }
+}

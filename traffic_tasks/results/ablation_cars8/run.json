@@ -1,0 +1,237 @@
+{
+ "seed": 7,
+ "timesteps": 1000000,
+ "num_envs": 5,
+ "ppo": {
+  "learning_rate": 0.0003,
+  "n_steps": 4000,
+  "batch_size": 256,
+  "n_epochs": 10,
+  "gamma": 0.99,
+  "gae_lambda": 0.95,
+  "clip_range": 0.3,
+  "ent_coef": 0.0,
+  "vf_coef": 1.0,
+  "max_grad_norm": null,
+  "policy_kwargs": {
+   "net_arch": {
+    "pi": [
+     256,
+     256
+    ],
+    "vf": [
+     256,
+     256
+    ]
+   },
+   "dropout_rate": 0.05
+  },
+  "device": "cpu",
+  "kl_coeff": 0.2,
+  "kl_target": 0.01,
+  "vf_loss_clip": 10.0
+ },
+ "environment": {
+  "env_config": {
+   "lanes_count": 3,
+   "vehicles_count": 1,
+   "controlled_vehicles": 1,
+   "vehicles_density": 0.7,
+   "traffic_speed_range": [
+    12.0,
+    18.0
+   ],
+   "lead_vehicle_gap": 35.0,
+   "ego_spacing": 2.0,
+   "duration": 120.1,
+   "simulation_frequency": 10,
+   "policy_frequency": 10,
+   "offroad_terminal": false,
+   "action": {
+    "type": "DiscreteMetaAction",
+    "target_speeds": [
+     5.0,
+     7.5,
+     10.0,
+     12.5,
+     15.0,
+     17.5,
+     20.0,
+     22.5,
+     25.0
+    ]
+   },
+   "observation": {
+    "type": "Kinematics",
+    "vehicles_count": 7,
+    "features": [
+     "presence",
+     "x",
+     "y",
+     "vx",
+     "vy"
+    ],
+    "absolute": false,
+    "normalize": true,
+    "clip": true,
+    "see_behind": true,
+    "include_obstacles": false,
+    "order": "sorted",
+    "features_range": {
+     "x": [
+      -200,
+      200
+     ],
+     "y": [
+      -12,
+      12
+     ],
+     "vx": [
+      -30,
+      30
+     ],
+     "vy": [
+      -10,
+      10
+     ]
+    }
+   },
+   "screen_width": 1200,
+   "screen_height": 360,
+   "scaling": 6.0,
+   "centering_position": [
+    0.4,
+    0.55
+   ],
+   "real_time_rendering": false,
+   "initial_lane_id": null,
+   "traffic_behavior": "constant_speed",
+   "randomize_traffic_speed": true,
+   "randomize_traffic_lane": false
+  },
+  "goal_config": {
+   "observation_schema": "legacy",
+   "distance_range": [
+    30.0,
+    40.0
+   ],
+   "slot_offsets": {
+    "front": 20.0,
+    "back": 15.0
+   },
+   "radius": 5.0,
+   "lateral_tolerance": 1.8,
+   "hold_seconds": 0.5,
+   "initial_speed": 20.0,
+   "position_scale": [
+    200.0,
+    12.0
+   ],
+   "slot_error_features": true,
+   "slot_error_scale": [
+    10.0,
+    4.0,
+    10.0
+   ],
+   "shaping_range": 30.0,
+   "pass_margin": 10.0,
+   "default_slot": "random",
+   "speed_tolerance": 2.0,
+   "hold_grace_seconds": 0.3,
+   "maneuver_guidance": {
+    "front_merge_lead": [
+     10.0,
+     20.0
+    ],
+    "speed_gain": 0.25,
+    "max_relative_speed": 5.0,
+    "longitudinal_scale": 60.0,
+    "lateral_scale": 8.0,
+    "speed_scale": 10.0,
+    "lane_width": 4.0,
+    "route_lateral_weight": 2.0,
+    "route_speed_weight": 1.0,
+    "ttc_horizon": 5.0
+   },
+   "task_distribution": {
+    "sampling": "uniform_with_replacement",
+    "tasks": [
+     "front",
+     "back",
+     "left",
+     "right",
+     "pass_left",
+     "pass_right"
+    ],
+    "tasks_per_episode": 6,
+    "task_timeout_seconds": 33.2,
+    "static_probability": 0.2,
+    "static_waypoint": {
+     "distance_range": [
+      60.0,
+      90.0
+     ],
+     "completion": "drive_through"
+    }
+   },
+   "pass_task": {
+    "clearance": 15.0,
+    "route_penalty": 50.0,
+    "conditioning": "side",
+    "lane_rule": "after_entry",
+    "bounded_success": true
+   },
+   "traffic_scenario": {
+    "cars": [
+     8,
+     8
+    ],
+    "span": 200.0,
+    "min_car_gap": 25.0,
+    "flow_speed": [
+     13.0,
+     17.0
+    ],
+    "speed_spread": 2.0,
+    "lane_changes": false,
+    "start_speed": [
+     10.0,
+     20.0
+    ],
+    "start_bumper_gap": 8.0,
+    "start_closing_seconds": 1.5,
+    "target_max_distance": 70.0,
+    "slot_clearance": 12.0,
+    "restart_origin": true,
+    "task_time": {
+     "base_seconds": 15.0,
+     "seconds_per_meter": 0.2
+    },
+    "recycle_distance": 130.0
+   },
+   "traffic_reward": {
+    "done": 1.0,
+    "crash": 1.0,
+    "timeout": 0.5,
+    "violation": 0.3,
+    "time": 0.001,
+    "in_goal": 0.02,
+    "progress": 0.01,
+    "risk": 0.02
+   }
+  },
+  "reward_weights": {
+   "goal": 0.0,
+   "collision": 0.0,
+   "progress": 0.0,
+   "time": 0.0,
+   "hold": 0.0,
+   "lane": 0.0,
+   "speed_match": 0.0,
+   "overtake": 0.0,
+   "timeout": 0.0,
+   "route_progress": 0.0,
+   "tracking": 0.0
+  }
+ }
+}

@@ -1,7 +1,10 @@
-"""Train one seed through both rounds:  python -B -m traffic_tasks.train --seed 7 --run-name base_seed7
+"""Train from random weights with the MDPPO settings (crosscheck's `mdppo`: RLlib's PPO loss and defaults):
 
-Round 1 (success_first) starts from random weights; round 2 (crash_cost) starts from round 1's final model.
-Everything goes to traffic_tasks/results/<run-name>/<round>/.
+    python -B -m traffic_tasks.train --run-name mdppo_seed7
+
+Everything goes to traffic_tasks/results/<run-name>/. The same command with --resume continues a stopped run from
+its last checkpoint. --reward '{"crash": 2}' changes reward weights for a comparison, and --scenario '{"cars": [8, 8]}'
+the training traffic; the periodic checks always use the standard scenario.
 """
 import argparse
 from functools import partial
@@ -9,43 +12,47 @@ import json
 from pathlib import Path
 import time
 
-import torch
-from stable_baselines3 import PPO
 from stable_baselines3.common.callbacks import BaseCallback
 from stable_baselines3.common.logger import configure
 from stable_baselines3.common.monitor import Monitor
+from stable_baselines3.common.utils import set_random_seed
 from stable_baselines3.common.vec_env import SubprocVecEnv
+import torch
 
+from baseline_dynamic_waypoint.dropout_policy import DropoutMultiInputPolicy
+from crosscheck.rllib_ppo import RLlibStylePPO
+from crosscheck.setups import ppo_for
 from task_wrapper.mixed_goals import MixedTaskEmbeddingExtractor
-from traffic_tasks.environment import SETTINGS, load_configuration, make_env
+from traffic_tasks.environment import load_configuration, make_env
 from traffic_tasks.evaluate import evaluate
 
-INFO = ('is_success', 'is_collision', 'is_timeout', 'is_route_violation', 'completed_tasks')
-PPO_SETTINGS = dict(n_steps=1000, batch_size=500, n_epochs=3, gamma=0.99, gae_lambda=0.95, clip_range=0.1,
-                    ent_coef=0.01, vf_coef=0.5, max_grad_norm=0.5, target_kl=0.01)
+ENDINGS = ('is_collision', 'is_timeout', 'completed_tasks', 'failed_task')
 
 
-def worker(round_name):
+def worker(reward, scenario, log):
     torch.set_num_threads(1)
-    return Monitor(make_env(round_name), info_keywords=INFO)
+    return Monitor(make_env(reward, scenario), log, info_keywords=ENDINGS, override_existing=False)
 
 
 class Checks(BaseCallback):
-    """Save and evaluate every `every` decisions on the monitoring seeds (never the final test)."""
+    """Every `every` decisions: save a checkpoint and drive the monitoring seeds (never the final test)."""
     def __init__(self, directory, every, episodes):
         super().__init__()
-        self.directory, self.every, self.episodes, self.last = directory, every, episodes, 0
+        self.directory, self.every, self.episodes = directory, every, episodes
+
+    def _on_training_start(self):
+        self.next, self.started, self.first = self.num_timesteps + self.every, time.perf_counter(), self.num_timesteps
 
     def _on_step(self):
         return True
 
     def _on_rollout_end(self):
-        if self.model.ep_info_buffer:
-            for key in INFO:
-                self.logger.record(f'training/{key}',
-                                   sum(e[key] for e in self.model.ep_info_buffer) / len(self.model.ep_info_buffer))
-        if self.num_timesteps - self.last >= self.every:
-            self.last = self.num_timesteps
+        recent = self.model.ep_info_buffer
+        if recent:
+            for key in ENDINGS[:3]:
+                self.logger.record(f'training/{key}', sum(e[key] for e in recent) / len(recent))
+        if self.num_timesteps >= self.next:
+            self.next += self.every
             self.check()
 
     def check(self):
@@ -54,46 +61,57 @@ class Checks(BaseCallback):
         (self.directory / f'monitoring_{self.num_timesteps}.json').write_text(json.dumps(result) + '\n')
         for key, value in result['summary'].items():
             self.logger.record(f'monitoring/{key}', value)
-        print(f'{self.num_timesteps:,}: {json.dumps(result["summary"])}', flush=True)
+        speed = (self.num_timesteps - self.first) / (time.perf_counter() - self.started)
+        print(f'{self.num_timesteps:,} ({speed:.0f}/s): '
+              + ', '.join(f'{key} {value:.2f}' for key, value in result['summary'].items()), flush=True)
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--seed', type=int, default=7)
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('--run-name', required=True)
-    parser.add_argument('--num-envs', type=int, default=4)
-    parser.add_argument('--timesteps', type=int, help='Per round; default from settings.json.')
-    parser.add_argument('--eval-every', type=int, default=250000)
-    parser.add_argument('--eval-episodes', type=int, default=100)
+    parser.add_argument('--seed', type=int, default=7)
+    parser.add_argument('--timesteps', type=int, default=10_000_000)
+    parser.add_argument('--eval-every', type=int, default=500_000)
+    parser.add_argument('--eval-episodes', type=int, default=50)
+    parser.add_argument('--reward', type=json.loads, help='JSON with reward weights to change.')
+    parser.add_argument('--scenario', type=json.loads, help='JSON with scenario settings to change.')
+    parser.add_argument('--resume', action='store_true')
     args = parser.parse_args()
-    run = Path(__file__).with_name('results') / args.run_name
-    run.mkdir(parents=True)  # An existing run is never overwritten.
+    directory = Path(__file__).with_name('results') / args.run_name
+    checkpoints = sorted(directory.glob('checkpoint_*.zip'), key=lambda path: int(path.stem.split('_')[1]))
+    if directory.exists() and not args.resume:
+        parser.error(f'{directory} exists; choose another --run-name, or --resume.')
+    if args.resume and not checkpoints:
+        parser.error('Nothing to resume: no checkpoint found.')
+    directory.mkdir(parents=True, exist_ok=True)
     torch.set_num_threads(1)
-    settings, previous = json.loads(SETTINGS.read_text(encoding='utf-8')), None
-    for name, round_settings in settings['rounds'].items():
-        directory = run / name
-        directory.mkdir()
-        steps = args.timesteps or round_settings['timesteps']
-        first, last = round_settings['learning_rate']
-        vec = SubprocVecEnv([partial(worker, name)] * args.num_envs, start_method='spawn')
-        try:
-            model = PPO('MultiInputPolicy', vec, seed=args.seed, device='cpu', **PPO_SETTINGS,
-                        learning_rate=lambda remaining, a=first, b=last: b + (a - b) * remaining,
-                        policy_kwargs={'net_arch': {'pi': [256, 256], 'vf': [256, 256]},
-                                       'features_extractor_class': MixedTaskEmbeddingExtractor})
-            if previous is not None:
-                model.policy.load_state_dict(previous)  # Weights only: the optimizer starts fresh.
+    set_random_seed(args.seed)
+    settings, workers = ppo_for('mdppo')
+    part = len(list(directory.glob('log*')))
+    log = directory / f'log{part}'
+    log.mkdir()
+    vec = SubprocVecEnv([partial(worker, args.reward, args.scenario, str(log / f'episodes{i}')) for i in range(workers)],
+                        start_method='spawn')
+    try:
+        if args.resume:
+            model = RLlibStylePPO.load(checkpoints[-1], env=vec, device='cpu')
+            vec.seed(args.seed + 1000 * part)  # New episodes, not the first ones again.
+        else:
+            vec.seed(args.seed)
             (directory / 'run.json').write_text(json.dumps({
-                'seed': args.seed, 'round': name, 'timesteps': steps, 'num_envs': args.num_envs,
-                'ppo': PPO_SETTINGS, 'settings': settings, 'environment': load_configuration(name)}, indent=1) + '\n')
-            model.set_logger(configure(str(directory), ['csv', 'tensorboard']))
-            checks, started = Checks(directory, args.eval_every, args.eval_episodes), time.perf_counter()
-            model.learn(steps, callback=checks)
-            model.save(directory / 'final')
-            print(f'{name}: {model.num_timesteps:,} decisions in {time.perf_counter() - started:.0f} s', flush=True)
-            previous = model.policy.state_dict()
-        finally:
-            vec.close()
+                'seed': args.seed, 'timesteps': args.timesteps, 'num_envs': workers, 'ppo': settings,
+                'environment': load_configuration(reward=args.reward, scenario=args.scenario)}, indent=1) + '\n', encoding='utf-8')
+            settings['policy_kwargs']['features_extractor_class'] = MixedTaskEmbeddingExtractor
+            model = RLlibStylePPO(DropoutMultiInputPolicy, vec, seed=args.seed, verbose=0, **settings)
+        model.set_logger(configure(str(log), ['csv', 'tensorboard']))
+        checks = Checks(directory, args.eval_every, args.eval_episodes)
+        print(f'{args.run_name}: from {model.num_timesteps:,} to {args.timesteps:,} decisions, {workers} environments, '
+              f'{model.policy.features_extractor.features_dim} inputs', flush=True)
+        model.learn(args.timesteps - model.num_timesteps, callback=checks, reset_num_timesteps=not args.resume)
+        model.save(directory / 'final')
+        print(f'finished: {model.num_timesteps:,} decisions', flush=True)
+    finally:
+        vec.close()
 
 
 if __name__ == '__main__':

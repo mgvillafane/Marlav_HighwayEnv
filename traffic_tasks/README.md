@@ -1,9 +1,117 @@
-# Random task sequences among other cars
+# Random tasks among other cars
 
-Six random tasks in a row, without a reset, among 3 to 8 cars. The start and the target car are sampled.
+One random task after another, without a reset, among 3 to 8 cars. The start and the target car are sampled.
+**An episode ends only with a crash or when a task runs out of time.**
 Built on `task_wrapper/`, which is unchanged: same tasks, success rules, five actions and 88 inputs.
 
-**Status (2026-12-07):** environment, training and evaluation code work. No full training has been run.
+**Status (2026-12-08):** one model trained from random weights for 10M decisions (`results/mdppo_seed7/final.zip`).
+It finishes 94% of the tasks it starts, but most episodes still end in a crash.
+
+## Result
+
+Final test: 300 new scenarios (seeds 60000-60299), each stopped after 30 finished tasks. One training seed.
+
+| | One-car model, not trained here | Trained here, top-choice actions | Trained here, sampled actions |
+|---|---|---|---|
+| Tasks finished per episode (mean) | 1.66 | 13.34 | 14.38 |
+| Attempted tasks finished | 62.4% | 94.0% | 94.9% |
+| Episodes with at least six tasks | 7.7% | 67.3% | 68.3% |
+| Episodes that reach 30 tasks | 0% | 15.3% | 22.7% |
+| Episodes ending in a crash | 43.3% | 52.3% | 77.0% |
+| Crashes per attempted task | 16.3% | 3.7% | 5.1% |
+| Episodes ending in a timeout | 56.7% | 32.3% | 0.3% |
+| Broken rules per episode | 0.12 | 0.70 | 0.29 |
+
+Top-choice: the most likely action every time. Sampled: drawn from the policy, as in training. Crashes per episode are
+not comparable between columns, because better models drive for longer; crashes per attempted task are.
+More cars make it harder: crashes per attempted task go from 1.9% with 3 cars to 7.2% with 8 (top-choice).
+
+How it fails, on 200 other scenarios (seeds 12000-12199, top-choice actions, 110 crashes and 56 timeouts):
+
+- **Timeouts are a standoff.** In 54 of 56, ego is ahead of the target in the same lane and brakes to its lowest speed
+  (5 m/s) to let it by. The target follows its lane, so it slows down behind ego too, and both wait until time runs out.
+  Changing lane would solve it. In that state the policy gives braking about 77% and a lane change 22%, so
+  top-choice actions never leave, while sampled actions do.
+- **Crashes come with lane changes.** All 110 came within 1.5 s of a lane change or an attempt at one, against 37% of all
+  decisions. In 69 of 110 the other car was alongside.
+
+Videos in `results/scenarios/`: `mdppo_seed7_10037.gif` (six tasks among 8 cars) and `mdppo_seed7_10020.gif` (a crash
+after four tasks). `mdppo_seed7_60039_146_tasks.mp4` is the longest of the 300 test episodes when the 30-task stop is
+removed: 146 tasks in 888 s with top-choice actions, ended by a timeout (8x real time; the 46 episodes that reached 30 are in
+`results/mdppo_seed7/longest_episodes.json`). `seed10020.gif` is the one-car model under the earlier six-task rules.
+
+## Overtaking every car
+
+`overtake_all.py` is an evaluation only, the model was not trained for it. Ego starts 20-40 m behind all 3-8 cars and gets
+one PASS after another, nearest car first, until it has overtaken every car. 300 new scenarios (seeds 61000-61299):
+
+| | Every car overtaken | Cars overtaken | Crash | Timeout |
+|---|---|---|---|---|
+| Trained here, top-choice actions | 57.7% | 66.1% | 39.3% | 3.0% |
+| Trained here, sampled actions | 63.0% | 66.2% | 37.0% | 0% |
+| One-car model, top-choice actions | 6.0% | 19.7% | 46.3% | 47.7% |
+| Scripted driver, best of up to 46 tries | 96.3% | | | |
+
+| Cars in the episode | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|
+| Every car overtaken (trained here, top-choice) | 90% | 82% | 56% | 51% | 38% | 24% |
+
+- The scripted driver knows every car's position and may retry a scenario, so it shows what is possible, not a fair rival.
+- A PASS of a far car starts over once its goal is within 70 m, the most used in training. Without that
+  (`--no-restart`) every car is overtaken in 46.3% and timeouts rise to 14.7%: after a long chase ego stays just short of the
+  15 m lead it needs.
+- A car that ego gets 15 m ahead of during another car's PASS counts as overtaken too.
+
+Video: `results/scenarios/mdppo_seed7_61010_overtake_all.gif` (8 of 8 cars).
+
+## Scenarios written as an automaton
+
+`scenarios.py` is an evaluation only. Each state of a small automaton (DFA) holds one task; a finished task leads to the next
+state, a crash or a timeout rejects. The automaton chooses the tasks, the model only sees the current one. 200 starts per
+script (seeds from 62000), share that finishes the whole script:
+
+| Script | Top-choice | Sampled |
+|---|---|---|
+| BACK of A, PASS A, FRONT of A (the cut-in) | 82.5% | 86.5% |
+| the same, then a fixed point | 81.5% | 85.5% |
+| PASS A, FRONT of A, a fixed point, BACK of B | 81.5% | 87.0% |
+| LEFT of A, RIGHT of A | 0% | 0% |
+| LEFT of A, BACK of A, RIGHT of A | 71.5% | 73.5% |
+| RIGHT of A, LEFT of A | 0% | 0% |
+| RIGHT of A, BACK of A, LEFT of A | 78.0% | 76.0% |
+
+The model cannot switch between the two sides of the same car: it drives into it. One more state solves most of that.
+
+## A fixed point instead of a moving goal
+
+`fixed_vs_moving.py` asks the same model for a cut-in in two ways, on the same 200 starts (seeds from 63000, top-choice
+actions): with FRONT of car A, which moves with the car, or with a fixed point where that place will be in T seconds.
+
+| Goal | Moving | T = 0 s | 2 s | 4 s | 6 s | 8 s | 10 s | 12 s |
+|---|---|---|---|---|---|---|---|---|
+| Cut-in: A's lane, 15-25 m ahead | 176 | 0 | 0 | 2 | 14 | 18 | 13 | 7 |
+| Anywhere ahead of A in its lane | 176 | 0 | 3 | 10 | 28 | 55 | 66 | 109 |
+
+So a fixed point can overtake, but it rarely cuts in. STATIC points were 60-90 m ahead in training; many of these are not.
+
+## Random start and traffic density
+
+Short trainings of 1M decisions with the final reward, seed 7, one each (`ablations.py`, `results/ablations.json`). Tasks
+finished per episode, stopped at 10, on 150 scenarios per test: top-choice / sampled actions.
+
+| Trained with | Test: 3-8 cars | Test: the fixed start | Test: 3 cars | Test: 5 cars | Test: 8 cars |
+|---|---|---|---|---|---|
+| 3-8 cars, random start (the normal setup) | 4.7 / 6.5 | 6.5 / 6.2 | 4.9 / 6.8 | 4.9 / 5.1 | 3.1 / 4.0 |
+| 6 cars, one fixed start | 2.9 / 2.9 | 2.5 / 3.5 |  |  |  |
+| 3 cars | 3.3 / 4.4 |  | 3.0 / 4.6 | 3.1 / 4.1 | 2.4 / 3.2 |
+| 5 cars | 6.3 / 7.0 |  | 6.3 / 7.7 | 5.6 / 6.8 | 5.1 / 5.3 |
+| 8 cars | 5.2 / 7.1 |  | 3.5 / 6.9 | 4.3 / 6.5 | 3.7 / 5.4 |
+
+- **Random starts are better, even on the fixed start itself.** That start has six cars, all of them behind ego, so another
+  fixed start could give other numbers.
+- **Denser traffic is harder to drive in, but did not slow down learning in these runs.** Tasks per episode grow about equally fast in training with 3, 5
+  and 8 cars. The model trained with 3 cars is the weakest in every test, also behind the mix of 3-8 cars. Training with
+  5 or 8 cars did better than that mix with sampled actions. 5 against 8 is not clear with one training each.
 
 ## What is sampled
 
@@ -15,24 +123,47 @@ Built on `task_wrapper/`, which is unchanged: same tasks, success rules, five ac
 | Target car | After the task: equal chance among the cars that can host it, so it can be the same car or a new one |
 | Time limit | 15 s + 0.2 s per metre between ego and the goal when the task is drawn: about 19 s at 20 m, 29 s at 70 m |
 
-A car can host a task if the goal is on the road, within 70 m of ego, at least 12 m from other cars, and not already
-reached. If no car can host the drawn task, another task is used (recorded as `wanted_slot`).
+A car can host a task if the goal is on the road, within 70 m of ego, at least 12 m from other cars now and when ego
+can be there, not behind a wall of cars, and not already reached. If no car can host the drawn task, another task is
+used (recorded as `wanted_slot`).
 
-Two inputs are computed differently from the one-car setup: crash risk covers every car, and positions are measured
-from where the current task began. The scenario and reward numbers are in `settings.json`.
+- **Breaking a rule does not end the episode.** Leaving the passing lane during PASS costs a penalty and the PASS starts
+  over. Driving past a STATIC point costs the same, and the point is put 60-90 m ahead. The clock runs on.
+- **Traffic stays around ego:** a car more than 130 m away re-enters at the other end, unless it is the target.
+- **Inputs:** same 88, same layout. Crash risk covers every car, positions are measured from where the current task
+  began, and the "share of the six tasks done" input is always 0.
 
-## Training plan
+**Are the tasks achievable?** A scripted driver (`check_achievable.py`) finished 494 of 500 first tasks and 532 of 537
+tasks drawn mid-episode within their time limit. This is a lower bound.
 
-1. **Round 1, success first (2M decisions):** +1 per finished task, nothing else. A crash still ends the episode.
-2. **Round 2, crash cost (2M decisions):** continue from round 1 with +1 per task, -1 per crash or PASS lane
-   violation, -0.004 per decision.
+## Reward
 
-Both rounds use the same traffic, so only the reward and learning rate change. Start from random weights, with training
-seeds 7, 107, 207, 307 and 407. The rewards, order and PPO settings are Track B's B3 recipe (60.0% all-six with one car).
-B3's practice starts are replaced by the sampled start. Whether the recipe carries over to traffic is what this
-experiment tests.
+```
+r = 1 done - 1 crash - 0.5 timeout - 0.3 violation - 0.001 + 0.02 in_goal + 0.01 (d_prev - d) - 0.02 risk
+```
 
-If round 1 does not learn, lower `cars` to `[1, 3]` first. Compare one change at a time.
+`d` is the straight-line distance to the goal in metres. `risk` (0 to 1) is a short time to collision with any car ahead,
+or changing into a lane with a car alongside. Compared with the six-task run:
+
+- The route cost C, with its preferred speed and FRONT's passing-lane route, is gone. So is E, except the crash risk.
+- Everything is scaled so that a finished task is worth 1, because the MDPPO value loss is clipped at 10.
+
+The weights were chosen with four pilots of 1M decisions (one seed each; 150 scenarios, seeds 11000-11149, stopped at
+10 tasks). Tasks per episode, with top-choice and sampled actions:
+
+| Pilot | Top-choice | Sampled | Crash / timeout (top-choice) | Broken rules per episode (top-choice) |
+|---|---|---|---|---|
+| **Weights above (used)** | 4.65 | 6.20 | 46% / 31% | 0.41 |
+| Progress 0.02 | 5.14 | 5.63 | 33% / 39% | 1.51 |
+| Old weights without C and E | 2.84 | 4.85 | 15% / 78% | 0.53 |
+| Crash 2, risk 0.05 | 2.77 | 4.47 | 11% / 81% | 0.19 |
+
+The first two are too close to separate with one seed each; the first breaks fewer rules.
+
+## Training
+
+PPO settings of crosscheck's `mdppo` (RLlib's PPO loss and defaults), random weights, seed 7, 5 environments, 10M
+decisions, about 2 h 40 min on a laptop CPU. A checkpoint and a 50-episode check every 500k decisions.
 
 ## Commands
 
@@ -40,24 +171,18 @@ From the repository root, with `PYTHONPATH=.` and `task_wrapper/.venv`:
 
 ```
 python -B -m unittest traffic_tasks.test_environment
-python -B -m traffic_tasks.train --seed 7 --run-name base_seed7
-python -B -m traffic_tasks.evaluate traffic_tasks/results/base_seed7/crash_cost/final.zip --episodes 300 --seed 60000 --output traffic_tasks/results/base_seed7/test.json
-python -B -m traffic_tasks.render task_wrapper/models/ppo_mixed_static20_dynamic80_continue_seed7_3m.zip --seed 10020 --label "One-car model"
+python -B -m traffic_tasks.check_achievable --episodes 500
+python -B -m traffic_tasks.train --run-name mdppo_seed7
+python -B -m traffic_tasks.evaluate traffic_tasks/results/mdppo_seed7/final.zip --episodes 300 --seed 60000 --output traffic_tasks/results/mdppo_seed7/test.json
+python -B -m traffic_tasks.overtake_all traffic_tasks/results/mdppo_seed7/final.zip --output traffic_tasks/results/mdppo_seed7/overtake_all.json
+python -B -m traffic_tasks.render traffic_tasks/results/mdppo_seed7/final.zip --seed 10037 --name mdppo_seed7_10037
+python -B -m traffic_tasks.render traffic_tasks/results/mdppo_seed7/final.zip --overtake-all --seed 61010 --name mdppo_seed7_61010_overtake_all
+python -B -m traffic_tasks.scenarios traffic_tasks/results/mdppo_seed7/final.zip --output traffic_tasks/results/mdppo_seed7/scenarios.json
+python -B -m traffic_tasks.fixed_vs_moving traffic_tasks/results/mdppo_seed7/final.zip --output traffic_tasks/results/mdppo_seed7/fixed_vs_moving.json
+python -B -m traffic_tasks.ablations --workers 6
 ```
 
-Seeds 10000-10099 are for monitoring. Keep 60000-60299 for one final test. Report all-six success, tasks finished,
-crashes, and the splits by task, number of cars, and same or new target car.
+`slide_media.py` makes the clips of the presentation (`results/scenarios/slides_*.gif`); its docstring lists the seeds.
 
-## Starting point to beat
-
-The current one-car model, not trained on this traffic, on monitoring seeds 10000-10099
-(`results/one_car_model_untrained_on_traffic.json`): 8% of episodes finish all six, 1.48 tasks on average,
-42% crash, 44% time out, 6% break the PASS lane rule. 40% of episodes finish no task.
-
-## Not done yet
-
-- A scripted driver, to check how many sampled tasks are possible within their time limit. The 216 one-car
-  scripted solutions in `task_wrapper` fit the new limits, but that check has no other traffic. Do this before long training.
-- In the 100 episodes above, 46 of 95 later car tasks kept the same target car, and 9% of tasks were replaced.
-  Check whether this comes from traffic spreading out, and adjust `span`, `speed_spread` or `target_max_distance`
-  if needed.
+`--resume` continues a stopped training; `--sampled` tests with sampled actions. Seeds 10000-10099 are for monitoring.
+Seeds 60000-60299 and 61000-61299 have now been used once: compare later models on them, but do not tune on them.

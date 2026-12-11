@@ -118,14 +118,29 @@ finished per episode, stopped at 10, on 150 scenarios per test: top-choice / sam
 | What | How |
 |---|---|
 | Traffic | 3-8 cars over 200 m, any lane, at least 25 m apart in a lane. They follow the car ahead (IDM), keep their lane, with their own preferred speed: 13-17 m/s for the whole road, then up to 2 m/s more or less per car (11-19 m/s) |
-| Start | Any lane, anywhere in that 200 m, 10-20 m/s; starts too close to a car in the same lane are redrawn |
-| Task | 20% STATIC; otherwise one of FRONT, BACK, LEFT, RIGHT, PASS LEFT, PASS RIGHT with equal chance |
-| Target car | After the task: equal chance among the cars that can host it, so it can be the same car or a new one |
+| Start | Number of cars, ego's lane, speed (10-20 m/s) and place among the cars are each drawn once with equal chance; then positions are redrawn until no car in ego's lane is too close |
+| Task | 20% STATIC; otherwise one of FRONT, BACK, LEFT, RIGHT, PASS LEFT, PASS RIGHT with equal chance. The drawn task is kept |
+| Target car | Equal chance among the cars that can host the task and pass the finishability check, so it can be the same car or a new one |
 | Time limit | 15 s + 0.2 s per metre between ego and the goal when the task is drawn: about 19 s at 20 m, 29 s at 70 m |
 
 A car can host a task if the goal is on the road, within 70 m of ego, at least 12 m from other cars now and when ego
-can be there, not behind a wall of cars, and not already reached. If no car can host the drawn task, another task is
-used (recorded as `wanted_slot`).
+can be there, not behind a wall of cars, and not already reached.
+
+**The drawn task is kept (2026-12-11, `task_choice: exact`).** For the first task, the positions are redrawn (same
+plan) until a car can host it. Later, a task that no car can host now is *owed* and offered first at the next draws.
+The first version used another task instead (`task_choice: substitute`), which happened for 12-14% of relative tasks,
+mostly LEFT, RIGHT and PASS and more often in dense traffic.
+
+**Every task is checked finishable (`check_feasible: true`).** Before a task starts, the scripted driver of
+`check_achievable.py` must finish it within its time limit on a copy of the world: 6 fixed styles, then
+`check_searches` (4) random ones. Hosts are tried in random order. If 12 draws in a row find nothing that passes
+(ego is about to crash whatever it does), the next task is placed unchecked and counted in
+`info['sampler']['unchecked_tasks']`. Without the check, 0.3% of first tasks and 0.8% of later tasks could not be
+finished even with 66 tries (mostly BACK and FRONT on a new car). The check slows training from 1,795 to 652 decisions
+per second (5 environments). Of the finishable tasks, 2 in 2,532 needed more than the 10 tries now used.
+
+**Ego's place among the cars is even (`ego_place: even_among_cars`).** Drawing a point along the 200 m put ego behind
+or ahead of all cars 4-7% less often than between them (100,000 resets). `uniform_span` is the first version.
 
 - **Breaking a rule does not end the episode.** Leaving the passing lane during PASS costs a penalty and the PASS starts
   over. Driving past a STATIC point costs the same, and the point is put 60-90 m ahead. The clock runs on.
@@ -133,8 +148,22 @@ used (recorded as `wanted_slot`).
 - **Inputs:** same 88, same layout. Crash risk covers every car, positions are measured from where the current task
   began, and the "share of the six tasks done" input is always 0.
 
-**Are the tasks achievable?** A scripted driver (`check_achievable.py`) finished 494 of 500 first tasks and 532 of 537
-tasks drawn mid-episode within their time limit. This is a lower bound.
+**Audit** (`audit_sampler.py`; [new](results/sampler_audit.json), [first version](results/sampler_audit_old.json)).
+No policy and no test seed is used. Shares of tasks:
+
+| | STATIC | FRONT | BACK | LEFT | RIGHT | PASS L | PASS R |
+|---|---|---|---|---|---|---|---|
+| Target | 20.0% | 13.3% | 13.3% | 13.3% | 13.3% | 13.3% | 13.3% |
+| First version, first task (20,000) | 20.7% | 14.8% | 15.8% | 11.9% | 12.6% | 11.9% | 12.3% |
+| First version, later tasks | 19.6% | 15.4% | 15.2% | 12.6% | 12.2% | 12.8% | 12.3% |
+| Now, first task (10,000) | 19.7% | 13.2% | 13.2% | 13.4% | 13.0% | 14.1% | 13.5% |
+| Now, later tasks (3,660) | 20.2% | 13.2% | 13.8% | 12.5% | 13.0% | 13.9% | 13.4% |
+
+- Now every share is inside its 95% interval except first-task PASS LEFT (14.1%, chance: the first task is never
+  replaced). Later LEFT is 0.8 points low: 1.6% of draws are still owed when an episode ends, mostly LEFT and RIGHT.
+- Ego's place among the cars: even for 3-8 cars (one p of 0.002 at 5 cars among six tests; the place is drawn
+  before any check and matched the plan in 1,500 of 1,500 resets).
+- A second check with new random searches finished 915 of 915 later tasks that the sampler had accepted.
 
 ## Reward
 
@@ -172,6 +201,7 @@ From the repository root, with `PYTHONPATH=.` and `task_wrapper/.venv`:
 ```
 python -B -m unittest traffic_tasks.test_environment
 python -B -m traffic_tasks.check_achievable --episodes 500
+python -B -m traffic_tasks.audit_sampler
 python -B -m traffic_tasks.train --run-name mdppo_seed7
 python -B -m traffic_tasks.evaluate traffic_tasks/results/mdppo_seed7/final.zip --episodes 300 --seed 60000 --output traffic_tasks/results/mdppo_seed7/test.json
 python -B -m traffic_tasks.overtake_all traffic_tasks/results/mdppo_seed7/final.zip --output traffic_tasks/results/mdppo_seed7/overtake_all.json

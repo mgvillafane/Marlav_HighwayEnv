@@ -75,6 +75,10 @@ def main():
     parser.add_argument('--eval-episodes', type=int, default=50)
     parser.add_argument('--reward', type=json.loads, help='JSON with reward weights to change.')
     parser.add_argument('--scenario', type=json.loads, help='JSON with scenario settings to change.')
+    parser.add_argument('--ppo', type=json.loads, help='JSON with PPO settings to change from mdppo (see ppo_parts/). '
+                        'learning_rate_final makes the rate fall linearly to it; dropout_rate sets the network dropout.')
+    parser.add_argument('--iv', help='The one setting this run changes against its control (recorded in run.json).')
+    parser.add_argument('--control-run', help='The run it is compared with (recorded in run.json).')
     parser.add_argument('--resume', action='store_true')
     args = parser.parse_args()
     directory = Path(__file__).with_name('results') / args.run_name
@@ -87,6 +91,15 @@ def main():
     torch.set_num_threads(1)
     set_random_seed(args.seed)
     settings, workers = ppo_for('mdppo')
+    changes = dict(args.ppo or {})
+    final_rate = changes.pop('learning_rate_final', None)
+    if 'dropout_rate' in changes:
+        settings['policy_kwargs'] = {**settings['policy_kwargs'], 'dropout_rate': changes.pop('dropout_rate')}
+    unknown = set(changes) - set(settings) - {'target_kl'}
+    if unknown:
+        parser.error(f'Unknown PPO settings: {sorted(unknown)}')
+    settings.update(changes)
+    recorded = {**settings, **({'learning_rate_final': final_rate} if final_rate is not None else {})}
     part = len(list(directory.glob('log*')))
     log = directory / f'log{part}'
     log.mkdir()
@@ -99,9 +112,13 @@ def main():
         else:
             vec.seed(args.seed)
             (directory / 'run.json').write_text(json.dumps({
-                'seed': args.seed, 'timesteps': args.timesteps, 'num_envs': workers, 'ppo': settings,
+                'seed': args.seed, 'timesteps': args.timesteps, 'num_envs': workers, 'ppo': recorded,
+                'ppo_changes_from_mdppo': args.ppo or {}, 'iv': args.iv, 'control_run': args.control_run,
                 'environment': load_configuration(reward=args.reward, scenario=args.scenario)}, indent=1) + '\n', encoding='utf-8')
             settings['policy_kwargs']['features_extractor_class'] = MixedTaskEmbeddingExtractor
+            if final_rate is not None:  # Linear from learning_rate to learning_rate_final over the whole run.
+                start = settings['learning_rate']
+                settings['learning_rate'] = lambda remaining: final_rate + (start - final_rate) * remaining
             model = RLlibStylePPO(DropoutMultiInputPolicy, vec, seed=args.seed, verbose=0, **settings)
         model.set_logger(configure(str(log), ['csv', 'tensorboard']))
         checks = Checks(directory, args.eval_every, args.eval_episodes)

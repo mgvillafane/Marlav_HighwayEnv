@@ -4,7 +4,8 @@
 
 Everything goes to traffic_tasks/results/<run-name>/. The same command with --resume continues a stopped run from
 its last checkpoint. --reward '{"crash": 2}' changes reward weights for a comparison, and --scenario '{"cars": [8, 8]}'
-the training traffic; the periodic checks always use the standard scenario.
+the training traffic; the periodic checks use the standard scenario, but keep {"hide_guidance": true}, which changes
+the inputs.
 """
 import argparse
 from functools import partial
@@ -36,9 +37,9 @@ def worker(reward, scenario, log):
 
 class Checks(BaseCallback):
     """Every `every` decisions: save a checkpoint and drive the monitoring seeds (never the final test)."""
-    def __init__(self, directory, every, episodes):
+    def __init__(self, directory, every, episodes, scenario=None):
         super().__init__()
-        self.directory, self.every, self.episodes = directory, every, episodes
+        self.directory, self.every, self.episodes, self.scenario = directory, every, episodes, scenario
 
     def _on_training_start(self):
         self.next, self.started, self.first = self.num_timesteps + self.every, time.perf_counter(), self.num_timesteps
@@ -57,7 +58,7 @@ class Checks(BaseCallback):
 
     def check(self):
         self.model.save(self.directory / f'checkpoint_{self.num_timesteps}')
-        result = evaluate(self.model, episodes=self.episodes)
+        result = evaluate(self.model, episodes=self.episodes, scenario=self.scenario)
         (self.directory / f'monitoring_{self.num_timesteps}.json').write_text(json.dumps(result) + '\n')
         for key, value in result['summary'].items():
             self.logger.record(f'monitoring/{key}', value)
@@ -104,7 +105,8 @@ def main():
             settings['policy_kwargs']['features_extractor_class'] = MixedTaskEmbeddingExtractor
             model = RLlibStylePPO(DropoutMultiInputPolicy, vec, seed=args.seed, verbose=0, **settings)
         model.set_logger(configure(str(log), ['csv', 'tensorboard']))
-        checks = Checks(directory, args.eval_every, args.eval_episodes)
+        inputs = {key: value for key, value in (args.scenario or {}).items() if key == 'hide_guidance'}
+        checks = Checks(directory, args.eval_every, args.eval_episodes, inputs or None)
         print(f'{args.run_name}: from {model.num_timesteps:,} to {args.timesteps:,} decisions, {workers} environments, '
               f'{model.policy.features_extractor.features_dim} inputs', flush=True)
         model.learn(args.timesteps - model.num_timesteps, callback=checks, reset_num_timesteps=not args.resume)

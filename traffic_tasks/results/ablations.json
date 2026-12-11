@@ -350,5 +350,85 @@
     "violations_per_episode": 0.25333333333333335
    }
   }
+ },
+ "ablation_no_risk": {
+  "random_start": {
+   "top_choice": {
+    "tasks_done": 0.6733333333333333,
+    "tasks_per_episode": 2.02,
+    "six_in_a_row": 0.08666666666666667,
+    "collision": 0.23333333333333334,
+    "timeout": 0.7466666666666667,
+    "violations_per_episode": 0.7733333333333333
+   },
+   "sampled": {
+    "tasks_done": 0.8957055214723927,
+    "tasks_per_episode": 5.84,
+    "six_in_a_row": 0.5333333333333333,
+    "collision": 0.6266666666666667,
+    "timeout": 0.05333333333333334,
+    "violations_per_episode": 0.54
+   }
+  }
+ },
+ "ablation_no_guidance": {
+  "random_start": {
+   "sampled": {
+    "tasks_done": 0.8015037593984963,
+    "tasks_per_episode": 3.5533333333333332,
+    "six_in_a_row": 0.2733333333333333,
+    "collision": 0.38,
+    "timeout": 0.5,
+    "violations_per_episode": 0.4666666666666667
+   },
+   "top_choice": {
+    "tasks_done": 0.789308176100629,
+    "tasks_per_episode": 3.3466666666666667,
+    "six_in_a_row": 0.25333333333333335,
+    "collision": 0.24666666666666667,
+    "timeout": 0.6466666666666666,
+    "violations_per_episode": 0.08666666666666667
+   }
+  }
+ },
+ "ablation_no_violation": {
+  "random_start": {
+   "sampled": {
+    "tasks_done": 0.9142581888246628,
+    "tasks_per_episode": 6.326666666666667,
+    "six_in_a_row": 0.56,
+    "collision": 0.5333333333333333,
+    "timeout": 0.06,
+    "violations_per_episode": 1.0533333333333332
+   },
+   "top_choice": {
+    "tasks_done": 0.8927083333333333,
+    "tasks_per_episode": 5.713333333333333,
+    "six_in_a_row": 0.49333333333333335,
+    "collision": 0.41333333333333333,
+    "timeout": 0.2733333333333333,
+    "violations_per_episode": 0.72
+   }
+  }
+ },
+ "ablation_personal_space": {
+  "random_start": {
+   "sampled": {
+    "tasks_done": 0.8962075848303394,
+    "tasks_per_episode": 5.986666666666666,
+    "six_in_a_row": 0.5333333333333333,
+    "collision": 0.6866666666666666,
+    "timeout": 0.006666666666666667,
+    "violations_per_episode": 0.5933333333333334
+   },
+   "top_choice": {
+    "tasks_done": 0.8745724059293044,
+    "tasks_per_episode": 5.113333333333333,
+    "six_in_a_row": 0.43333333333333335,
+    "collision": 0.43333333333333335,
+    "timeout": 0.3,
+    "violations_per_episode": 0.3933333333333333
+   }
+  }
  }
 }

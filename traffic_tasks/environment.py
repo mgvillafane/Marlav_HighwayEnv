@@ -25,6 +25,11 @@ ONE_CAR = ROOT / 'task_wrapper/models/ppo_mixed_static20_dynamic80_continue_seed
 ROAD_WIDTH = 12.0  # Three 4 m lanes: the most ego can be off its goal sideways.
 
 
+# The hand-made hints in `navigation`: the lateral target of the staged route, the error to the preferred speed, the
+# preferred speed itself and the two route stages of FRONT. Scenario {"hide_guidance": true} sets them to zero.
+GUIDANCE = (7, 8, 9, 10, 11)
+
+
 def time_limit(scenario, distance):
     """Seconds for a task whose goal starts `distance` metres from ego, as a whole number of 0.1 s decisions."""
     settings = scenario['task_time']
@@ -277,6 +282,8 @@ class TrafficSequenceEnv(MixedGoalSampledTaskEnv):
     def _observation(self):
         observation = super()._observation()
         observation['task_budget'][0] = 0.0  # Share of the six tasks done: there is no fixed number any more.
+        if self.base.scenario.get('hide_guidance'):
+            observation['navigation'][list(GUIDANCE)] = 0.0
         return observation
 
     def step(self, action):

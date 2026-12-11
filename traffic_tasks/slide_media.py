@@ -9,6 +9,9 @@
     python -B -m traffic_tasks.slide_media MODEL.zip overtake --seed 61010
     python -B -m traffic_tasks.slide_media MODEL.zip orders --seed 64010
     python -B -m traffic_tasks.slide_media MODEL.zip ending --seed 60151
+    python -B -m traffic_tasks.slide_media MODEL.zip chain --seed 65172
+    python -B -m traffic_tasks.slide_media MODEL.zip replay --seed 60079
+    python -B -m traffic_tasks.slide_media MODEL.zip cover --scenario two_overtakes --seed 66092
 
 Our car is blue, traffic amber, the named car magenta and the goal green. Do not set SDL_VIDEODRIVER=dummy.
 """
@@ -28,6 +31,7 @@ from baseline_dynamic_waypoint.rendering import GREEN, MAGENTA, SingleCarViewer
 from traffic_tasks.environment import TrafficSequenceEnv, load_configuration, make_env
 from traffic_tasks.fixed_vs_moving import drive as drive_goal, make_fixed_env
 from traffic_tasks.overtake_all import make_overtake_env
+from traffic_tasks.reactive_vs_replay import ignore_ego
 from traffic_tasks.scenarios import MAX_SECONDS, make_scenario_env, start
 
 
@@ -250,15 +254,15 @@ def untrained(act, seed, output):
     save(frames, output / f'slides_untrained_{seed}.gif', 100)
 
 
-def scenario_frames(act, name, seed, speed=2):
+def scenario_frames(act, name, seed, speed=2, states=True):
     env, frames = wide(make_scenario_env(name, render_mode='rgb_array')), []
     obs = start(env, seed)
     env.base.highway.viewer = SlideViewer(env, lambda: {car: letter for letter, car in env.cars.items()})
 
     def each(text, colour=WHITE, failed=False):
         road = Image.fromarray(env.render())
-        frames.append(stack(bar(text, colour, f'{env.base.highway.time:.1f} s'), road,
-                            automaton(env.script, env.state, failed)))
+        rows = [bar(text, colour, f'{env.base.highway.time:.1f} s'), road]
+        frames.append(stack(*rows, automaton(env.script, env.state, failed)) if states else stack(*rows))
 
     def now():
         if env.waiting:
@@ -284,6 +288,13 @@ def scenario_frames(act, name, seed, speed=2):
 
 def scenario(act, name, seed, output):
     save(scenario_frames(act, name, seed), output / f'slides_{name}_{seed}.gif', 100)
+
+
+def cover(act, name, seed, output):
+    """Scripted overtakes for the title slide: the task line and the road, no automaton. One overtake plays at twice
+    real time, longer scripts at three times."""
+    speed = 2 if name == 'cut_in' else 3
+    save(scenario_frames(act, name, seed, speed=speed, states=False), output / f'slides_cover_{name}_{seed}.gif', 100)
 
 
 def swap(act, seed, output):
@@ -318,6 +329,71 @@ def overtake(act, seed, output, speed=3):
     print('overtaken', len(env.overtaken), 'of', total, f'{env.base.highway.time:.1f} s')
     env.close()
     save(frames, output / f'slides_overtake_{seed}.gif', 100)
+
+
+def chain(act, seed, output, tasks=10, speed=3):
+    """One random task after another among the traffic: fixed points and places around the car in the pink frame."""
+    env, frames = wide(make_env(render_mode='rgb_array')), []
+    obs, _ = env.reset(seed=seed)
+    env.base.highway.viewer = SlideViewer(env, dict)
+
+    def each(text=None, colour=WHITE):
+        if text is None:
+            order = ORDERS[env.current_task.slot].replace('car A', 'the pink car')
+            text = f'Task {env.task_index + 1} of {tasks}: {order}'
+        frames.append(stack(bar(text, colour, f'{env.base.highway.time:.0f} s'), Image.fromarray(env.render())))
+
+    each()
+    ended, step, info = False, 0, {}
+    while not ended and env.task_index < tasks:
+        obs, _, ended, _, info = env.step(act(obs))
+        step += 1
+        if step % speed == 0 and not ended and env.task_index < tasks:
+            each()
+    env.base.highway.viewer.show_goal = False
+    done = env.task_index >= tasks
+    each(f'{tasks} tasks done among {len(env.base.traffic)} cars' if done else env.base.status, GREEN if done else RED)
+    print(seed, env.task_index, 'tasks', f'{env.base.highway.time:.1f} s', info.get('termination_reason'))
+    env.close()
+    save(frames, output / f'slides_chain_{seed}.gif', 100)
+
+
+def replay(act, seed, output, after=15):
+    """The same start twice, real time: traffic that ignores ego, then traffic that reacts (IDM)."""
+    clips, crash_step = [], None
+    for blind in (True, False):
+        env, frames = wide(make_env(render_mode='rgb_array')), []
+        env.base.highway.config['screen_height'] = 150
+        obs, _ = env.reset(seed=seed)
+        if blind:
+            ignore_ego(env)
+        viewer = env.base.highway.viewer = SlideViewer(env, dict)
+        viewer.show_goal = False
+        title = 'Replayed traffic: the other cars ignore our car' if blind else 'Reactive traffic: the other cars brake for our car'
+
+        def each(text=title, colour=WHITE):
+            frames.append(stack(bar(text, colour, f'{env.base.highway.time:.1f} s').crop((0, 8, WIDTH, 58)), Image.fromarray(env.render())))
+
+        each()
+        ended, step, info = False, 0, {}
+        while not ended and (crash_step is None or step < crash_step + after):
+            obs, _, ended, _, info = env.step(act(obs))
+            step += 1
+            if not ended:
+                each()
+        crash = bool(ended and info.get('is_collision'))
+        if blind:
+            crash_step = step
+            each('Crash: a car from behind drove into ours' if crash else env.base.status, RED)
+            frames += frames[-1:] * after
+        else:
+            each('No crash: the car behind slowed down' if not ended else env.base.status, GREEN if not ended else RED)
+        print('ignores ego' if blind else 'reacts', 'crash' if crash else 'no crash', f'{env.base.highway.time:.1f} s', env.task_index, 'tasks')
+        clips.append(frames)
+        env.close()
+    gap = Image.new('RGB', (WIDTH, 14), WHITE)
+    frames = [stack(clips[0][min(i, len(clips[0]) - 1)], gap, clips[1][min(i, len(clips[1]) - 1)]) for i in range(max(map(len, clips)))]
+    save(frames, output / f'slides_replay_{seed}.gif', 100)
 
 
 class OrderEnv(TrafficSequenceEnv):
@@ -395,7 +471,7 @@ def ending(act, seed, output, seconds=9):
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('model', type=Path)
-    parser.add_argument('clip', choices=('compare', 'before', 'untrained', 'scenario', 'swap', 'overtake', 'orders', 'ending'))
+    parser.add_argument('clip', choices=('compare', 'before', 'untrained', 'scenario', 'swap', 'overtake', 'orders', 'ending', 'chain', 'replay', 'cover'))
     parser.add_argument('--scenario', default='cut_in_then_point')
     parser.add_argument('--seed', type=int, required=True)
     parser.add_argument('--output', type=Path, default=Path(__file__).with_name('results') / 'scenarios')
@@ -409,10 +485,10 @@ def main():
 
     if args.clip == 'compare':
         compare(act, args.seed, args.output)
-    elif args.clip == 'scenario':
-        scenario(act, args.scenario, args.seed, args.output)
+    elif args.clip in ('scenario', 'cover'):
+        (scenario if args.clip == 'scenario' else cover)(act, args.scenario, args.seed, args.output)
     else:
-        {'before': before, 'untrained': untrained, 'swap': swap, 'overtake': overtake, 'orders': orders, 'ending': ending}[args.clip](act, args.seed, args.output)
+        {'before': before, 'untrained': untrained, 'swap': swap, 'overtake': overtake, 'orders': orders, 'ending': ending, 'chain': chain, 'replay': replay}[args.clip](act, args.seed, args.output)
 
 
 if __name__ == '__main__':

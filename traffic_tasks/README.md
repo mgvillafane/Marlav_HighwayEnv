@@ -94,6 +94,20 @@ actions): with FRONT of car A, which moves with the car, or with a fixed point w
 
 So a fixed point can overtake, but it rarely cuts in. STATIC points were 60-90 m ahead in training; many of these are not.
 
+## Traffic that reacts against replayed traffic
+
+`reactive_vs_replay.py` runs the same model on the same 300 test starts (seeds from 60000, top-choice actions, stopped
+after 10 tasks) twice: with the usual IDM traffic, and with traffic that no longer sees ego. The second is a stand-in
+for a recording made without ego: the cars still follow IDM among themselves, but never brake or move over for ego.
+
+| Traffic | Tasks per run | Runs with a crash | Of these, hit by a car from behind |
+|---|---|---|---|
+| Reactive (IDM) | 7.1 | 82 of 300 (27%) | 37 |
+| Replayed (ignores ego) | 4.6 | 189 of 300 (63%) | 146 |
+
+So most of the extra crashes are a car behind that never brakes: a test with replayed traffic blames the tested car for
+them.
+
 ## Random start and traffic density
 
 Short trainings of 1M decisions with the final reward, seed 7, one each (`ablations.py`, `results/ablations.json`). Tasks
@@ -112,6 +126,26 @@ finished per episode, stopped at 10, on 150 scenarios per test: top-choice / sam
 - **Denser traffic is harder to drive in, but did not slow down learning in these runs.** Tasks per episode grow about equally fast in training with 3, 5
   and 8 cars. The model trained with 3 cars is the weakest in every test, also behind the mix of 3-8 cars. Training with
   5 or 8 cars did better than that mix with sampled actions. 5 against 8 is not clear with one training each.
+
+## Reward terms and hints
+
+The same short trainings, each with one change, on the random-start test (150 scenarios, top-choice / sampled actions).
+The personal space (scenario `{"personal_space": true}`) replaces the risk term with a gap in front of every car of
+2 m + 0.5 s of the rear car's speed, penalised by how much of it is used. It changes the reward only, not the inputs.
+
+| Trained with | Tasks per episode | Episodes with a crash | Broken rules per episode |
+|---|---|---|---|
+| The final reward (the normal setup) | 4.7 / 6.5 | 46% / 56% | 0.41 / 0.79 |
+| No risk term | 2.0 / 5.8 | 23% / 63% | 0.77 / 0.54 |
+| No rule term | 5.7 / 6.3 | 41% / 53% | 0.72 / 1.05 |
+| No route and speed hints in the inputs | 3.3 / 3.6 | 25% / 38% | 0.09 / 0.47 |
+| Personal space as the risk term | 5.1 / 6.0 | 43% / 69% | 0.39 / 0.59 |
+
+- **The risk term matters most:** without it the top-choice model finishes far fewer tasks.
+- **Without the rule term** the model finishes more tasks but breaks rules about twice as often.
+- **Without the hints** it still learns, but more slowly.
+- **Personal space ties with the risk term.** One training each, so only large differences count; the final model keeps
+  the risk term.
 
 ## What is sampled
 
@@ -179,6 +213,7 @@ python -B -m traffic_tasks.render traffic_tasks/results/mdppo_seed7/final.zip --
 python -B -m traffic_tasks.render traffic_tasks/results/mdppo_seed7/final.zip --overtake-all --seed 61010 --name mdppo_seed7_61010_overtake_all
 python -B -m traffic_tasks.scenarios traffic_tasks/results/mdppo_seed7/final.zip --output traffic_tasks/results/mdppo_seed7/scenarios.json
 python -B -m traffic_tasks.fixed_vs_moving traffic_tasks/results/mdppo_seed7/final.zip --output traffic_tasks/results/mdppo_seed7/fixed_vs_moving.json
+python -B -m traffic_tasks.reactive_vs_replay traffic_tasks/results/mdppo_seed7/final.zip --output traffic_tasks/results/mdppo_seed7/reactive_vs_replay.json
 python -B -m traffic_tasks.ablations --workers 6
 ```
 

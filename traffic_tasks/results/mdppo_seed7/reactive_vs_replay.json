@@ -1,0 +1,5725 @@
+{
+ "model": "traffic_tasks\\results\\mdppo_seed7\\final.zip",
+ "seed": 60000,
+ "tasks_per_run_limit": 10,
+ "reactive": {
+  "runs": 300,
+  "tasks_per_run": 7.123333333333333,
+  "crash_share": 0.2733333333333333,
+  "crashes": 82,
+  "hit_from_behind": 37,
+  "timeouts": 54,
+  "all_tasks_done": 164
+ },
+ "replay": {
+  "runs": 300,
+  "tasks_per_run": 4.61,
+  "crash_share": 0.63,
+  "crashes": 189,
+  "hit_from_behind": 146,
+  "timeouts": 41,
+  "all_tasks_done": 70
+ },
+ "runs": [
+  {
+   "seed": 60000,
+   "reactive": {
+    "tasks": 10,
+    "seconds": 53.800000000000495,
+    "crash": false,
+    "timeout": false,
+    "cars": 3,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 10,
+    "seconds": 50.50000000000045,
+    "crash": false,
+    "timeout": false,
+    "cars": 3,
+    "hit_from_behind": false
+   }
+  },
+  {
+   "seed": 60001,
+   "reactive": {
+    "tasks": 10,
+    "seconds": 97.29999999999875,
+    "crash": false,
+    "timeout": false,
+    "cars": 7,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 1,
+    "seconds": 32.50000000000019,
+    "crash": false,
+    "timeout": true,
+    "cars": 7,
+    "hit_from_behind": false
+   }
+  },
+  {
+   "seed": 60002,
+   "reactive": {
+    "tasks": 9,
+    "seconds": 53.800000000000495,
+    "crash": true,
+    "timeout": false,
+    "cars": 6,
+    "hit_from_behind": true
+   },
+   "replay": {
+    "tasks": 10,
+    "seconds": 42.20000000000033,
+    "crash": false,
+    "timeout": false,
+    "cars": 6,
+    "hit_from_behind": false
+   }
+  },
+  {
+   "seed": 60003,
+   "reactive": {
+    "tasks": 8,
+    "seconds": 62.70000000000062,
+    "crash": true,
+    "timeout": false,
+    "cars": 7,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 2,
+    "seconds": 24.900000000000084,
+    "crash": true,
+    "timeout": false,
+    "cars": 7,
+    "hit_from_behind": true
+   }
+  },
+  {
+   "seed": 60004,
+   "reactive": {
+    "tasks": 10,
+    "seconds": 50.50000000000045,
+    "crash": false,
+    "timeout": false,
+    "cars": 4,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 6,
+    "seconds": 32.100000000000186,
+    "crash": true,
+    "timeout": false,
+    "cars": 4,
+    "hit_from_behind": true
+   }
+  },
+  {
+   "seed": 60005,
+   "reactive": {
+    "tasks": 10,
+    "seconds": 59.90000000000058,
+    "crash": false,
+    "timeout": false,
+    "cars": 3,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 9,
+    "seconds": 51.800000000000466,
+    "crash": true,
+    "timeout": false,
+    "cars": 3,
+    "hit_from_behind": true
+   }
+  },
+  {
+   "seed": 60006,
+   "reactive": {
+    "tasks": 10,
+    "seconds": 69.10000000000035,
+    "crash": false,
+    "timeout": false,
+    "cars": 6,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 10,
+    "seconds": 48.40000000000042,
+    "crash": false,
+    "timeout": false,
+    "cars": 6,
+    "hit_from_behind": false
+   }
+  },
+  {
+   "seed": 60007,
+   "reactive": {
+    "tasks": 10,
+    "seconds": 64.40000000000062,
+    "crash": false,
+    "timeout": false,
+    "cars": 5,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 6,
+    "seconds": 32.30000000000019,
+    "crash": true,
+    "timeout": false,
+    "cars": 5,
+    "hit_from_behind": true
+   }
+  },
+  {
+   "seed": 60008,
+   "reactive": {
+    "tasks": 10,
+    "seconds": 87.99999999999928,
+    "crash": false,
+    "timeout": false,
+    "cars": 6,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 5,
+    "seconds": 44.90000000000037,
+    "crash": true,
+    "timeout": false,
+    "cars": 6,
+    "hit_from_behind": true
+   }
+  },
+  {
+   "seed": 60009,
+   "reactive": {
+    "tasks": 3,
+    "seconds": 47.70000000000041,
+    "crash": false,
+    "timeout": true,
+    "cars": 6,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 2,
+    "seconds": 17.69999999999998,
+    "crash": true,
+    "timeout": false,
+    "cars": 6,
+    "hit_from_behind": true
+   }
+  },
+  {
+   "seed": 60010,
+   "reactive": {
+    "tasks": 4,
+    "seconds": 56.90000000000054,
+    "crash": false,
+    "timeout": true,
+    "cars": 5,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 4,
+    "seconds": 36.200000000000244,
+    "crash": true,
+    "timeout": false,
+    "cars": 5,
+    "hit_from_behind": true
+   }
+  },
+  {
+   "seed": 60011,
+   "reactive": {
+    "tasks": 10,
+    "seconds": 72.80000000000014,
+    "crash": false,
+    "timeout": false,
+    "cars": 5,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 10,
+    "seconds": 60.900000000000595,
+    "crash": false,
+    "timeout": false,
+    "cars": 5,
+    "hit_from_behind": false
+   }
+  },
+  {
+   "seed": 60012,
+   "reactive": {
+    "tasks": 1,
+    "seconds": 30.600000000000165,
+    "crash": false,
+    "timeout": true,
+    "cars": 3,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 1,
+    "seconds": 11.699999999999974,
+    "crash": true,
+    "timeout": false,
+    "cars": 3,
+    "hit_from_behind": true
+   }
+  },
+  {
+   "seed": 60013,
+   "reactive": {
+    "tasks": 10,
+    "seconds": 48.300000000000416,
+    "crash": false,
+    "timeout": false,
+    "cars": 6,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 2,
+    "seconds": 7.799999999999988,
+    "crash": true,
+    "timeout": false,
+    "cars": 6,
+    "hit_from_behind": true
+   }
+  },
+  {
+   "seed": 60014,
+   "reactive": {
+    "tasks": 1,
+    "seconds": 23.600000000000065,
+    "crash": false,
+    "timeout": true,
+    "cars": 6,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 10,
+    "seconds": 53.800000000000495,
+    "crash": false,
+    "timeout": false,
+    "cars": 6,
+    "hit_from_behind": false
+   }
+  },
+  {
+   "seed": 60015,
+   "reactive": {
+    "tasks": 9,
+    "seconds": 56.40000000000053,
+    "crash": true,
+    "timeout": false,
+    "cars": 6,
+    "hit_from_behind": true
+   },
+   "replay": {
+    "tasks": 3,
+    "seconds": 21.300000000000033,
+    "crash": true,
+    "timeout": false,
+    "cars": 6,
+    "hit_from_behind": true
+   }
+  },
+  {
+   "seed": 60016,
+   "reactive": {
+    "tasks": 0,
+    "seconds": 2.700000000000001,
+    "crash": true,
+    "timeout": false,
+    "cars": 6,
+    "hit_from_behind": true
+   },
+   "replay": {
+    "tasks": 0,
+    "seconds": 2.500000000000001,
+    "crash": true,
+    "timeout": false,
+    "cars": 6,
+    "hit_from_behind": true
+   }
+  },
+  {
+   "seed": 60017,
+   "reactive": {
+    "tasks": 10,
+    "seconds": 59.10000000000057,
+    "crash": false,
+    "timeout": false,
+    "cars": 4,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 10,
+    "seconds": 55.50000000000052,
+    "crash": false,
+    "timeout": false,
+    "cars": 4,
+    "hit_from_behind": false
+   }
+  },
+  {
+   "seed": 60018,
+   "reactive": {
+    "tasks": 10,
+    "seconds": 47.600000000000406,
+    "crash": false,
+    "timeout": false,
+    "cars": 7,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 10,
+    "seconds": 43.60000000000035,
+    "crash": false,
+    "timeout": false,
+    "cars": 7,
+    "hit_from_behind": false
+   }
+  },
+  {
+   "seed": 60019,
+   "reactive": {
+    "tasks": 1,
+    "seconds": 34.00000000000021,
+    "crash": false,
+    "timeout": true,
+    "cars": 8,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 0,
+    "seconds": 6.5999999999999925,
+    "crash": true,
+    "timeout": false,
+    "cars": 8,
+    "hit_from_behind": true
+   }
+  },
+  {
+   "seed": 60020,
+   "reactive": {
+    "tasks": 10,
+    "seconds": 56.30000000000053,
+    "crash": false,
+    "timeout": false,
+    "cars": 8,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 5,
+    "seconds": 21.90000000000004,
+    "crash": true,
+    "timeout": false,
+    "cars": 8,
+    "hit_from_behind": true
+   }
+  },
+  {
+   "seed": 60021,
+   "reactive": {
+    "tasks": 5,
+    "seconds": 32.700000000000195,
+    "crash": true,
+    "timeout": false,
+    "cars": 4,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 5,
+    "seconds": 32.800000000000196,
+    "crash": true,
+    "timeout": false,
+    "cars": 4,
+    "hit_from_behind": false
+   }
+  },
+  {
+   "seed": 60022,
+   "reactive": {
+    "tasks": 10,
+    "seconds": 72.40000000000016,
+    "crash": false,
+    "timeout": false,
+    "cars": 4,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 10,
+    "seconds": 46.700000000000394,
+    "crash": false,
+    "timeout": false,
+    "cars": 4,
+    "hit_from_behind": false
+   }
+  },
+  {
+   "seed": 60023,
+   "reactive": {
+    "tasks": 10,
+    "seconds": 55.50000000000052,
+    "crash": false,
+    "timeout": false,
+    "cars": 8,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 1,
+    "seconds": 11.699999999999974,
+    "crash": true,
+    "timeout": false,
+    "cars": 8,
+    "hit_from_behind": true
+   }
+  },
+  {
+   "seed": 60024,
+   "reactive": {
+    "tasks": 7,
+    "seconds": 60.200000000000585,
+    "crash": true,
+    "timeout": false,
+    "cars": 4,
+    "hit_from_behind": true
+   },
+   "replay": {
+    "tasks": 1,
+    "seconds": 10.499999999999979,
+    "crash": true,
+    "timeout": false,
+    "cars": 4,
+    "hit_from_behind": false
+   }
+  },
+  {
+   "seed": 60025,
+   "reactive": {
+    "tasks": 10,
+    "seconds": 70.0000000000003,
+    "crash": false,
+    "timeout": false,
+    "cars": 3,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 8,
+    "seconds": 54.4000000000005,
+    "crash": true,
+    "timeout": false,
+    "cars": 3,
+    "hit_from_behind": true
+   }
+  },
+  {
+   "seed": 60026,
+   "reactive": {
+    "tasks": 10,
+    "seconds": 45.50000000000038,
+    "crash": false,
+    "timeout": false,
+    "cars": 4,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 10,
+    "seconds": 49.40000000000043,
+    "crash": false,
+    "timeout": false,
+    "cars": 4,
+    "hit_from_behind": false
+   }
+  },
+  {
+   "seed": 60027,
+   "reactive": {
+    "tasks": 9,
+    "seconds": 63.80000000000064,
+    "crash": false,
+    "timeout": true,
+    "cars": 4,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 9,
+    "seconds": 43.00000000000034,
+    "crash": true,
+    "timeout": false,
+    "cars": 4,
+    "hit_from_behind": true
+   }
+  },
+  {
+   "seed": 60028,
+   "reactive": {
+    "tasks": 10,
+    "seconds": 61.1000000000006,
+    "crash": false,
+    "timeout": false,
+    "cars": 3,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 6,
+    "seconds": 55.300000000000516,
+    "crash": false,
+    "timeout": true,
+    "cars": 3,
+    "hit_from_behind": false
+   }
+  },
+  {
+   "seed": 60029,
+   "reactive": {
+    "tasks": 10,
+    "seconds": 67.90000000000042,
+    "crash": false,
+    "timeout": false,
+    "cars": 6,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 3,
+    "seconds": 21.20000000000003,
+    "crash": true,
+    "timeout": false,
+    "cars": 6,
+    "hit_from_behind": true
+   }
+  },
+  {
+   "seed": 60030,
+   "reactive": {
+    "tasks": 10,
+    "seconds": 53.200000000000486,
+    "crash": false,
+    "timeout": false,
+    "cars": 3,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 10,
+    "seconds": 53.200000000000486,
+    "crash": false,
+    "timeout": false,
+    "cars": 3,
+    "hit_from_behind": false
+   }
+  },
+  {
+   "seed": 60031,
+   "reactive": {
+    "tasks": 10,
+    "seconds": 76.59999999999992,
+    "crash": false,
+    "timeout": false,
+    "cars": 3,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 2,
+    "seconds": 16.99999999999997,
+    "crash": true,
+    "timeout": false,
+    "cars": 3,
+    "hit_from_behind": true
+   }
+  },
+  {
+   "seed": 60032,
+   "reactive": {
+    "tasks": 3,
+    "seconds": 35.500000000000234,
+    "crash": false,
+    "timeout": true,
+    "cars": 3,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 3,
+    "seconds": 12.599999999999971,
+    "crash": true,
+    "timeout": false,
+    "cars": 3,
+    "hit_from_behind": true
+   }
+  },
+  {
+   "seed": 60033,
+   "reactive": {
+    "tasks": 1,
+    "seconds": 7.999999999999988,
+    "crash": true,
+    "timeout": false,
+    "cars": 7,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 1,
+    "seconds": 8.399999999999986,
+    "crash": true,
+    "timeout": false,
+    "cars": 7,
+    "hit_from_behind": false
+   }
+  },
+  {
+   "seed": 60034,
+   "reactive": {
+    "tasks": 10,
+    "seconds": 67.80000000000042,
+    "crash": false,
+    "timeout": false,
+    "cars": 3,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 3,
+    "seconds": 23.10000000000006,
+    "crash": true,
+    "timeout": false,
+    "cars": 3,
+    "hit_from_behind": true
+   }
+  },
+  {
+   "seed": 60035,
+   "reactive": {
+    "tasks": 0,
+    "seconds": 6.199999999999994,
+    "crash": true,
+    "timeout": false,
+    "cars": 5,
+    "hit_from_behind": true
+   },
+   "replay": {
+    "tasks": 0,
+    "seconds": 6.199999999999994,
+    "crash": true,
+    "timeout": false,
+    "cars": 5,
+    "hit_from_behind": true
+   }
+  },
+  {
+   "seed": 60036,
+   "reactive": {
+    "tasks": 10,
+    "seconds": 53.40000000000049,
+    "crash": false,
+    "timeout": false,
+    "cars": 5,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 1,
+    "seconds": 9.399999999999983,
+    "crash": true,
+    "timeout": false,
+    "cars": 5,
+    "hit_from_behind": true
+   }
+  },
+  {
+   "seed": 60037,
+   "reactive": {
+    "tasks": 5,
+    "seconds": 37.000000000000256,
+    "crash": true,
+    "timeout": false,
+    "cars": 6,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 2,
+    "seconds": 12.69999999999997,
+    "crash": true,
+    "timeout": false,
+    "cars": 6,
+    "hit_from_behind": true
+   }
+  },
+  {
+   "seed": 60038,
+   "reactive": {
+    "tasks": 10,
+    "seconds": 80.39999999999971,
+    "crash": false,
+    "timeout": false,
+    "cars": 5,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 9,
+    "seconds": 62.200000000000614,
+    "crash": true,
+    "timeout": false,
+    "cars": 5,
+    "hit_from_behind": true
+   }
+  },
+  {
+   "seed": 60039,
+   "reactive": {
+    "tasks": 10,
+    "seconds": 53.00000000000048,
+    "crash": false,
+    "timeout": false,
+    "cars": 4,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 10,
+    "seconds": 47.500000000000405,
+    "crash": false,
+    "timeout": false,
+    "cars": 4,
+    "hit_from_behind": false
+   }
+  },
+  {
+   "seed": 60040,
+   "reactive": {
+    "tasks": 3,
+    "seconds": 21.300000000000033,
+    "crash": true,
+    "timeout": false,
+    "cars": 8,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 10,
+    "seconds": 50.10000000000044,
+    "crash": false,
+    "timeout": false,
+    "cars": 8,
+    "hit_from_behind": false
+   }
+  },
+  {
+   "seed": 60041,
+   "reactive": {
+    "tasks": 10,
+    "seconds": 33.1000000000002,
+    "crash": false,
+    "timeout": false,
+    "cars": 3,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 7,
+    "seconds": 36.70000000000025,
+    "crash": true,
+    "timeout": false,
+    "cars": 3,
+    "hit_from_behind": true
+   }
+  },
+  {
+   "seed": 60042,
+   "reactive": {
+    "tasks": 10,
+    "seconds": 69.9000000000003,
+    "crash": false,
+    "timeout": false,
+    "cars": 6,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 7,
+    "seconds": 40.80000000000031,
+    "crash": true,
+    "timeout": false,
+    "cars": 6,
+    "hit_from_behind": false
+   }
+  },
+  {
+   "seed": 60043,
+   "reactive": {
+    "tasks": 0,
+    "seconds": 4.6,
+    "crash": true,
+    "timeout": false,
+    "cars": 7,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 0,
+    "seconds": 4.6,
+    "crash": true,
+    "timeout": false,
+    "cars": 7,
+    "hit_from_behind": false
+   }
+  },
+  {
+   "seed": 60044,
+   "reactive": {
+    "tasks": 3,
+    "seconds": 20.600000000000023,
+    "crash": true,
+    "timeout": false,
+    "cars": 6,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 1,
+    "seconds": 4.6,
+    "crash": true,
+    "timeout": false,
+    "cars": 6,
+    "hit_from_behind": true
+   }
+  },
+  {
+   "seed": 60045,
+   "reactive": {
+    "tasks": 10,
+    "seconds": 66.70000000000049,
+    "crash": false,
+    "timeout": false,
+    "cars": 3,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 1,
+    "seconds": 12.399999999999972,
+    "crash": true,
+    "timeout": false,
+    "cars": 3,
+    "hit_from_behind": true
+   }
+  },
+  {
+   "seed": 60046,
+   "reactive": {
+    "tasks": 3,
+    "seconds": 28.700000000000138,
+    "crash": true,
+    "timeout": false,
+    "cars": 8,
+    "hit_from_behind": true
+   },
+   "replay": {
+    "tasks": 3,
+    "seconds": 25.40000000000009,
+    "crash": true,
+    "timeout": false,
+    "cars": 8,
+    "hit_from_behind": false
+   }
+  },
+  {
+   "seed": 60047,
+   "reactive": {
+    "tasks": 10,
+    "seconds": 72.20000000000017,
+    "crash": false,
+    "timeout": false,
+    "cars": 3,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 6,
+    "seconds": 42.20000000000033,
+    "crash": true,
+    "timeout": false,
+    "cars": 3,
+    "hit_from_behind": false
+   }
+  },
+  {
+   "seed": 60048,
+   "reactive": {
+    "tasks": 10,
+    "seconds": 54.4000000000005,
+    "crash": false,
+    "timeout": false,
+    "cars": 4,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 10,
+    "seconds": 38.70000000000028,
+    "crash": false,
+    "timeout": false,
+    "cars": 4,
+    "hit_from_behind": false
+   }
+  },
+  {
+   "seed": 60049,
+   "reactive": {
+    "tasks": 7,
+    "seconds": 57.80000000000055,
+    "crash": false,
+    "timeout": true,
+    "cars": 7,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 2,
+    "seconds": 24.100000000000072,
+    "crash": false,
+    "timeout": true,
+    "cars": 7,
+    "hit_from_behind": false
+   }
+  },
+  {
+   "seed": 60050,
+   "reactive": {
+    "tasks": 10,
+    "seconds": 78.59999999999981,
+    "crash": false,
+    "timeout": false,
+    "cars": 4,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 8,
+    "seconds": 50.20000000000044,
+    "crash": true,
+    "timeout": false,
+    "cars": 4,
+    "hit_from_behind": true
+   }
+  },
+  {
+   "seed": 60051,
+   "reactive": {
+    "tasks": 10,
+    "seconds": 50.70000000000045,
+    "crash": false,
+    "timeout": false,
+    "cars": 6,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 10,
+    "seconds": 53.200000000000486,
+    "crash": false,
+    "timeout": false,
+    "cars": 6,
+    "hit_from_behind": false
+   }
+  },
+  {
+   "seed": 60052,
+   "reactive": {
+    "tasks": 10,
+    "seconds": 69.30000000000034,
+    "crash": false,
+    "timeout": false,
+    "cars": 5,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 3,
+    "seconds": 39.800000000000296,
+    "crash": false,
+    "timeout": true,
+    "cars": 5,
+    "hit_from_behind": false
+   }
+  },
+  {
+   "seed": 60053,
+   "reactive": {
+    "tasks": 10,
+    "seconds": 54.80000000000051,
+    "crash": false,
+    "timeout": false,
+    "cars": 5,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 4,
+    "seconds": 20.100000000000016,
+    "crash": true,
+    "timeout": false,
+    "cars": 5,
+    "hit_from_behind": true
+   }
+  },
+  {
+   "seed": 60054,
+   "reactive": {
+    "tasks": 5,
+    "seconds": 30.100000000000158,
+    "crash": true,
+    "timeout": false,
+    "cars": 5,
+    "hit_from_behind": true
+   },
+   "replay": {
+    "tasks": 5,
+    "seconds": 28.90000000000014,
+    "crash": true,
+    "timeout": false,
+    "cars": 5,
+    "hit_from_behind": true
+   }
+  },
+  {
+   "seed": 60055,
+   "reactive": {
+    "tasks": 10,
+    "seconds": 59.20000000000057,
+    "crash": false,
+    "timeout": false,
+    "cars": 7,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 8,
+    "seconds": 42.500000000000334,
+    "crash": true,
+    "timeout": false,
+    "cars": 7,
+    "hit_from_behind": false
+   }
+  },
+  {
+   "seed": 60056,
+   "reactive": {
+    "tasks": 2,
+    "seconds": 45.50000000000038,
+    "crash": false,
+    "timeout": true,
+    "cars": 8,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 2,
+    "seconds": 19.60000000000001,
+    "crash": true,
+    "timeout": false,
+    "cars": 8,
+    "hit_from_behind": true
+   }
+  },
+  {
+   "seed": 60057,
+   "reactive": {
+    "tasks": 10,
+    "seconds": 41.40000000000032,
+    "crash": false,
+    "timeout": false,
+    "cars": 3,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 4,
+    "seconds": 26.200000000000102,
+    "crash": true,
+    "timeout": false,
+    "cars": 3,
+    "hit_from_behind": true
+   }
+  },
+  {
+   "seed": 60058,
+   "reactive": {
+    "tasks": 0,
+    "seconds": 3.5000000000000018,
+    "crash": true,
+    "timeout": false,
+    "cars": 8,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 0,
+    "seconds": 3.5000000000000018,
+    "crash": true,
+    "timeout": false,
+    "cars": 8,
+    "hit_from_behind": false
+   }
+  },
+  {
+   "seed": 60059,
+   "reactive": {
+    "tasks": 10,
+    "seconds": 54.4000000000005,
+    "crash": false,
+    "timeout": false,
+    "cars": 3,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 1,
+    "seconds": 29.400000000000148,
+    "crash": false,
+    "timeout": true,
+    "cars": 3,
+    "hit_from_behind": false
+   }
+  },
+  {
+   "seed": 60060,
+   "reactive": {
+    "tasks": 10,
+    "seconds": 54.90000000000051,
+    "crash": false,
+    "timeout": false,
+    "cars": 3,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 10,
+    "seconds": 57.300000000000544,
+    "crash": false,
+    "timeout": false,
+    "cars": 3,
+    "hit_from_behind": false
+   }
+  },
+  {
+   "seed": 60061,
+   "reactive": {
+    "tasks": 9,
+    "seconds": 70.0000000000003,
+    "crash": false,
+    "timeout": true,
+    "cars": 3,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 5,
+    "seconds": 38.60000000000028,
+    "crash": true,
+    "timeout": false,
+    "cars": 3,
+    "hit_from_behind": true
+   }
+  },
+  {
+   "seed": 60062,
+   "reactive": {
+    "tasks": 10,
+    "seconds": 72.60000000000015,
+    "crash": false,
+    "timeout": false,
+    "cars": 3,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 5,
+    "seconds": 58.800000000000566,
+    "crash": false,
+    "timeout": true,
+    "cars": 3,
+    "hit_from_behind": false
+   }
+  },
+  {
+   "seed": 60063,
+   "reactive": {
+    "tasks": 10,
+    "seconds": 67.80000000000042,
+    "crash": false,
+    "timeout": false,
+    "cars": 6,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 3,
+    "seconds": 27.900000000000126,
+    "crash": true,
+    "timeout": false,
+    "cars": 6,
+    "hit_from_behind": true
+   }
+  },
+  {
+   "seed": 60064,
+   "reactive": {
+    "tasks": 2,
+    "seconds": 26.0000000000001,
+    "crash": true,
+    "timeout": false,
+    "cars": 8,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 0,
+    "seconds": 2.9000000000000012,
+    "crash": true,
+    "timeout": false,
+    "cars": 8,
+    "hit_from_behind": true
+   }
+  },
+  {
+   "seed": 60065,
+   "reactive": {
+    "tasks": 10,
+    "seconds": 44.600000000000364,
+    "crash": false,
+    "timeout": false,
+    "cars": 3,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 10,
+    "seconds": 38.80000000000028,
+    "crash": false,
+    "timeout": false,
+    "cars": 3,
+    "hit_from_behind": false
+   }
+  },
+  {
+   "seed": 60066,
+   "reactive": {
+    "tasks": 0,
+    "seconds": 24.60000000000008,
+    "crash": false,
+    "timeout": true,
+    "cars": 5,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 0,
+    "seconds": 3.5000000000000018,
+    "crash": true,
+    "timeout": false,
+    "cars": 5,
+    "hit_from_behind": true
+   }
+  },
+  {
+   "seed": 60067,
+   "reactive": {
+    "tasks": 10,
+    "seconds": 67.00000000000047,
+    "crash": false,
+    "timeout": false,
+    "cars": 4,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 1,
+    "seconds": 11.099999999999977,
+    "crash": true,
+    "timeout": false,
+    "cars": 4,
+    "hit_from_behind": true
+   }
+  },
+  {
+   "seed": 60068,
+   "reactive": {
+    "tasks": 10,
+    "seconds": 69.10000000000035,
+    "crash": false,
+    "timeout": false,
+    "cars": 6,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 10,
+    "seconds": 49.20000000000043,
+    "crash": false,
+    "timeout": false,
+    "cars": 6,
+    "hit_from_behind": false
+   }
+  },
+  {
+   "seed": 60069,
+   "reactive": {
+    "tasks": 5,
+    "seconds": 62.300000000000615,
+    "crash": false,
+    "timeout": true,
+    "cars": 7,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 2,
+    "seconds": 34.70000000000022,
+    "crash": false,
+    "timeout": true,
+    "cars": 7,
+    "hit_from_behind": false
+   }
+  },
+  {
+   "seed": 60070,
+   "reactive": {
+    "tasks": 2,
+    "seconds": 33.2000000000002,
+    "crash": false,
+    "timeout": true,
+    "cars": 7,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 2,
+    "seconds": 8.399999999999986,
+    "crash": true,
+    "timeout": false,
+    "cars": 7,
+    "hit_from_behind": true
+   }
+  },
+  {
+   "seed": 60071,
+   "reactive": {
+    "tasks": 10,
+    "seconds": 75.89999999999996,
+    "crash": false,
+    "timeout": false,
+    "cars": 4,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 0,
+    "seconds": 2.500000000000001,
+    "crash": true,
+    "timeout": false,
+    "cars": 4,
+    "hit_from_behind": true
+   }
+  },
+  {
+   "seed": 60072,
+   "reactive": {
+    "tasks": 6,
+    "seconds": 32.000000000000185,
+    "crash": true,
+    "timeout": false,
+    "cars": 8,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 6,
+    "seconds": 32.20000000000019,
+    "crash": true,
+    "timeout": false,
+    "cars": 8,
+    "hit_from_behind": false
+   }
+  },
+  {
+   "seed": 60073,
+   "reactive": {
+    "tasks": 4,
+    "seconds": 41.70000000000032,
+    "crash": false,
+    "timeout": true,
+    "cars": 4,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 8,
+    "seconds": 58.90000000000057,
+    "crash": false,
+    "timeout": true,
+    "cars": 4,
+    "hit_from_behind": false
+   }
+  },
+  {
+   "seed": 60074,
+   "reactive": {
+    "tasks": 5,
+    "seconds": 33.60000000000021,
+    "crash": true,
+    "timeout": false,
+    "cars": 8,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 10,
+    "seconds": 55.70000000000052,
+    "crash": false,
+    "timeout": false,
+    "cars": 8,
+    "hit_from_behind": false
+   }
+  },
+  {
+   "seed": 60075,
+   "reactive": {
+    "tasks": 10,
+    "seconds": 74.90000000000002,
+    "crash": false,
+    "timeout": false,
+    "cars": 3,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 1,
+    "seconds": 18.699999999999996,
+    "crash": true,
+    "timeout": false,
+    "cars": 3,
+    "hit_from_behind": true
+   }
+  },
+  {
+   "seed": 60076,
+   "reactive": {
+    "tasks": 10,
+    "seconds": 46.20000000000039,
+    "crash": false,
+    "timeout": false,
+    "cars": 4,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 7,
+    "seconds": 30.800000000000168,
+    "crash": true,
+    "timeout": false,
+    "cars": 4,
+    "hit_from_behind": true
+   }
+  },
+  {
+   "seed": 60077,
+   "reactive": {
+    "tasks": 10,
+    "seconds": 53.60000000000049,
+    "crash": false,
+    "timeout": false,
+    "cars": 4,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 10,
+    "seconds": 50.90000000000045,
+    "crash": false,
+    "timeout": false,
+    "cars": 4,
+    "hit_from_behind": false
+   }
+  },
+  {
+   "seed": 60078,
+   "reactive": {
+    "tasks": 6,
+    "seconds": 28.000000000000128,
+    "crash": true,
+    "timeout": false,
+    "cars": 3,
+    "hit_from_behind": true
+   },
+   "replay": {
+    "tasks": 5,
+    "seconds": 22.200000000000045,
+    "crash": true,
+    "timeout": false,
+    "cars": 3,
+    "hit_from_behind": true
+   }
+  },
+  {
+   "seed": 60079,
+   "reactive": {
+    "tasks": 10,
+    "seconds": 44.600000000000364,
+    "crash": false,
+    "timeout": false,
+    "cars": 8,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 1,
+    "seconds": 9.299999999999983,
+    "crash": true,
+    "timeout": false,
+    "cars": 8,
+    "hit_from_behind": true
+   }
+  },
+  {
+   "seed": 60080,
+   "reactive": {
+    "tasks": 5,
+    "seconds": 50.90000000000045,
+    "crash": false,
+    "timeout": true,
+    "cars": 6,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 5,
+    "seconds": 28.80000000000014,
+    "crash": true,
+    "timeout": false,
+    "cars": 6,
+    "hit_from_behind": true
+   }
+  },
+  {
+   "seed": 60081,
+   "reactive": {
+    "tasks": 10,
+    "seconds": 64.7000000000006,
+    "crash": false,
+    "timeout": false,
+    "cars": 6,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 4,
+    "seconds": 23.90000000000007,
+    "crash": true,
+    "timeout": false,
+    "cars": 6,
+    "hit_from_behind": true
+   }
+  },
+  {
+   "seed": 60082,
+   "reactive": {
+    "tasks": 1,
+    "seconds": 32.100000000000186,
+    "crash": false,
+    "timeout": true,
+    "cars": 7,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 1,
+    "seconds": 9.599999999999982,
+    "crash": true,
+    "timeout": false,
+    "cars": 7,
+    "hit_from_behind": true
+   }
+  },
+  {
+   "seed": 60083,
+   "reactive": {
+    "tasks": 1,
+    "seconds": 6.199999999999994,
+    "crash": true,
+    "timeout": false,
+    "cars": 8,
+    "hit_from_behind": true
+   },
+   "replay": {
+    "tasks": 1,
+    "seconds": 5.4999999999999964,
+    "crash": true,
+    "timeout": false,
+    "cars": 8,
+    "hit_from_behind": false
+   }
+  },
+  {
+   "seed": 60084,
+   "reactive": {
+    "tasks": 10,
+    "seconds": 56.30000000000053,
+    "crash": false,
+    "timeout": false,
+    "cars": 7,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 9,
+    "seconds": 55.60000000000052,
+    "crash": true,
+    "timeout": false,
+    "cars": 7,
+    "hit_from_behind": true
+   }
+  },
+  {
+   "seed": 60085,
+   "reactive": {
+    "tasks": 10,
+    "seconds": 48.80000000000042,
+    "crash": false,
+    "timeout": false,
+    "cars": 6,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 3,
+    "seconds": 36.300000000000246,
+    "crash": false,
+    "timeout": true,
+    "cars": 6,
+    "hit_from_behind": false
+   }
+  },
+  {
+   "seed": 60086,
+   "reactive": {
+    "tasks": 10,
+    "seconds": 62.00000000000061,
+    "crash": false,
+    "timeout": false,
+    "cars": 7,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 10,
+    "seconds": 65.80000000000054,
+    "crash": false,
+    "timeout": false,
+    "cars": 7,
+    "hit_from_behind": false
+   }
+  },
+  {
+   "seed": 60087,
+   "reactive": {
+    "tasks": 10,
+    "seconds": 51.800000000000466,
+    "crash": false,
+    "timeout": false,
+    "cars": 6,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 7,
+    "seconds": 58.60000000000056,
+    "crash": false,
+    "timeout": true,
+    "cars": 6,
+    "hit_from_behind": false
+   }
+  },
+  {
+   "seed": 60088,
+   "reactive": {
+    "tasks": 10,
+    "seconds": 73.30000000000011,
+    "crash": false,
+    "timeout": false,
+    "cars": 3,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 6,
+    "seconds": 35.500000000000234,
+    "crash": true,
+    "timeout": false,
+    "cars": 3,
+    "hit_from_behind": true
+   }
+  },
+  {
+   "seed": 60089,
+   "reactive": {
+    "tasks": 10,
+    "seconds": 69.40000000000033,
+    "crash": false,
+    "timeout": false,
+    "cars": 5,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 7,
+    "seconds": 45.10000000000037,
+    "crash": true,
+    "timeout": false,
+    "cars": 5,
+    "hit_from_behind": true
+   }
+  },
+  {
+   "seed": 60090,
+   "reactive": {
+    "tasks": 1,
+    "seconds": 13.09999999999997,
+    "crash": true,
+    "timeout": false,
+    "cars": 3,
+    "hit_from_behind": true
+   },
+   "replay": {
+    "tasks": 10,
+    "seconds": 75.89999999999996,
+    "crash": false,
+    "timeout": false,
+    "cars": 3,
+    "hit_from_behind": false
+   }
+  },
+  {
+   "seed": 60091,
+   "reactive": {
+    "tasks": 10,
+    "seconds": 64.30000000000062,
+    "crash": false,
+    "timeout": false,
+    "cars": 3,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 10,
+    "seconds": 62.50000000000062,
+    "crash": false,
+    "timeout": false,
+    "cars": 3,
+    "hit_from_behind": false
+   }
+  },
+  {
+   "seed": 60092,
+   "reactive": {
+    "tasks": 10,
+    "seconds": 45.300000000000374,
+    "crash": false,
+    "timeout": false,
+    "cars": 5,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 10,
+    "seconds": 56.30000000000053,
+    "crash": false,
+    "timeout": false,
+    "cars": 5,
+    "hit_from_behind": false
+   }
+  },
+  {
+   "seed": 60093,
+   "reactive": {
+    "tasks": 1,
+    "seconds": 28.10000000000013,
+    "crash": false,
+    "timeout": true,
+    "cars": 4,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 0,
+    "seconds": 2.9000000000000012,
+    "crash": true,
+    "timeout": false,
+    "cars": 4,
+    "hit_from_behind": true
+   }
+  },
+  {
+   "seed": 60094,
+   "reactive": {
+    "tasks": 10,
+    "seconds": 69.10000000000035,
+    "crash": false,
+    "timeout": false,
+    "cars": 3,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 3,
+    "seconds": 31.300000000000175,
+    "crash": false,
+    "timeout": true,
+    "cars": 3,
+    "hit_from_behind": false
+   }
+  },
+  {
+   "seed": 60095,
+   "reactive": {
+    "tasks": 10,
+    "seconds": 75.59999999999998,
+    "crash": false,
+    "timeout": false,
+    "cars": 5,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 10,
+    "seconds": 70.20000000000029,
+    "crash": false,
+    "timeout": false,
+    "cars": 5,
+    "hit_from_behind": false
+   }
+  },
+  {
+   "seed": 60096,
+   "reactive": {
+    "tasks": 10,
+    "seconds": 58.60000000000056,
+    "crash": false,
+    "timeout": false,
+    "cars": 5,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 10,
+    "seconds": 51.800000000000466,
+    "crash": false,
+    "timeout": false,
+    "cars": 5,
+    "hit_from_behind": false
+   }
+  },
+  {
+   "seed": 60097,
+   "reactive": {
+    "tasks": 2,
+    "seconds": 9.699999999999982,
+    "crash": true,
+    "timeout": false,
+    "cars": 8,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 2,
+    "seconds": 9.699999999999982,
+    "crash": true,
+    "timeout": false,
+    "cars": 8,
+    "hit_from_behind": false
+   }
+  },
+  {
+   "seed": 60098,
+   "reactive": {
+    "tasks": 7,
+    "seconds": 68.90000000000036,
+    "crash": false,
+    "timeout": true,
+    "cars": 5,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 4,
+    "seconds": 19.300000000000004,
+    "crash": true,
+    "timeout": false,
+    "cars": 5,
+    "hit_from_behind": true
+   }
+  },
+  {
+   "seed": 60099,
+   "reactive": {
+    "tasks": 1,
+    "seconds": 7.899999999999988,
+    "crash": true,
+    "timeout": false,
+    "cars": 3,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 1,
+    "seconds": 7.899999999999988,
+    "crash": true,
+    "timeout": false,
+    "cars": 3,
+    "hit_from_behind": false
+   }
+  },
+  {
+   "seed": 60100,
+   "reactive": {
+    "tasks": 10,
+    "seconds": 59.10000000000057,
+    "crash": false,
+    "timeout": false,
+    "cars": 5,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 10,
+    "seconds": 50.00000000000044,
+    "crash": false,
+    "timeout": false,
+    "cars": 5,
+    "hit_from_behind": false
+   }
+  },
+  {
+   "seed": 60101,
+   "reactive": {
+    "tasks": 10,
+    "seconds": 68.70000000000037,
+    "crash": false,
+    "timeout": false,
+    "cars": 6,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 10,
+    "seconds": 45.70000000000038,
+    "crash": false,
+    "timeout": false,
+    "cars": 6,
+    "hit_from_behind": false
+   }
+  },
+  {
+   "seed": 60102,
+   "reactive": {
+    "tasks": 0,
+    "seconds": 25.600000000000094,
+    "crash": false,
+    "timeout": true,
+    "cars": 6,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 0,
+    "seconds": 5.699999999999996,
+    "crash": true,
+    "timeout": false,
+    "cars": 6,
+    "hit_from_behind": true
+   }
+  },
+  {
+   "seed": 60103,
+   "reactive": {
+    "tasks": 6,
+    "seconds": 51.100000000000456,
+    "crash": false,
+    "timeout": true,
+    "cars": 6,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 6,
+    "seconds": 30.30000000000016,
+    "crash": true,
+    "timeout": false,
+    "cars": 6,
+    "hit_from_behind": false
+   }
+  },
+  {
+   "seed": 60104,
+   "reactive": {
+    "tasks": 10,
+    "seconds": 49.700000000000436,
+    "crash": false,
+    "timeout": false,
+    "cars": 4,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 5,
+    "seconds": 29.800000000000153,
+    "crash": true,
+    "timeout": false,
+    "cars": 4,
+    "hit_from_behind": true
+   }
+  },
+  {
+   "seed": 60105,
+   "reactive": {
+    "tasks": 5,
+    "seconds": 48.70000000000042,
+    "crash": true,
+    "timeout": false,
+    "cars": 6,
+    "hit_from_behind": true
+   },
+   "replay": {
+    "tasks": 5,
+    "seconds": 46.100000000000385,
+    "crash": true,
+    "timeout": false,
+    "cars": 6,
+    "hit_from_behind": false
+   }
+  },
+  {
+   "seed": 60106,
+   "reactive": {
+    "tasks": 0,
+    "seconds": 8.799999999999985,
+    "crash": true,
+    "timeout": false,
+    "cars": 6,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 0,
+    "seconds": 8.499999999999986,
+    "crash": true,
+    "timeout": false,
+    "cars": 6,
+    "hit_from_behind": true
+   }
+  },
+  {
+   "seed": 60107,
+   "reactive": {
+    "tasks": 10,
+    "seconds": 62.40000000000062,
+    "crash": false,
+    "timeout": false,
+    "cars": 8,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 1,
+    "seconds": 9.499999999999982,
+    "crash": true,
+    "timeout": false,
+    "cars": 8,
+    "hit_from_behind": true
+   }
+  },
+  {
+   "seed": 60108,
+   "reactive": {
+    "tasks": 2,
+    "seconds": 23.000000000000057,
+    "crash": true,
+    "timeout": false,
+    "cars": 4,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 10,
+    "seconds": 61.1000000000006,
+    "crash": false,
+    "timeout": false,
+    "cars": 4,
+    "hit_from_behind": false
+   }
+  },
+  {
+   "seed": 60109,
+   "reactive": {
+    "tasks": 0,
+    "seconds": 7.599999999999989,
+    "crash": true,
+    "timeout": false,
+    "cars": 8,
+    "hit_from_behind": true
+   },
+   "replay": {
+    "tasks": 0,
+    "seconds": 7.39999999999999,
+    "crash": true,
+    "timeout": false,
+    "cars": 8,
+    "hit_from_behind": true
+   }
+  },
+  {
+   "seed": 60110,
+   "reactive": {
+    "tasks": 10,
+    "seconds": 71.40000000000022,
+    "crash": false,
+    "timeout": false,
+    "cars": 5,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 10,
+    "seconds": 59.60000000000058,
+    "crash": false,
+    "timeout": false,
+    "cars": 5,
+    "hit_from_behind": false
+   }
+  },
+  {
+   "seed": 60111,
+   "reactive": {
+    "tasks": 10,
+    "seconds": 46.30000000000039,
+    "crash": false,
+    "timeout": false,
+    "cars": 4,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 10,
+    "seconds": 45.00000000000037,
+    "crash": false,
+    "timeout": false,
+    "cars": 4,
+    "hit_from_behind": false
+   }
+  },
+  {
+   "seed": 60112,
+   "reactive": {
+    "tasks": 8,
+    "seconds": 73.30000000000011,
+    "crash": false,
+    "timeout": true,
+    "cars": 7,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 2,
+    "seconds": 18.499999999999993,
+    "crash": true,
+    "timeout": false,
+    "cars": 7,
+    "hit_from_behind": true
+   }
+  },
+  {
+   "seed": 60113,
+   "reactive": {
+    "tasks": 10,
+    "seconds": 51.90000000000047,
+    "crash": false,
+    "timeout": false,
+    "cars": 5,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 9,
+    "seconds": 91.99999999999905,
+    "crash": false,
+    "timeout": true,
+    "cars": 5,
+    "hit_from_behind": false
+   }
+  },
+  {
+   "seed": 60114,
+   "reactive": {
+    "tasks": 1,
+    "seconds": 10.999999999999977,
+    "crash": true,
+    "timeout": false,
+    "cars": 6,
+    "hit_from_behind": true
+   },
+   "replay": {
+    "tasks": 1,
+    "seconds": 10.999999999999977,
+    "crash": true,
+    "timeout": false,
+    "cars": 6,
+    "hit_from_behind": true
+   }
+  },
+  {
+   "seed": 60115,
+   "reactive": {
+    "tasks": 10,
+    "seconds": 70.90000000000025,
+    "crash": false,
+    "timeout": false,
+    "cars": 8,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 5,
+    "seconds": 34.50000000000022,
+    "crash": true,
+    "timeout": false,
+    "cars": 8,
+    "hit_from_behind": true
+   }
+  },
+  {
+   "seed": 60116,
+   "reactive": {
+    "tasks": 10,
+    "seconds": 67.80000000000042,
+    "crash": false,
+    "timeout": false,
+    "cars": 4,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 3,
+    "seconds": 25.600000000000094,
+    "crash": true,
+    "timeout": false,
+    "cars": 4,
+    "hit_from_behind": true
+   }
+  },
+  {
+   "seed": 60117,
+   "reactive": {
+    "tasks": 10,
+    "seconds": 75.49999999999999,
+    "crash": false,
+    "timeout": false,
+    "cars": 5,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 7,
+    "seconds": 46.800000000000395,
+    "crash": true,
+    "timeout": false,
+    "cars": 5,
+    "hit_from_behind": true
+   }
+  },
+  {
+   "seed": 60118,
+   "reactive": {
+    "tasks": 10,
+    "seconds": 51.100000000000456,
+    "crash": false,
+    "timeout": false,
+    "cars": 3,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 10,
+    "seconds": 30.400000000000162,
+    "crash": false,
+    "timeout": false,
+    "cars": 3,
+    "hit_from_behind": false
+   }
+  },
+  {
+   "seed": 60119,
+   "reactive": {
+    "tasks": 10,
+    "seconds": 62.60000000000062,
+    "crash": false,
+    "timeout": false,
+    "cars": 4,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 5,
+    "seconds": 32.20000000000019,
+    "crash": true,
+    "timeout": false,
+    "cars": 4,
+    "hit_from_behind": true
+   }
+  },
+  {
+   "seed": 60120,
+   "reactive": {
+    "tasks": 10,
+    "seconds": 42.00000000000033,
+    "crash": false,
+    "timeout": false,
+    "cars": 7,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 10,
+    "seconds": 52.20000000000047,
+    "crash": false,
+    "timeout": false,
+    "cars": 7,
+    "hit_from_behind": false
+   }
+  },
+  {
+   "seed": 60121,
+   "reactive": {
+    "tasks": 3,
+    "seconds": 12.99999999999997,
+    "crash": true,
+    "timeout": false,
+    "cars": 8,
+    "hit_from_behind": true
+   },
+   "replay": {
+    "tasks": 10,
+    "seconds": 45.50000000000038,
+    "crash": false,
+    "timeout": false,
+    "cars": 8,
+    "hit_from_behind": false
+   }
+  },
+  {
+   "seed": 60122,
+   "reactive": {
+    "tasks": 9,
+    "seconds": 69.00000000000036,
+    "crash": false,
+    "timeout": true,
+    "cars": 8,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 10,
+    "seconds": 57.60000000000055,
+    "crash": false,
+    "timeout": false,
+    "cars": 8,
+    "hit_from_behind": false
+   }
+  },
+  {
+   "seed": 60123,
+   "reactive": {
+    "tasks": 1,
+    "seconds": 26.1000000000001,
+    "crash": false,
+    "timeout": true,
+    "cars": 3,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 2,
+    "seconds": 9.499999999999982,
+    "crash": true,
+    "timeout": false,
+    "cars": 3,
+    "hit_from_behind": true
+   }
+  },
+  {
+   "seed": 60124,
+   "reactive": {
+    "tasks": 10,
+    "seconds": 59.70000000000058,
+    "crash": false,
+    "timeout": false,
+    "cars": 6,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 8,
+    "seconds": 43.00000000000034,
+    "crash": true,
+    "timeout": false,
+    "cars": 6,
+    "hit_from_behind": true
+   }
+  },
+  {
+   "seed": 60125,
+   "reactive": {
+    "tasks": 0,
+    "seconds": 5.899999999999995,
+    "crash": true,
+    "timeout": false,
+    "cars": 4,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 0,
+    "seconds": 5.899999999999995,
+    "crash": true,
+    "timeout": false,
+    "cars": 4,
+    "hit_from_behind": false
+   }
+  },
+  {
+   "seed": 60126,
+   "reactive": {
+    "tasks": 2,
+    "seconds": 6.299999999999994,
+    "crash": true,
+    "timeout": false,
+    "cars": 3,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 2,
+    "seconds": 6.299999999999994,
+    "crash": true,
+    "timeout": false,
+    "cars": 3,
+    "hit_from_behind": false
+   }
+  },
+  {
+   "seed": 60127,
+   "reactive": {
+    "tasks": 8,
+    "seconds": 57.90000000000055,
+    "crash": true,
+    "timeout": false,
+    "cars": 8,
+    "hit_from_behind": true
+   },
+   "replay": {
+    "tasks": 8,
+    "seconds": 43.300000000000345,
+    "crash": true,
+    "timeout": false,
+    "cars": 8,
+    "hit_from_behind": false
+   }
+  },
+  {
+   "seed": 60128,
+   "reactive": {
+    "tasks": 10,
+    "seconds": 75.69999999999997,
+    "crash": false,
+    "timeout": false,
+    "cars": 7,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 10,
+    "seconds": 80.79999999999968,
+    "crash": false,
+    "timeout": false,
+    "cars": 7,
+    "hit_from_behind": false
+   }
+  },
+  {
+   "seed": 60129,
+   "reactive": {
+    "tasks": 10,
+    "seconds": 31.400000000000176,
+    "crash": false,
+    "timeout": false,
+    "cars": 8,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 3,
+    "seconds": 9.89999999999998,
+    "crash": true,
+    "timeout": false,
+    "cars": 8,
+    "hit_from_behind": true
+   }
+  },
+  {
+   "seed": 60130,
+   "reactive": {
+    "tasks": 10,
+    "seconds": 61.80000000000061,
+    "crash": false,
+    "timeout": false,
+    "cars": 5,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 4,
+    "seconds": 36.900000000000254,
+    "crash": true,
+    "timeout": false,
+    "cars": 5,
+    "hit_from_behind": true
+   }
+  },
+  {
+   "seed": 60131,
+   "reactive": {
+    "tasks": 4,
+    "seconds": 33.80000000000021,
+    "crash": true,
+    "timeout": false,
+    "cars": 7,
+    "hit_from_behind": true
+   },
+   "replay": {
+    "tasks": 0,
+    "seconds": 27.800000000000125,
+    "crash": true,
+    "timeout": false,
+    "cars": 7,
+    "hit_from_behind": true
+   }
+  },
+  {
+   "seed": 60132,
+   "reactive": {
+    "tasks": 8,
+    "seconds": 42.10000000000033,
+    "crash": true,
+    "timeout": false,
+    "cars": 7,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 2,
+    "seconds": 28.400000000000134,
+    "crash": true,
+    "timeout": false,
+    "cars": 7,
+    "hit_from_behind": true
+   }
+  },
+  {
+   "seed": 60133,
+   "reactive": {
+    "tasks": 8,
+    "seconds": 45.60000000000038,
+    "crash": true,
+    "timeout": false,
+    "cars": 7,
+    "hit_from_behind": true
+   },
+   "replay": {
+    "tasks": 10,
+    "seconds": 50.300000000000445,
+    "crash": false,
+    "timeout": false,
+    "cars": 7,
+    "hit_from_behind": false
+   }
+  },
+  {
+   "seed": 60134,
+   "reactive": {
+    "tasks": 10,
+    "seconds": 55.60000000000052,
+    "crash": false,
+    "timeout": false,
+    "cars": 6,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 5,
+    "seconds": 33.0000000000002,
+    "crash": true,
+    "timeout": false,
+    "cars": 6,
+    "hit_from_behind": true
+   }
+  },
+  {
+   "seed": 60135,
+   "reactive": {
+    "tasks": 10,
+    "seconds": 52.10000000000047,
+    "crash": false,
+    "timeout": false,
+    "cars": 3,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 10,
+    "seconds": 47.3000000000004,
+    "crash": false,
+    "timeout": false,
+    "cars": 3,
+    "hit_from_behind": false
+   }
+  },
+  {
+   "seed": 60136,
+   "reactive": {
+    "tasks": 0,
+    "seconds": 27.800000000000125,
+    "crash": false,
+    "timeout": true,
+    "cars": 8,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 0,
+    "seconds": 6.8999999999999915,
+    "crash": true,
+    "timeout": false,
+    "cars": 8,
+    "hit_from_behind": true
+   }
+  },
+  {
+   "seed": 60137,
+   "reactive": {
+    "tasks": 1,
+    "seconds": 8.199999999999987,
+    "crash": true,
+    "timeout": false,
+    "cars": 7,
+    "hit_from_behind": true
+   },
+   "replay": {
+    "tasks": 5,
+    "seconds": 41.50000000000032,
+    "crash": false,
+    "timeout": true,
+    "cars": 7,
+    "hit_from_behind": false
+   }
+  },
+  {
+   "seed": 60138,
+   "reactive": {
+    "tasks": 8,
+    "seconds": 45.20000000000037,
+    "crash": true,
+    "timeout": false,
+    "cars": 8,
+    "hit_from_behind": true
+   },
+   "replay": {
+    "tasks": 1,
+    "seconds": 23.30000000000006,
+    "crash": false,
+    "timeout": true,
+    "cars": 8,
+    "hit_from_behind": false
+   }
+  },
+  {
+   "seed": 60139,
+   "reactive": {
+    "tasks": 10,
+    "seconds": 61.0000000000006,
+    "crash": false,
+    "timeout": false,
+    "cars": 7,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 4,
+    "seconds": 25.100000000000087,
+    "crash": true,
+    "timeout": false,
+    "cars": 7,
+    "hit_from_behind": true
+   }
+  },
+  {
+   "seed": 60140,
+   "reactive": {
+    "tasks": 10,
+    "seconds": 45.50000000000038,
+    "crash": false,
+    "timeout": false,
+    "cars": 4,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 2,
+    "seconds": 26.600000000000108,
+    "crash": false,
+    "timeout": true,
+    "cars": 4,
+    "hit_from_behind": false
+   }
+  },
+  {
+   "seed": 60141,
+   "reactive": {
+    "tasks": 0,
+    "seconds": 5.999999999999995,
+    "crash": true,
+    "timeout": false,
+    "cars": 4,
+    "hit_from_behind": true
+   },
+   "replay": {
+    "tasks": 0,
+    "seconds": 5.999999999999995,
+    "crash": true,
+    "timeout": false,
+    "cars": 4,
+    "hit_from_behind": true
+   }
+  },
+  {
+   "seed": 60142,
+   "reactive": {
+    "tasks": 3,
+    "seconds": 24.100000000000072,
+    "crash": true,
+    "timeout": false,
+    "cars": 6,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 6,
+    "seconds": 55.60000000000052,
+    "crash": false,
+    "timeout": true,
+    "cars": 6,
+    "hit_from_behind": false
+   }
+  },
+  {
+   "seed": 60143,
+   "reactive": {
+    "tasks": 10,
+    "seconds": 74.80000000000003,
+    "crash": false,
+    "timeout": false,
+    "cars": 8,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 0,
+    "seconds": 2.2000000000000006,
+    "crash": true,
+    "timeout": false,
+    "cars": 8,
+    "hit_from_behind": true
+   }
+  },
+  {
+   "seed": 60144,
+   "reactive": {
+    "tasks": 6,
+    "seconds": 29.900000000000155,
+    "crash": true,
+    "timeout": false,
+    "cars": 5,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 6,
+    "seconds": 32.30000000000019,
+    "crash": true,
+    "timeout": false,
+    "cars": 5,
+    "hit_from_behind": false
+   }
+  },
+  {
+   "seed": 60145,
+   "reactive": {
+    "tasks": 10,
+    "seconds": 60.70000000000059,
+    "crash": false,
+    "timeout": false,
+    "cars": 3,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 1,
+    "seconds": 28.10000000000013,
+    "crash": false,
+    "timeout": true,
+    "cars": 3,
+    "hit_from_behind": false
+   }
+  },
+  {
+   "seed": 60146,
+   "reactive": {
+    "tasks": 2,
+    "seconds": 9.699999999999982,
+    "crash": true,
+    "timeout": false,
+    "cars": 7,
+    "hit_from_behind": true
+   },
+   "replay": {
+    "tasks": 10,
+    "seconds": 58.90000000000057,
+    "crash": false,
+    "timeout": false,
+    "cars": 7,
+    "hit_from_behind": false
+   }
+  },
+  {
+   "seed": 60147,
+   "reactive": {
+    "tasks": 9,
+    "seconds": 72.90000000000013,
+    "crash": false,
+    "timeout": true,
+    "cars": 4,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 3,
+    "seconds": 10.09999999999998,
+    "crash": true,
+    "timeout": false,
+    "cars": 4,
+    "hit_from_behind": true
+   }
+  },
+  {
+   "seed": 60148,
+   "reactive": {
+    "tasks": 10,
+    "seconds": 75.79999999999997,
+    "crash": false,
+    "timeout": false,
+    "cars": 8,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 8,
+    "seconds": 53.100000000000485,
+    "crash": true,
+    "timeout": false,
+    "cars": 8,
+    "hit_from_behind": true
+   }
+  },
+  {
+   "seed": 60149,
+   "reactive": {
+    "tasks": 0,
+    "seconds": 5.1999999999999975,
+    "crash": true,
+    "timeout": false,
+    "cars": 7,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 0,
+    "seconds": 5.1999999999999975,
+    "crash": true,
+    "timeout": false,
+    "cars": 7,
+    "hit_from_behind": false
+   }
+  },
+  {
+   "seed": 60150,
+   "reactive": {
+    "tasks": 9,
+    "seconds": 77.89999999999985,
+    "crash": false,
+    "timeout": true,
+    "cars": 7,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 10,
+    "seconds": 39.800000000000296,
+    "crash": false,
+    "timeout": false,
+    "cars": 7,
+    "hit_from_behind": false
+   }
+  },
+  {
+   "seed": 60151,
+   "reactive": {
+    "tasks": 0,
+    "seconds": 4.799999999999999,
+    "crash": true,
+    "timeout": false,
+    "cars": 7,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 0,
+    "seconds": 4.799999999999999,
+    "crash": true,
+    "timeout": false,
+    "cars": 7,
+    "hit_from_behind": false
+   }
+  },
+  {
+   "seed": 60152,
+   "reactive": {
+    "tasks": 1,
+    "seconds": 11.099999999999977,
+    "crash": true,
+    "timeout": false,
+    "cars": 8,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 1,
+    "seconds": 11.099999999999977,
+    "crash": true,
+    "timeout": false,
+    "cars": 8,
+    "hit_from_behind": false
+   }
+  },
+  {
+   "seed": 60153,
+   "reactive": {
+    "tasks": 10,
+    "seconds": 79.09999999999978,
+    "crash": false,
+    "timeout": false,
+    "cars": 8,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 0,
+    "seconds": 21.300000000000033,
+    "crash": false,
+    "timeout": true,
+    "cars": 8,
+    "hit_from_behind": false
+   }
+  },
+  {
+   "seed": 60154,
+   "reactive": {
+    "tasks": 9,
+    "seconds": 72.70000000000014,
+    "crash": false,
+    "timeout": true,
+    "cars": 3,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 10,
+    "seconds": 72.10000000000018,
+    "crash": false,
+    "timeout": false,
+    "cars": 3,
+    "hit_from_behind": false
+   }
+  },
+  {
+   "seed": 60155,
+   "reactive": {
+    "tasks": 10,
+    "seconds": 55.200000000000514,
+    "crash": false,
+    "timeout": false,
+    "cars": 6,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 10,
+    "seconds": 46.60000000000039,
+    "crash": false,
+    "timeout": false,
+    "cars": 6,
+    "hit_from_behind": false
+   }
+  },
+  {
+   "seed": 60156,
+   "reactive": {
+    "tasks": 1,
+    "seconds": 14.099999999999966,
+    "crash": true,
+    "timeout": false,
+    "cars": 7,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 1,
+    "seconds": 13.999999999999966,
+    "crash": true,
+    "timeout": false,
+    "cars": 7,
+    "hit_from_behind": false
+   }
+  },
+  {
+   "seed": 60157,
+   "reactive": {
+    "tasks": 0,
+    "seconds": 2.600000000000001,
+    "crash": true,
+    "timeout": false,
+    "cars": 4,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 0,
+    "seconds": 2.600000000000001,
+    "crash": true,
+    "timeout": false,
+    "cars": 4,
+    "hit_from_behind": false
+   }
+  },
+  {
+   "seed": 60158,
+   "reactive": {
+    "tasks": 1,
+    "seconds": 13.999999999999966,
+    "crash": true,
+    "timeout": false,
+    "cars": 8,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 1,
+    "seconds": 12.79999999999997,
+    "crash": true,
+    "timeout": false,
+    "cars": 8,
+    "hit_from_behind": false
+   }
+  },
+  {
+   "seed": 60159,
+   "reactive": {
+    "tasks": 3,
+    "seconds": 9.99999999999998,
+    "crash": true,
+    "timeout": false,
+    "cars": 4,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 3,
+    "seconds": 9.99999999999998,
+    "crash": true,
+    "timeout": false,
+    "cars": 4,
+    "hit_from_behind": false
+   }
+  },
+  {
+   "seed": 60160,
+   "reactive": {
+    "tasks": 10,
+    "seconds": 63.10000000000063,
+    "crash": false,
+    "timeout": false,
+    "cars": 3,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 2,
+    "seconds": 29.800000000000153,
+    "crash": false,
+    "timeout": true,
+    "cars": 3,
+    "hit_from_behind": false
+   }
+  },
+  {
+   "seed": 60161,
+   "reactive": {
+    "tasks": 10,
+    "seconds": 61.3000000000006,
+    "crash": false,
+    "timeout": false,
+    "cars": 5,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 3,
+    "seconds": 19.0,
+    "crash": true,
+    "timeout": false,
+    "cars": 5,
+    "hit_from_behind": true
+   }
+  },
+  {
+   "seed": 60162,
+   "reactive": {
+    "tasks": 10,
+    "seconds": 70.50000000000027,
+    "crash": false,
+    "timeout": false,
+    "cars": 6,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 8,
+    "seconds": 60.100000000000584,
+    "crash": true,
+    "timeout": false,
+    "cars": 6,
+    "hit_from_behind": true
+   }
+  },
+  {
+   "seed": 60163,
+   "reactive": {
+    "tasks": 10,
+    "seconds": 60.50000000000059,
+    "crash": false,
+    "timeout": false,
+    "cars": 3,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 10,
+    "seconds": 55.10000000000051,
+    "crash": false,
+    "timeout": false,
+    "cars": 3,
+    "hit_from_behind": false
+   }
+  },
+  {
+   "seed": 60164,
+   "reactive": {
+    "tasks": 10,
+    "seconds": 57.60000000000055,
+    "crash": false,
+    "timeout": false,
+    "cars": 3,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 5,
+    "seconds": 45.80000000000038,
+    "crash": false,
+    "timeout": true,
+    "cars": 3,
+    "hit_from_behind": false
+   }
+  },
+  {
+   "seed": 60165,
+   "reactive": {
+    "tasks": 1,
+    "seconds": 28.500000000000135,
+    "crash": false,
+    "timeout": true,
+    "cars": 6,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 1,
+    "seconds": 9.799999999999981,
+    "crash": true,
+    "timeout": false,
+    "cars": 6,
+    "hit_from_behind": true
+   }
+  },
+  {
+   "seed": 60166,
+   "reactive": {
+    "tasks": 10,
+    "seconds": 44.40000000000036,
+    "crash": false,
+    "timeout": false,
+    "cars": 4,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 5,
+    "seconds": 23.20000000000006,
+    "crash": true,
+    "timeout": false,
+    "cars": 4,
+    "hit_from_behind": true
+   }
+  },
+  {
+   "seed": 60167,
+   "reactive": {
+    "tasks": 3,
+    "seconds": 27.600000000000122,
+    "crash": true,
+    "timeout": false,
+    "cars": 6,
+    "hit_from_behind": true
+   },
+   "replay": {
+    "tasks": 3,
+    "seconds": 27.900000000000126,
+    "crash": true,
+    "timeout": false,
+    "cars": 6,
+    "hit_from_behind": true
+   }
+  },
+  {
+   "seed": 60168,
+   "reactive": {
+    "tasks": 10,
+    "seconds": 47.70000000000041,
+    "crash": false,
+    "timeout": false,
+    "cars": 4,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 10,
+    "seconds": 43.70000000000035,
+    "crash": false,
+    "timeout": false,
+    "cars": 4,
+    "hit_from_behind": false
+   }
+  },
+  {
+   "seed": 60169,
+   "reactive": {
+    "tasks": 10,
+    "seconds": 63.20000000000063,
+    "crash": false,
+    "timeout": false,
+    "cars": 5,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 7,
+    "seconds": 40.1000000000003,
+    "crash": true,
+    "timeout": false,
+    "cars": 5,
+    "hit_from_behind": true
+   }
+  },
+  {
+   "seed": 60170,
+   "reactive": {
+    "tasks": 3,
+    "seconds": 22.100000000000044,
+    "crash": true,
+    "timeout": false,
+    "cars": 5,
+    "hit_from_behind": true
+   },
+   "replay": {
+    "tasks": 0,
+    "seconds": 7.29999999999999,
+    "crash": true,
+    "timeout": false,
+    "cars": 5,
+    "hit_from_behind": true
+   }
+  },
+  {
+   "seed": 60171,
+   "reactive": {
+    "tasks": 0,
+    "seconds": 19.400000000000006,
+    "crash": false,
+    "timeout": true,
+    "cars": 3,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 2,
+    "seconds": 29.50000000000015,
+    "crash": false,
+    "timeout": true,
+    "cars": 3,
+    "hit_from_behind": false
+   }
+  },
+  {
+   "seed": 60172,
+   "reactive": {
+    "tasks": 4,
+    "seconds": 43.10000000000034,
+    "crash": false,
+    "timeout": true,
+    "cars": 3,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 3,
+    "seconds": 11.799999999999974,
+    "crash": true,
+    "timeout": false,
+    "cars": 3,
+    "hit_from_behind": true
+   }
+  },
+  {
+   "seed": 60173,
+   "reactive": {
+    "tasks": 10,
+    "seconds": 62.60000000000062,
+    "crash": false,
+    "timeout": false,
+    "cars": 8,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 2,
+    "seconds": 34.100000000000215,
+    "crash": false,
+    "timeout": true,
+    "cars": 8,
+    "hit_from_behind": false
+   }
+  },
+  {
+   "seed": 60174,
+   "reactive": {
+    "tasks": 10,
+    "seconds": 60.50000000000059,
+    "crash": false,
+    "timeout": false,
+    "cars": 8,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 1,
+    "seconds": 8.499999999999986,
+    "crash": true,
+    "timeout": false,
+    "cars": 8,
+    "hit_from_behind": true
+   }
+  },
+  {
+   "seed": 60175,
+   "reactive": {
+    "tasks": 10,
+    "seconds": 59.00000000000057,
+    "crash": false,
+    "timeout": false,
+    "cars": 8,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 2,
+    "seconds": 9.299999999999983,
+    "crash": true,
+    "timeout": false,
+    "cars": 8,
+    "hit_from_behind": true
+   }
+  },
+  {
+   "seed": 60176,
+   "reactive": {
+    "tasks": 6,
+    "seconds": 44.30000000000036,
+    "crash": true,
+    "timeout": false,
+    "cars": 4,
+    "hit_from_behind": true
+   },
+   "replay": {
+    "tasks": 1,
+    "seconds": 29.800000000000153,
+    "crash": false,
+    "timeout": true,
+    "cars": 4,
+    "hit_from_behind": false
+   }
+  },
+  {
+   "seed": 60177,
+   "reactive": {
+    "tasks": 1,
+    "seconds": 6.299999999999994,
+    "crash": true,
+    "timeout": false,
+    "cars": 6,
+    "hit_from_behind": true
+   },
+   "replay": {
+    "tasks": 1,
+    "seconds": 6.299999999999994,
+    "crash": true,
+    "timeout": false,
+    "cars": 6,
+    "hit_from_behind": true
+   }
+  },
+  {
+   "seed": 60178,
+   "reactive": {
+    "tasks": 10,
+    "seconds": 36.40000000000025,
+    "crash": false,
+    "timeout": false,
+    "cars": 8,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 10,
+    "seconds": 28.700000000000138,
+    "crash": false,
+    "timeout": false,
+    "cars": 8,
+    "hit_from_behind": false
+   }
+  },
+  {
+   "seed": 60179,
+   "reactive": {
+    "tasks": 3,
+    "seconds": 39.000000000000284,
+    "crash": false,
+    "timeout": true,
+    "cars": 3,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 2,
+    "seconds": 11.499999999999975,
+    "crash": true,
+    "timeout": false,
+    "cars": 3,
+    "hit_from_behind": true
+   }
+  },
+  {
+   "seed": 60180,
+   "reactive": {
+    "tasks": 10,
+    "seconds": 52.10000000000047,
+    "crash": false,
+    "timeout": false,
+    "cars": 3,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 6,
+    "seconds": 52.30000000000047,
+    "crash": false,
+    "timeout": true,
+    "cars": 3,
+    "hit_from_behind": false
+   }
+  },
+  {
+   "seed": 60181,
+   "reactive": {
+    "tasks": 10,
+    "seconds": 55.80000000000052,
+    "crash": false,
+    "timeout": false,
+    "cars": 3,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 10,
+    "seconds": 54.1000000000005,
+    "crash": false,
+    "timeout": false,
+    "cars": 3,
+    "hit_from_behind": false
+   }
+  },
+  {
+   "seed": 60182,
+   "reactive": {
+    "tasks": 1,
+    "seconds": 28.10000000000013,
+    "crash": false,
+    "timeout": true,
+    "cars": 8,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 3,
+    "seconds": 13.199999999999969,
+    "crash": true,
+    "timeout": false,
+    "cars": 8,
+    "hit_from_behind": true
+   }
+  },
+  {
+   "seed": 60183,
+   "reactive": {
+    "tasks": 10,
+    "seconds": 43.50000000000035,
+    "crash": false,
+    "timeout": false,
+    "cars": 3,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 10,
+    "seconds": 51.700000000000465,
+    "crash": false,
+    "timeout": false,
+    "cars": 3,
+    "hit_from_behind": false
+   }
+  },
+  {
+   "seed": 60184,
+   "reactive": {
+    "tasks": 10,
+    "seconds": 61.500000000000604,
+    "crash": false,
+    "timeout": false,
+    "cars": 4,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 0,
+    "seconds": 5.399999999999997,
+    "crash": true,
+    "timeout": false,
+    "cars": 4,
+    "hit_from_behind": true
+   }
+  },
+  {
+   "seed": 60185,
+   "reactive": {
+    "tasks": 3,
+    "seconds": 38.10000000000027,
+    "crash": false,
+    "timeout": true,
+    "cars": 7,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 10,
+    "seconds": 45.20000000000037,
+    "crash": false,
+    "timeout": false,
+    "cars": 7,
+    "hit_from_behind": false
+   }
+  },
+  {
+   "seed": 60186,
+   "reactive": {
+    "tasks": 10,
+    "seconds": 43.900000000000354,
+    "crash": false,
+    "timeout": false,
+    "cars": 3,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 8,
+    "seconds": 37.700000000000266,
+    "crash": true,
+    "timeout": false,
+    "cars": 3,
+    "hit_from_behind": true
+   }
+  },
+  {
+   "seed": 60187,
+   "reactive": {
+    "tasks": 10,
+    "seconds": 40.400000000000304,
+    "crash": false,
+    "timeout": false,
+    "cars": 7,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 0,
+    "seconds": 2.0000000000000004,
+    "crash": true,
+    "timeout": false,
+    "cars": 7,
+    "hit_from_behind": true
+   }
+  },
+  {
+   "seed": 60188,
+   "reactive": {
+    "tasks": 9,
+    "seconds": 78.6999999999998,
+    "crash": true,
+    "timeout": false,
+    "cars": 4,
+    "hit_from_behind": true
+   },
+   "replay": {
+    "tasks": 5,
+    "seconds": 51.700000000000465,
+    "crash": false,
+    "timeout": true,
+    "cars": 4,
+    "hit_from_behind": false
+   }
+  },
+  {
+   "seed": 60189,
+   "reactive": {
+    "tasks": 10,
+    "seconds": 34.100000000000215,
+    "crash": false,
+    "timeout": false,
+    "cars": 3,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 4,
+    "seconds": 38.400000000000276,
+    "crash": false,
+    "timeout": true,
+    "cars": 3,
+    "hit_from_behind": false
+   }
+  },
+  {
+   "seed": 60190,
+   "reactive": {
+    "tasks": 3,
+    "seconds": 33.70000000000021,
+    "crash": false,
+    "timeout": true,
+    "cars": 5,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 3,
+    "seconds": 14.399999999999965,
+    "crash": true,
+    "timeout": false,
+    "cars": 5,
+    "hit_from_behind": true
+   }
+  },
+  {
+   "seed": 60191,
+   "reactive": {
+    "tasks": 10,
+    "seconds": 43.60000000000035,
+    "crash": false,
+    "timeout": false,
+    "cars": 3,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 10,
+    "seconds": 57.400000000000546,
+    "crash": false,
+    "timeout": false,
+    "cars": 3,
+    "hit_from_behind": false
+   }
+  },
+  {
+   "seed": 60192,
+   "reactive": {
+    "tasks": 10,
+    "seconds": 42.20000000000033,
+    "crash": false,
+    "timeout": false,
+    "cars": 4,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 10,
+    "seconds": 55.900000000000524,
+    "crash": false,
+    "timeout": false,
+    "cars": 4,
+    "hit_from_behind": false
+   }
+  },
+  {
+   "seed": 60193,
+   "reactive": {
+    "tasks": 10,
+    "seconds": 72.30000000000017,
+    "crash": false,
+    "timeout": false,
+    "cars": 6,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 7,
+    "seconds": 71.20000000000023,
+    "crash": false,
+    "timeout": true,
+    "cars": 6,
+    "hit_from_behind": false
+   }
+  },
+  {
+   "seed": 60194,
+   "reactive": {
+    "tasks": 5,
+    "seconds": 37.80000000000027,
+    "crash": true,
+    "timeout": false,
+    "cars": 7,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 0,
+    "seconds": 4.100000000000001,
+    "crash": true,
+    "timeout": false,
+    "cars": 7,
+    "hit_from_behind": true
+   }
+  },
+  {
+   "seed": 60195,
+   "reactive": {
+    "tasks": 10,
+    "seconds": 43.900000000000354,
+    "crash": false,
+    "timeout": false,
+    "cars": 3,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 1,
+    "seconds": 5.999999999999995,
+    "crash": true,
+    "timeout": false,
+    "cars": 3,
+    "hit_from_behind": true
+   }
+  },
+  {
+   "seed": 60196,
+   "reactive": {
+    "tasks": 10,
+    "seconds": 45.80000000000038,
+    "crash": false,
+    "timeout": false,
+    "cars": 3,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 2,
+    "seconds": 9.99999999999998,
+    "crash": true,
+    "timeout": false,
+    "cars": 3,
+    "hit_from_behind": true
+   }
+  },
+  {
+   "seed": 60197,
+   "reactive": {
+    "tasks": 7,
+    "seconds": 49.90000000000044,
+    "crash": true,
+    "timeout": false,
+    "cars": 7,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 2,
+    "seconds": 22.000000000000043,
+    "crash": true,
+    "timeout": false,
+    "cars": 7,
+    "hit_from_behind": true
+   }
+  },
+  {
+   "seed": 60198,
+   "reactive": {
+    "tasks": 0,
+    "seconds": 26.600000000000108,
+    "crash": false,
+    "timeout": true,
+    "cars": 5,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 0,
+    "seconds": 3.600000000000002,
+    "crash": true,
+    "timeout": false,
+    "cars": 5,
+    "hit_from_behind": true
+   }
+  },
+  {
+   "seed": 60199,
+   "reactive": {
+    "tasks": 1,
+    "seconds": 10.09999999999998,
+    "crash": true,
+    "timeout": false,
+    "cars": 6,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 1,
+    "seconds": 10.09999999999998,
+    "crash": true,
+    "timeout": false,
+    "cars": 6,
+    "hit_from_behind": false
+   }
+  },
+  {
+   "seed": 60200,
+   "reactive": {
+    "tasks": 10,
+    "seconds": 79.79999999999974,
+    "crash": false,
+    "timeout": false,
+    "cars": 7,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 10,
+    "seconds": 60.50000000000059,
+    "crash": false,
+    "timeout": false,
+    "cars": 7,
+    "hit_from_behind": false
+   }
+  },
+  {
+   "seed": 60201,
+   "reactive": {
+    "tasks": 9,
+    "seconds": 52.70000000000048,
+    "crash": true,
+    "timeout": false,
+    "cars": 7,
+    "hit_from_behind": true
+   },
+   "replay": {
+    "tasks": 8,
+    "seconds": 36.900000000000254,
+    "crash": true,
+    "timeout": false,
+    "cars": 7,
+    "hit_from_behind": true
+   }
+  },
+  {
+   "seed": 60202,
+   "reactive": {
+    "tasks": 9,
+    "seconds": 82.2999999999996,
+    "crash": true,
+    "timeout": false,
+    "cars": 6,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 4,
+    "seconds": 31.200000000000173,
+    "crash": true,
+    "timeout": false,
+    "cars": 6,
+    "hit_from_behind": false
+   }
+  },
+  {
+   "seed": 60203,
+   "reactive": {
+    "tasks": 2,
+    "seconds": 6.499999999999993,
+    "crash": true,
+    "timeout": false,
+    "cars": 8,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 2,
+    "seconds": 6.399999999999993,
+    "crash": true,
+    "timeout": false,
+    "cars": 8,
+    "hit_from_behind": false
+   }
+  },
+  {
+   "seed": 60204,
+   "reactive": {
+    "tasks": 10,
+    "seconds": 71.60000000000021,
+    "crash": false,
+    "timeout": false,
+    "cars": 6,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 5,
+    "seconds": 29.100000000000144,
+    "crash": true,
+    "timeout": false,
+    "cars": 6,
+    "hit_from_behind": false
+   }
+  },
+  {
+   "seed": 60205,
+   "reactive": {
+    "tasks": 3,
+    "seconds": 35.70000000000024,
+    "crash": true,
+    "timeout": false,
+    "cars": 8,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 2,
+    "seconds": 15.79999999999996,
+    "crash": true,
+    "timeout": false,
+    "cars": 8,
+    "hit_from_behind": false
+   }
+  },
+  {
+   "seed": 60206,
+   "reactive": {
+    "tasks": 10,
+    "seconds": 62.40000000000062,
+    "crash": false,
+    "timeout": false,
+    "cars": 5,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 10,
+    "seconds": 66.5000000000005,
+    "crash": false,
+    "timeout": false,
+    "cars": 5,
+    "hit_from_behind": false
+   }
+  },
+  {
+   "seed": 60207,
+   "reactive": {
+    "tasks": 0,
+    "seconds": 26.0000000000001,
+    "crash": false,
+    "timeout": true,
+    "cars": 3,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 0,
+    "seconds": 5.599999999999996,
+    "crash": true,
+    "timeout": false,
+    "cars": 3,
+    "hit_from_behind": true
+   }
+  },
+  {
+   "seed": 60208,
+   "reactive": {
+    "tasks": 10,
+    "seconds": 63.80000000000064,
+    "crash": false,
+    "timeout": false,
+    "cars": 7,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 7,
+    "seconds": 52.80000000000048,
+    "crash": true,
+    "timeout": false,
+    "cars": 7,
+    "hit_from_behind": true
+   }
+  },
+  {
+   "seed": 60209,
+   "reactive": {
+    "tasks": 0,
+    "seconds": 3.0000000000000013,
+    "crash": true,
+    "timeout": false,
+    "cars": 7,
+    "hit_from_behind": true
+   },
+   "replay": {
+    "tasks": 0,
+    "seconds": 2.700000000000001,
+    "crash": true,
+    "timeout": false,
+    "cars": 7,
+    "hit_from_behind": true
+   }
+  },
+  {
+   "seed": 60210,
+   "reactive": {
+    "tasks": 10,
+    "seconds": 62.60000000000062,
+    "crash": false,
+    "timeout": false,
+    "cars": 6,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 10,
+    "seconds": 58.100000000000556,
+    "crash": false,
+    "timeout": false,
+    "cars": 6,
+    "hit_from_behind": false
+   }
+  },
+  {
+   "seed": 60211,
+   "reactive": {
+    "tasks": 10,
+    "seconds": 51.60000000000046,
+    "crash": false,
+    "timeout": false,
+    "cars": 3,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 0,
+    "seconds": 3.0000000000000013,
+    "crash": true,
+    "timeout": false,
+    "cars": 3,
+    "hit_from_behind": false
+   }
+  },
+  {
+   "seed": 60212,
+   "reactive": {
+    "tasks": 10,
+    "seconds": 68.80000000000037,
+    "crash": false,
+    "timeout": false,
+    "cars": 4,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 8,
+    "seconds": 50.20000000000044,
+    "crash": true,
+    "timeout": false,
+    "cars": 4,
+    "hit_from_behind": true
+   }
+  },
+  {
+   "seed": 60213,
+   "reactive": {
+    "tasks": 5,
+    "seconds": 27.50000000000012,
+    "crash": true,
+    "timeout": false,
+    "cars": 4,
+    "hit_from_behind": true
+   },
+   "replay": {
+    "tasks": 5,
+    "seconds": 26.1000000000001,
+    "crash": true,
+    "timeout": false,
+    "cars": 4,
+    "hit_from_behind": true
+   }
+  },
+  {
+   "seed": 60214,
+   "reactive": {
+    "tasks": 10,
+    "seconds": 70.40000000000028,
+    "crash": false,
+    "timeout": false,
+    "cars": 8,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 10,
+    "seconds": 52.30000000000047,
+    "crash": false,
+    "timeout": false,
+    "cars": 8,
+    "hit_from_behind": false
+   }
+  },
+  {
+   "seed": 60215,
+   "reactive": {
+    "tasks": 10,
+    "seconds": 52.80000000000048,
+    "crash": false,
+    "timeout": false,
+    "cars": 5,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 0,
+    "seconds": 28.400000000000134,
+    "crash": false,
+    "timeout": true,
+    "cars": 5,
+    "hit_from_behind": false
+   }
+  },
+  {
+   "seed": 60216,
+   "reactive": {
+    "tasks": 10,
+    "seconds": 57.10000000000054,
+    "crash": false,
+    "timeout": false,
+    "cars": 6,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 10,
+    "seconds": 36.70000000000025,
+    "crash": false,
+    "timeout": false,
+    "cars": 6,
+    "hit_from_behind": false
+   }
+  },
+  {
+   "seed": 60217,
+   "reactive": {
+    "tasks": 10,
+    "seconds": 74.20000000000006,
+    "crash": false,
+    "timeout": false,
+    "cars": 3,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 1,
+    "seconds": 16.399999999999963,
+    "crash": true,
+    "timeout": false,
+    "cars": 3,
+    "hit_from_behind": true
+   }
+  },
+  {
+   "seed": 60218,
+   "reactive": {
+    "tasks": 10,
+    "seconds": 40.60000000000031,
+    "crash": false,
+    "timeout": false,
+    "cars": 5,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 6,
+    "seconds": 58.800000000000566,
+    "crash": false,
+    "timeout": true,
+    "cars": 5,
+    "hit_from_behind": false
+   }
+  },
+  {
+   "seed": 60219,
+   "reactive": {
+    "tasks": 10,
+    "seconds": 67.80000000000042,
+    "crash": false,
+    "timeout": false,
+    "cars": 7,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 4,
+    "seconds": 31.300000000000175,
+    "crash": true,
+    "timeout": false,
+    "cars": 7,
+    "hit_from_behind": false
+   }
+  },
+  {
+   "seed": 60220,
+   "reactive": {
+    "tasks": 10,
+    "seconds": 57.50000000000055,
+    "crash": false,
+    "timeout": false,
+    "cars": 4,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 0,
+    "seconds": 25.30000000000009,
+    "crash": false,
+    "timeout": true,
+    "cars": 4,
+    "hit_from_behind": false
+   }
+  },
+  {
+   "seed": 60221,
+   "reactive": {
+    "tasks": 10,
+    "seconds": 47.400000000000404,
+    "crash": false,
+    "timeout": false,
+    "cars": 5,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 10,
+    "seconds": 47.3000000000004,
+    "crash": false,
+    "timeout": false,
+    "cars": 5,
+    "hit_from_behind": false
+   }
+  },
+  {
+   "seed": 60222,
+   "reactive": {
+    "tasks": 10,
+    "seconds": 51.000000000000455,
+    "crash": false,
+    "timeout": false,
+    "cars": 4,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 6,
+    "seconds": 43.80000000000035,
+    "crash": false,
+    "timeout": true,
+    "cars": 4,
+    "hit_from_behind": false
+   }
+  },
+  {
+   "seed": 60223,
+   "reactive": {
+    "tasks": 0,
+    "seconds": 1.4000000000000001,
+    "crash": true,
+    "timeout": false,
+    "cars": 7,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 0,
+    "seconds": 1.4000000000000001,
+    "crash": true,
+    "timeout": false,
+    "cars": 7,
+    "hit_from_behind": false
+   }
+  },
+  {
+   "seed": 60224,
+   "reactive": {
+    "tasks": 10,
+    "seconds": 78.59999999999981,
+    "crash": false,
+    "timeout": false,
+    "cars": 4,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 10,
+    "seconds": 64.8000000000006,
+    "crash": false,
+    "timeout": false,
+    "cars": 4,
+    "hit_from_behind": false
+   }
+  },
+  {
+   "seed": 60225,
+   "reactive": {
+    "tasks": 10,
+    "seconds": 77.69999999999986,
+    "crash": false,
+    "timeout": false,
+    "cars": 8,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 2,
+    "seconds": 16.89999999999997,
+    "crash": true,
+    "timeout": false,
+    "cars": 8,
+    "hit_from_behind": true
+   }
+  },
+  {
+   "seed": 60226,
+   "reactive": {
+    "tasks": 10,
+    "seconds": 73.30000000000011,
+    "crash": false,
+    "timeout": false,
+    "cars": 4,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 2,
+    "seconds": 34.900000000000226,
+    "crash": false,
+    "timeout": true,
+    "cars": 4,
+    "hit_from_behind": false
+   }
+  },
+  {
+   "seed": 60227,
+   "reactive": {
+    "tasks": 5,
+    "seconds": 58.800000000000566,
+    "crash": false,
+    "timeout": true,
+    "cars": 8,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 0,
+    "seconds": 24.00000000000007,
+    "crash": false,
+    "timeout": true,
+    "cars": 8,
+    "hit_from_behind": false
+   }
+  },
+  {
+   "seed": 60228,
+   "reactive": {
+    "tasks": 8,
+    "seconds": 59.90000000000058,
+    "crash": true,
+    "timeout": false,
+    "cars": 5,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 0,
+    "seconds": 5.1999999999999975,
+    "crash": true,
+    "timeout": false,
+    "cars": 5,
+    "hit_from_behind": true
+   }
+  },
+  {
+   "seed": 60229,
+   "reactive": {
+    "tasks": 10,
+    "seconds": 73.10000000000012,
+    "crash": false,
+    "timeout": false,
+    "cars": 5,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 10,
+    "seconds": 49.80000000000044,
+    "crash": false,
+    "timeout": false,
+    "cars": 5,
+    "hit_from_behind": false
+   }
+  },
+  {
+   "seed": 60230,
+   "reactive": {
+    "tasks": 1,
+    "seconds": 29.100000000000144,
+    "crash": false,
+    "timeout": true,
+    "cars": 5,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 1,
+    "seconds": 9.399999999999983,
+    "crash": true,
+    "timeout": false,
+    "cars": 5,
+    "hit_from_behind": true
+   }
+  },
+  {
+   "seed": 60231,
+   "reactive": {
+    "tasks": 3,
+    "seconds": 23.30000000000006,
+    "crash": true,
+    "timeout": false,
+    "cars": 3,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 3,
+    "seconds": 24.70000000000008,
+    "crash": true,
+    "timeout": false,
+    "cars": 3,
+    "hit_from_behind": false
+   }
+  },
+  {
+   "seed": 60232,
+   "reactive": {
+    "tasks": 10,
+    "seconds": 66.30000000000051,
+    "crash": false,
+    "timeout": false,
+    "cars": 6,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 6,
+    "seconds": 39.100000000000286,
+    "crash": true,
+    "timeout": false,
+    "cars": 6,
+    "hit_from_behind": true
+   }
+  },
+  {
+   "seed": 60233,
+   "reactive": {
+    "tasks": 10,
+    "seconds": 51.40000000000046,
+    "crash": false,
+    "timeout": false,
+    "cars": 6,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 0,
+    "seconds": 24.200000000000074,
+    "crash": false,
+    "timeout": true,
+    "cars": 6,
+    "hit_from_behind": false
+   }
+  },
+  {
+   "seed": 60234,
+   "reactive": {
+    "tasks": 4,
+    "seconds": 57.70000000000055,
+    "crash": false,
+    "timeout": true,
+    "cars": 3,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 0,
+    "seconds": 27.100000000000115,
+    "crash": false,
+    "timeout": true,
+    "cars": 3,
+    "hit_from_behind": false
+   }
+  },
+  {
+   "seed": 60235,
+   "reactive": {
+    "tasks": 10,
+    "seconds": 59.400000000000574,
+    "crash": false,
+    "timeout": false,
+    "cars": 5,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 0,
+    "seconds": 24.400000000000077,
+    "crash": false,
+    "timeout": true,
+    "cars": 5,
+    "hit_from_behind": false
+   }
+  },
+  {
+   "seed": 60236,
+   "reactive": {
+    "tasks": 10,
+    "seconds": 41.00000000000031,
+    "crash": false,
+    "timeout": false,
+    "cars": 5,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 7,
+    "seconds": 31.100000000000172,
+    "crash": true,
+    "timeout": false,
+    "cars": 5,
+    "hit_from_behind": true
+   }
+  },
+  {
+   "seed": 60237,
+   "reactive": {
+    "tasks": 8,
+    "seconds": 50.70000000000045,
+    "crash": true,
+    "timeout": false,
+    "cars": 7,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 1,
+    "seconds": 14.799999999999963,
+    "crash": true,
+    "timeout": false,
+    "cars": 7,
+    "hit_from_behind": true
+   }
+  },
+  {
+   "seed": 60238,
+   "reactive": {
+    "tasks": 10,
+    "seconds": 48.70000000000042,
+    "crash": false,
+    "timeout": false,
+    "cars": 6,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 7,
+    "seconds": 44.90000000000037,
+    "crash": true,
+    "timeout": false,
+    "cars": 6,
+    "hit_from_behind": false
+   }
+  },
+  {
+   "seed": 60239,
+   "reactive": {
+    "tasks": 10,
+    "seconds": 45.80000000000038,
+    "crash": false,
+    "timeout": false,
+    "cars": 6,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 0,
+    "seconds": 3.1000000000000014,
+    "crash": true,
+    "timeout": false,
+    "cars": 6,
+    "hit_from_behind": false
+   }
+  },
+  {
+   "seed": 60240,
+   "reactive": {
+    "tasks": 10,
+    "seconds": 68.2000000000004,
+    "crash": false,
+    "timeout": false,
+    "cars": 7,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 10,
+    "seconds": 58.800000000000566,
+    "crash": false,
+    "timeout": false,
+    "cars": 7,
+    "hit_from_behind": false
+   }
+  },
+  {
+   "seed": 60241,
+   "reactive": {
+    "tasks": 3,
+    "seconds": 11.299999999999976,
+    "crash": true,
+    "timeout": false,
+    "cars": 3,
+    "hit_from_behind": true
+   },
+   "replay": {
+    "tasks": 10,
+    "seconds": 49.30000000000043,
+    "crash": false,
+    "timeout": false,
+    "cars": 3,
+    "hit_from_behind": false
+   }
+  },
+  {
+   "seed": 60242,
+   "reactive": {
+    "tasks": 5,
+    "seconds": 45.50000000000038,
+    "crash": false,
+    "timeout": true,
+    "cars": 6,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 2,
+    "seconds": 14.699999999999964,
+    "crash": true,
+    "timeout": false,
+    "cars": 6,
+    "hit_from_behind": true
+   }
+  },
+  {
+   "seed": 60243,
+   "reactive": {
+    "tasks": 10,
+    "seconds": 69.9000000000003,
+    "crash": false,
+    "timeout": false,
+    "cars": 4,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 9,
+    "seconds": 57.80000000000055,
+    "crash": true,
+    "timeout": false,
+    "cars": 4,
+    "hit_from_behind": true
+   }
+  },
+  {
+   "seed": 60244,
+   "reactive": {
+    "tasks": 10,
+    "seconds": 36.10000000000024,
+    "crash": false,
+    "timeout": false,
+    "cars": 3,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 10,
+    "seconds": 31.100000000000172,
+    "crash": false,
+    "timeout": false,
+    "cars": 3,
+    "hit_from_behind": false
+   }
+  },
+  {
+   "seed": 60245,
+   "reactive": {
+    "tasks": 7,
+    "seconds": 46.800000000000395,
+    "crash": true,
+    "timeout": false,
+    "cars": 7,
+    "hit_from_behind": true
+   },
+   "replay": {
+    "tasks": 3,
+    "seconds": 13.799999999999967,
+    "crash": true,
+    "timeout": false,
+    "cars": 7,
+    "hit_from_behind": false
+   }
+  },
+  {
+   "seed": 60246,
+   "reactive": {
+    "tasks": 9,
+    "seconds": 80.69999999999969,
+    "crash": false,
+    "timeout": true,
+    "cars": 3,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 6,
+    "seconds": 38.80000000000028,
+    "crash": true,
+    "timeout": false,
+    "cars": 3,
+    "hit_from_behind": true
+   }
+  },
+  {
+   "seed": 60247,
+   "reactive": {
+    "tasks": 6,
+    "seconds": 54.3000000000005,
+    "crash": false,
+    "timeout": true,
+    "cars": 6,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 10,
+    "seconds": 50.20000000000044,
+    "crash": false,
+    "timeout": false,
+    "cars": 6,
+    "hit_from_behind": false
+   }
+  },
+  {
+   "seed": 60248,
+   "reactive": {
+    "tasks": 0,
+    "seconds": 1.7000000000000004,
+    "crash": true,
+    "timeout": false,
+    "cars": 7,
+    "hit_from_behind": true
+   },
+   "replay": {
+    "tasks": 0,
+    "seconds": 1.7000000000000004,
+    "crash": true,
+    "timeout": false,
+    "cars": 7,
+    "hit_from_behind": true
+   }
+  },
+  {
+   "seed": 60249,
+   "reactive": {
+    "tasks": 3,
+    "seconds": 25.100000000000087,
+    "crash": true,
+    "timeout": false,
+    "cars": 5,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 2,
+    "seconds": 12.79999999999997,
+    "crash": true,
+    "timeout": false,
+    "cars": 5,
+    "hit_from_behind": true
+   }
+  },
+  {
+   "seed": 60250,
+   "reactive": {
+    "tasks": 10,
+    "seconds": 79.99999999999973,
+    "crash": false,
+    "timeout": false,
+    "cars": 5,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 5,
+    "seconds": 39.700000000000294,
+    "crash": true,
+    "timeout": false,
+    "cars": 5,
+    "hit_from_behind": true
+   }
+  },
+  {
+   "seed": 60251,
+   "reactive": {
+    "tasks": 10,
+    "seconds": 62.00000000000061,
+    "crash": false,
+    "timeout": false,
+    "cars": 6,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 1,
+    "seconds": 28.000000000000128,
+    "crash": false,
+    "timeout": true,
+    "cars": 6,
+    "hit_from_behind": false
+   }
+  },
+  {
+   "seed": 60252,
+   "reactive": {
+    "tasks": 7,
+    "seconds": 45.00000000000037,
+    "crash": true,
+    "timeout": false,
+    "cars": 3,
+    "hit_from_behind": true
+   },
+   "replay": {
+    "tasks": 1,
+    "seconds": 8.399999999999986,
+    "crash": true,
+    "timeout": false,
+    "cars": 3,
+    "hit_from_behind": true
+   }
+  },
+  {
+   "seed": 60253,
+   "reactive": {
+    "tasks": 10,
+    "seconds": 76.49999999999993,
+    "crash": false,
+    "timeout": false,
+    "cars": 4,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 0,
+    "seconds": 7.19999999999999,
+    "crash": true,
+    "timeout": false,
+    "cars": 4,
+    "hit_from_behind": true
+   }
+  },
+  {
+   "seed": 60254,
+   "reactive": {
+    "tasks": 0,
+    "seconds": 3.4000000000000017,
+    "crash": true,
+    "timeout": false,
+    "cars": 7,
+    "hit_from_behind": true
+   },
+   "replay": {
+    "tasks": 0,
+    "seconds": 3.4000000000000017,
+    "crash": true,
+    "timeout": false,
+    "cars": 7,
+    "hit_from_behind": true
+   }
+  },
+  {
+   "seed": 60255,
+   "reactive": {
+    "tasks": 0,
+    "seconds": 0.2,
+    "crash": true,
+    "timeout": false,
+    "cars": 3,
+    "hit_from_behind": true
+   },
+   "replay": {
+    "tasks": 0,
+    "seconds": 0.2,
+    "crash": true,
+    "timeout": false,
+    "cars": 3,
+    "hit_from_behind": true
+   }
+  },
+  {
+   "seed": 60256,
+   "reactive": {
+    "tasks": 7,
+    "seconds": 46.700000000000394,
+    "crash": true,
+    "timeout": false,
+    "cars": 3,
+    "hit_from_behind": true
+   },
+   "replay": {
+    "tasks": 1,
+    "seconds": 25.700000000000095,
+    "crash": false,
+    "timeout": true,
+    "cars": 3,
+    "hit_from_behind": false
+   }
+  },
+  {
+   "seed": 60257,
+   "reactive": {
+    "tasks": 5,
+    "seconds": 40.60000000000031,
+    "crash": true,
+    "timeout": false,
+    "cars": 8,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 3,
+    "seconds": 27.200000000000117,
+    "crash": true,
+    "timeout": false,
+    "cars": 8,
+    "hit_from_behind": true
+   }
+  },
+  {
+   "seed": 60258,
+   "reactive": {
+    "tasks": 10,
+    "seconds": 57.80000000000055,
+    "crash": false,
+    "timeout": false,
+    "cars": 6,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 1,
+    "seconds": 7.099999999999991,
+    "crash": true,
+    "timeout": false,
+    "cars": 6,
+    "hit_from_behind": true
+   }
+  },
+  {
+   "seed": 60259,
+   "reactive": {
+    "tasks": 10,
+    "seconds": 54.600000000000506,
+    "crash": false,
+    "timeout": false,
+    "cars": 4,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 10,
+    "seconds": 52.10000000000047,
+    "crash": false,
+    "timeout": false,
+    "cars": 4,
+    "hit_from_behind": false
+   }
+  },
+  {
+   "seed": 60260,
+   "reactive": {
+    "tasks": 10,
+    "seconds": 70.80000000000025,
+    "crash": false,
+    "timeout": false,
+    "cars": 3,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 10,
+    "seconds": 48.60000000000042,
+    "crash": false,
+    "timeout": false,
+    "cars": 3,
+    "hit_from_behind": false
+   }
+  },
+  {
+   "seed": 60261,
+   "reactive": {
+    "tasks": 7,
+    "seconds": 50.50000000000045,
+    "crash": true,
+    "timeout": false,
+    "cars": 8,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 3,
+    "seconds": 14.599999999999964,
+    "crash": true,
+    "timeout": false,
+    "cars": 8,
+    "hit_from_behind": true
+   }
+  },
+  {
+   "seed": 60262,
+   "reactive": {
+    "tasks": 3,
+    "seconds": 15.79999999999996,
+    "crash": true,
+    "timeout": false,
+    "cars": 8,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 3,
+    "seconds": 15.79999999999996,
+    "crash": true,
+    "timeout": false,
+    "cars": 8,
+    "hit_from_behind": false
+   }
+  },
+  {
+   "seed": 60263,
+   "reactive": {
+    "tasks": 4,
+    "seconds": 49.80000000000044,
+    "crash": false,
+    "timeout": true,
+    "cars": 5,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 9,
+    "seconds": 55.300000000000516,
+    "crash": true,
+    "timeout": false,
+    "cars": 5,
+    "hit_from_behind": true
+   }
+  },
+  {
+   "seed": 60264,
+   "reactive": {
+    "tasks": 5,
+    "seconds": 36.40000000000025,
+    "crash": true,
+    "timeout": false,
+    "cars": 5,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 1,
+    "seconds": 8.599999999999985,
+    "crash": true,
+    "timeout": false,
+    "cars": 5,
+    "hit_from_behind": true
+   }
+  },
+  {
+   "seed": 60265,
+   "reactive": {
+    "tasks": 5,
+    "seconds": 58.60000000000056,
+    "crash": false,
+    "timeout": true,
+    "cars": 5,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 8,
+    "seconds": 42.500000000000334,
+    "crash": true,
+    "timeout": false,
+    "cars": 5,
+    "hit_from_behind": true
+   }
+  },
+  {
+   "seed": 60266,
+   "reactive": {
+    "tasks": 10,
+    "seconds": 65.00000000000058,
+    "crash": false,
+    "timeout": false,
+    "cars": 7,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 0,
+    "seconds": 5.899999999999995,
+    "crash": true,
+    "timeout": false,
+    "cars": 7,
+    "hit_from_behind": true
+   }
+  },
+  {
+   "seed": 60267,
+   "reactive": {
+    "tasks": 5,
+    "seconds": 51.000000000000455,
+    "crash": false,
+    "timeout": true,
+    "cars": 3,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 5,
+    "seconds": 27.50000000000012,
+    "crash": true,
+    "timeout": false,
+    "cars": 3,
+    "hit_from_behind": true
+   }
+  },
+  {
+   "seed": 60268,
+   "reactive": {
+    "tasks": 10,
+    "seconds": 59.500000000000576,
+    "crash": false,
+    "timeout": false,
+    "cars": 7,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 7,
+    "seconds": 41.200000000000315,
+    "crash": true,
+    "timeout": false,
+    "cars": 7,
+    "hit_from_behind": true
+   }
+  },
+  {
+   "seed": 60269,
+   "reactive": {
+    "tasks": 10,
+    "seconds": 53.100000000000485,
+    "crash": false,
+    "timeout": false,
+    "cars": 3,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 0,
+    "seconds": 4.000000000000002,
+    "crash": true,
+    "timeout": false,
+    "cars": 3,
+    "hit_from_behind": true
+   }
+  },
+  {
+   "seed": 60270,
+   "reactive": {
+    "tasks": 0,
+    "seconds": 5.699999999999996,
+    "crash": true,
+    "timeout": false,
+    "cars": 8,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 0,
+    "seconds": 5.599999999999996,
+    "crash": true,
+    "timeout": false,
+    "cars": 8,
+    "hit_from_behind": false
+   }
+  },
+  {
+   "seed": 60271,
+   "reactive": {
+    "tasks": 10,
+    "seconds": 56.50000000000053,
+    "crash": false,
+    "timeout": false,
+    "cars": 5,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 10,
+    "seconds": 64.8000000000006,
+    "crash": false,
+    "timeout": false,
+    "cars": 5,
+    "hit_from_behind": false
+   }
+  },
+  {
+   "seed": 60272,
+   "reactive": {
+    "tasks": 8,
+    "seconds": 59.80000000000058,
+    "crash": true,
+    "timeout": false,
+    "cars": 8,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 2,
+    "seconds": 14.799999999999963,
+    "crash": true,
+    "timeout": false,
+    "cars": 8,
+    "hit_from_behind": true
+   }
+  },
+  {
+   "seed": 60273,
+   "reactive": {
+    "tasks": 10,
+    "seconds": 63.40000000000063,
+    "crash": false,
+    "timeout": false,
+    "cars": 5,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 6,
+    "seconds": 38.00000000000027,
+    "crash": true,
+    "timeout": false,
+    "cars": 5,
+    "hit_from_behind": false
+   }
+  },
+  {
+   "seed": 60274,
+   "reactive": {
+    "tasks": 3,
+    "seconds": 51.40000000000046,
+    "crash": false,
+    "timeout": true,
+    "cars": 6,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 3,
+    "seconds": 24.100000000000072,
+    "crash": true,
+    "timeout": false,
+    "cars": 6,
+    "hit_from_behind": true
+   }
+  },
+  {
+   "seed": 60275,
+   "reactive": {
+    "tasks": 10,
+    "seconds": 57.50000000000055,
+    "crash": false,
+    "timeout": false,
+    "cars": 6,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 0,
+    "seconds": 4.4,
+    "crash": true,
+    "timeout": false,
+    "cars": 6,
+    "hit_from_behind": true
+   }
+  },
+  {
+   "seed": 60276,
+   "reactive": {
+    "tasks": 0,
+    "seconds": 1.5000000000000002,
+    "crash": true,
+    "timeout": false,
+    "cars": 5,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 0,
+    "seconds": 1.5000000000000002,
+    "crash": true,
+    "timeout": false,
+    "cars": 5,
+    "hit_from_behind": false
+   }
+  },
+  {
+   "seed": 60277,
+   "reactive": {
+    "tasks": 10,
+    "seconds": 83.29999999999954,
+    "crash": false,
+    "timeout": false,
+    "cars": 7,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 2,
+    "seconds": 30.400000000000162,
+    "crash": false,
+    "timeout": true,
+    "cars": 7,
+    "hit_from_behind": false
+   }
+  },
+  {
+   "seed": 60278,
+   "reactive": {
+    "tasks": 7,
+    "seconds": 44.10000000000036,
+    "crash": true,
+    "timeout": false,
+    "cars": 5,
+    "hit_from_behind": true
+   },
+   "replay": {
+    "tasks": 1,
+    "seconds": 6.8999999999999915,
+    "crash": true,
+    "timeout": false,
+    "cars": 5,
+    "hit_from_behind": true
+   }
+  },
+  {
+   "seed": 60279,
+   "reactive": {
+    "tasks": 1,
+    "seconds": 28.600000000000136,
+    "crash": false,
+    "timeout": true,
+    "cars": 8,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 1,
+    "seconds": 9.099999999999984,
+    "crash": true,
+    "timeout": false,
+    "cars": 8,
+    "hit_from_behind": true
+   }
+  },
+  {
+   "seed": 60280,
+   "reactive": {
+    "tasks": 10,
+    "seconds": 53.800000000000495,
+    "crash": false,
+    "timeout": false,
+    "cars": 8,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 0,
+    "seconds": 27.40000000000012,
+    "crash": false,
+    "timeout": true,
+    "cars": 8,
+    "hit_from_behind": false
+   }
+  },
+  {
+   "seed": 60281,
+   "reactive": {
+    "tasks": 10,
+    "seconds": 61.2000000000006,
+    "crash": false,
+    "timeout": false,
+    "cars": 6,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 10,
+    "seconds": 59.10000000000057,
+    "crash": false,
+    "timeout": false,
+    "cars": 6,
+    "hit_from_behind": false
+   }
+  },
+  {
+   "seed": 60282,
+   "reactive": {
+    "tasks": 10,
+    "seconds": 55.80000000000052,
+    "crash": false,
+    "timeout": false,
+    "cars": 7,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 7,
+    "seconds": 34.800000000000225,
+    "crash": true,
+    "timeout": false,
+    "cars": 7,
+    "hit_from_behind": true
+   }
+  },
+  {
+   "seed": 60283,
+   "reactive": {
+    "tasks": 10,
+    "seconds": 56.30000000000053,
+    "crash": false,
+    "timeout": false,
+    "cars": 5,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 5,
+    "seconds": 28.500000000000135,
+    "crash": true,
+    "timeout": false,
+    "cars": 5,
+    "hit_from_behind": true
+   }
+  },
+  {
+   "seed": 60284,
+   "reactive": {
+    "tasks": 4,
+    "seconds": 42.500000000000334,
+    "crash": false,
+    "timeout": true,
+    "cars": 5,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 4,
+    "seconds": 26.900000000000112,
+    "crash": true,
+    "timeout": false,
+    "cars": 5,
+    "hit_from_behind": true
+   }
+  },
+  {
+   "seed": 60285,
+   "reactive": {
+    "tasks": 10,
+    "seconds": 61.70000000000061,
+    "crash": false,
+    "timeout": false,
+    "cars": 8,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 6,
+    "seconds": 24.500000000000078,
+    "crash": true,
+    "timeout": false,
+    "cars": 8,
+    "hit_from_behind": true
+   }
+  },
+  {
+   "seed": 60286,
+   "reactive": {
+    "tasks": 10,
+    "seconds": 80.99999999999967,
+    "crash": false,
+    "timeout": false,
+    "cars": 4,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 0,
+    "seconds": 28.700000000000138,
+    "crash": false,
+    "timeout": true,
+    "cars": 4,
+    "hit_from_behind": false
+   }
+  },
+  {
+   "seed": 60287,
+   "reactive": {
+    "tasks": 6,
+    "seconds": 75.99999999999996,
+    "crash": false,
+    "timeout": true,
+    "cars": 6,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 0,
+    "seconds": 4.4,
+    "crash": true,
+    "timeout": false,
+    "cars": 6,
+    "hit_from_behind": true
+   }
+  },
+  {
+   "seed": 60288,
+   "reactive": {
+    "tasks": 9,
+    "seconds": 70.70000000000026,
+    "crash": false,
+    "timeout": true,
+    "cars": 4,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 7,
+    "seconds": 33.70000000000021,
+    "crash": true,
+    "timeout": false,
+    "cars": 4,
+    "hit_from_behind": true
+   }
+  },
+  {
+   "seed": 60289,
+   "reactive": {
+    "tasks": 10,
+    "seconds": 57.10000000000054,
+    "crash": false,
+    "timeout": false,
+    "cars": 7,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 10,
+    "seconds": 52.30000000000047,
+    "crash": false,
+    "timeout": false,
+    "cars": 7,
+    "hit_from_behind": false
+   }
+  },
+  {
+   "seed": 60290,
+   "reactive": {
+    "tasks": 10,
+    "seconds": 69.20000000000034,
+    "crash": false,
+    "timeout": false,
+    "cars": 7,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 10,
+    "seconds": 50.60000000000045,
+    "crash": false,
+    "timeout": false,
+    "cars": 7,
+    "hit_from_behind": false
+   }
+  },
+  {
+   "seed": 60291,
+   "reactive": {
+    "tasks": 10,
+    "seconds": 62.200000000000614,
+    "crash": false,
+    "timeout": false,
+    "cars": 3,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 10,
+    "seconds": 53.30000000000049,
+    "crash": false,
+    "timeout": false,
+    "cars": 3,
+    "hit_from_behind": false
+   }
+  },
+  {
+   "seed": 60292,
+   "reactive": {
+    "tasks": 10,
+    "seconds": 33.1000000000002,
+    "crash": false,
+    "timeout": false,
+    "cars": 6,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 10,
+    "seconds": 54.4000000000005,
+    "crash": false,
+    "timeout": false,
+    "cars": 6,
+    "hit_from_behind": false
+   }
+  },
+  {
+   "seed": 60293,
+   "reactive": {
+    "tasks": 5,
+    "seconds": 66.10000000000052,
+    "crash": false,
+    "timeout": true,
+    "cars": 4,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 0,
+    "seconds": 8.799999999999985,
+    "crash": true,
+    "timeout": false,
+    "cars": 4,
+    "hit_from_behind": true
+   }
+  },
+  {
+   "seed": 60294,
+   "reactive": {
+    "tasks": 10,
+    "seconds": 57.70000000000055,
+    "crash": false,
+    "timeout": false,
+    "cars": 3,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 1,
+    "seconds": 6.099999999999994,
+    "crash": true,
+    "timeout": false,
+    "cars": 3,
+    "hit_from_behind": true
+   }
+  },
+  {
+   "seed": 60295,
+   "reactive": {
+    "tasks": 10,
+    "seconds": 61.2000000000006,
+    "crash": false,
+    "timeout": false,
+    "cars": 6,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 4,
+    "seconds": 39.40000000000029,
+    "crash": true,
+    "timeout": false,
+    "cars": 6,
+    "hit_from_behind": false
+   }
+  },
+  {
+   "seed": 60296,
+   "reactive": {
+    "tasks": 1,
+    "seconds": 27.50000000000012,
+    "crash": false,
+    "timeout": true,
+    "cars": 5,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 1,
+    "seconds": 7.699999999999989,
+    "crash": true,
+    "timeout": false,
+    "cars": 5,
+    "hit_from_behind": true
+   }
+  },
+  {
+   "seed": 60297,
+   "reactive": {
+    "tasks": 10,
+    "seconds": 65.60000000000055,
+    "crash": false,
+    "timeout": false,
+    "cars": 4,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 10,
+    "seconds": 43.70000000000035,
+    "crash": false,
+    "timeout": false,
+    "cars": 4,
+    "hit_from_behind": false
+   }
+  },
+  {
+   "seed": 60298,
+   "reactive": {
+    "tasks": 0,
+    "seconds": 22.800000000000054,
+    "crash": false,
+    "timeout": true,
+    "cars": 4,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 0,
+    "seconds": 2.0000000000000004,
+    "crash": true,
+    "timeout": false,
+    "cars": 4,
+    "hit_from_behind": true
+   }
+  },
+  {
+   "seed": 60299,
+   "reactive": {
+    "tasks": 0,
+    "seconds": 24.800000000000082,
+    "crash": false,
+    "timeout": true,
+    "cars": 4,
+    "hit_from_behind": false
+   },
+   "replay": {
+    "tasks": 0,
+    "seconds": 4.200000000000001,
+    "crash": true,
+    "timeout": false,
+    "cars": 4,
+    "hit_from_behind": true
+   }
+  }
+ ]
+}

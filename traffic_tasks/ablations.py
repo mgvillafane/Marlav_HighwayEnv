@@ -1,4 +1,5 @@
-"""Test the 1M-decision comparison models: random or fixed start, and 3, 5 or 8 cars in training.
+"""Test the 1M-decision comparison models: random or fixed start; 3, 5 or 8 cars in training; no risk penalty, no
+violation penalty, no hand-made route and speed hints in the inputs, or a speed-based personal space as the risk term.
 
     python -B -m traffic_tasks.ablations --workers 6
 
@@ -25,14 +26,20 @@ PLAN = {'pilot_tuned': ('random_start', 'fixed_start', 'cars3', 'cars5', 'cars8'
         'ablation_fixed_start': ('random_start', 'fixed_start'),
         'ablation_cars3': ('random_start', 'cars3', 'cars5', 'cars8'),
         'ablation_cars5': ('random_start', 'cars3', 'cars5', 'cars8'),
-        'ablation_cars8': ('random_start', 'cars3', 'cars5', 'cars8')}
+        'ablation_cars8': ('random_start', 'cars3', 'cars5', 'cars8'),
+        'ablation_no_risk': ('random_start',), 'ablation_no_violation': ('random_start',),
+        'ablation_no_guidance': ('random_start',), 'ablation_personal_space': ('random_start',)}
 
 
 def test_model(name, test, mode):
     torch.set_num_threads(1)
     set_random_seed(11000)
     model = PPO.load(RESULTS / name / 'final.zip', device='cpu')
-    result = evaluate(model, episodes=150, seed=11000, max_tasks=10, deterministic=mode == 'top_choice', scenario=TESTS[test])
+    # A model trained without the hints is also tested without them: they are inputs, not traffic.
+    trained = json.loads((RESULTS / name / 'run.json').read_text(encoding='utf-8'))['environment']['goal_config']
+    hidden = {'hide_guidance': True} if trained['traffic_scenario'].get('hide_guidance') else {}
+    scenario = {**(TESTS[test] or {}), **hidden} or None
+    result = evaluate(model, episodes=150, seed=11000, max_tasks=10, deterministic=mode == 'top_choice', scenario=scenario)
     return result['summary']
 
 

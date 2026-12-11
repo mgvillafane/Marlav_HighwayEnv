@@ -58,12 +58,23 @@ class TrafficManeuverEnv(MixedGoalManeuverEnv):
     def traffic(self):
         return [car for car in self.highway.road.vehicles if car is not self.highway.vehicle]
 
-    def _configure_traffic(self):
-        highway, fixed = self.highway, self.scenario.get('fixed_start')
+    def _configure_traffic(self, keep_plan=False):
+        """The start: number of cars, ego's lane, speed and place among the cars are drawn once (the plan), each
+        equally likely; only positions are redrawn until the start is safe, so no value is lost to the redraws.
+        keep_plan=True redraws the positions for the same plan (the first task's scene redraws)."""
+        highway, fixed, s = self.highway, self.scenario.get('fixed_start'), self.scenario
         usual = highway.np_random
         if fixed is not None:  # Ablation: every episode starts from the same cars, places and speeds.
             highway.np_random = highway.road.np_random = np.random.default_rng(fixed)
         try:
+            if s['ego_place'] == 'even_among_cars' and not (keep_plan and getattr(self, 'start_plan', None)):
+                rng, ego = highway.np_random, highway.vehicle
+                cars = int(rng.integers(s['cars'][0], s['cars'][1] + 1))
+                low, high = s['start_speed']
+                self.start_plan = {
+                    'cars': cars, 'place': int(rng.integers(cars + 1)),
+                    'lane': int(rng.integers(self.env_config['lanes_count'])),
+                    'speed': float(rng.choice([v for v in ego.target_speeds if low <= v <= high]))}
             for _ in range(200):
                 if self._place_cars() and self._place_ego():
                     return
@@ -78,7 +89,8 @@ class TrafficManeuverEnv(MixedGoalManeuverEnv):
         road.vehicles = [ego]
         low, high = s['cars']
         self.flow = rng.uniform(*s['flow_speed'])
-        for _ in range(int(rng.integers(low, high + 1))):
+        count = self.start_plan['cars'] if s['ego_place'] == 'even_among_cars' else int(rng.integers(low, high + 1))
+        for _ in range(count):
             for _ in range(100):
                 lane_id, x = int(rng.integers(self.env_config['lanes_count'])), 300 + rng.uniform(0, s['span'])
                 if all(car.lane_index[2] != lane_id or abs(car.position[0] - x) >= s['min_car_gap']
@@ -129,12 +141,24 @@ class TrafficManeuverEnv(MixedGoalManeuverEnv):
 
     def _place_ego(self):
         rng, ego, s = self.highway.np_random, self.highway.vehicle, self.scenario
-        low, high = s['start_speed']
-        speed = float(rng.choice([v for v in ego.target_speeds if low <= v <= high]))
-        lane_id = int(rng.integers(self.env_config['lanes_count']))
+        even = s['ego_place'] == 'even_among_cars' and type(self)._start_x is TrafficManeuverEnv._start_x
+        if s['ego_place'] == 'even_among_cars':
+            speed, lane_id = self.start_plan['speed'], self.start_plan['lane']
+        else:  # The first version: drawn again with every redraw of the start.
+            low, high = s['start_speed']
+            speed = float(rng.choice([v for v in ego.target_speeds if low <= v <= high]))
+            lane_id = int(rng.integers(self.env_config['lanes_count']))
         lane = self.highway.road.network.get_lane(('0', '1', lane_id))
+        if even:
+            # ego's place among the cars comes from the plan, then a point in that gap of the 200 m. A point drawn
+            # along the 200 m put ego behind or ahead of all cars 4-7% less often than between them.
+            ahead = sorted(car.position[0] for car in self.traffic)
+            place = self.start_plan['place']
+            low = 300.0 if place == 0 else ahead[place - 1]
+            high = 300.0 + s['span'] if place == len(ahead) else ahead[place]
+            low, high = min(low, high), max(low, high)
         for _ in range(100):
-            x = self._start_x()
+            x = float(rng.uniform(low, high)) if even else self._start_x()
             if all(self._safe_gap(x, speed, car) for car in self.traffic if car.lane_index[2] == lane_id):
                 ego.position, ego.heading = lane.position(x, 0).astype(np.float64), 0.0
                 ego.speed = ego.target_speed = speed
@@ -391,7 +415,7 @@ class TrafficSequenceEnv(MixedGoalSampledTaskEnv):
         task = self._sample_task()
         for attempt in range(self.MAX_DRAWS):
             if attempt:
-                base._configure_traffic()
+                base._configure_traffic(keep_plan=True)
                 base._generate_goal(None)
                 self.vehicle_registry = dict(enumerate(base.highway.road.vehicles))
                 self.scene_redraws += 1

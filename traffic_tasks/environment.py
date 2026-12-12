@@ -63,12 +63,23 @@ class TrafficManeuverEnv(MixedGoalManeuverEnv):
     def traffic(self):
         return [car for car in self.highway.road.vehicles if car is not self.highway.vehicle]
 
-    def _configure_traffic(self):
-        highway, fixed = self.highway, self.scenario.get('fixed_start')
+    def _configure_traffic(self, keep_plan=False):
+        """The start: number of cars, ego's lane, speed and place among the cars are drawn once (the plan), each
+        equally likely; only positions are redrawn until the start is safe, so no value is lost to the redraws.
+        keep_plan=True redraws the positions for the same plan (the first task's scene redraws)."""
+        highway, fixed, s = self.highway, self.scenario.get('fixed_start'), self.scenario
         usual = highway.np_random
         if fixed is not None:  # Ablation: every episode starts from the same cars, places and speeds.
             highway.np_random = highway.road.np_random = np.random.default_rng(fixed)
         try:
+            if s['ego_place'] == 'even_among_cars' and not (keep_plan and getattr(self, 'start_plan', None)):
+                rng, ego = highway.np_random, highway.vehicle
+                cars = int(rng.integers(s['cars'][0], s['cars'][1] + 1))
+                low, high = s['start_speed']
+                self.start_plan = {
+                    'cars': cars, 'place': int(rng.integers(cars + 1)),
+                    'lane': int(rng.integers(self.env_config['lanes_count'])),
+                    'speed': float(rng.choice([v for v in ego.target_speeds if low <= v <= high]))}
             for _ in range(200):
                 if self._place_cars() and self._place_ego():
                     return
@@ -83,7 +94,8 @@ class TrafficManeuverEnv(MixedGoalManeuverEnv):
         road.vehicles = [ego]
         low, high = s['cars']
         self.flow = rng.uniform(*s['flow_speed'])
-        for _ in range(int(rng.integers(low, high + 1))):
+        count = self.start_plan['cars'] if s['ego_place'] == 'even_among_cars' else int(rng.integers(low, high + 1))
+        for _ in range(count):
             for _ in range(100):
                 lane_id, x = int(rng.integers(self.env_config['lanes_count'])), 300 + rng.uniform(0, s['span'])
                 if all(car.lane_index[2] != lane_id or abs(car.position[0] - x) >= s['min_car_gap']
@@ -134,12 +146,24 @@ class TrafficManeuverEnv(MixedGoalManeuverEnv):
 
     def _place_ego(self):
         rng, ego, s = self.highway.np_random, self.highway.vehicle, self.scenario
-        low, high = s['start_speed']
-        speed = float(rng.choice([v for v in ego.target_speeds if low <= v <= high]))
-        lane_id = int(rng.integers(self.env_config['lanes_count']))
+        even = s['ego_place'] == 'even_among_cars' and type(self)._start_x is TrafficManeuverEnv._start_x
+        if s['ego_place'] == 'even_among_cars':
+            speed, lane_id = self.start_plan['speed'], self.start_plan['lane']
+        else:  # The first version: drawn again with every redraw of the start.
+            low, high = s['start_speed']
+            speed = float(rng.choice([v for v in ego.target_speeds if low <= v <= high]))
+            lane_id = int(rng.integers(self.env_config['lanes_count']))
         lane = self.highway.road.network.get_lane(('0', '1', lane_id))
+        if even:
+            # ego's place among the cars comes from the plan, then a point in that gap of the 200 m. A point drawn
+            # along the 200 m put ego behind or ahead of all cars 4-7% less often than between them.
+            ahead = sorted(car.position[0] for car in self.traffic)
+            place = self.start_plan['place']
+            low = 300.0 if place == 0 else ahead[place - 1]
+            high = 300.0 + s['span'] if place == len(ahead) else ahead[place]
+            low, high = min(low, high), max(low, high)
         for _ in range(100):
-            x = self._start_x()
+            x = float(rng.uniform(low, high)) if even else self._start_x()
             if all(self._safe_gap(x, speed, car) for car in self.traffic if car.lane_index[2] == lane_id):
                 ego.position, ego.heading = lane.position(x, 0).astype(np.float64), 0.0
                 ego.speed = ego.target_speed = speed
@@ -265,7 +289,11 @@ class TrafficManeuverEnv(MixedGoalManeuverEnv):
 
 
 class TrafficSequenceEnv(MixedGoalSampledTaskEnv):
-    """Draw the task first, then a car uniformly among those that can host it."""
+    """Draw the task first, then a car uniformly among those that can host it.
+
+    task_choice "exact" (default) keeps the drawn task; "substitute" is the first version, which switched to another
+    task when no car could host the drawn one (12-14% of dynamic draws, mostly LEFT, RIGHT and PASS).
+    """
     maneuver_env_class = TrafficManeuverEnv
 
     def __init__(self, *args, **kwargs):
@@ -277,6 +305,11 @@ class TrafficSequenceEnv(MixedGoalSampledTaskEnv):
             self.target_rng = np.random.default_rng(None if seed is None else np.random.SeedSequence([seed, 5081]))
         self.previous_target = None
         self.totals = dict.fromkeys(COMPONENTS, 0.0)
+        if seed is not None or not hasattr(self, 'check_rng'):
+            self.check_rng = np.random.default_rng(None if seed is None else np.random.SeedSequence([seed, 7211]))
+        self.owed, self.scene_redraws, self.infeasible_rejected = [], 0, 0
+        self.feasibility_checks, self.check_decisions, self.unchecked_tasks = 0, 0, 0
+        self._skip_check = False
         return super().reset(seed=seed, options=options)
 
     def _observation(self):
@@ -310,7 +343,11 @@ class TrafficSequenceEnv(MixedGoalSampledTaskEnv):
             base.status = 'COLLISION' if crash else 'TASK TIMED OUT'
             info.update(episode_reward_components=dict(self.totals), completed_tasks=self.task_index,
                         sampled_tasks=list(self.draws), elapsed_time=float(base.highway.time),
-                        failed_task=self.draws[-1]['slot'], termination_reason=base.status)
+                        failed_task=self.draws[-1]['slot'], termination_reason=base.status,
+                        sampler={'owed': list(self.owed), 'scene_redraws': self.scene_redraws,
+                                 'infeasible_rejected': self.infeasible_rejected,
+                                 'feasibility_checks': self.feasibility_checks, 'check_decisions': self.check_decisions,
+                                 'unchecked_tasks': self.unchecked_tasks})
         else:
             base.keep_traffic_near()
             if done or lost:
@@ -337,8 +374,106 @@ class TrafficSequenceEnv(MixedGoalSampledTaskEnv):
         return order[0], 'static', None
 
     def _draw(self):
+        scripted = type(self)._choose is not TrafficSequenceEnv._choose  # overtake_all, scenarios, fixed_vs_moving
+        if scripted or self.base.scenario['task_choice'] == 'substitute':
+            # Scripted task orders keep their own choice; 'substitute' is the first version of the random draw.
+            wanted, slot, car = self._choose()
+            self._install(slot, car)
+            self._record(wanted, slot, car, checked=None)
+            return
+        if not self.draws:
+            self._draw_first()
+            return
+        # Mid-episode the traffic cannot be redrawn. A drawn task that no car can host now is owed: it is offered first
+        # at the next draws, so the shares of all served tasks stay those of the distribution.
+        for attempt in range(self.MAX_DRAWS):
+            if attempt == self.CHECKED_DRAWS:
+                # From here no task passed the check: ego is probably in a state no driver gets out of (an unavoidable
+                # crash). The task is placed without the check and marked, so the reward stays honest.
+                self._skip_check = True
+                self.unchecked_tasks += 1
+            slot = car = None
+            for task in list(self.owed):
+                host = self._host(task)
+                if host is not False:
+                    self.owed.remove(task)
+                    slot, car = task, host
+                    break
+            if slot is None:
+                task = self._sample_task()
+                host = self._host(task)
+                if host is False:
+                    self.owed.append(task)
+                    continue
+                slot, car = task, host
+            checked = self.check_feasible
+            self._skip_check = False
+            self._install(slot, car)
+            self._record(slot, slot, car, checked=checked)
+            return
+        raise RuntimeError(f'No car could host any task in {self.MAX_DRAWS} draws.')
+
+    CHECKED_DRAWS = 12
+    MAX_DRAWS = 50
+
+    def _draw_first(self):
+        """The first task: draw it, then redraw the traffic and ego's start until a car can host it."""
+        base = self.base
+        task = self._sample_task()
+        for attempt in range(self.MAX_DRAWS):
+            if attempt:
+                base._configure_traffic(keep_plan=True)
+                base._generate_goal(None)
+                self.vehicle_registry = dict(enumerate(base.highway.road.vehicles))
+                self.scene_redraws += 1
+            car = self._host(task)
+            if car is not False:
+                self._install(task, car)
+                self._record(task, task, car, checked=self.check_feasible)
+                return
+        raise RuntimeError(f'No scene could host {task} in {self.MAX_DRAWS} tries.')
+
+    @property
+    def check_feasible(self):
+        return (bool(self.base.scenario['check_feasible']) and not getattr(self, '_is_check_copy', False)
+                and not getattr(self, '_skip_check', False))
+
+    def _sample_task(self):
+        """20% STATIC, else one of the six relative tasks with equal chance, independent of the traffic."""
+        if self.task_rng.random() < self.static_probability:
+            return 'static'
+        return TASKS[int(self.task_rng.integers(len(TASKS)))]
+
+    def _host(self, task):
+        """A car for `task` (None for STATIC), or False. Candidates are tried in random order, so the car is uniform
+        among those that pass; with check_feasible a scripted driver must finish the task on a copy of the world."""
+        base = self.base
+        if task == 'static':
+            candidates = [None]
+        else:
+            open_road = base.open_road()
+            candidates = [car for car in base.traffic if base.can_host(car, task, open_road)]
+            candidates = [candidates[i] for i in self.target_rng.permutation(len(candidates))]
+        for car in candidates:
+            if not self.check_feasible or self._finishable(task, car):
+                return car
+            self.infeasible_rejected += 1
+        return False
+
+    def _finishable(self, task, car):
+        from traffic_tasks.check_achievable import finishable
+        copy = deepcopy(self)
+        copy._is_check_copy, copy._finished = True, False
+        index = None if car is None else self.base.highway.road.vehicles.index(car)
+        copy._install(task, None if index is None else copy.base.highway.road.vehicles[index])
+        copy._record(task, task, None if index is None else copy.base.highway.road.vehicles[index], checked=None)
+        self.feasibility_checks += 1
+        result = finishable(copy, self.base.scenario['check_searches'], self.check_rng)
+        self.check_decisions += result['decisions']
+        return result['done']
+
+    def _install(self, slot, car):
         base, ego = self.base, self.base.highway.vehicle
-        wanted, slot, car = self._choose()
         if car is not None:
             # The old target becomes ordinary traffic again; a STATIC task keeps it as reference.
             base.anchor.enable_lane_change = base.scenario['lane_changes']
@@ -347,21 +482,24 @@ class TrafficSequenceEnv(MixedGoalSampledTaskEnv):
         if base.scenario['restart_origin']:
             base.episode_origin = np.array([ego.position[0], 0.0])
         self._activate(StaticWaypointTask() if car is None else RelativeTask(base.anchor_id, slot))
-        goal_distance = base.distance_to_goal()
-        self.timeout = time_limit(base.scenario, goal_distance)  # Farther goals get more time.
+        self.timeout = time_limit(base.scenario, base.distance_to_goal())  # Farther goals get more time.
+        self.distance = base.distance_to_goal()
+
+    def _record(self, wanted, slot, car, checked):
+        base, ego = self.base, self.base.highway.vehicle
         self.draws.append({
             'task_index': len(self.draws), 'slot': slot, 'wanted_slot': wanted,
             'car_id': None if car is None else base.anchor_id,
             'same_car': None if car is None or self.previous_target is None else car is self.previous_target,
             'car_gap': None if car is None else float(car.position[0] - ego.position[0]),
-            'car_speed': None if car is None else float(car.speed), 'goal_distance': goal_distance,
+            'car_speed': None if car is None else float(car.speed), 'goal_distance': self.distance,
             'time_limit': self.timeout, 'cars': len(base.traffic), 'started_at': self.task_started_at,
             'deadline': self.task_started_at + self.timeout,
             'goal_type': 'static' if car is None else 'dynamic',
-            'goal_position_at_activation': base.goal_position.tolist()})
+            'goal_position_at_activation': base.goal_position.tolist(),
+            'checked_feasible': checked, 'owed_after': list(getattr(self, 'owed', []))})
         if car is not None:
             self.previous_target = car
-        self.distance = goal_distance
 
 
 def make_env(reward=None, scenario=None, **kwargs):

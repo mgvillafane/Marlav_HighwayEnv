@@ -1,0 +1,240 @@
+{
+ "mdppo": {
+  "tasks_per_episode": 5.728333333333334,
+  "tasks_done": 0.9020682741217434,
+  "crash_per_attempt": 0.0590886164365745,
+  "timeout": 0.245,
+  "seeds": 3,
+  "per_seed": [
+   6.42,
+   5.18,
+   5.58
+  ],
+  "minus_mdppo": 0.0,
+  "minus_mdppo_range": [
+   0.0,
+   0.0
+  ]
+ },
+ "no_learning_rate": {
+  "tasks_per_episode": 1.9266666666666665,
+  "tasks_done": 0.6649295719078975,
+  "crash_per_attempt": 0.11902530646880201,
+  "timeout": 0.6216666666666666,
+  "seeds": 3,
+  "per_seed": [
+   1.77,
+   1.87,
+   2.13
+  ],
+  "minus_mdppo": -3.8016666666666663,
+  "minus_mdppo_range": [
+   -4.645,
+   -3.3149999999999995
+  ]
+ },
+ "no_rollout": {
+  "tasks_per_episode": 4.448333333333333,
+  "tasks_done": 0.8455498602777904,
+  "crash_per_attempt": 0.07700935677388628,
+  "timeout": 0.39666666666666667,
+  "seeds": 3,
+  "per_seed": [
+   3.98,
+   4.11,
+   5.25
+  ],
+  "minus_mdppo": -1.2799999999999998,
+  "minus_mdppo_range": [
+   -2.435,
+   -0.33000000000000007
+  ]
+ },
+ "no_minibatch": {
+  "tasks_per_episode": 6.31,
+  "tasks_done": 0.9219710356800053,
+  "crash_per_attempt": 0.05857934545779745,
+  "timeout": 0.13333333333333333,
+  "seeds": 3,
+  "per_seed": [
+   6.09,
+   6.43,
+   6.41
+  ],
+  "minus_mdppo": 0.5816666666666667,
+  "minus_mdppo_range": [
+   -0.33000000000000007,
+   1.25
+  ]
+ },
+ "no_epochs": {
+  "tasks_per_episode": 3.7100000000000004,
+  "tasks_done": 0.7945048904138416,
+  "crash_per_attempt": 0.07839100292484037,
+  "timeout": 0.49666666666666665,
+  "seeds": 3,
+  "per_seed": [
+   2.19,
+   5.33,
+   3.6
+  ],
+  "minus_mdppo": -2.018333333333333,
+  "minus_mdppo_range": [
+   -4.23,
+   0.15000000000000036
+  ]
+ },
+ "no_gamma": {
+  "tasks_per_episode": 4.693333333333334,
+  "tasks_done": 0.8524257250486595,
+  "crash_per_attempt": 0.05943099912814564,
+  "timeout": 0.43,
+  "seeds": 3,
+  "per_seed": [
+   4.93,
+   5.9,
+   3.25
+  ],
+  "minus_mdppo": -1.035,
+  "minus_mdppo_range": [
+   -2.335,
+   0.7150000000000007
+  ]
+ },
+ "no_clip": {
+  "tasks_per_episode": 5.888333333333333,
+  "tasks_done": 0.9036280102048151,
+  "crash_per_attempt": 0.06076300850598282,
+  "timeout": 0.23166666666666666,
+  "seeds": 3,
+  "per_seed": [
+   6.16,
+   5.86,
+   5.65
+  ],
+  "minus_mdppo": 0.16000000000000045,
+  "minus_mdppo_range": [
+   -0.2599999999999998,
+   0.6700000000000008
+  ]
+ },
+ "no_entropy": {
+  "tasks_per_episode": 5.688333333333333,
+  "tasks_done": 0.8986614671483283,
+  "crash_per_attempt": 0.055356239857122645,
+  "timeout": 0.2866666666666666,
+  "seeds": 3,
+  "per_seed": [
+   5.74,
+   5.12,
+   6.21
+  ],
+  "minus_mdppo": -0.03999999999999974,
+  "minus_mdppo_range": [
+   -0.6799999999999997,
+   0.625
+  ]
+ },
+ "no_value_weight": {
+  "tasks_per_episode": 5.486666666666667,
+  "tasks_done": 0.8887439991627938,
+  "crash_per_attempt": 0.06230788845702021,
+  "timeout": 0.295,
+  "seeds": 3,
+  "per_seed": [
+   5.03,
+   5.36,
+   6.08
+  ],
+  "minus_mdppo": -0.24166666666666625,
+  "minus_mdppo_range": [
+   -1.3899999999999997,
+   0.4950000000000001
+  ]
+ },
+ "no_grad_clip": {
+  "tasks_per_episode": 5.853333333333333,
+  "tasks_done": 0.9057508091825852,
+  "crash_per_attempt": 0.06046163424739263,
+  "timeout": 0.21,
+  "seeds": 3,
+  "per_seed": [
+   4.96,
+   6.0,
+   6.59
+  ],
+  "minus_mdppo": 0.125,
+  "minus_mdppo_range": [
+   -1.46,
+   1.0149999999999997
+  ]
+ },
+ "no_kl_control": {
+  "tasks_per_episode": 0.18666666666666668,
+  "tasks_done": 0.157139749387191,
+  "crash_per_attempt": 0.0878722154721237,
+  "timeout": 0.8966666666666666,
+  "seeds": 3,
+  "per_seed": [
+   0.17,
+   0.2,
+   0.19
+  ],
+  "minus_mdppo": -5.541666666666667,
+  "minus_mdppo_range": [
+   -6.255,
+   -4.9799999999999995
+  ]
+ },
+ "no_value_clip": {
+  "tasks_per_episode": 5.72,
+  "tasks_done": 0.8992124839816703,
+  "crash_per_attempt": 0.06488277625532206,
+  "timeout": 0.2283333333333333,
+  "seeds": 3,
+  "per_seed": [
+   6.1,
+   5.66,
+   5.4
+  ],
+  "minus_mdppo": -0.008333333333333156,
+  "minus_mdppo_range": [
+   -0.3200000000000003,
+   0.47500000000000053
+  ]
+ },
+ "no_dropout": {
+  "tasks_per_episode": 5.185,
+  "tasks_done": 0.8805265256790743,
+  "crash_per_attempt": 0.07521847237737789,
+  "timeout": 0.26,
+  "seeds": 3,
+  "per_seed": [
+   4.74,
+   5.45,
+   5.37
+  ],
+  "minus_mdppo": -0.543333333333333,
+  "minus_mdppo_range": [
+   -1.6849999999999996,
+   0.26500000000000057
+  ]
+ },
+ "conservative": {
+  "tasks_per_episode": 1.2283333333333333,
+  "tasks_done": 0.4810182906067202,
+  "crash_per_attempt": 0.1459522551526722,
+  "timeout": 0.6366666666666667,
+  "seeds": 3,
+  "per_seed": [
+   0.2,
+   1.51,
+   1.97
+  ],
+  "minus_mdppo": -4.5,
+  "minus_mdppo_range": [
+   -6.215,
+   -3.6100000000000003
+  ]
+ }
+}

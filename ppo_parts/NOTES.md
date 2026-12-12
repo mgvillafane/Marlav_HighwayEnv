@@ -67,3 +67,66 @@ A part counts as **needed** if removing it lowers tasks per episode by at least 
 short (2M of the 10M MDPPO trained with) and has 3 seeds, so it only sorts the parts. Needed parts, and any that are
 unclear, go to a confirmation round with 5 seeds and a longer budget, on a new test range, which is designed after
 the screen and agreed first.
+
+## Results (2026-12-12)
+
+All 42 runs trained to 2M decisions with exit 0, and all were tested on the same 200 episodes. Full table:
+`results/screen.md` (and `screen.json`).
+
+| Arm | Tasks per episode | Per seed (7, 107, 207) | Minus mdppo, mean [seed range] | Timeout |
+|---|---|---|---|---|
+| no_minibatch | 6.31 | 6.09, 6.43, 6.41 | +0.58 [-0.33, +1.25] | 13% |
+| no_clip | 5.89 | 6.16, 5.86, 5.65 | +0.16 [-0.26, +0.67] | 23% |
+| no_grad_clip | 5.85 | 4.96, 6.00, 6.59 | +0.12 [-1.46, +1.01] | 21% |
+| **mdppo** | **5.73** | 6.42, 5.18, 5.58 | 0 | 25% |
+| no_value_clip | 5.72 | 6.10, 5.66, 5.40 | -0.01 [-0.32, +0.48] | 23% |
+| no_entropy | 5.69 | 5.74, 5.12, 6.21 | -0.04 [-0.68, +0.62] | 29% |
+| no_value_weight | 5.49 | 5.03, 5.36, 6.08 | -0.24 [-1.39, +0.50] | 30% |
+| no_dropout | 5.18 | 4.74, 5.45, 5.37 | -0.54 [-1.68, +0.27] | 26% |
+| no_gamma | 4.69 | 4.93, 5.90, 3.25 | -1.03 [-2.33, +0.72] | 43% |
+| no_rollout | 4.45 | 3.98, 4.11, 5.25 | -1.28 [-2.44, -0.33] | 40% |
+| no_epochs | 3.71 | 2.19, 5.33, 3.60 | -2.02 [-4.23, +0.15] | 50% |
+| no_learning_rate | 1.93 | 1.77, 1.87, 2.13 | -3.80 [-4.64, -3.31] | 62% |
+| conservative | 1.23 | 0.20, 1.51, 1.97 | -4.50 [-6.21, -3.61] | 64% |
+| no_kl_control | 0.19 | 0.17, 0.20, 0.19 | -5.54 [-6.25, -4.98] | 90% |
+
+Crash per attempted task stays at 5.5-7.8% for every arm except the three weakest (9-15%); the weak arms fail
+mostly by running out of time, not by crashing.
+
+### By the decision rule
+
+- **Needed** (drop >= 1.0 on all 3 seeds): `learning_rate`, `kl_control`.
+- **Unclear** (mean drop >= 0.5 but not on every seed): `epochs`, `rollout`, `gamma`, `dropout`.
+- **Not needed at 2M**: `minibatch`, `clip`, `grad_clip`, `value_clip`, `entropy`, `value_weight`.
+
+### Predictions, checked
+
+1. Right: `conservative` 1.23 vs 5.73.
+2. Partly right: `no_learning_rate` is the largest single drop among the parts I predicted; `no_epochs` and
+   `no_rollout` drop but not on every seed. Not predicted: `no_kl_control` is the worst arm of all.
+3. Partly wrong: `no_value_weight` is within 0.5, but `no_minibatch` (+0.58) and `no_dropout` (-0.54) are just
+   outside, and `no_gamma` drops by 1.0.
+4. Right: `no_grad_clip` changes nothing on average (seed spread -1.46 to +1.01).
+
+### Checked for setting errors
+
+- `no_kl_control` is not a bug, but it does not measure "the KL penalty". With mdppo's learning rate 3e-4 the KL
+  passes the 0.015 stop on every update (stopped_early = 1.00 on all 99 updates, all 3 seeds), so the update ends
+  after about 1.3 of its 10 passes (128-138 passes in total vs 990 for mdppo). The arm really measures "Track B's
+  early stop at mdppo's step size", which cuts training far more than `no_epochs` (3 passes). In `conservative`
+  and in Track B the stop never fired (KL near 0 at learning rate 1e-5), so there it was inactive.
+- `conservative` ends with KL near 0.0000: at 1e-5 the policy has almost stopped moving by 2M.
+- Seed spread is large even for `mdppo` (5.18-6.42), so 3 seeds can only separate effects bigger than about 1 task.
+
+### What this says about the Track B vs MDPPO gap
+
+The step size explains most of it: Track B's learning rate alone costs 3.8 of the 4.5 tasks lost by all twelve
+settings together. Seven of the twelve settings do not matter at this budget.
+
+### Proposed confirmation round (not run; to be agreed first)
+
+- Arms: `mdppo`, `no_learning_rate`, `no_epochs`, `no_rollout`, `no_gamma`, `no_dropout`, plus a new
+  `no_kl_penalty` arm (kl_coeff 0, no early stop) that removes only the penalty, replacing the confounded
+  `no_kl_control`.
+- 5 seeds (new training seeds), 4M decisions, new test range of 300 episodes.
+- Same rule (drop >= 1.0 on all seeds); report paired mean and range.

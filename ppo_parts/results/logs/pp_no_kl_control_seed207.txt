@@ -1,0 +1,10 @@
+E:\Multi_Agent_Auto_Drive\third_party\HighwayEnv-Automaton\.venv\Lib\site-packages\stable_baselines3\ppo\ppo.py:155: UserWarning: You have specified a mini-batch size of 256, but because the `RolloutBuffer` is of size `n_steps * n_envs = 20000`, after every 78 untruncated mini-batches, there will be a truncated mini-batch of size 32
+We recommend using a `batch_size` that is a factor of `n_steps * n_envs`.
+Info: (n_steps=4000 and n_envs=5)
+  warnings.warn(
+pp_no_kl_control_seed207: from 0 to 2,000,000 decisions, 5 environments, 88 inputs
+500,000 (536/s): tasks_done 0.12, tasks_per_episode 0.14, six_in_a_row 0.00, collision 0.40, timeout 0.60, violations_per_episode 0.76
+1,000,000 (570/s): tasks_done 0.12, tasks_per_episode 0.14, six_in_a_row 0.00, collision 0.36, timeout 0.64, violations_per_episode 0.70
+1,500,000 (557/s): tasks_done 0.21, tasks_per_episode 0.26, six_in_a_row 0.00, collision 0.20, timeout 0.80, violations_per_episode 1.00
+2,000,000 (562/s): tasks_done 0.15, tasks_per_episode 0.18, six_in_a_row 0.00, collision 0.10, timeout 0.90, violations_per_episode 0.92
+finished: 2,000,000 decisions

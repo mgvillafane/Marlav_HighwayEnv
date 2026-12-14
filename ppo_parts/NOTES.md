@@ -130,3 +130,20 @@ settings together. Seven of the twelve settings do not matter at this budget.
   `no_kl_control`.
 - 5 seeds (new training seeds), 4M decisions, new test range of 300 episodes.
 - Same rule (drop >= 1.0 on all seeds); report paired mean and range.
+
+## Confirmation round (agreed by Henry 2026-12-13; written before the runs)
+
+`python -B -m ppo_parts.run train --round confirm --parallel 4`, then `test` and `compare` with `--round confirm`.
+
+- Arms: `mdppo`, `no_learning_rate`, `no_epochs`, `no_rollout`, `no_gamma`, `no_dropout`, and `no_kl_penalty`
+  (kl_coeff 0, nothing else; it replaces the confounded `no_kl_control`).
+- New training seeds 1007, 1107, 1207, 1307, 1407; 4M decisions; runs named `pc_<arm>_seed<seed>`.
+- New test range: 300 episodes on seeds 151,000-151,299, used once. Same measures as the screen.
+- Rule: a part is **needed** if removing it lowers tasks per episode by >= 1.0 on all 5 seeds; **not needed** if the
+  mean drop is below 0.5; otherwise **small**. Results go to `results_confirm/confirm.md`.
+
+Predictions:
+1. `no_learning_rate` stays needed (drop of 3 or more).
+2. `no_kl_penalty` changes little (within 0.5): in the screen the KL arm's collapse came from the early stop.
+3. `no_epochs` is needed or small; at 4M the gap may shrink as slower settings catch up.
+4. `no_gamma`, `no_rollout` and `no_dropout` are small or not needed.

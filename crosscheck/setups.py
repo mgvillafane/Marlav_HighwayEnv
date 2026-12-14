@@ -37,6 +37,8 @@ SETUPS = {
     "henry_success_first": {"change": "Henry's reward, success only for the first half",
                             "weights": SUCCESS_ONLY, "second_half_weights": HENRY_REWARD},
     "nonav": {"change": "16 navigation inputs set to zero", "observation": "nonav"},
+    # reward_2x2/ only: Henry's reward under RLlib PPO, the fourth cell of reward x PPO settings.
+    "henry_mdppo": {"change": "Henry's reward and RLlib default PPO settings", "weights": HENRY_REWARD, "ppo": "rllib"},
     "nativeobs": {"change": "MetaDrive's 161-value observation", "observation": "native161"},
 }
 

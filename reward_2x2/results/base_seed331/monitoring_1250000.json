@@ -1,0 +1,31 @@
+{
+  "timesteps": 1250000,
+  "episodes": 100,
+  "success": 89,
+  "crash": 0,
+  "timeout": 11,
+  "mean_seconds_to_success": 4.689887640449436,
+  "mean_reward": 61.81070782821188,
+  "by_goal": {
+    "front": {
+      "episodes": 18,
+      "success": 12,
+      "crash": 0
+    },
+    "back": {
+      "episodes": 27,
+      "success": 27,
+      "crash": 0
+    },
+    "left": {
+      "episodes": 33,
+      "success": 30,
+      "crash": 0
+    },
+    "right": {
+      "episodes": 22,
+      "success": 20,
+      "crash": 0
+    }
+  }
+}

@@ -1,0 +1,37 @@
+base_seed31: 1,500,000 decisions, 4 environments, 69 inputs, PPO; change from base: none (your reward, observation and PPO settings)
+50,000: last 200 training episodes: success 24%, crash 62%, timeout 14%
+100,000: last 200 training episodes: success 54%, crash 44%, timeout 2%
+150,000: last 200 training episodes: success 76%, crash 22%, timeout 1%
+200,000: last 200 training episodes: success 87%, crash 13%, timeout 0%
+250,000: last 200 training episodes: success 89%, crash 11%, timeout 0%
+monitoring_250000: success 83/100, crash 4, timeout 13, {'front': '14/18', 'back': '25/27', 'left': '22/33', 'right': '22/22'}
+300,000: last 200 training episodes: success 93%, crash 7%, timeout 0%
+350,000: last 200 training episodes: success 86%, crash 9%, timeout 4%
+400,000: last 200 training episodes: success 92%, crash 8%, timeout 0%
+450,000: last 200 training episodes: success 90%, crash 9%, timeout 1%
+500,000: last 200 training episodes: success 92%, crash 8%, timeout 0%
+monitoring_500000: success 96/100, crash 4, timeout 0, {'front': '14/18', 'back': '27/27', 'left': '33/33', 'right': '22/22'}
+550,000: last 200 training episodes: success 92%, crash 8%, timeout 0%
+600,000: last 200 training episodes: success 95%, crash 5%, timeout 0%
+650,000: last 200 training episodes: success 90%, crash 10%, timeout 0%
+700,000: last 200 training episodes: success 90%, crash 10%, timeout 0%
+750,000: last 200 training episodes: success 92%, crash 8%, timeout 0%
+monitoring_750000: success 95/100, crash 4, timeout 1, {'front': '14/18', 'back': '27/27', 'left': '32/33', 'right': '22/22'}
+800,000: last 200 training episodes: success 90%, crash 10%, timeout 0%
+850,000: last 200 training episodes: success 90%, crash 10%, timeout 0%
+900,000: last 200 training episodes: success 90%, crash 2%, timeout 8%
+950,000: last 200 training episodes: success 91%, crash 4%, timeout 6%
+1,000,000: last 200 training episodes: success 91%, crash 0%, timeout 9%
+monitoring_1000000: success 93/100, crash 0, timeout 7, {'front': '14/18', 'back': '27/27', 'left': '30/33', 'right': '22/22'}
+1,050,000: last 200 training episodes: success 90%, crash 1%, timeout 9%
+1,100,000: last 200 training episodes: success 92%, crash 0%, timeout 8%
+1,150,000: last 200 training episodes: success 88%, crash 1%, timeout 11%
+1,200,000: last 200 training episodes: success 91%, crash 2%, timeout 6%
+1,250,000: last 200 training episodes: success 93%, crash 0%, timeout 7%
+monitoring_1250000: success 96/100, crash 2, timeout 2, {'front': '14/18', 'back': '27/27', 'left': '33/33', 'right': '22/22'}
+1,300,000: last 200 training episodes: success 88%, crash 3%, timeout 8%
+1,350,000: last 200 training episodes: success 92%, crash 4%, timeout 5%
+1,400,000: last 200 training episodes: success 92%, crash 3%, timeout 5%
+1,450,000: last 200 training episodes: success 89%, crash 8%, timeout 4%
+1,500,000: last 200 training episodes: success 93%, crash 0%, timeout 7%
+monitoring_1500000: success 88/100, crash 0, timeout 12, {'front': '14/18', 'back': '27/27', 'left': '26/33', 'right': '21/22'}

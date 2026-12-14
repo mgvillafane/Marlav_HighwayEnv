@@ -68,8 +68,8 @@ Failures are almost all timeouts, not crashes (Henry's reward: 0-42 crashes per 
   0 success, 0 crash. Henry's reward pays nothing between "crash" and "goal", so a policy that never finds a goal gets
   no signal toward one. This is the exploration failure the success-first stage was added for in Track B.
 - A property of Henry's reward found while checking: a timeout costs -1.2, but crashing at once costs about -1.0, so
-  on this 30 s task crashing early pays more than driving safely until the time runs out. No run learned to crash
-  (crashes stay low), but the ordering is wrong for a driving reward and should be fixed or justified before Henry's
+  on this 30 s task crashing early pays more than driving safely until the time runs out. No run learned to crash on purpose
+  (crashes are 0-7 per 200 episodes except henry_scratch seed 431 with 42), but the ordering is wrong for a driving reward and should be fixed or justified before Henry's
   reward is used further (for example a time cost that cannot exceed the crash cost, or a timeout cost).
 
 ### What this says

@@ -39,3 +39,25 @@ Marcos paired by seed, mean and range.
 2. Henry's reward breaks more rules (it does not pay for them).
 3. On `dense`, the gap between the two rewards is smaller than on `main` (Henry's generalisation claim). If Henry's
    reward is better on `dense` on most seeds, the claim holds here.
+
+## Results (2026-12-15)
+
+5 seeds per arm (1007-1407), 4M decisions, deterministic test. Checked: the two arms' run.json files differ only in the
+reward weights (and the `iv` label). Full table in `table.md`.
+
+| Test | Marcos tasks/ep | Henry tasks/ep | Henry - Marcos (paired, 95% CI) | Timeout M / H | Rule breaks/ep M / H | Crash per task M / H |
+|---|---|---|---|---|---|---|
+| main (3-8 cars) | 6.27 | 5.93 | -0.33 [-1.25, +0.49] | 14.6% / 25.6% | 0.58 / 0.27 | 6.1% / 5.4% |
+| dense (8 cars) | 5.78 | 5.53 | -0.24 [-1.16, +0.62] | 10.5% / 21.1% | 0.51 / 0.31 | 8.4% / 7.6% |
+
+Against the predictions:
+1. Held, weakly: Henry is slightly lower on both tests, but the interval includes 0. No exploration failure this time
+   (lowest Henry seed 5.21 tasks), unlike the single-goal 2x2.
+2. Wrong: Henry's reward breaks about half as many rules, though it does not pay for them. Likely cause (not yet
+   tested): Marcos's progress term (+0.01/m) pays for driving on, past STATIC points or out of the PASS lane early,
+   which outweighs the -0.3 violation cost.
+3. Not supported: the gap is about the same on dense (-0.24 vs -0.33).
+
+Main difference in behaviour: Henry's reward times out about 11 points more often (no timeout cost, no progress pay),
+Marcos's breaks more rules. Task score is a tie within noise. On the multi-car task the simple reward is not clearly
+worse, unlike on the single-goal task (85 vs 12%, 100 vs 67%).

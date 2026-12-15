@@ -1,0 +1,90 @@
+{
+ "main": {
+  "seeds": [
+   1007,
+   1107,
+   1207,
+   1307,
+   1407
+  ],
+  "arms": {
+   "marcos": {
+    "tasks_per_episode": 6.266,
+    "crash_per_attempt": 0.06086187476395881,
+    "timeout": 0.146,
+    "violations_per_episode": 0.5786666666666667
+   },
+   "henry": {
+    "tasks_per_episode": 5.932666666666667,
+    "crash_per_attempt": 0.05358239206604909,
+    "timeout": 0.25599999999999995,
+    "violations_per_episode": 0.2653333333333333
+   }
+  },
+  "per_seed": {
+   "marcos": [
+    5.96,
+    6.62,
+    5.39,
+    6.7,
+    6.66
+   ],
+   "henry": [
+    5.6,
+    7.11,
+    5.21,
+    6.34,
+    5.41
+   ]
+  },
+  "henry_minus_marcos": {
+   "mean": -0.33333333333333304,
+   "min": -1.25,
+   "max": 0.4900000000000002
+  }
+ },
+ "dense": {
+  "seeds": [
+   1007,
+   1107,
+   1207,
+   1307,
+   1407
+  ],
+  "arms": {
+   "marcos": {
+    "tasks_per_episode": 5.775999999999999,
+    "crash_per_attempt": 0.08360119875126444,
+    "timeout": 0.10466666666666666,
+    "violations_per_episode": 0.5113333333333333
+   },
+   "henry": {
+    "tasks_per_episode": 5.531999999999999,
+    "crash_per_attempt": 0.07609480118300156,
+    "timeout": 0.21133333333333332,
+    "violations_per_episode": 0.31
+   }
+  },
+  "per_seed": {
+   "marcos": [
+    5.16,
+    6.16,
+    5.34,
+    6.08,
+    6.15
+   ],
+   "henry": [
+    5.78,
+    6.2,
+    4.81,
+    5.88,
+    4.99
+   ]
+  },
+  "henry_minus_marcos": {
+   "mean": -0.24400000000000013,
+   "min": -1.163333333333334,
+   "max": 0.623333333333334
+  }
+ }
+}

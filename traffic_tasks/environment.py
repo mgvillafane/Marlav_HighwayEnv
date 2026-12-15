@@ -352,7 +352,8 @@ class TrafficSequenceEnv(MixedGoalSampledTaskEnv):
                 base._update_goal()
                 self.distance = base.distance_to_goal()
         # A timeout is a real ending (the time left is an input), so it is not a truncation.
-        return self._observation(), float(sum(components.values())), self._finished, False, info
+        observation = None if getattr(self, '_is_check_copy', False) else self._observation()
+        return observation, float(sum(components.values())), self._finished, False, info
 
     def _choose(self):
         """(wanted task, task used, car). If no car can host the wanted task, try the others in random order."""
@@ -457,6 +458,13 @@ class TrafficSequenceEnv(MixedGoalSampledTaskEnv):
         from traffic_tasks.check_achievable import finishable
         copy = deepcopy(self)
         copy._is_check_copy, copy._finished = True, False
+        # The scripted driver reads the world, never the observation: skip building it (about a third of a step).
+        copy.base.highway.observation_type.observe = _no_observation
+        wrapper = copy.base.env
+        while hasattr(wrapper, 'env'):  # gymnasium's one-time step check would flag the missing observation.
+            if hasattr(wrapper, 'checked_step'):
+                wrapper.checked_step = True
+            wrapper = wrapper.env
         index = None if car is None else self.base.highway.road.vehicles.index(car)
         copy._install(task, None if index is None else copy.base.highway.road.vehicles[index])
         copy._record(task, task, None if index is None else copy.base.highway.road.vehicles[index], checked=None)
@@ -493,6 +501,10 @@ class TrafficSequenceEnv(MixedGoalSampledTaskEnv):
             'checked_feasible': checked, 'owed_after': list(getattr(self, 'owed', []))})
         if car is not None:
             self.previous_target = car
+
+
+def _no_observation():
+    return None
 
 
 def make_env(reward=None, scenario=None, **kwargs):

@@ -147,3 +147,25 @@ Predictions:
 2. `no_kl_penalty` changes little (within 0.5): in the screen the KL arm's collapse came from the early stop.
 3. `no_epochs` is needed or small; at 4M the gap may shrink as slower settings catch up.
 4. `no_gamma`, `no_rollout` and `no_dropout` are small or not needed.
+
+## Confirmation round results (2026-12-15)
+
+5 seeds (1007-1407), 4M decisions, test seeds 151000-151299, all 35 runs trained and tested. Table: `results_confirm/confirm.md`.
+Per-seed drop vs `mdppo` (5.96, 6.62, 5.39, 6.70, 6.66 tasks per episode):
+
+| Arm | Mean drop | Per-seed drop | Rule verdict | Prediction |
+|---|---|---|---|---|
+| no_learning_rate | -2.50 | -2.08 -2.52 -2.25 -3.15 -2.52 | needed (>=1.0 on all 5) | needed: held |
+| no_dropout | -1.49 | -1.17 -1.24 -0.50 -2.67 -1.85 | small (one seed -0.50) | small: wrong in spirit, all 5 seeds drop, mean 1.5 |
+| no_epochs | -1.22 | -0.65 -1.02 -0.74 -2.40 -1.27 | small | needed or small: held |
+| no_gamma | -0.64 | -0.64 -0.37 +0.04 -0.58 -1.65 | small | small: held |
+| no_kl_penalty | -0.55 | +0.28 -2.15 +1.50 -1.83 -0.57 | small (mean just over 0.5) | within 0.5: just missed |
+| no_rollout | -0.39 | +0.15 -0.30 -0.63 -0.62 -0.55 | not needed (<0.5) | small: close |
+
+Reading:
+- Learning rate is the one setting that is needed beyond doubt.
+- Epochs and dropout hurt on every seed (1.2-1.5 tasks on average), they just miss the strict "1.0 on all 5" bar.
+  Dropout matters more than the 2M screen suggested (-0.54 there).
+- Without the KL penalty the mean barely moves but results swing by seed (-2.2 to +1.5): it is a stabiliser.
+- Rollout size matters little at 4M decisions (-1.28 in the 2M screen): the bigger update mostly speeds early learning.
+- Setting changes that hurt mainly raise timeouts (14.6% -> 30-47%); crash rates stay 5-8%.

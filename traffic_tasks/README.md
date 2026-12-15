@@ -147,6 +147,46 @@ The personal space (scenario `{"personal_space": true}`) replaces the risk term 
 - **Personal space ties with the risk term.** One training each, so only large differences count; the final model keeps
   the risk term.
 
+### Three seeds for the rule term
+
+Seeds 8 and 9 of the final reward and of the reward without the rule term (`seed8_all_terms`, `seed8_no_rule`, ...):
+
+| Trained with | Seed 7 | Seed 8 | Seed 9 | Average | Broken rules per episode (average) |
+|---|---|---|---|---|---|
+| The final reward | 4.7 | 5.9 | 6.3 | 5.6 / 6.5 | 0.38 / 0.57 |
+| No rule term | 5.7 | 5.7 | 5.7 | 5.7 / 6.5 | 0.81 / 1.05 |
+
+Tasks per episode with top-choice actions, then the average as top-choice / sampled. **The rule term costs no tasks
+and halves the broken rules**, in every seed. Seed 7's gap was chance: the same reward gave 4.7 to 6.3 tasks over the
+three seeds, so a one-seed difference under about 1.5 tasks is not reliable.
+
+### The six-task reward in this setup
+
+The one-car six-task model's reward is r = 50·success − 50·crash − 10·timeout − 50·leaving the passing lane − 0.05 per
+decision + 0.2·in goal + 0.1·metres gained, plus a route cost C and a tracking error E that exist only for one car and
+one goal. Without C and E, divided by 50 so a task is worth 1 (`pilot_old_weights`), and with single terms put back:
+
+| Trained with | Tasks per episode | Crash | Timeout | Broken rules per episode |
+|---|---|---|---|---|
+| The final reward | 4.7 / 6.5 | 46% / 56% | 31% / 0% | 0.41 / 0.79 |
+| The six-task reward / 50 | 2.8 / 4.9 | 15% / 57% | 78% / 22% | 0.53 / 0.04 |
+| The six-task reward, original x50 scale | 1.1 / 3.4 | 16% / 58% | 83% / 33% | 0.10 / 0.07 |
+| The final reward x50 | 2.3 / 6.2 | 15% / 60% | 79% / 3% | 0.31 / 0.61 |
+| Final reward, old timeout 0.2 instead of 0.5 | 3.6 / 5.6 | 17% / 56% | 71% / 14% | 0.20 / 0.44 |
+| Final reward, old progress 0.002 and in goal 0.004 | 5.0 / 6.1 | 32% / 51% | 45% / 12% | 0.15 / 0.44 |
+| Pilot: progress 0.02 | 5.1 / 5.6 | 33% / 60% | 39% / 7% | 1.51 / 1.06 |
+| Pilot: crash 2 and risk 0.05 | 2.8 / 4.5 | 11% / 31% | 81% / 48% | 0.19 / 0.37 |
+
+- **Scale the reward so a task is worth 1.** At x50 both rewards learn far less in 1M decisions. Their value loss stays
+  at 3.9 and 6.4 (0.07 at the normal scale), close to the RLlib-style value-loss clip of 10, past which a sample gives
+  the value network no gradient.
+- **The stronger timeout explains most of the gap** to the six-task reward: with the old 0.2 the model waits until the
+  time runs out in 71% of episodes.
+- **The 5x stronger progress and in-goal terms are not needed:** the old weights did as well (5.0 tasks, fewer crashes
+  and broken rules, more timeouts). One seed, inside the seed spread above.
+
+The full write-up, with every input and reward term and why, is `docs/reward_justification.pdf`.
+
 ## What is sampled
 
 | What | How |
@@ -215,6 +255,16 @@ python -B -m traffic_tasks.scenarios traffic_tasks/results/mdppo_seed7/final.zip
 python -B -m traffic_tasks.fixed_vs_moving traffic_tasks/results/mdppo_seed7/final.zip --output traffic_tasks/results/mdppo_seed7/fixed_vs_moving.json
 python -B -m traffic_tasks.reactive_vs_replay traffic_tasks/results/mdppo_seed7/final.zip --output traffic_tasks/results/mdppo_seed7/reactive_vs_replay.json
 python -B -m traffic_tasks.ablations --workers 6
+```
+
+The reward checks were trained like this (1M decisions, `--eval-every 200000`), then tested by `ablations`:
+
+```
+python -B -m traffic_tasks.train --run-name seed8_no_rule --seed 8 --timesteps 1000000 --reward '{"violation":0}'
+python -B -m traffic_tasks.train --run-name term_timeout_old --timesteps 1000000 --reward '{"timeout":0.2}'
+python -B -m traffic_tasks.train --run-name term_shaping_old --timesteps 1000000 --reward '{"in_goal":0.004,"progress":0.002}'
+python -B -m traffic_tasks.train --run-name scale_old_x50 --timesteps 1000000 --reward '{"done":50,"crash":50,"timeout":10,"violation":50,"time":0.05,"in_goal":0.2,"progress":0.1,"risk":0}'
+python -B -m traffic_tasks.train --run-name scale_new_x50 --timesteps 1000000 --reward '{"done":50,"crash":50,"timeout":25,"violation":15,"time":0.05,"in_goal":1.0,"progress":0.5,"risk":1.0}'
 ```
 
 `slide_media.py` makes the clips of the presentation (`results/scenarios/slides_*.gif`); its docstring lists the seeds.

@@ -1,9 +1,11 @@
 """Test the 1M-decision comparison models: random or fixed start; 3, 5 or 8 cars in training; no risk penalty, no
 violation penalty, no hand-made route and speed hints in the inputs, or a speed-based personal space as the risk term.
+Also the reward checks: the six-task reward / 50 (`pilot_old_weights`), both rewards at the original x50 scale, the old
+timeout or the old progress and inside weights alone, two tuning pilots, and seeds 8 and 9 with and without the rule term.
 
     python -B -m traffic_tasks.ablations --workers 6
 
-Same settings, seed 7 and 1M decisions for every model; `pilot_tuned` is the normal setup (3-8 cars, random start).
+Same settings, seed 7 (unless named) and 1M decisions for every model; `pilot_tuned` is the normal setup (3-8 cars, random start).
 Each is driven on the same 150 scenarios per test, stopped after 10 tasks, with top-choice and with sampled actions.
 """
 import argparse
@@ -29,6 +31,9 @@ PLAN = {'pilot_tuned': ('random_start', 'fixed_start', 'cars3', 'cars5', 'cars8'
         'ablation_cars8': ('random_start', 'cars3', 'cars5', 'cars8'),
         'ablation_no_risk': ('random_start',), 'ablation_no_violation': ('random_start',),
         'ablation_no_guidance': ('random_start',), 'ablation_personal_space': ('random_start',)}
+PLAN.update(dict.fromkeys(('pilot_old_weights', 'pilot_progress2', 'pilot_crash2', 'scale_old_x50', 'scale_new_x50',
+                           'term_timeout_old', 'term_shaping_old', 'seed8_all_terms', 'seed8_no_rule',
+                           'seed9_all_terms', 'seed9_no_rule'), ('random_start',)))
 
 
 def test_model(name, test, mode):

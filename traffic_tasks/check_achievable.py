@@ -107,6 +107,30 @@ class Driver:
         return FASTER if ego.target_speed < wanted - 0.1 else SLOWER if ego.target_speed > wanted + 0.1 else IDLE
 
 
+def finishable(env, searches=SEARCHES, rng=None):
+    """Can the scripted driver finish `env`'s current task within its time limit? `env` is used up: pass a copy.
+
+    The six fixed styles first, then `searches` random ones (their seeds come from `rng`). Each try starts from the
+    same moment, on its own copy. A failure does not prove the task impossible."""
+    from copy import deepcopy
+    rng = np.random.default_rng() if rng is None else rng
+    decisions, outcomes = 0, []
+    for attempt in range(len(STYLES) + searches):
+        searching = attempt >= len(STYLES)
+        trial = deepcopy(env)
+        driver = Driver(trial, STYLES[0 if searching else attempt],
+                        np.random.default_rng(int(rng.integers(2**63))) if searching else None)
+        while True:
+            _, _, ended, _, info = trial.step(driver.action())
+            if info['is_success'] or ended:
+                break
+        decisions += driver.decisions
+        outcomes.append('done' if info['is_success'] else 'crash' if info['is_collision'] else 'timeout')
+        if outcomes[-1] == 'done':
+            break
+    return {'done': outcomes[-1] == 'done', 'outcomes': outcomes, 'decisions': decisions}
+
+
 def first_task(env, seed, style, rng=None):
     env.reset(seed=seed)
     driver, draw = Driver(env, style, rng), env.draws[0]

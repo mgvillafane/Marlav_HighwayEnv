@@ -126,6 +126,64 @@ class TrafficTasksTest(unittest.TestCase):
         self.assertEqual(PPO.load(ONE_CAR.with_suffix('.zip'), device='cpu').observation_space, self.env.observation_space)
 
 
+class SamplerTest(unittest.TestCase):
+    """The task draw of task_choice 'exact' with check_feasible (the defaults)."""
+
+    def test_first_tasks_keep_the_drawn_task(self):
+        env = make_env(scenario={'check_feasible': False})  # The mix does not depend on the check; this is faster.
+        self.addCleanup(env.close)
+        counts = dict.fromkeys((*TASKS, 'static'), 0)
+        for seed in range(3000):
+            env.reset(seed=seed)
+            draw = env.draws[0]
+            self.assertEqual(draw['slot'], draw['wanted_slot'])
+            counts[draw['slot']] += 1
+        # 20% STATIC and 80/6 = 13.3% each: well inside 4 standard errors at 3,000 draws.
+        self.assertAlmostEqual(counts['static'] / 3000, 0.2, delta=0.03)
+        for task in TASKS:
+            self.assertAlmostEqual(counts[task] / 3000, 0.8 / 6, delta=0.025, msg=counts)
+
+    def test_the_check_leaves_the_world_alone_and_repeats_with_the_seed(self):
+        env, plain = make_env(), make_env(scenario={'check_feasible': False})
+        self.addCleanup(env.close)
+        self.addCleanup(plain.close)
+        for seed in range(8):
+            env.reset(seed=seed)
+            draw = dict(env.draws[0])
+            positions = [car.position.copy() for car in env.base.highway.road.vehicles]
+            self.assertTrue(draw['checked_feasible'])
+            env.reset(seed=seed)
+            self.assertEqual(draw, env.draws[0])
+            np.testing.assert_array_equal(positions, [car.position for car in env.base.highway.road.vehicles])
+            plain.reset(seed=seed)  # Without a rejection, the check changes neither the task nor the scene.
+            if env.infeasible_rejected == 0 and env.scene_redraws == 0:
+                self.assertEqual(draw['slot'], plain.draws[0]['slot'])
+                np.testing.assert_array_equal(positions, [car.position for car in plain.base.highway.road.vehicles])
+
+    def test_a_task_without_a_host_is_owed_and_served_later(self):
+        env = make_env(scenario={'check_feasible': False})
+        self.addCleanup(env.close)
+        env.reset(seed=3)
+        host = env._host
+        env._host = lambda task: False if task == 'left' and not getattr(env, 'released', False) else host(task)
+        tasks = iter(['left', 'front'])
+        env._sample_task = lambda: next(tasks)
+        env._draw()
+        self.assertEqual((env.draws[-1]['slot'], env.owed), ('front', ['left']))
+        env.released = True
+        env._draw()
+        self.assertEqual((env.draws[-1]['slot'], env.owed), ('left', []))
+
+    def test_the_first_version_is_still_available(self):
+        env = make_env(scenario={'task_choice': 'substitute', 'check_feasible': False})
+        self.addCleanup(env.close)
+        swapped = 0
+        for seed in range(300):
+            env.reset(seed=seed)
+            swapped += env.draws[0]['slot'] != env.draws[0]['wanted_slot']
+        self.assertGreater(swapped, 0)
+
+
 class OvertakeAllTest(unittest.TestCase):
     def test_every_car_starts_ahead_and_ends_overtaken(self):
         env, successes = make_overtake_env(), 0

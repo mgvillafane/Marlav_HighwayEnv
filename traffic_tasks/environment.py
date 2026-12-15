@@ -25,6 +25,11 @@ ONE_CAR = ROOT / 'task_wrapper/models/ppo_mixed_static20_dynamic80_continue_seed
 ROAD_WIDTH = 12.0  # Three 4 m lanes: the most ego can be off its goal sideways.
 
 
+# The hand-made hints in `navigation`: the lateral target of the staged route, the error to the preferred speed, the
+# preferred speed itself and the two route stages of FRONT. Scenario {"hide_guidance": true} sets them to zero.
+GUIDANCE = (7, 8, 9, 10, 11)
+
+
 def time_limit(scenario, distance):
     """Seconds for a task whose goal starts `distance` metres from ego, as a whole number of 0.1 s decisions."""
     settings = scenario['task_time']
@@ -295,6 +300,13 @@ class TrafficSequenceEnv(MixedGoalSampledTaskEnv):
         super().__init__(*args, **kwargs)
         self.weights = self.base.goal_config['traffic_reward']
 
+    def set_reward_weights(self, weights):
+        """Replace all reward weights (a curriculum's reward switch). Takes effect from the next step."""
+        if set(weights) != set(COMPONENTS):
+            raise ValueError(f'Need exactly the weights {sorted(COMPONENTS)}, got {sorted(weights)}.')
+        self.weights = dict(weights)
+        self.base.goal_config['traffic_reward'] = self.weights
+
     def reset(self, *, seed=None, options=None):
         if seed is not None or not hasattr(self, 'target_rng'):
             self.target_rng = np.random.default_rng(None if seed is None else np.random.SeedSequence([seed, 5081]))
@@ -310,6 +322,8 @@ class TrafficSequenceEnv(MixedGoalSampledTaskEnv):
     def _observation(self):
         observation = super()._observation()
         observation['task_budget'][0] = 0.0  # Share of the six tasks done: there is no fixed number any more.
+        if self.base.scenario.get('hide_guidance'):
+            observation['navigation'][list(GUIDANCE)] = 0.0
         return observation
 
     def step(self, action):

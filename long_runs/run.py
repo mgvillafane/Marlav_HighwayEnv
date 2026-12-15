@@ -1,5 +1,5 @@
 """Round 3: longer training (10M) for both rewards, Henry's reward with vs without a success-first curriculum, and
-MDPPO with vs without the 5 hand-made hint inputs (4M). Each comparison changes one thing; see NOTES.md.
+MDPPO with vs without the 6 hand-made hint inputs (10M, and its 4M checkpoint). Each comparison changes one thing; see NOTES.md.
 
     python -B -m long_runs.run train --parallel 6
     python -B -m long_runs.run test --parallel 12
@@ -26,20 +26,21 @@ ROOT = HERE.parent
 RUNS = ROOT / 'traffic_tasks/results'
 SUCCESS_ONLY = dict.fromkeys(HENRY, 0.0) | {'done': 1.0}  # Track B's first stage: +1 per finished task, nothing else.
 LONG, BREAK, SWITCH = 10_000_000, 4_000_000, 5_000_000
-NO_HINTS = {'hide_guidance': True}
+NO_HINTS = {'hide_hints': True}  # navigation inputs 7-12 set to zero
 ARMS = {
     'marcos_10m': {'name': 'pl_marcos_seed{}', 'source': 'pc_mdppo_seed{}', 'reward': None},
     'henry_10m': {'name': 'pl_henry_seed{}', 'source': 'pr_henry_seed{}', 'reward': HENRY},
     'henry_curriculum_10m': {'name': 'pl_henry_cur_seed{}', 'reward': SUCCESS_ONLY, 'reward_after': HENRY,
                              'switch_at': SWITCH},
-    'no_hints_4m': {'name': 'ph_no_hints_seed{}', 'reward': None, 'scenario': NO_HINTS, 'timesteps': BREAK},
+    'no_hints_10m': {'name': 'ph_no_hints_seed{}', 'reward': None, 'scenario': NO_HINTS},
 }
 # 4M MDPPO control for the hints test: already tested by reward_multicar/ on the same test episodes.
 CONTROL_4M = ('pc_mdppo_seed{}', ROOT / 'reward_multicar/test')
 COMPARISONS = {  # name: (arm, control arm, what changes)
     'reward_at_10m': ('henry_10m', 'marcos_10m', "Henry's reward instead of Marcos's"),
     'curriculum': ('henry_curriculum_10m', 'henry_10m', 'success-only reward for the first 5M decisions'),
-    'hints': ('no_hints_4m', 'control_4m', 'the 5 hand-made hint inputs set to zero'),
+    'hints_at_10m': ('no_hints_10m', 'marcos_10m', 'the 6 hand-made hint inputs set to zero'),
+    'hints_at_4m': ('no_hints_10m@4m', 'control_4m', 'the 6 hand-made hint inputs set to zero (4M checkpoint)'),
 }
 
 
@@ -85,15 +86,15 @@ def train_one(arm, seed):
     return name, 'exit 0'
 
 
-def test_one(arm, seed, test):
+def test_one(arm, seed, test, model='final'):
     first, last, scenario = TESTS[test]
     spec, name = ARMS[arm], ARMS[arm]['name'].format(seed)
-    output = HERE / 'test' / test / f'{name}.json'
+    output = HERE / 'test' / test / f"{name}{'' if model == 'final' else '@4m'}.json"
     if output.exists() or not reached(name, spec.get('timesteps', LONG)):
         return name, test, 'skipped'
     scenario = {**(scenario or {}), **(spec.get('scenario') or {})}  # A model without hints is tested without them.
     output.parent.mkdir(parents=True, exist_ok=True)
-    line = [sys.executable, '-B', '-m', 'traffic_tasks.evaluate', str(RUNS / name / 'final.zip'),
+    line = [sys.executable, '-B', '-m', 'traffic_tasks.evaluate', str(RUNS / name / f'{model}.zip'),
             '--episodes', str(last - first), '--seed', str(first), '--max-tasks', str(TEST_MAX_TASKS),
             '--output', str(output)] + (['--scenario', json.dumps(scenario)] if scenario else [])
     return name, test, f'exit {subprocess.call(line, cwd=ROOT, stdout=subprocess.DEVNULL, stderr=subprocess.STDOUT)}'
@@ -112,7 +113,9 @@ def results(arm, test):
     if arm == 'control_4m':
         pattern, folder = CONTROL_4M
         return {s: summary(folder / test / f'{pattern.format(s)}.json') for s in CONFIRM_SEEDS}
-    return {s: summary(HERE / 'test' / test / f"{ARMS[arm]['name'].format(s)}.json") for s in CONFIRM_SEEDS}
+    arm, _, at = arm.partition('@')
+    return {s: summary(HERE / 'test' / test / f"{ARMS[arm]['name'].format(s)}{'@' + at if at else ''}.json")
+            for s in CONFIRM_SEEDS}
 
 
 def compare():
@@ -151,13 +154,15 @@ def main():
     args = parser.parse_args()
     if args.stage == 'compare':
         return compare()
-    # Longest first (the curriculum runs train from zero to 10M), then the hints, then the resumed runs.
-    order = ('henry_curriculum_10m', 'no_hints_4m', 'marcos_10m', 'henry_10m')
+    # Longest first (curriculum and no-hints train from zero to 10M), then the resumed runs.
+    order = ('henry_curriculum_10m', 'no_hints_10m', 'marcos_10m', 'henry_10m')
     with ThreadPoolExecutor(args.parallel) as pool:
         if args.stage == 'train':
             work = [pool.submit(train_one, arm, seed) for arm in order for seed in CONFIRM_SEEDS]
         else:
             work = [pool.submit(test_one, arm, seed, test) for test in TESTS for arm in order for seed in CONFIRM_SEEDS]
+            work += [pool.submit(test_one, 'no_hints_10m', seed, test, f'checkpoint_{BREAK}')
+                     for test in TESTS for seed in CONFIRM_SEEDS]
         for future in work:
             print(*future.result(), flush=True)
 

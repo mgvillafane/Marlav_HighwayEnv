@@ -4,8 +4,8 @@
 
 Everything goes to traffic_tasks/results/<run-name>/. The same command with --resume continues a stopped run from
 its last checkpoint. --reward '{"crash": 2}' changes reward weights for a comparison, and --scenario '{"cars": [8, 8]}'
-the training traffic; the periodic checks use the standard scenario, but keep {"hide_guidance": true}, which changes
-the inputs. A curriculum: --reward-after '{...}' with
+the training traffic; the periodic checks use the standard scenario, but keep {"hide_guidance": true} and
+{"hide_hints": true}, which change the inputs. A curriculum: --reward-after '{...}' with
 --switch-at N trains with --reward until N decisions, then with --reward-after (both as changes from the default
 weights), with a fresh optimizer state at the switch, as Track B's success-first stage did (crosscheck/train.py).
 """
@@ -171,7 +171,7 @@ def main():
                 settings['learning_rate'] = lambda remaining: final_rate + (start - final_rate) * remaining
             model = RLlibStylePPO(DropoutMultiInputPolicy, vec, seed=args.seed, verbose=0, **settings)
         model.set_logger(configure(str(log), ['csv', 'tensorboard']))
-        inputs = {key: value for key, value in (args.scenario or {}).items() if key == 'hide_guidance'}
+        inputs = {key: value for key, value in (args.scenario or {}).items() if key in ('hide_guidance', 'hide_hints')}
         checks = Checks(directory, args.eval_every, args.eval_episodes, inputs or None)
         if args.switch_at is not None:
             after = load_configuration(reward=args.reward_after)['goal_config']['traffic_reward']

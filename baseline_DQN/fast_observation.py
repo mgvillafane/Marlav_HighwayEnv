@@ -37,7 +37,7 @@ class FastKinematicObservation(KinematicObservation):
                 or not set(self.features).issubset(self.FEATURES)):
             return super().observe()
         if not self.env.road:
-            return np.zeros(self.space().shape)
+            return np.zeros(self._shape_and_dtype()[0])
 
         ego = self.observer_vehicle
         close = self.env.road.close_objects_to(
@@ -69,11 +69,20 @@ class FastKinematicObservation(KinematicObservation):
                     if self.clip:
                         np.clip(values[:, column], -1, 1, out=values[:, column])
 
-        observation = np.zeros(self.space().shape, dtype=np.float64)
+        shape, dtype = self._shape_and_dtype()
+        observation = np.zeros(shape, dtype=np.float64)
         observation[:len(values)] = values
         if self.order == "shuffled":
             self.env.np_random.shuffle(observation[1:])
-        return observation.astype(self.space().dtype)
+        return observation.astype(dtype)
+
+    def _shape_and_dtype(self):
+        # space() builds a new gymnasium Box on every call (about 5% of a step); its shape and dtype never change.
+        cached = self.__dict__.get('_fast_shape_and_dtype')
+        if cached is None:
+            space = self.space()
+            cached = self._fast_shape_and_dtype = (space.shape, space.dtype)
+        return cached
 
 
 def _upgrade_observation(highway):

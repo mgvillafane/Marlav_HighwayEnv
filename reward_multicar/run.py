@@ -29,7 +29,7 @@ HENRY = {'done': 1.0, 'crash': 1.0, 'time': 0.004, 'timeout': 0.0, 'violation': 
 ARMS = {'marcos': 'pc_mdppo_seed{}', 'henry': 'pr_henry_seed{}'}
 TESTS = {  # name: (first seed, last seed, scenario change)
     'main': (*CONFIRM_TEST_SEEDS, None),            # 3-8 cars, as trained; the confirmation round's test episodes
-    'dense': (152_000, 152_300, {'cars': [8, 8]}),  # 8 cars, never trained on; unused seeds (checked 2026-12-14)
+    'dense': (152_000, 152_300, {'cars': [8, 8]}),  # 8 cars, the hardest end of the 3-8 training range; unused seeds (checked 2026-12-14)
 }
 
 

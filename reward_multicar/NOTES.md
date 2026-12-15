@@ -29,7 +29,7 @@ at once); fixing it would be a second change, tested separately if needed.
 
 **Tests.** Every model, deterministic actions, at most 10 tasks per episode:
 - `main`: 300 episodes, seeds 151,000-151,299, 3-8 cars as trained (the confirmation round's test episodes).
-- `dense`: 300 episodes, seeds 152,000-152,299, always 8 cars, never trained on.
+- `dense`: 300 episodes, seeds 152,000-152,299, always 8 cars: the hardest end of the 3-8 training range (correction 2026-12-15: earlier text said "never trained on", which is wrong; it is not a generalization test).
 Measures: tasks per episode (primary), crash per attempted task, timeouts, broken rules per episode. Henry minus
 Marcos paired by seed, mean and range.
 
@@ -61,3 +61,7 @@ Against the predictions:
 Main difference in behaviour: Henry's reward times out about 11 points more often (no timeout cost, no progress pay),
 Marcos's breaks more rules. Task score is a tie within noise. On the multi-car task the simple reward is not clearly
 worse, unlike on the single-goal task (85 vs 12%, 100 vs 67%).
+
+Learning curves (periodic check every 0.5M decisions, `monitoring_*.json`): Marcos's arm is still rising slowly at 4M
+(about 6 to 7 tasks over the last 1.5M); Henry's starts far lower (0.5-1.7 at 0.5M) and is still rising steeply. So the
+4M tie is a snapshot: both arms are under-trained, Henry's more so. A longer budget could change the comparison.

@@ -47,3 +47,44 @@ reward switch switched at the right step and resumed past it correctly.
    curriculum was for; the 5M without crash or time costs may even cost some safety.
 3. hints: at 4M, small or needed (Marcos's single 1M run lost 1.4 tasks without 5 of them). At 10M the gap is smaller
    than at 4M (without hints learning is slower, not capped); Henry's guess is that it may even close or reverse.
+
+## Results (2026-12-16)
+
+All 20 runs reached their target (10M; the no-hints arm also tested at its 4M checkpoint). Checked after the run:
+- every curriculum run logged the switch at exactly 5,000,000 with a fresh optimizer;
+- the no-hints runs have `hide_hints` in run.json and were tested with it on (the test merges the arm's scenario);
+- the resumed runs were launched with the arm's reward and passed the resume settings check.
+
+One harmless difference: the continued runs (`pl_marcos`, `pl_henry`) got an empty log folder from the no-op "train to
+4M" step, so after 4M their simulators were reseeded with offset 2000 instead of 1000. That only changes the random
+stream, not any setting.
+
+Full tables: `table.md`. Curves (check episodes during training, not the test): `training_curves.png`.
+
+Main test, tasks per episode, paired by seed (95% range over seeds in brackets):
+
+| Comparison | Difference | Per seed | Rule says |
+|---|---|---|---|
+| Henry vs Marcos reward, 10M | -0.27 [-0.68, -0.15] | all 5 negative | tie (under 0.5) |
+| Curriculum vs none (Henry reward), 10M | +0.16 [-0.12, +0.46] | 4 of 5 positive | no clear effect |
+| No hints vs hints, 4M | -0.39 [-1.02, +0.49] | 3 of 5 negative | not needed (under 0.5) |
+| No hints vs hints, 10M | -0.43 [-0.88, -0.20] | all 5 negative | not needed (under 0.5) |
+
+The dense (8-car) test agrees on every comparison: -0.31, -0.13, -0.19, -0.43.
+
+What else the numbers show:
+- Longer training helped every arm a little: Marcos's reward 6.27 -> 6.84 on the test from 4M to 10M. The check-episode
+  curves rise slowly to about 7 by 10M and flatten over the last 1-2M. More training alone will not reach 10 tasks.
+- The arms that lose all lose the same way: twice the timeouts (Marcos reward 11.5%; Henry reward 24.0%; no hints
+  24.6%) with equal or fewer crashes (4.9%; 3.9%; 4.2%). Henry's reward has no timeout or progress term, and the hints
+  carry the suggested speed, so both losses look like the car driving too cautiously, not unsafely.
+- The curriculum halved Henry's timeouts (24.0% -> 12.7%) but raised crashes (3.9% -> 5.2%), so its net effect on tasks
+  is close to zero.
+
+Predictions:
+1. Reward tie at 10M: held by the rule, but the gap barely shrank (-0.33 -> -0.27) and is negative on every seed, so
+   Marcos's reward is slightly but consistently better here.
+2. Curriculum, no clear effect: held.
+3. Hints: wrong in both parts. At 4M the drop (-0.39) is below the "small" range, and at 10M the gap did not shrink
+   (-0.43). Without hints the model learns about as fast (its curve matches Marcos's from 2.5M on) but ends slightly
+   lower; the 6 hints are worth roughly 0.4 tasks per episode, mostly through fewer timeouts.

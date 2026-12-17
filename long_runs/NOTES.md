@@ -88,3 +88,30 @@ Predictions:
 3. Hints: wrong in both parts. At 4M the drop (-0.39) is below the "small" range, and at 10M the gap did not shrink
    (-0.43). Without hints the model learns about as fast (its curve matches Marcos's from 2.5M on) but ends slightly
    lower; the 6 hints are worth roughly 0.4 tasks per episode, mostly through fewer timeouts.
+
+## Post-hoc: safety metrics and timeout demos (2026-12-16, not pre-registered)
+
+Asked after seeing the results: is Henry's reward safer, and what do its timeouts look like? `safety_metrics.py`
+writes `safety_metrics.md` from the saved tests; nothing was retrained. Because these metrics were chosen after the
+results, they describe the trade-off; they do not overturn the pre-registered verdicts above.
+
+At 10M on the main test, Henry's reward vs Marcos's:
+- crash per attempted task 3.9% vs 4.9% (about 20% fewer), lower on 5 of 5 seeds; finished tasks per crash 23.6 vs
+  19.2, and crashes per minute driven 0.37 vs 0.49, both better on 5 of 5. The dense test and 4M agree (4/5 or 3/5).
+- timeout per attempted task 3.4% vs 1.6%, worse on 5 of 5.
+- success minus crash per attempted task (the earlier score): 0.887 vs 0.886, a tie (3 of 5 seeds).
+So Henry's reward trades a few more timeouts for fewer crashes, at the same score.
+
+Henry's timeouts happen mostly on lane-relative tasks: LEFT 7.4%, RIGHT 6.0%, BACK 8.0% of attempts (Marcos 1.4%,
+1.5%, 5.4%). Of the 206 Henry timeouts where Marcos's model got the identical task (same episode, index and car),
+Marcos's model finished 107, crashed on 53 and also timed out on 46.
+
+Demos (`demos/`, the same test episodes, rendered with `traffic_tasks.render`; outcomes match the saved tests):
+- A, seed 1007 episode 151016, LEFT of car 1: Henry's model drives level with the goal box in the next lane for the
+  full 16.7 s and never changes lane, though the lane is free; Marcos's finishes in 3.1 s.
+- B, seed 1407 episode 151080, LEFT of car 3 (two lanes over, car 5 near the goal): Henry's again holds level without
+  moving over and times out; Marcos's crashes at 2.8 s.
+- C, seed 1407 episode 151025, BACK of car 3 (two lanes over): Henry's holds level with the goal in its own lane for
+  20.9 s; Marcos's finishes in 6.0 s.
+In all three the car matches the goal's position along the road but does not make the lateral move: a freeze before
+lane changes, which is where crashes happen and where Henry's reward has no signal except the final +1.

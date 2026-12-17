@@ -22,3 +22,26 @@ more than 12.5 s before the deadline (before: 25 s; Marcos's reward: never). If 
 1. Timeouts drop clearly, toward Marcos's 14.6% (from 25.6%).
 2. Tasks per episode rise and most of the gap to Marcos's reward closes, but the gain is near the 0.3 bar.
 3. Crash per attempted task rises a little (the risk above), from 5.4%.
+
+## Results (2026-12-16)
+
+All 5 runs reached 4M and were tested on the same episodes. Checked: every run.json has timeout 0.5 and nothing else
+changed; in the environment with this reward a timeout ends the task with reward -0.504 (-0.5 penalty, -0.004 time).
+
+| Main test | Tasks per episode | Crash per attempted task | Timeout | Broken rules |
+|---|---|---|---|---|
+| Henry | 5.93 | 5.4% | 25.6% | 0.27 |
+| Henry + timeout 0.5 | 5.77 | 5.3% | 29.1% | 0.41 |
+| Marcos (reference) | 6.27 | 6.1% | 14.6% | 0.58 |
+
+Henry + timeout minus Henry, paired by seed: -0.16 tasks [-1.06, +0.70], 2 of 5 seeds positive. Dense test: -0.02.
+**Verdict: no clear effect.** The gap to Marcos's reward stays (-0.50 main, -0.27 dense).
+
+Predictions: 1 (timeouts drop) wrong, they did not move; 2 (gap mostly closes) wrong; 3 (crashes rise) wrong, no
+sign of the crash-over-timeout incentive.
+
+Why the reasoning failed: the timeout penalty has the same problem it was meant to fix. It arrives at the deadline,
+up to about 226 decisions after the slow choices that caused it, so with gamma 0.99 it is discounted to roughly
+0.99^200 = 0.13 of its size when those choices are made. Marcos's reward has two terms that pay every decision for
+moving toward the goal (progress +0.01/m, in_goal +0.02); they are the likely source of his lower timeouts. Seed
+variance is also large here (per-seed differences from -1.06 to +0.70), so effects under about 0.5 need more seeds.

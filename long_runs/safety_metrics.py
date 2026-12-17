@@ -10,7 +10,10 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 SEEDS = (1007, 1107, 1207, 1307, 1407)
-PAIRS = {'10M': ('long_runs/test/{t}/pl_henry_seed{s}.json', 'long_runs/test/{t}/pl_marcos_seed{s}.json'),
+# Sampled: the same 10M models and test episodes with actions sampled from the policy, as in training
+# (`evaluate.py --sampled`), instead of always the most likely action.
+PAIRS = {'10M sampled': ('long_runs/test_sampled/{t}/pl_henry_seed{s}.json', 'long_runs/test_sampled/{t}/pl_marcos_seed{s}.json'),
+         '10M': ('long_runs/test/{t}/pl_henry_seed{s}.json', 'long_runs/test/{t}/pl_marcos_seed{s}.json'),
          '4M': ('reward_multicar/test/{t}/pr_henry_seed{s}.json', 'reward_multicar/test/{t}/pc_mdppo_seed{s}.json')}
 LOWER_IS_BETTER = {'crash_per_task', 'timeout_per_task', 'crash_per_minute'}
 
@@ -51,13 +54,15 @@ def main():
     lines = []
     for budget, (henry, marcos) in PAIRS.items():
         for test in ('main', 'dense'):
+            if not (ROOT / henry.format(t=test, s=SEEDS[0])).exists():
+                continue
             h = [metrics(load(henry, test, s)) for s in SEEDS]
             m = [metrics(load(marcos, test, s)) for s in SEEDS]
-            lines += [f'### {budget}, test `{test}`', '', '| Metric | Henry | Marcos | Henry better on |', '|---|---|---|---|']
+            lines += [f'### {budget}, test `{test}`', '', '| Metric | Henry | Marcos | Henry better on | Henry minus Marcos per seed |', '|---|---|---|---|---|']
             for key in h[0]:
                 diff = np.array([x[key] for x in h]) - np.array([x[key] for x in m])
                 better = int(sum(diff < 0 if key in LOWER_IS_BETTER else diff > 0))
-                lines.append(f"| {key} | {np.mean([x[key] for x in h]):.3f} | {np.mean([x[key] for x in m]):.3f} | {better}/5 seeds |")
+                lines.append(f"| {key} | {np.mean([x[key] for x in h]):.3f} | {np.mean([x[key] for x in m]):.3f} | {better}/5 seeds | {[round(float(x), 3) for x in diff]} |")
             lines.append('')
     lines.append(f"Henry's 10M timeouts, what Marcos's model did on the identical task (main): {same_task_outcomes()}")
     (Path(__file__).with_name('safety_metrics.md')).write_text('\n'.join(lines) + '\n', encoding='utf-8')

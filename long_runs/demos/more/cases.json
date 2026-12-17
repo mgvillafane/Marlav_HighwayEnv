@@ -1,0 +1,134 @@
+[
+ {
+  "model_seed": 1007,
+  "episode": 151125,
+  "slot": "back",
+  "tasks_before": 0,
+  "cars": 3,
+  "marcos": "done",
+  "name": "01_back_seed1007_ep151125",
+  "henry_render": "TASK TIMED OUT 0 tasks done 21.0 s",
+  "marcos_render": "stopped at --max-tasks 1 tasks done 10.1 s"
+ },
+ {
+  "model_seed": 1107,
+  "episode": 151227,
+  "slot": "back",
+  "tasks_before": 1,
+  "cars": 5,
+  "marcos": "timeout",
+  "name": "02_back_seed1107_ep151227",
+  "henry_render": "TASK TIMED OUT 1 tasks done 27.1 s",
+  "marcos_render": "TASK TIMED OUT 1 tasks done 26.8 s"
+ },
+ {
+  "model_seed": 1107,
+  "episode": 151284,
+  "slot": "front",
+  "tasks_before": 3,
+  "cars": 4,
+  "marcos": "different task",
+  "name": "03_front_seed1107_ep151284",
+  "henry_render": "TASK TIMED OUT 3 tasks done 40.4 s",
+  "marcos_render": "stopped at --max-tasks 4 tasks done 27.8 s"
+ },
+ {
+  "model_seed": 1407,
+  "episode": 151121,
+  "slot": "front",
+  "tasks_before": 0,
+  "cars": 3,
+  "marcos": "timeout",
+  "name": "04_front_seed1407_ep151121",
+  "henry_render": "TASK TIMED OUT 0 tasks done 29.0 s",
+  "marcos_render": "TASK TIMED OUT 0 tasks done 29.0 s"
+ },
+ {
+  "model_seed": 1407,
+  "episode": 151158,
+  "slot": "left",
+  "tasks_before": 1,
+  "cars": 8,
+  "marcos": "different task",
+  "name": "05_left_seed1407_ep151158",
+  "henry_render": "TASK TIMED OUT 1 tasks done 33.8 s",
+  "marcos_render": "COLLISION 0 tasks done 1.7 s"
+ },
+ {
+  "model_seed": 1407,
+  "episode": 151278,
+  "slot": "left",
+  "tasks_before": 0,
+  "cars": 5,
+  "marcos": "done",
+  "name": "06_left_seed1407_ep151278",
+  "henry_render": "TASK TIMED OUT 0 tasks done 17.7 s",
+  "marcos_render": "stopped at --max-tasks 1 tasks done 4.4 s"
+ },
+ {
+  "model_seed": 1107,
+  "episode": 151234,
+  "slot": "pass_right",
+  "tasks_before": 0,
+  "cars": 8,
+  "marcos": "timeout",
+  "name": "07_pass_right_seed1107_ep151234",
+  "henry_render": "TASK TIMED OUT 0 tasks done 26.1 s",
+  "marcos_render": "TASK TIMED OUT 0 tasks done 26.1 s"
+ },
+ {
+  "model_seed": 1407,
+  "episode": 151146,
+  "slot": "pass_right",
+  "tasks_before": 1,
+  "cars": 6,
+  "marcos": "timeout",
+  "name": "08_pass_right_seed1407_ep151146",
+  "henry_render": "TASK TIMED OUT 1 tasks done 33.2 s",
+  "marcos_render": "TASK TIMED OUT 1 tasks done 33.2 s"
+ },
+ {
+  "model_seed": 1007,
+  "episode": 151287,
+  "slot": "right",
+  "tasks_before": 2,
+  "cars": 6,
+  "marcos": "crash",
+  "name": "09_right_seed1007_ep151287",
+  "henry_render": "TASK TIMED OUT 2 tasks done 27.4 s",
+  "marcos_render": "COLLISION 2 tasks done 13.8 s"
+ },
+ {
+  "model_seed": 1307,
+  "episode": 151287,
+  "slot": "right",
+  "tasks_before": 2,
+  "cars": 6,
+  "marcos": "different task",
+  "name": "10_right_seed1307_ep151287",
+  "henry_render": "TASK TIMED OUT 2 tasks done 30.5 s",
+  "marcos_render": "COLLISION 1 tasks done 9.3 s"
+ },
+ {
+  "model_seed": 1407,
+  "episode": 151081,
+  "slot": "static",
+  "tasks_before": 0,
+  "cars": 6,
+  "marcos": "crash",
+  "name": "11_static_seed1407_ep151081",
+  "henry_render": "TASK TIMED OUT 0 tasks done 28.1 s",
+  "marcos_render": "COLLISION 0 tasks done 3.5 s"
+ },
+ {
+  "model_seed": 1307,
+  "episode": 151017,
+  "slot": "static",
+  "tasks_before": 0,
+  "cars": 3,
+  "marcos": "done",
+  "name": "12_static_seed1307_ep151017",
+  "henry_render": "TASK TIMED OUT 0 tasks done 31.9 s",
+  "marcos_render": "stopped at --max-tasks 1 tasks done 7.2 s"
+ }
+]

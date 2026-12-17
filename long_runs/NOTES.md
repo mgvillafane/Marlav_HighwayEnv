@@ -115,3 +115,41 @@ Demos (`demos/`, the same test episodes, rendered with `traffic_tasks.render`; o
   20.9 s; Marcos's finishes in 6.0 s.
 In all three the car matches the goal's position along the road but does not make the lateral move: a freeze before
 lane changes, which is where crashes happen and where Henry's reward has no signal except the final +1.
+
+## Post-hoc: why the cars wait (2026-12-17, not pre-registered)
+
+Two analyses of the 10M models: `timeout_anatomy.py` (every main-test timeout replayed and recorded, with forced lane
+changes as probes; summary in `timeout_anatomy.md`) and the same test episodes with sampled actions
+(`test_sampled/`, rows "10M sampled" in `safety_metrics.md`). 12 more demos, drawn at random (2 per task type), in
+`demos/more/` (Henry's model on top, Marcos's below, same episode; made by `demos.py`).
+
+**1. The test's "always take the most likely action" creates most of the waiting.** With actions sampled as in
+training, timeouts fall to 0.1% of tasks for both models (from 3.4% and 1.6%), and both finish more tasks: Henry's
+6.57 -> 7.19, Marcos's 6.84 -> 7.16 per episode (a tie, 2 of 5 seeds each way). During training under 2% of episodes
+end by timeout. The policy gives a lane change toward the goal 10-25% probability per decision and IDLE or a speed
+change the rest: sampled, the change happens within a second or two; always taking the top action, it never does.
+Henry's model is hit harder: when level with the goal with the next lane open, the lane change is its top action on
+0% of decisions (Marcos's: 31%). Henry's reward pays nothing for being closer to the goal, so "change now" and
+"change a little later" look almost equally good to it (in the probes the value estimate after a forced change and
+after IDLE differ by about 0.01).
+
+Sampling also removes most of Henry's crash advantage: crash per task 5.4% vs 5.7% sampled (3.9% vs 4.9% with the
+top action). Part of the lower crash rate came from not attempting lane changes.
+
+**2. The timeouts by kind** (Henry's 360 / Marcos's 172):
+- *Hesitating in the wrong lane* (Henry 232 = 64%, Marcos 73 = 42%; mostly LEFT, RIGHT, PASS, BACK): ego is one or
+  two lanes from the goal lane, often already level with the goal or a little ahead. The next lane is open (>= 10 m
+  both ways) 40% of that time. A forced change at an open moment finishes the task 76-85% of the time and never
+  crashes; at a blocked moment it crashes 34-48% of the time. Henry's policy barely tells these apart: P(change
+  toward the goal) 0.13 when open vs 0.09 when blocked. It does not wait for a gap; it is reluctant in general.
+- *Cannot drop back* (Henry 118 = 33%, Marcos 92 = 53%; almost all BACK, some FRONT): ego is already in the goal
+  lane but about 33 m ahead of the goal, at the lowest target speed (5 m/s) 89% of the time, while the target car
+  drives at 6-6.5 m/s, itself often at 5 m/s. The gap closes at about 1 m/s, so it needs about 30 s, more than the
+  20-30 s limit. Forced lane changes never help here. Both models fail these about equally often, so this is a
+  limit of the task set and the action set (no speed below 5 m/s), not of either reward. The feasibility check
+  accepted these tasks; worth checking why.
+- *Level, but the next lane stays blocked* (Henry 10, Marcos 7): real waiting for a gap that does not come.
+
+Two more details: the collision-risk input only describes the target car in ego's own lane, so it is 0 in all of
+these cases (the cars in the next lane are only in the vehicle inputs). Neither critic sees the deadline coming:
+the value estimate in the last 2 s before a timeout is as high as at the start of the task.

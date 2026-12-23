@@ -1,0 +1,14 @@
+E:\Multi_Agent_Auto_Drive\third_party\HighwayEnv-Automaton\.venv\Lib\site-packages\stable_baselines3\ppo\ppo.py:155: UserWarning: You have specified a mini-batch size of 256, but because the `RolloutBuffer` is of size `n_steps * n_envs = 20000`, after every 78 untruncated mini-batches, there will be a truncated mini-batch of size 32
+We recommend using a `batch_size` that is a factor of `n_steps * n_envs`.
+Info: (n_steps=4000 and n_envs=5)
+  warnings.warn(
+pt_henry_timeout_seed1407: from 0 to 4,000,000 decisions, 5 environments, 88 inputs
+500,000 (611/s): tasks_done 0.40, tasks_per_episode 0.66, six_in_a_row 0.00, collision 0.16, timeout 0.84, violations_per_episode 0.40
+1,000,000 (585/s): tasks_done 0.62, tasks_per_episode 1.60, six_in_a_row 0.08, collision 0.22, timeout 0.78, violations_per_episode 0.44
+1,500,000 (524/s): tasks_done 0.71, tasks_per_episode 2.32, six_in_a_row 0.08, collision 0.26, timeout 0.68, violations_per_episode 1.16
+2,000,000 (516/s): tasks_done 0.76, tasks_per_episode 2.84, six_in_a_row 0.16, collision 0.42, timeout 0.50, violations_per_episode 0.42
+2,500,000 (504/s): tasks_done 0.88, tasks_per_episode 5.14, six_in_a_row 0.46, collision 0.44, timeout 0.24, violations_per_episode 0.38
+3,000,000 (494/s): tasks_done 0.85, tasks_per_episode 4.46, six_in_a_row 0.36, collision 0.34, timeout 0.42, violations_per_episode 0.36
+3,500,000 (487/s): tasks_done 0.91, tasks_per_episode 6.04, six_in_a_row 0.54, collision 0.42, timeout 0.16, violations_per_episode 0.62
+4,000,000 (487/s): tasks_done 0.93, tasks_per_episode 6.62, six_in_a_row 0.64, collision 0.32, timeout 0.20, violations_per_episode 0.46
+finished: 4,000,000 decisions

@@ -1,0 +1,306 @@
+{
+ "scenario": {
+  "cars": [
+   3,
+   8
+  ],
+  "span": 200.0,
+  "min_car_gap": 25.0,
+  "flow_speed": [
+   13.0,
+   17.0
+  ],
+  "speed_spread": 2.0,
+  "lane_changes": false,
+  "start_speed": [
+   10.0,
+   20.0
+  ],
+  "start_bumper_gap": 8.0,
+  "start_closing_seconds": 1.5,
+  "target_max_distance": 70.0,
+  "slot_clearance": 12.0,
+  "restart_origin": true,
+  "task_time": {
+   "base_seconds": 15.0,
+   "seconds_per_meter": 0.2
+  },
+  "recycle_distance": 130.0,
+  "task_choice": "substitute",
+  "check_feasible": false,
+  "check_searches": 4
+ },
+ "first_tasks": {
+  "resets": 20000,
+  "shares": {
+   "static": {
+    "share": 0.20735,
+    "target": 0.2,
+    "interval": [
+     0.20178778597712327,
+     0.21302461685654048
+    ],
+    "flag": true
+   },
+   "front": {
+    "share": 0.14805,
+    "target": 0.13333333333333333,
+    "interval": [
+     0.14319547660395807,
+     0.15303970254283142
+    ],
+    "flag": true
+   },
+   "back": {
+    "share": 0.1582,
+    "target": 0.13333333333333333,
+    "interval": [
+     0.15320805000388538,
+     0.16332323066772322
+    ],
+    "flag": true
+   },
+   "left": {
+    "share": 0.11915,
+    "target": 0.13333333333333333,
+    "interval": [
+     0.1147330501472609,
+     0.12371322909142297
+    ],
+    "flag": true
+   },
+   "right": {
+    "share": 0.1257,
+    "target": 0.13333333333333333,
+    "interval": [
+     0.12117725325020817,
+     0.1303665102237038
+    ],
+    "flag": true
+   },
+   "pass_left": {
+    "share": 0.11855,
+    "target": 0.13333333333333333,
+    "interval": [
+     0.11414295533993167,
+     0.12310355435048703
+    ],
+    "flag": true
+   },
+   "pass_right": {
+    "share": 0.123,
+    "target": 0.13333333333333333,
+    "interval": [
+     0.11852035407938859,
+     0.12762444642733012
+    ],
+    "flag": true
+   }
+  },
+  "ego_lane": {
+   "0": 6717,
+   "1": 6779,
+   "2": 6504
+  },
+  "ego_speed": {
+   "10.0": 4050,
+   "12.5": 4032,
+   "15.0": 3967,
+   "17.5": 3954,
+   "20.0": 3997
+  },
+  "ego_place_among_cars": {
+   "3": {
+    "counts": [
+     845,
+     829,
+     849,
+     796
+    ],
+    "chi_square": 2.1003314251280507,
+    "p": 0.5554842671208605
+   },
+   "4": {
+    "counts": [
+     631,
+     581,
+     706,
+     640,
+     682
+    ],
+    "chi_square": 14.447530864197532,
+    "p": 0.006164952036773609
+   },
+   "5": {
+    "counts": [
+     539,
+     532,
+     583,
+     602,
+     562,
+     565
+    ],
+    "chi_square": 6.13449600945906,
+    "p": 0.2927323998000114
+   },
+   "6": {
+    "counts": [
+     489,
+     509,
+     502,
+     489,
+     464,
+     498,
+     459
+    ],
+    "chi_square": 4.41524926686217,
+    "p": 0.6226736457740355
+   },
+   "7": {
+    "counts": [
+     386,
+     394,
+     450,
+     465,
+     422,
+     445,
+     386,
+     388
+    ],
+    "chi_square": 17.971223021582734,
+    "p": 0.012200069080702034
+   },
+   "8": {
+    "counts": [
+     378,
+     369,
+     363,
+     397,
+     370,
+     379,
+     370,
+     323,
+     363
+    ],
+    "chi_square": 8.548913043478262,
+    "p": 0.3817565250421504
+   }
+  },
+  "scene_redraws_per_reset": 0.0
+ },
+ "later_tasks": {
+  "episodes": 300,
+  "draws": 3462,
+  "shares": {
+   "static": {
+    "share": 0.19584055459272098,
+    "target": 0.2,
+    "interval": [
+     0.18296122078940236,
+     0.20939415979117587
+    ],
+    "flag": false
+   },
+   "front": {
+    "share": 0.1536683997689197,
+    "target": 0.13333333333333333,
+    "interval": [
+     0.14203970385859663,
+     0.1660648557958319
+    ],
+    "flag": true
+   },
+   "back": {
+    "share": 0.15164644714038128,
+    "target": 0.13333333333333333,
+    "interval": [
+     0.14008489909676392,
+     0.16398023763654787
+    ],
+    "flag": true
+   },
+   "left": {
+    "share": 0.12564991334488734,
+    "target": 0.13333333333333333,
+    "interval": [
+     0.11502197107332557,
+     0.13710772810277064
+    ],
+    "flag": false
+   },
+   "right": {
+    "share": 0.12247255921432698,
+    "target": 0.13333333333333333,
+    "interval": [
+     0.11196855822553001,
+     0.13381347636023988
+    ],
+    "flag": false
+   },
+   "pass_left": {
+    "share": 0.12767186597342575,
+    "target": 0.13333333333333333,
+    "interval": [
+     0.11696625441721284,
+     0.13920286768000012
+    ],
+    "flag": false
+   },
+   "pass_right": {
+    "share": 0.12305025996533796,
+    "target": 0.13333333333333333,
+    "interval": [
+     0.11252354968227864,
+     0.13441260573809605
+    ],
+    "flag": false
+   }
+  },
+  "draws_with_a_debt_open": 0.09127671865973426,
+  "owed_when_episodes_ended": {},
+  "same_car": 0.3856041131105398,
+  "feasibility_checks_per_draw": 0.0,
+  "check_decisions_per_draw": 0.0,
+  "recheck": {
+   "tried": 865,
+   "not_finished": 5,
+   "failures": [
+    {
+     "seed": 710022,
+     "task_index": 13,
+     "slot": "right",
+     "goal_distance": 58.12261030160167,
+     "cars": 6
+    },
+    {
+     "seed": 710085,
+     "task_index": 7,
+     "slot": "back",
+     "goal_distance": 66.2962269836681,
+     "cars": 6
+    },
+    {
+     "seed": 710089,
+     "task_index": 16,
+     "slot": "pass_left",
+     "goal_distance": 34.12008699616041,
+     "cars": 5
+    },
+    {
+     "seed": 710207,
+     "task_index": 9,
+     "slot": "front",
+     "goal_distance": 69.97055508802794,
+     "cars": 5
+    },
+    {
+     "seed": 710270,
+     "task_index": 20,
+     "slot": "left",
+     "goal_distance": 55.64925193174593,
+     "cars": 8
+    }
+   ]
+  }
+ }
+}
